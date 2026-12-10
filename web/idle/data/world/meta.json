@@ -6,7 +6,7 @@
  "y0": 1638,
  "w": 801,
  "h": 801,
- "tileCount": 9359603,
+ "tileCount": 9364838,
  "spawnFile": "nowo-spawn.xml",
  "houseFile": "nowo-house.xml",
  "towns": [
@@ -49,8 +49,8 @@
    "id": 6,
    "name": "GetsuGakure",
    "x": 3073,
-   "y": 65021,
-   "z": 6
+   "y": 1789,
+   "z": 5
   },
   {
    "id": 7,
@@ -251,27 +251,27 @@
   {
    "z": 4,
    "file": "z4.bin",
-   "tiles": 14513
+   "tiles": 18436
   },
   {
    "z": 5,
    "file": "z5.bin",
-   "tiles": 30513
+   "tiles": 38417
   },
   {
    "z": 6,
    "file": "z6.bin",
-   "tiles": 82067
+   "tiles": 94057
   },
   {
    "z": 7,
    "file": "z7.bin",
-   "tiles": 634130
+   "tiles": 641601
   },
   {
    "z": 8,
    "file": "z8.bin",
-   "tiles": 218820
+   "tiles": 231399
   }
  ]
 }

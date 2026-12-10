@@ -5,17 +5,27 @@ extract_map.py — extrator do nowo.otbm (87 MB) para o cliente web.
 Percorre o arquivo com cursor plano + pilha de nós (sem montar árvore),
 copiando apenas o recorte geográfico pedido para buffers compactos.
 
+Leitura com escape: no OTBM, todo byte de dado igual a FD, FE ou FF vem
+precedido de FD (FD x -> x). Só os marcadores de nó (FE = início, FF = fim)
+são crus. Todo campo lido passa por u8/u16/u32, que removem o escape.
+
+Nós ITEM (tipo 6) carregam o id do item como u16 logo após o tipo: é o chão
+(ou o item) do tile. O id é lido sempre; antes ele era ignorado e ~14 mil
+tiles de z7 ficavam sem chão.
+
 Uso:
     python3 web/tools/extract_map.py --x 2050 --y 2038 --r 400 --z 4 5 6 7 8
 
 Saída em web/idle/data/world/:
     meta.json    { x0, y0, w, h, floors:[{z,file,tiles}], towns, waypoints }
+    towns.json   { towns:[...] } (mesmos dados de meta.towns)
     z<z>.bin     u32 x0,u32 y0,u32 w,u32 h + w*h*(u16 clientId, u8 flags)
                  flags: bit0 = item bloqueante, bit1 = líquido
 """
 import argparse
 import json
 import os
+import re
 import struct
 import sys
 
@@ -33,18 +43,10 @@ A_COUNT, A_CHARGES, A_DURATION = 15, 22, 16
 A_TELE_DEST, A_ACTION_ID, A_UNIQUE_ID = 8, 4, 5
 A_TEXT, A_DESC2 = 6, 7
 
-
-def u16(d, i):
-    return struct.unpack_from("<H", d, i)[0]
-
-
-def u32(d, i):
-    return struct.unpack_from("<I", d, i)[0]
-
-
-def read_str(d, i):
-    n = u16(d, i)
-    return d[i + 2:i + 2 + n].decode("latin1"), i + 2 + n
+# tamanho do valor de cada atributo (nao-string)
+ATTR_FIXED = {3: 4, 4: 2, 5: 2, 8: 5, 10: 2, 12: 2, 14: 1, 15: 1, 16: 4,
+              17: 1, 18: 4, 20: 4, 21: 4, 22: 2}
+ATTR_STR = {1, 2, 6, 7, 11, 13, 19}
 
 
 def load_item_info(path):
@@ -53,7 +55,7 @@ def load_item_info(path):
     info = {}
     for k, v in raw.items():
         name = (v.get("n") or "").lower()
-        liquid = bool(__import__("re").search(r"water|river|ocean|lake|lava|magma|swamp", name))
+        liquid = bool(re.search(r"water|river|ocean|lake|lava|magma|swamp", name))
         info[int(k)] = (v.get("cid", int(k)), bool(v.get("bl")), liquid)
     return info
 
@@ -78,97 +80,121 @@ def main():
     print(f"itens: {len(items)} • recorte {w}x{h} em ({x0},{y0}) • andares {zlist}")
 
     d = open(args.map, "rb").read()
-    print(f"mapa: {len(d)/1048576:.1f} MB • header {u16(d,10)}x{u16(d,12)}")
+    n = len(d)
+    print(f"mapa: {n/1048576:.1f} MB • header {d[10] | d[11] << 8}x{d[12] | d[13] << 8}")
+
+    def u8(i):
+        if d[i] == ESCAPE:
+            return d[i + 1], i + 2
+        return d[i], i + 1
+
+    def u16(i):
+        lo, i = u8(i)
+        hi, i = u8(i)
+        return lo | (hi << 8), i
+
+    def u32(i):
+        lo, i = u16(i)
+        hi, i = u16(i)
+        return lo | (hi << 16), i
+
+    def rstr(i):
+        k, i = u16(i)
+        s = bytearray(k)
+        for j in range(k):
+            s[j], i = u8(i)
+        return s.decode("latin1"), i
+
+    def skip_attr(i, a_id):
+        if a_id in ATTR_STR:
+            return rstr(i)[1]
+        if a_id == A_ITEM:
+            return u16(i)[1]
+        k = ATTR_FIXED.get(a_id)
+        if k is None:
+            print(f"!! atributo desconhecido {a_id} em {i}; parse pode desalinhar")
+            return i
+        for _ in range(k):
+            _, i = u8(i)
+        return i
 
     towns, waypoints = [], []
     spawn_file = house_file = None
 
     i = 22  # após props do nó raiz
     area = (0, 0, -1)
-    cur = None          # tile em construção
+    cur = None          # tile em construção: [x, y, z, ground, items]
     stack = []
     tile_count = 0
-    n = len(d)
 
     while i < n - 1:
         b = d[i]
         if b == NODE_START:
-            t = d[i + 1]
-            i += 2
+            t, i = u8(i + 1)
             stack.append(t)
 
             if t == T_MAP_DATA:
                 while i < n and d[i] not in (NODE_START, NODE_END):
-                    a = d[i]
-                    if a == ESCAPE:
-                        i += 2
-                    elif a == A_DESC:
-                        _, i = read_str(d, i + 1)
+                    a, i = u8(i)
+                    if a == A_DESC:
+                        _, i = rstr(i)
                     elif a == A_EXT_SPAWN:
-                        spawn_file, i = read_str(d, i + 1)
+                        spawn_file, i = rstr(i)
                     elif a == A_EXT_HOUSE:
-                        house_file, i = read_str(d, i + 1)
+                        house_file, i = rstr(i)
                     else:
-                        i += 1
+                        i = skip_attr(i, a)
 
             elif t == T_TILE_AREA:
-                area = (u16(d, i), u16(d, i + 2), d[i + 4])
-                i += 5
+                ax, i = u16(i)
+                ay, i = u16(i)
+                az, i = u8(i)
+                area = (ax, ay, az)
 
             elif t in (T_TILE, T_HOUSETILE):
-                dx, dy = d[i], d[i + 1]
-                i += 2
+                dx, i = u8(i)
+                dy, i = u8(i)
                 if t == T_HOUSETILE:
-                    i += 4
-                cur = [area[0] + dx, area[1] + dy, area[2], 0, []]  # x,y,z,ground,items
+                    _, i = u32(i)  # id da casa
+                cur = [area[0] + dx, area[1] + dy, area[2], 0, []]
                 tile_count += 1
                 while i < n and d[i] not in (NODE_START, NODE_END):
-                    a = d[i]
-                    if a == ESCAPE:
-                        i += 2
-                    elif a == A_ITEM:
-                        # o servidor só consome o id (Item::CreateItem); os demais
-                        # bytes pertencem a atributos subsequentes do próprio tile
-                        sid = u16(d, i + 1)
+                    a, i = u8(i)
+                    if a == A_ITEM:
+                        sid, i = u16(i)
                         if not cur[3]:
                             cur[3] = sid
                         else:
                             cur[4].append(sid)
-                        i += 3
-                    elif a == A_TILE_FLAGS:
-                        i += 5
                     else:
-                        i += 1
+                        i = skip_attr(i, a)
 
             elif t == T_ITEM:
-                # props do nó ITEM: id (u16) + atributos; o servidor lê só o id
-                while i < n and d[i] not in (NODE_START, NODE_END):
-                    a = d[i]
-                    if a == ESCAPE:
-                        i += 2
-                    elif a == A_ITEM:
-                        sid = u16(d, i + 1)
-                        if cur is not None:
-                            if not cur[3]:
-                                cur[3] = sid
-                            else:
-                                cur[4].append(sid)
-                        i += 3
+                # nó ITEM: id (u16) + atributos do próprio item
+                sid, i = u16(i)
+                if cur is not None:
+                    if not cur[3]:
+                        cur[3] = sid
                     else:
-                        i += 1
+                        cur[4].append(sid)
+                while i < n and d[i] not in (NODE_START, NODE_END):
+                    a, i = u8(i)
+                    i = skip_attr(i, a)
 
             elif t == T_TOWN:
-                tid = u32(d, i)
-                name, i = read_str(d, i + 4)
-                tx, ty, tz = u16(d, i), u16(d, i + 2), d[i + 4]
+                tid, i = u32(i)
+                name, i = rstr(i)
+                tx, i = u16(i)
+                ty, i = u16(i)
+                tz, i = u8(i)
                 towns.append({"id": tid, "name": name, "x": tx, "y": ty, "z": tz})
-                i += 5
 
             elif t == T_WAYPOINT:
-                name, i = read_str(d, i)
-                wx, wy, wz = u16(d, i), u16(d, i + 2), d[i + 4]
+                name, i = rstr(i)
+                wx, i = u16(i)
+                wy, i = u16(i)
+                wz, i = u8(i)
                 waypoints.append({"name": name, "x": wx, "y": wy, "z": wz})
-                i += 5
 
             continue
 
@@ -197,9 +223,6 @@ def main():
             continue
 
         i += 1
-        if i > n:
-            print(f"!! cursor estourou em {i:,} (n={n:,}); último tile {cur}")
-            break
 
     print(f"tiles lidos: {tile_count:,} • offset final {i:,}/{n:,}")
     print("towns:", ", ".join(f"{t['name']}@{t['x']},{t['y']},{t['z']}" for t in towns) or "(nenhuma)")
@@ -207,8 +230,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     meta = {
         "source": "nowo.otbm",
-        "mapWidth": u16(d, 10),
-        "mapHeight": u16(d, 12),
+        "mapWidth": d[10] | d[11] << 8,
+        "mapHeight": d[12] | d[13] << 8,
         "x0": x0, "y0": y0, "w": w, "h": h,
         "tileCount": tile_count,
         "spawnFile": spawn_file,
@@ -228,7 +251,10 @@ def main():
 
     with open(os.path.join(args.out, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1, ensure_ascii=False)
-    print("meta.json escrito")
+    with open(os.path.join(args.out, "towns.json"), "w", encoding="utf-8") as f:
+        json.dump({"towns": towns}, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    print("meta.json e towns.json escritos")
 
 
 if __name__ == "__main__":

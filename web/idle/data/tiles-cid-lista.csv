@@ -1,444 +1,972 @@
 cid,cor_na_paleta,tem_cor,andares,ocorrencias,ocorrencias_com_bloqueio,bloqueio_em_alguma_ocorrencia
-4609,#2851af,sim,z4 z5 z6 z7 z8,75679,0,nenhuma
-1128,#6e656c,sim,z4 z5 z6 z7 z8,74397,0,nenhuma
-4515,#3b652c,sim,z4 z5 z6 z7,64298,0,nenhuma
-6869,#d7e1eb,sim,z4 z5 z6 z7 z8,59055,0,nenhuma
-4612,#1949a0,sim,z4 z5 z6 z7 z8,40766,0,nenhuma
-4610,#234eaa,sim,z4 z5 z6 z7 z8,40074,0,nenhuma
-4614,#1d47a4,sim,z4 z5 z6 z7 z8,39772,0,nenhuma
-4613,#14469b,sim,z4 z5 z6 z7 z8,37910,0,nenhuma
-4611,#1e4ba5,sim,z4 z5 z6 z7 z8,37369,0,nenhuma
-103,#695a32,sim,z4 z5 z6 z7 z8,36081,0,nenhuma
-101,#6b4834,sim,z8,33701,0,nenhuma
-13696,#3b5336,sim,z4 z5 z6 z7 z8,27186,0,nenhuma
-10736,#347725,sim,z4 z5 z6 z7,20070,0,nenhuma
-10738,#3c732d,sim,z4 z5 z6 z7,19918,0,nenhuma
-10737,#397a2a,sim,z4 z5 z6 z7,19854,0,nenhuma
+4609,#2851af,sim,z4 z5 z6 z7 z8,77340,3146,parcial
+1128,#6e656c,sim,z4 z5 z6 z7 z8,75919,8862,parcial
+4515,#3b652c,sim,z4 z5 z6 z7,65804,17810,parcial
+6869,#d7e1eb,sim,z4 z5 z6 z7 z8,60527,49,parcial
+4612,#1949a0,sim,z4 z5 z6 z7 z8,41623,1654,parcial
+4610,#234eaa,sim,z4 z5 z6 z7 z8,40926,2683,parcial
+4614,#1d47a4,sim,z4 z5 z6 z7 z8,40604,2190,parcial
+4613,#14469b,sim,z4 z5 z6 z7 z8,38770,1579,parcial
+4611,#1e4ba5,sim,z4 z5 z6 z7 z8,38218,1603,parcial
+103,#695a32,sim,z4 z5 z6 z7 z8,37111,5120,parcial
+101,#6b4834,sim,z8,34219,665,parcial
+13696,#3b5336,sim,z4 z5 z6 z7 z8,27921,1925,parcial
+10736,#347725,sim,z4 z5 z6 z7,20471,8439,parcial
+10738,#3c732d,sim,z4 z5 z6 z7,20419,8248,parcial
+10737,#397a2a,sim,z4 z5 z6 z7,20242,8224,parcial
+799,#41653c,sim,z4 z5 z6 z7 z8,20029,5229,parcial
 6838,#e9f1fd,sim,z8,19629,0,nenhuma
-799,#41653c,sim,z4 z5 z6 z7 z8,19595,0,nenhuma
-4654,#2655ad,sim,z4 z5 z6 z7 z8,18963,0,nenhuma
-4655,#175c9e,sim,z4 z5 z6 z7 z8,18678,0,nenhuma
-4653,#2161a8,sim,z4 z5 z6 z7 z8,18532,0,nenhuma
-17954,#415e3c,sim,z8,16205,0,nenhuma
-11403,#345b2f,sim,z4 z5 z6 z7,14807,0,nenhuma
-4427,#76543f,sim,z8,14642,0,nenhuma
-13278,#204ba7,sim,z6 z7 z8,12200,0,nenhuma
-1224,#315c2c,sim,z4 z5 z6 z7,7974,0,nenhuma
-231,#c7c07c,sim,z5 z6 z7,7423,0,nenhuma
-351,#6f5638,sim,z4 z5 z6 z7 z8,5637,0,nenhuma
-1197,#457236,sim,z4 z5 z6,5210,0,nenhuma
-106,#407931,sim,z6 z7,4636,0,nenhuma
-8767,#3e5839,sim,z4 z5 z6 z7 z8,4481,1,alguma
-12246,#7c5b36,sim,z5 z6 z8,4321,0,nenhuma
-11012,#33522e,sim,z7,4201,0,nenhuma
-10739,#417532,sim,z4 z5 z6 z7,3911,0,nenhuma
-409,#ada4a8,sim,z4 z6 z7 z8,3835,0,nenhuma
-800,#374b32,sim,z5 z6 z7 z8,3763,0,nenhuma
-429,#727370,sim,z4 z5 z6 z7 z8,3643,0,nenhuma
-16037,#3a6535,sim,z5 z6 z7 z8,3295,0,nenhuma
-16024,#40623b,sim,z7,3251,0,nenhuma
-13233,#30622b,sim,z7,2977,0,nenhuma
-1152,#456336,sim,z4 z5 z6,2952,0,nenhuma
-408,#864940,sim,z4 z5 z6 z7 z8,2849,0,nenhuma
-464,#83573d,sim,z4 z5 z6 z7,2748,0,nenhuma
-1019,#406531,sim,z4 z5 z6 z7 z8,2715,0,nenhuma
-16757,#405e3b,sim,z8,2663,0,nenhuma
-16034,#365831,sim,z4 z5 z6 z7,2365,0,nenhuma
-5409,#2253a9,sim,z8,2270,0,nenhuma
-5815,#2d5728,sim,z8,2129,0,nenhuma
-10567,#2d6128,sim,z7,1995,0,nenhuma
-11452,#31592c,sim,z6 z7,1979,0,nenhuma
-65277,#2d6628,sim,z4 z6 z7,1948,0,nenhuma
-6686,#e5f2f9,sim,z5 z6 z7 z8,1924,0,nenhuma
-6685,#dfebf3,sim,z5 z6 z7 z8,1923,0,nenhuma
-416,#7a7a78,sim,z4 z5 z6 z7 z8,1899,0,nenhuma
-6683,#e9f0fd,sim,z5 z6 z7 z8,1896,0,nenhuma
-6684,#dae9ee,sim,z5 z6 z7 z8,1871,0,nenhuma
-4809,#1b5da2,sim,z4 z5 z6 z7 z8,1855,0,nenhuma
-15929,#385633,sim,z6 z7,1774,0,nenhuma
-4811,#2553ac,sim,z4 z5 z6 z7 z8,1752,0,nenhuma
-11471,#2e5b29,sim,z4 z5 z6 z7,1743,0,nenhuma
-410,#bab2b5,sim,z4 z5 z6 z7 z8,1564,0,nenhuma
-6967,#dfeaf3,sim,z4 z5 z6 z7 z8,1528,0,nenhuma
-16033,#3b5a36,sim,z5 z6 z7,1412,0,nenhuma
-15930,#33542e,sim,z5 z6 z7,1407,0,nenhuma
-11008,#3f533a,sim,z5 z6 z7 z8,1399,0,nenhuma
-462,#785c32,sim,z5 z6 z7,1294,0,nenhuma
-15894,#2f632a,sim,z8,1278,0,nenhuma
-17547,#304c2b,sim,z8,1229,0,nenhuma
-4568,#757973,sim,z4 z5 z6 z7 z8,1188,0,nenhuma
-727,#41603c,sim,z8,1166,0,nenhuma
-6593,#dcddf0,sim,z5 z6 z7 z8,1058,0,nenhuma
-15967,#325f2d,sim,z4 z5 z6,1056,0,nenhuma
-4566,#726470,sim,z5 z6 z7 z8,983,0,nenhuma
-1221,#32612d,sim,z6 z7,962,0,nenhuma
-353,#65502e,sim,z4 z5 z6 z7 z8,954,0,nenhuma
-4560,#7b6479,sim,z4 z5 z6 z7 z8,953,0,nenhuma
-4565,#776775,sim,z5 z6 z7 z8,953,0,nenhuma
-4561,#767174,sim,z5 z6 z7 z8,952,0,nenhuma
+4654,#2655ad,sim,z4 z5 z6 z7 z8,19456,912,parcial
+4655,#175c9e,sim,z4 z5 z6 z7 z8,19112,757,parcial
+4653,#2161a8,sim,z4 z5 z6 z7 z8,18928,756,parcial
+17954,#415e3c,sim,z8,16908,646,parcial
+4427,#76543f,sim,z8,15065,647,parcial
+11403,#345b2f,sim,z4 z5 z6 z7,14884,1719,parcial
+13278,#204ba7,sim,z6 z7 z8,12335,333,parcial
+1224,#315c2c,sim,z4 z5 z6 z7,8104,2227,parcial
+231,#c7c07c,sim,z5 z6 z7,7546,1904,parcial
+351,#6f5638,sim,z4 z5 z6 z7 z8,5702,1792,parcial
+1197,#457236,sim,z4 z5 z6,5306,26,parcial
+106,#407931,sim,z6 z7,4637,2589,parcial
+8767,#3e5839,sim,z4 z5 z6 z7 z8,4615,1326,parcial
+12246,#7c5b36,sim,z5 z6 z8,4562,2696,parcial
+11012,#33522e,sim,z7,4527,796,parcial
+10739,#417532,sim,z4 z5 z6 z7,3998,1592,parcial
+409,#ada4a8,sim,z4 z6 z7 z8,3835,733,parcial
+800,#374b32,sim,z5 z6 z7 z8,3811,698,parcial
+429,#727370,sim,z4 z5 z6 z7 z8,3725,1242,parcial
+16037,#3a6535,sim,z5 z6 z7 z8,3438,1047,parcial
+16024,#40623b,sim,z7,3288,687,parcial
+408,#864940,sim,z4 z5 z6 z7 z8,3123,986,parcial
+1152,#456336,sim,z4 z5 z6,3002,43,parcial
+13233,#30622b,sim,z7,2989,1136,parcial
+1019,#406531,sim,z4 z5 z6 z7 z8,2750,1299,parcial
+464,#83573d,sim,z4 z5 z6 z7,2748,715,parcial
+16757,#405e3b,sim,z8,2735,453,parcial
+11318,#33562e,sim,z4 z5 z6 z8,2729,1654,parcial
+16034,#365831,sim,z4 z5 z6 z7,2479,881,parcial
+5409,#2253a9,sim,z8,2270,566,parcial
+10567,#2d6128,sim,z7,2134,1492,parcial
+5815,#2d5728,sim,z8,2129,287,parcial
+65277,#2d6628,sim,z4 z6 z7,2004,811,parcial
+11452,#31592c,sim,z6 z7,1990,941,parcial
+6685,#dfebf3,sim,z5 z6 z7 z8,1946,367,parcial
+6686,#e5f2f9,sim,z5 z6 z7 z8,1945,396,parcial
+6683,#e9f0fd,sim,z5 z6 z7 z8,1918,360,parcial
+416,#7a7a78,sim,z4 z5 z6 z7 z8,1907,953,parcial
+6684,#dae9ee,sim,z5 z6 z7 z8,1893,344,parcial
+4811,#2553ac,sim,z4 z5 z6 z7 z8,1858,220,parcial
+4809,#1b5da2,sim,z4 z5 z6 z7 z8,1855,433,parcial
+11471,#2e5b29,sim,z4 z5 z6 z7,1788,191,parcial
+15929,#385633,sim,z6 z7,1774,432,parcial
+410,#bab2b5,sim,z4 z5 z6 z7 z8,1564,301,parcial
+6967,#dfeaf3,sim,z4 z5 z6 z7 z8,1532,364,parcial
+11008,#3f533a,sim,z5 z6 z7 z8,1516,423,parcial
+16033,#3b5a36,sim,z5 z6 z7,1425,571,parcial
+15930,#33542e,sim,z5 z6 z7,1407,341,parcial
+15894,#2f632a,sim,z8,1323,133,parcial
+462,#785c32,sim,z5 z6 z7,1294,295,parcial
+17547,#304c2b,sim,z8,1288,254,parcial
+11893,#395d34,sim,z4,1276,0,nenhuma
+4568,#757973,sim,z4 z5 z6 z7 z8,1192,247,parcial
+727,#41603c,sim,z8,1166,612,parcial
+6593,#dcddf0,sim,z5 z6 z7 z8,1094,289,parcial
+15967,#325f2d,sim,z4 z5 z6,1071,327,parcial
+1084,#7b7379,sim,z4 z5 z6 z7 z8,1039,246,parcial
+13162,#3f643a,sim,z4 z5 z6,993,7,parcial
+4566,#726470,sim,z5 z6 z7 z8,984,191,parcial
+1221,#32612d,sim,z6 z7,964,303,parcial
+353,#65502e,sim,z4 z5 z6 z7 z8,961,336,parcial
+4560,#7b6479,sim,z4 z5 z6 z7 z8,960,174,parcial
+16003,#815e3b,sim,z5 z6 z7,960,192,parcial
+4565,#776775,sim,z5 z6 z7 z8,959,178,parcial
+4561,#767174,sim,z5 z6 z7 z8,957,177,parcial
+354,#754e3e,sim,z4 z5 z6 z7 z8,950,303,parcial
 6925,#e5eef9,sim,z5 z6 z7,950,0,nenhuma
-4567,#7a7c78,sim,z4 z5 z6 z7 z8,946,0,nenhuma
-354,#754e3e,sim,z4 z5 z6 z7 z8,946,0,nenhuma
-4564,#7c697a,sim,z4 z5 z6 z7 z8,936,0,nenhuma
-4563,#816c7f,sim,z4 z5 z6 z7 z8,921,0,nenhuma
-4562,#716e6f,sim,z4 z5 z6 z7 z8,917,0,nenhuma
-4559,#80677e,sim,z4 z5 z6 z7 z8,913,0,nenhuma
-13162,#3f643a,sim,z4 z5 z6,896,0,nenhuma
-352,#6a5333,sim,z4 z5 z6 z7 z8,893,0,nenhuma
-355,#404122,sim,z4 z5 z6 z7 z8,855,0,nenhuma
-16032,#405d3b,sim,z5 z6 z7,844,0,nenhuma
-16003,#815e3b,sim,z5 z6 z7,803,0,nenhuma
-10744,#466237,sim,z5 z6 z7,785,0,nenhuma
-10747,#366427,sim,z4 z5 z6 z7,783,0,nenhuma
-6587,#e8d7fc,sim,z5 z6 z7 z8,777,0,nenhuma
-6589,#dee1f2,sim,z5 z6 z7 z8,766,0,nenhuma
-11450,#3b5f36,sim,z5 z6 z7 z8,749,0,nenhuma
-6581,#dcd8f0,sim,z5 z6 z7 z8,748,0,nenhuma
-6582,#d7e4eb,sim,z5 z6 z7 z8,746,0,nenhuma
-6585,#dddcf1,sim,z5 z6 z7 z8,731,0,nenhuma
-6584,#e2dff6,sim,z5 z6 z7 z8,726,0,nenhuma
-6580,#e1daf5,sim,z5 z6 z7 z8,722,0,nenhuma
-6583,#e7e2fb,sim,z5 z6 z7 z8,717,0,nenhuma
-6591,#e7d8fb,sim,z5 z6 z7 z8,715,0,nenhuma
-6590,#e2e4f6,sim,z5 z6 z7 z8,713,0,nenhuma
-17839,#30522b,sim,z5,711,0,nenhuma
-6592,#d7daeb,sim,z5 z6 z7 z8,710,0,nenhuma
-6586,#d8daec,sim,z5 z6 z7 z8,708,0,nenhuma
-6588,#e3e4f7,sim,z5 z6 z7 z8,691,0,nenhuma
-459,#7c5a36,sim,z8,683,0,nenhuma
-4517,#3e642f,sim,z4 z5 z6 z7,610,0,nenhuma
-15364,#3a5f35,sim,z5 z6 z7,566,0,nenhuma
-16749,#34592f,sim,z7 z8,496,0,nenhuma
-5188,#324f2d,sim,z5 z6,495,0,nenhuma
-7348,#6f756d,sim,z6 z7,487,0,nenhuma
-4525,#3b602c,sim,z4 z5 z6 z7,486,0,nenhuma
-4521,#3c652d,sim,z5 z6 z7,478,0,nenhuma
-10472,#355230,sim,z4 z5 z6 z7,472,0,nenhuma
-1244,#7f6139,sim,z6 z7,458,0,nenhuma
-4812,#15559c,sim,z4 z5 z6 z7 z8,457,0,nenhuma
-4814,#2155a8,sim,z4 z5 z6 z7 z8,456,0,nenhuma
-837,#40593b,sim,z8,456,0,nenhuma
-4520,#416832,sim,z5 z6 z7,451,0,nenhuma
-622,#2f502a,sim,z6 z7 z8,438,0,nenhuma
-4813,#1c61a3,sim,z4 z5 z6 z7 z8,436,0,nenhuma
-4522,#376328,sim,z6 z7,436,0,nenhuma
-4519,#466a37,sim,z4 z5 z6 z7,431,0,nenhuma
-4518,#406f31,sim,z4 z5 z6 z7,429,0,nenhuma
-4524,#406331,sim,z4 z5 z6 z7,428,0,nenhuma
-4526,#365e27,sim,z4 z5 z6 z7,425,0,nenhuma
-1020,#315c2c,sim,z7 z8,420,0,nenhuma
-4810,#205fa7,sim,z4 z5 z6 z7 z8,419,0,nenhuma
-17071,#396034,sim,z7,407,0,nenhuma
-16643,#366631,sim,z5 z6,396,0,nenhuma
-13377,#335d2e,sim,z8,392,0,nenhuma
-4530,#3f6f30,sim,z4 z5 z6 z7,379,0,nenhuma
-4527,#446135,sim,z4 z5 z6 z7,352,0,nenhuma
-4528,#3f5e30,sim,z5 z6 z7,337,0,nenhuma
-1316,#c8b47d,sim,z7 z8,329,0,nenhuma
-4523,#456636,sim,z4 z5 z6 z7,310,0,nenhuma
-4529,#3a6d2b,sim,z4 z5 z6 z7,309,0,nenhuma
-15287,#3c4c37,sim,z6 z7,306,0,nenhuma
-970,#3f5e30,sim,z6 z7 z8,295,0,nenhuma
-972,#335e24,sim,z6 z7 z8,289,0,nenhuma
-973,#386129,sim,z6 z7 z8,286,0,nenhuma
-417,#bdabb8,sim,z4 z5 z6 z7,280,0,nenhuma
-977,#39602a,sim,z6 z7 z8,277,0,nenhuma
-974,#345e25,sim,z6 z7 z8,275,0,nenhuma
-16946,#32552d,sim,z7,274,0,nenhuma
-971,#446035,sim,z6 z7 z8,272,0,nenhuma
-17278,#33522e,sim,z7,272,0,nenhuma
-486,#755d2f,sim,z6 z7,270,0,nenhuma
-975,#446a35,sim,z6 z7 z8,265,0,nenhuma
-978,#356226,sim,z6 z7 z8,265,0,nenhuma
-993,#366727,sim,z6 z7 z8,264,0,nenhuma
-992,#466537,sim,z6 z7 z8,252,0,nenhuma
-16728,#385c33,sim,z6 z8,251,0,nenhuma
-976,#3e632f,sim,z6 z7 z8,244,0,nenhuma
-5712,#73433c,sim,z8,235,0,nenhuma
-5724,#655a2e,sim,z8,232,0,nenhuma
-5721,#66402f,sim,z8,231,0,nenhuma
-4516,#39612a,sim,z4 z6 z7,230,0,nenhuma
-4680,#4a562c,sim,z7 z8,230,0,nenhuma
-4621,#2245a9,sim,z7,228,0,nenhuma
-5722,#72483b,sim,z8,222,0,nenhuma
-5726,#705539,sim,z8,221,0,nenhuma
-1239,#2e5929,sim,z4 z5 z6 z7,220,0,nenhuma
-5714,#74433d,sim,z8,217,0,nenhuma
-5723,#6d4636,sim,z8,215,0,nenhuma
-4623,#1953a0,sim,z7,214,0,nenhuma
-5719,#704539,sim,z8,214,0,nenhuma
-436,#7a6e78,sim,z4 z5 z6 z7,210,0,nenhuma
-5720,#6b4234,sim,z8,208,0,nenhuma
-17075,#3a6435,sim,z7,207,0,nenhuma
-5725,#6a4e33,sim,z8,202,0,nenhuma
-5711,#704a39,sim,z8,200,0,nenhuma
-5717,#654a2e,sim,z8,198,0,nenhuma
-5713,#784641,sim,z8,194,0,nenhuma
-5718,#75473e,sim,z8,194,0,nenhuma
-15965,#3d5a38,sim,z4 z5 z6,192,0,nenhuma
-5716,#6a4d33,sim,z8,191,0,nenhuma
-469,#345b2f,sim,z4 z5 z6 z8,189,0,nenhuma
-15361,#3f623a,sim,z6 z7,187,0,nenhuma
-4624,#14519b,sim,z7,185,0,nenhuma
-5715,#6f4038,sim,z8,185,0,nenhuma
-1188,#7d4c37,sim,z5 z6,182,0,nenhuma
-14352,#3e4f39,sim,z5 z7,181,0,nenhuma
-15963,#315b2c,sim,z4 z5 z6,175,0,nenhuma
-4632,#165b9d,sim,z7,166,0,nenhuma
-543,#356530,sim,z6 z7,163,1,alguma
-4629,#1c54a3,sim,z7,163,0,nenhuma
-11457,#356630,sim,z6 z8,159,0,nenhuma
-4628,#2652ad,sim,z7,157,0,nenhuma
-13157,#2e6129,sim,z4 z5 z6,151,0,nenhuma
-13154,#3d5a38,sim,z4 z5 z6,151,0,nenhuma
-4625,#2349aa,sim,z7,151,0,nenhuma
-4622,#1d51a4,sim,z7,144,0,nenhuma
-16748,#3b6536,sim,z7,143,0,nenhuma
-1179,#864940,sim,z5 z6,142,0,nenhuma
-13156,#33642e,sim,z4 z5 z6,139,0,nenhuma
+4567,#7a7c78,sim,z4 z5 z6 z7 z8,949,161,parcial
+4564,#7c697a,sim,z4 z5 z6 z7 z8,942,177,parcial
+4563,#816c7f,sim,z4 z5 z6 z7 z8,924,169,parcial
+4562,#716e6f,sim,z4 z5 z6 z7 z8,919,180,parcial
+4559,#80677e,sim,z4 z5 z6 z7 z8,914,173,parcial
+352,#6a5333,sim,z4 z5 z6 z7 z8,900,305,parcial
+1083,#817b7f,sim,z4 z5 z6 z7 z8,887,249,parcial
+3612,#305c2b,sim,z6,878,0,nenhuma
+355,#404122,sim,z4 z5 z6 z7 z8,866,291,parcial
+16032,#405d3b,sim,z5 z6 z7,858,359,parcial
+10744,#466237,sim,z5 z6 z7,805,337,parcial
+10747,#366427,sim,z4 z5 z6 z7,800,326,parcial
+6587,#e8d7fc,sim,z5 z6 z7 z8,791,186,parcial
+11450,#3b5f36,sim,z5 z6 z7 z8,787,149,parcial
+6589,#dee1f2,sim,z5 z6 z7 z8,781,229,parcial
+6581,#dcd8f0,sim,z5 z6 z7 z8,763,207,parcial
+6582,#d7e4eb,sim,z5 z6 z7 z8,758,188,parcial
+6585,#dddcf1,sim,z5 z6 z7 z8,750,201,parcial
+6584,#e2dff6,sim,z5 z6 z7 z8,742,204,parcial
+6580,#e1daf5,sim,z5 z6 z7 z8,741,213,parcial
+6583,#e7e2fb,sim,z5 z6 z7 z8,737,195,parcial
+6591,#e7d8fb,sim,z5 z6 z7 z8,735,194,parcial
+17839,#30522b,sim,z5,729,0,nenhuma
+6590,#e2e4f6,sim,z5 z6 z7 z8,725,180,parcial
+6586,#d8daec,sim,z5 z6 z7 z8,723,192,parcial
+6592,#d7daeb,sim,z5 z6 z7 z8,719,188,parcial
+6588,#e3e4f7,sim,z5 z6 z7 z8,713,172,parcial
+459,#7c5a36,sim,z8,683,683,todas
+6761,#3c6637,sim,z5 z6 z8,660,6,parcial
+4517,#3e642f,sim,z4 z5 z6 z7,628,185,parcial
+15364,#3a5f35,sim,z5 z6 z7,583,116,parcial
+1116,#6e6f6c,sim,z8,558,0,nenhuma
+11315,#33632e,sim,z4 z5 z6 z8,523,188,parcial
+4525,#3b602c,sim,z4 z5 z6 z7,498,105,parcial
+16749,#34592f,sim,z7 z8,498,122,parcial
+5188,#324f2d,sim,z5 z6,496,25,parcial
+7348,#6f756d,sim,z6 z7,489,336,parcial
+4521,#3c652d,sim,z5 z6 z7,486,107,parcial
+10472,#355230,sim,z4 z5 z6 z7,472,137,parcial
+837,#40593b,sim,z8,463,99,parcial
+1244,#7f6139,sim,z6 z7,458,136,parcial
+4520,#416832,sim,z5 z6 z7,458,94,parcial
+4812,#15559c,sim,z4 z5 z6 z7 z8,458,84,parcial
+4814,#2155a8,sim,z4 z5 z6 z7 z8,457,102,parcial
+4522,#376328,sim,z6 z7,447,99,parcial
+4524,#406331,sim,z4 z5 z6 z7,442,92,parcial
+4518,#406f31,sim,z4 z5 z6 z7,441,92,parcial
+4519,#466a37,sim,z4 z5 z6 z7,441,108,parcial
+622,#2f502a,sim,z6 z7 z8,440,132,parcial
+4813,#1c61a3,sim,z4 z5 z6 z7 z8,437,89,parcial
+4526,#365e27,sim,z4 z5 z6 z7,435,87,parcial
+6762,#41593c,sim,z5 z6 z7 z8,423,10,parcial
+1020,#315c2c,sim,z7 z8,420,29,parcial
+4810,#205fa7,sim,z4 z5 z6 z7 z8,419,79,parcial
+17071,#396034,sim,z7,414,234,parcial
+13377,#335d2e,sim,z8,407,28,parcial
+16643,#366631,sim,z5 z6,396,66,parcial
+6719,#727d70,sim,z5 z6 z8,390,8,parcial
+4530,#3f6f30,sim,z4 z5 z6 z7,389,77,parcial
+4459,#776e75,sim,z4 z5 z6 z7 z8,385,146,parcial
+4471,#80697e,sim,z4 z5 z6 z7 z8,378,90,parcial
+1202,#735c2d,sim,z4 z5 z6,373,41,parcial
+13357,#31582c,sim,z4 z5 z6,370,42,parcial
+4527,#446135,sim,z4 z5 z6 z7,357,63,parcial
+4528,#3f5e30,sim,z5 z6 z7,347,82,parcial
+1199,#795533,sim,z4 z5 z6,344,5,parcial
+11405,#3f653a,sim,z4 z5 z6,336,324,parcial
+1316,#c8b47d,sim,z7 z8,333,329,parcial
+4529,#3a6d2b,sim,z4 z5 z6 z7,321,65,parcial
+4523,#456636,sim,z4 z5 z6 z7,319,65,parcial
+6720,#826e80,sim,z5 z6,319,7,parcial
+15287,#3c4c37,sim,z6 z7,306,58,parcial
+1205,#734f2d,sim,z4 z5 z6,302,31,parcial
+1153,#556146,sim,z4 z5 z6,301,1,parcial
+17278,#33522e,sim,z7,300,96,parcial
+970,#3f5e30,sim,z6 z7 z8,298,25,parcial
+10613,#3c6537,sim,z4 z5 z6 z8,295,2,parcial
+972,#335e24,sim,z6 z7 z8,293,36,parcial
+973,#386129,sim,z6 z7 z8,291,35,parcial
+4457,#766f74,sim,z4 z5 z6 z7 z8,290,206,parcial
+417,#bdabb8,sim,z4 z5 z6 z7,283,79,parcial
+971,#446035,sim,z6 z7 z8,282,27,parcial
+977,#39602a,sim,z6 z7 z8,281,24,parcial
+974,#345e25,sim,z6 z7 z8,280,24,parcial
+975,#446a35,sim,z6 z7 z8,276,28,parcial
+978,#356226,sim,z6 z7 z8,276,25,parcial
+16946,#32552d,sim,z7,274,107,parcial
+993,#366727,sim,z6 z7 z8,271,41,parcial
+486,#755d2f,sim,z6 z7,270,49,parcial
+4458,#7b7179,sim,z4 z5 z6 z8,270,196,parcial
+992,#466537,sim,z6 z7 z8,261,24,parcial
+13697,#414b3c,sim,z5 z6 z8,260,128,parcial
+10612,#376332,sim,z4 z5 z6 z8,259,1,parcial
+1451,#726370,sim,z8,257,0,nenhuma
+5052,#314e2c,sim,z4 z5 z6,252,4,parcial
+16728,#385c33,sim,z6 z8,251,82,parcial
+1204,#834d3d,sim,z4 z5 z6,247,11,parcial
+6768,#ebe7ff,sim,z5 z6 z8,247,7,parcial
+976,#3e632f,sim,z6 z7 z8,246,15,parcial
+4680,#4a562c,sim,z7 z8,242,22,parcial
+4516,#39612a,sim,z4 z6 z7,236,67,parcial
+5712,#73433c,sim,z8,236,2,parcial
+5721,#66402f,sim,z8,235,8,parcial
+5724,#655a2e,sim,z8,235,1,parcial
+1381,#34502a,sim,z5 z6,233,0,nenhuma
+4621,#2245a9,sim,z7,231,24,parcial
+6727,#ebd7ff,sim,z5 z6 z8,230,1,parcial
+11314,#2e6029,sim,z4 z5 z6 z8,229,21,parcial
+1239,#2e5929,sim,z4 z5 z6 z7,228,102,parcial
+5722,#72483b,sim,z8,225,8,parcial
+5726,#705539,sim,z8,224,2,parcial
+10935,#3f4e3a,sim,z6 z7,224,0,nenhuma
+5723,#6d4636,sim,z8,221,2,parcial
+5714,#74433d,sim,z8,219,4,parcial
+5719,#704539,sim,z8,217,2,parcial
+4623,#1953a0,sim,z7,216,15,parcial
+13650,#414f3c,sim,z8,215,182,parcial
+13358,#41653c,sim,z4 z5 z6,212,26,parcial
+17075,#3a6435,sim,z7,211,28,parcial
+436,#7a6e78,sim,z4 z5 z6 z7,210,4,parcial
+5720,#6b4234,sim,z8,208,4,parcial
+16099,#2f602a,sim,z4 z5 z6,208,14,parcial
+5725,#6a4e33,sim,z8,206,4,parcial
+15965,#3d5a38,sim,z4 z5 z6,206,19,parcial
+2181,#3c5f37,sim,z5 z6,205,83,parcial
+1295,#746a72,sim,z5 z6,204,0,nenhuma
+1154,#4f5940,sim,z4 z5 z6,202,4,parcial
+5711,#704a39,sim,z8,202,9,parcial
+5713,#784641,sim,z8,200,5,parcial
+5717,#654a2e,sim,z8,199,3,parcial
+11407,#356030,sim,z4 z5 z6,199,178,parcial
+5049,#375032,sim,z4 z5 z6,198,5,parcial
+5718,#75473e,sim,z8,198,4,parcial
+5641,#7b7879,sim,z8,195,0,nenhuma
+5716,#6a4d33,sim,z8,194,8,parcial
+469,#345b2f,sim,z4 z5 z6 z8,193,0,nenhuma
+1188,#7d4c37,sim,z5 z6,192,0,nenhuma
+1037,#685931,sim,z8,191,67,parcial
+5715,#6f4038,sim,z8,188,5,parcial
+15361,#3f623a,sim,z6 z7,187,75,parcial
+4624,#14519b,sim,z7,186,11,parcial
+1179,#864940,sim,z5 z6,184,0,nenhuma
+10936,#395634,sim,z6,184,0,nenhuma
+6725,#716c6f,sim,z5 z6 z8,182,0,nenhuma
+5631,,nao,z8,181,32,parcial
+14352,#3e4f39,sim,z5 z7,181,49,parcial
+6721,#727170,sim,z5 z6 z8,178,1,parcial
+543,#356530,sim,z6 z7,177,43,parcial
+13157,#2e6129,sim,z4 z5 z6,176,20,parcial
+15963,#315b2c,sim,z4 z5 z6,176,17,parcial
+16748,#3b6536,sim,z7,175,25,parcial
+13154,#3d5a38,sim,z4 z5 z6,172,41,parcial
+4632,#165b9d,sim,z7,171,20,parcial
+3865,#364a31,sim,z5 z6,169,13,parcial
+6824,#e9e8fd,sim,z8,169,1,parcial
+4629,#1c54a3,sim,z7,165,6,parcial
+5639,#71736f,sim,z8,164,18,parcial
+1269,#795d33,sim,z7,161,49,parcial
+4628,#2652ad,sim,z7,161,5,parcial
+11457,#356630,sim,z6 z8,159,1,parcial
+13352,#365b31,sim,z5 z6,159,2,parcial
+15061,#2e5329,sim,z6 z7,158,0,nenhuma
+65533,#40593b,sim,z6 z7 z8,156,31,parcial
+6726,#776475,sim,z5 z6,155,0,nenhuma
+4625,#2349aa,sim,z7,153,2,parcial
+1294,#81637f,sim,z5 z6,152,0,nenhuma
+13156,#33642e,sim,z4 z5 z6,152,0,nenhuma
+13353,#30632b,sim,z5 z6,152,1,parcial
+13356,#376032,sim,z4 z5 z6,149,6,parcial
+16096,#3e5839,sim,z4 z5 z6,149,16,parcial
+6723,#7d6b7b,sim,z5 z6,147,2,parcial
+4622,#1d51a4,sim,z7,146,15,parcial
+6722,#786976,sim,z5 z6,145,4,parcial
+5637,#674a30,sim,z8,142,4,parcial
+6724,#81697f,sim,z5 z6,142,0,nenhuma
+6825,#d9eaed,sim,z8,140,0,nenhuma
 1189,#784a32,sim,z5,139,0,nenhuma
-1269,#795d33,sim,z7,138,0,nenhuma
-1242,#396334,sim,z7,136,0,nenhuma
-14656,#787576,sim,z8,136,0,nenhuma
-17072,#3e6239,sim,z7,131,0,nenhuma
-1231,#3e6539,sim,z5 z6 z7,129,0,nenhuma
-13151,#376232,sim,z4 z5 z6,128,0,nenhuma
-16054,#30542b,sim,z7,127,0,nenhuma
-14657,#737271,sim,z8,127,0,nenhuma
-413,#355c30,sim,z4 z5 z6 z8,126,0,nenhuma
-14654,#827a80,sim,z8,126,0,nenhuma
-470,#120816,sim,z6 z8,123,0,nenhuma
-16036,#3f583a,sim,z5 z6 z8,121,0,nenhuma
-728,#2f592a,sim,z8,120,0,nenhuma
-14655,#7d787b,sim,z8,115,0,nenhuma
-730,#30592b,sim,z8,112,0,nenhuma
-15961,#3c6437,sim,z4 z5 z6,111,0,nenhuma
-729,#345c2f,sim,z8,110,0,nenhuma
-16719,#305b2b,sim,z5 z7,109,0,nenhuma
-15928,#3e4f39,sim,z7,101,0,nenhuma
-17073,#2f5b2a,sim,z7,100,0,nenhuma
-10441,#3c5c37,sim,z7,98,0,nenhuma
-15959,#2d6328,sim,z4 z5 z6,96,0,nenhuma
-10388,#356530,sim,z7,96,0,nenhuma
-11454,#3a5a35,sim,z7,94,0,nenhuma
+14656,#787576,sim,z8,137,56,parcial
+17072,#3e6239,sim,z7,137,13,parcial
+1242,#396334,sim,z7,136,73,parcial
+13151,#376232,sim,z4 z5 z6,136,0,nenhuma
+1231,#3e6539,sim,z5 z6 z7,133,53,parcial
+413,#355c30,sim,z4 z5 z6 z8,129,0,nenhuma
+5638,#777575,sim,z8,129,10,parcial
+14657,#737271,sim,z8,127,38,parcial
+16054,#30542b,sim,z7,127,51,parcial
+14654,#827a80,sim,z8,126,46,parcial
+15402,#3e6139,sim,z4 z5 z6 z7,125,0,nenhuma
+16719,#305b2b,sim,z5 z7,125,55,parcial
+470,#120816,sim,z6 z8,123,11,parcial
+5636,#65472e,sim,z8,121,4,parcial
+16036,#3f583a,sim,z5 z6 z8,121,4,parcial
+728,#2f592a,sim,z8,120,66,parcial
+6823,#e2dbf6,sim,z8,120,1,parcial
+13658,#396034,sim,z8,119,47,parcial
+13698,#314e2c,sim,z5 z6 z8,118,69,parcial
+5165,#31532c,sim,z4 z5 z6,117,0,nenhuma
+5164,#404c3b,sim,z4 z5 z6,116,0,nenhuma
+14655,#7d787b,sim,z8,115,41,parcial
+15961,#3c6437,sim,z4 z5 z6,113,12,parcial
+730,#30592b,sim,z8,112,57,parcial
+729,#345c2f,sim,z8,110,67,parcial
+15401,#395f34,sim,z4 z5 z6 z7,108,3,parcial
+1026,#66502f,sim,z8,106,34,parcial
+5187,#2d4d28,sim,z4 z5 z6,105,0,nenhuma
+12029,,nao,z4 z5 z6,104,0,nenhuma
+1298,#6e636c,sim,z5 z6 z7,103,0,nenhuma
+15928,#3e4f39,sim,z7,101,30,parcial
+15959,#2d6328,sim,z4 z5 z6,100,15,parcial
+17073,#2f5b2a,sim,z7,100,8,parcial
+10441,#3c5c37,sim,z7,99,0,nenhuma
+1450,#826f80,sim,z8,98,0,nenhuma
+1382,#445d3a,sim,z5 z6,97,0,nenhuma
+10388,#356530,sim,z7,96,94,parcial
+11454,#3a5a35,sim,z7,95,52,parcial
+4460,#726c70,sim,z5 z6,94,0,nenhuma
+11414,#3f663a,sim,z4 z5 z6,92,91,parcial
 15480,#324d2d,sim,z7,92,0,nenhuma
-937,#447835,sim,z5 z7,90,0,nenhuma
-15286,#414e3c,sim,z7,90,0,nenhuma
-10369,#2d5e28,sim,z7,89,0,nenhuma
-17074,#345d2f,sim,z7,88,0,nenhuma
-7062,#4d472f,sim,z8,88,0,nenhuma
+6246,#325a2d,sim,z4 z5 z6,91,0,nenhuma
+937,#447835,sim,z5 z7,90,90,todas
+7062,#4d472f,sim,z8,90,49,parcial
+15286,#414e3c,sim,z7,90,4,parcial
+16098,#335e2e,sim,z4 z5 z6,90,15,parcial
+16102,#3b5c36,sim,z4 z5 z6,90,6,parcial
+10369,#2d5e28,sim,z7,89,17,parcial
+17074,#345d2f,sim,z7,89,9,parcial
+2182,#2d6628,sim,z5 z6,88,13,parcial
+5640,#817f7f,sim,z8,88,9,parcial
+5649,#6d4e36,sim,z8,88,3,parcial
+6244,#3d6438,sim,z4 z5 z6,88,0,nenhuma
+5633,#6a4933,sim,z8,87,2,parcial
 10426,#2e5129,sim,z7,87,0,nenhuma
-4631,#2659ad,sim,z7,80,0,nenhuma
-15477,#3a4f35,sim,z7,79,0,nenhuma
-4627,#16459d,sim,z7,73,0,nenhuma
-194,#714a3a,sim,z7,72,0,nenhuma
+11409,#405b3b,sim,z4 z5 z6,87,12,parcial
+11413,#305e2b,sim,z4 z5 z6,87,86,parcial
+15477,#3a4f35,sim,z7,87,0,nenhuma
+1201,#835a3d,sim,z4 z5 z6,84,8,parcial
+4631,#2659ad,sim,z7,83,11,parcial
+5634,#6f4c38,sim,z8,83,6,parcial
+11408,#3b5836,sim,z4 z5 z6,82,78,parcial
+304,#437534,sim,z5 z6,81,0,nenhuma
+11410,#405b3b,sim,z4 z5 z6,81,17,parcial
+16093,#375b32,sim,z4 z5 z6,81,22,parcial
+16094,#32592d,sim,z4 z5 z6,80,11,parcial
+5646,#73503c,sim,z8,79,3,parcial
+65021,#3c5837,sim,z6 z7 z8,78,1,parcial
+16038,#356230,sim,z7 z8,77,5,parcial
+4627,#16459d,sim,z7,76,2,parcial
+407,#406f31,sim,z6,74,1,parcial
+1200,#7e5738,sim,z4 z5 z6,74,1,parcial
+11016,#34572f,sim,z5 z6,74,0,nenhuma
+11668,#374c32,sim,z4 z5 z6 z7,74,13,parcial
+11018,#40563b,sim,z5 z6 z8,73,0,nenhuma
+194,#714a3a,sim,z7,72,58,parcial
 17548,#354e30,sim,z8,72,0,nenhuma
-4396,#766974,sim,z4 z5 z6 z7 z8,69,0,nenhuma
-4401,#7a6c78,sim,z4 z5 z6 z7 z8,68,0,nenhuma
-4630,#2156a8,sim,z7,67,0,nenhuma
-4407,#6e6c6c,sim,z4 z5 z6 z7 z8,63,0,nenhuma
-4402,#7f6e7d,sim,z4 z5 z6 z7 z8,63,0,nenhuma
-5212,#325e2d,sim,z5 z6,63,0,nenhuma
-16906,#32582d,sim,z7,62,0,nenhuma
-16038,#356230,sim,z7 z8,62,0,nenhuma
-16752,#3c6037,sim,z8,62,0,nenhuma
+1203,#7e4a38,sim,z4 z5 z6,71,8,parcial
+10752,#3c622d,sim,z4 z5 z6,71,0,nenhuma
+1198,#795133,sim,z4 z5 z6,70,9,parcial
+1534,,nao,z6,70,0,nenhuma
+4396,#766974,sim,z4 z5 z6 z7 z8,70,28,parcial
+1282,#416137,sim,z5 z6 z7,69,0,nenhuma
+4630,#2156a8,sim,z7,69,17,parcial
+5189,#2e4c29,sim,z4 z5 z6,69,0,nenhuma
+16101,#365a31,sim,z4 z5 z6,69,1,parcial
+4401,#7a6c78,sim,z4 z5 z6 z7 z8,68,28,parcial
+11412,#356030,sim,z4 z5 z6,68,67,parcial
+16097,#386033,sim,z4 z5 z6,68,8,parcial
+11404,#3a6235,sim,z4 z5 z6,66,60,parcial
+11645,#33522e,sim,z4 z5 z6,66,0,nenhuma
+4407,#6e6c6c,sim,z4 z5 z6 z7 z8,64,22,parcial
+11014,#3f513a,sim,z5 z6 z8,64,0,nenhuma
+4402,#7f6e7d,sim,z4 z5 z6 z7 z8,63,29,parcial
+5212,#325e2d,sim,z5 z6,63,16,parcial
+5632,#64422d,sim,z8,63,0,nenhuma
+11411,#3b5936,sim,z4 z5 z6,63,10,parcial
+11637,#365d31,sim,z4 z5 z6,63,0,nenhuma
+1155,#4a663b,sim,z4 z5 z6,62,6,parcial
+11316,#395b34,sim,z4 z5 z6 z8,62,6,parcial
+16752,#3c6037,sim,z8,62,51,parcial
+16906,#32582d,sim,z7,62,41,parcial
 5247,#354f30,sim,z6,61,0,nenhuma
-4408,#736f71,sim,z4 z5 z6 z7 z8,60,0,nenhuma
-4406,#80647e,sim,z5 z6 z7 z8,59,0,nenhuma
-4400,#756973,sim,z5 z6 z7 z8,58,0,nenhuma
+5648,#695a32,sim,z8,61,0,nenhuma
+10754,#456236,sim,z4 z5 z6,61,5,parcial
+1025,#685431,sim,z8,60,15,parcial
+4408,#736f71,sim,z4 z5 z6 z7 z8,60,20,parcial
+5048,#3c5237,sim,z4 z5 z6,60,2,parcial
+5642,#767674,sim,z8,60,1,parcial
+4406,#80647e,sim,z5 z6 z7 z8,59,23,parcial
+4400,#756973,sim,z5 z6 z7 z8,58,27,parcial
+4404,#766e74,sim,z4 z6 z7 z8,58,26,parcial
+4410,#6e736c,sim,z4 z6 z7 z8,58,20,parcial
 6209,#3b5d36,sim,z6,58,0,nenhuma
-4399,#70666e,sim,z4 z5 z6 z7 z8,57,0,nenhuma
-4410,#6e736c,sim,z4 z6 z7 z8,57,0,nenhuma
-4398,#7d6f7b,sim,z5 z6 z7 z8,56,0,nenhuma
-4404,#766e74,sim,z4 z6 z7 z8,55,0,nenhuma
-11459,#3e5739,sim,z6 z7,53,0,nenhuma
-11009,#31542c,sim,z6 z8,53,0,nenhuma
-5407,#18569f,sim,z8,53,0,nenhuma
-16758,#30612b,sim,z8,53,0,nenhuma
-4397,#827180,sim,z4 z5 z6 z7 z8,52,0,nenhuma
-4403,#716b6f,sim,z5 z6 z7 z8,52,0,nenhuma
-4405,#7b7079,sim,z4 z5 z7 z8,51,0,nenhuma
-4394,#806e7e,sim,z5 z6 z7 z8,51,0,nenhuma
-4395,#7b6b79,sim,z4 z5 z6 z7 z8,49,0,nenhuma
-4409,#737571,sim,z5 z6 z7 z8,48,0,nenhuma
-4626,#1e47a5,sim,z7,48,0,nenhuma
-11460,#324d2d,sim,z7,47,0,nenhuma
-16903,#385f33,sim,z7,47,0,nenhuma
-17076,#3f583a,sim,z7,45,0,nenhuma
+16046,#355d30,sim,z5 z6,58,2,parcial
+4399,#70666e,sim,z4 z5 z6 z7 z8,57,16,parcial
+5652,#827a80,sim,z8,57,0,nenhuma
+4398,#7d6f7b,sim,z5 z6 z7 z8,56,19,parcial
+5050,#3b5336,sim,z4 z5 z6,56,3,parcial
+13701,#3b6336,sim,z5 z6 z8,56,4,parcial
+4397,#827180,sim,z4 z5 z6 z7 z8,55,22,parcial
+4461,#81647f,sim,z5 z6,54,1,parcial
+5054,#3c5737,sim,z4 z5 z6,54,5,parcial
+5644,#807b7e,sim,z8,54,1,parcial
+13702,#366031,sim,z5 z6 z8,54,11,parcial
+16758,#30612b,sim,z8,54,1,parcial
+1208,#84513e,sim,z4 z5 z6,53,5,parcial
+4403,#716b6f,sim,z5 z6 z7 z8,53,14,parcial
+5407,#18569f,sim,z8,53,8,parcial
+11009,#31542c,sim,z6 z8,53,27,parcial
+11406,#305d2b,sim,z4 z5 z6,53,9,parcial
+11459,#3e5739,sim,z6 z7,53,42,parcial
+16103,#405f3b,sim,z4 z5 z6,53,10,parcial
+4405,#7b7079,sim,z4 z5 z7 z8,52,20,parcial
+6832,#dde2f1,sim,z8,52,0,nenhuma
+11415,#3a6335,sim,z4 z5 z6,52,50,parcial
+13705,#3c5837,sim,z5 z6 z8,52,36,parcial
+1281,#46633c,sim,z5 z6,51,1,parcial
+4394,#806e7e,sim,z5 z6 z7 z8,51,21,parcial
+5647,#737c71,sim,z8,50,1,parcial
+3851,#32622d,sim,z5 z6,49,10,parcial
+4395,#7b6b79,sim,z4 z5 z6 z7 z8,49,14,parcial
+4409,#737571,sim,z5 z6 z7 z8,49,13,parcial
+4626,#1e47a5,sim,z7,49,0,nenhuma
+16095,#2e5b29,sim,z4 z5 z6,48,9,parcial
+1187,#83533d,sim,z5 z6,47,5,parcial
+4682,#3f5b21,sim,z7 z8,47,2,parcial
+6826,#deedf2,sim,z8,47,1,parcial
+11460,#324d2d,sim,z7,47,15,parcial
+16903,#385f33,sim,z7,47,10,parcial
+6733,#dbd9ef,sim,z4 z5 z6,46,0,nenhuma
+15937,#3f533a,sim,z4 z5 z6,46,0,nenhuma
+1207,#7f4f39,sim,z4 z5 z6,45,1,parcial
+4688,#485c2a,sim,z7 z8,45,1,parcial
+17076,#3f583a,sim,z7,45,2,parcial
 859,#3f5b3a,sim,z4 z5 z6 z8,44,0,nenhuma
-65021,#3c5837,sim,z7 z8,44,0,nenhuma
-4682,#3f5b21,sim,z7 z8,44,0,nenhuma
-17669,#3e5339,sim,z7,43,0,nenhuma
-16283,#396334,sim,z7,43,0,nenhuma
-13918,#356030,sim,z7,42,0,nenhuma
-4688,#485c2a,sim,z7 z8,42,0,nenhuma
+16100,#3f5d3a,sim,z4 z5 z6,44,7,parcial
+4681,#4f5931,sim,z7 z8,43,7,parcial
+4685,#504e32,sim,z7 z8,43,5,parcial
+16283,#396334,sim,z7,43,2,parcial
+17669,#3e5339,sim,z7,43,5,parcial
+618,#447235,sim,z6,42,0,nenhuma
+1112,#6f646d,sim,z8,42,0,nenhuma
+4741,#4d532f,sim,z7 z8,42,0,nenhuma
 10814,#30652b,sim,z8,42,0,nenhuma
-13920,#3c6637,sim,z7,41,0,nenhuma
-4685,#504e32,sim,z7 z8,40,0,nenhuma
-4681,#4f5931,sim,z7 z8,40,0,nenhuma
-4741,#4d532f,sim,z7 z8,39,0,nenhuma
-15964,#41583c,sim,z4 z5 z6,38,0,nenhuma
-5405,#2360aa,sim,z8,38,0,nenhuma
-4687,#504d32,sim,z7 z8,37,0,nenhuma
-14417,#375d32,sim,z8,37,0,nenhuma
-839,#33632e,sim,z8,37,0,nenhuma
-4739,#434e25,sim,z7 z8,36,0,nenhuma
-13152,#325f2d,sim,z4 z5 z6,34,0,nenhuma
-15362,#2f642a,sim,z6 z7,34,0,nenhuma
-17077,#305f2b,sim,z7,34,0,nenhuma
-5406,#1e5da5,sim,z8,34,0,nenhuma
-4684,#4b5b2d,sim,z7 z8,33,0,nenhuma
-4683,#465828,sim,z7 z8,33,0,nenhuma
-4689,#455c27,sim,z7,33,0,nenhuma
-17078,#356230,sim,z7,32,0,nenhuma
+13918,#356030,sim,z7,42,18,parcial
+2174,#324a2d,sim,z6,41,0,nenhuma
+6740,#3f4e3a,sim,z4 z6,41,0,nenhuma
+6822,#ddd8f1,sim,z8,41,2,parcial
+11013,#2e4f29,sim,z5 z6 z8,41,0,nenhuma
+13920,#3c6637,sim,z7,41,16,parcial
+4687,#504d32,sim,z7 z8,40,3,parcial
+6829,#daefee,sim,z8,40,1,parcial
+13706,#376532,sim,z5 z6 z8,40,29,parcial
+2162,#71736f,sim,z5,39,2,parcial
+10753,#416432,sim,z4 z5 z6,39,0,nenhuma
+15964,#41583c,sim,z4 z5 z6,39,2,parcial
+16092,#3d6338,sim,z4 z5 z6,39,9,parcial
+1270,#9d4343,sim,z4 z5 z6,38,38,todas
+3866,#32562d,sim,z5 z6,38,4,parcial
+4739,#434e25,sim,z7 z8,38,7,parcial
+5167,#3e5739,sim,z5 z6,38,0,nenhuma
+5405,#2360aa,sim,z8,38,5,parcial
+5643,#707d6e,sim,z8,38,0,nenhuma
+6831,#e2e4f6,sim,z8,38,0,nenhuma
+11319,#384a33,sim,z5 z6,38,0,nenhuma
+14417,#375d32,sim,z8,38,20,parcial
+839,#33632e,sim,z8,37,8,parcial
+3850,#376432,sim,z5 z6,37,3,parcial
+4422,#6f5738,sim,z8,37,16,parcial
+4683,#465828,sim,z7 z8,37,6,parcial
+13152,#325f2d,sim,z4 z5 z6,37,0,nenhuma
+15479,#2d4b28,sim,z7,37,0,nenhuma
+3849,#3b6236,sim,z5 z6,36,3,parcial
+4465,#826980,sim,z5 z6,36,0,nenhuma
+4684,#4b5b2d,sim,z7 z8,36,2,parcial
+4689,#455c27,sim,z7,36,4,parcial
+5653,#737371,sim,z8,36,0,nenhuma
+1113,#7e6c7c,sim,z8,35,0,nenhuma
+5635,#75443e,sim,z8,35,5,parcial
+10610,#41593c,sim,z4 z5 z6 z8,35,2,parcial
+11328,#3c6237,sim,z5 z6,35,0,nenhuma
+15362,#2f642a,sim,z6 z7,35,10,parcial
+17077,#305f2b,sim,z7,35,2,parcial
+1209,#735c2d,sim,z4 z5 z6,34,1,parcial
+2240,#8d9797,sim,z6,34,0,nenhuma
+5406,#1e5da5,sim,z8,34,11,parcial
+10755,#356526,sim,z4 z5 z6,34,0,nenhuma
+13150,#3f5a3a,sim,z4 z5 z6,34,0,nenhuma
+16043,#3a5f35,sim,z5,34,2,parcial
+13362,#2f642a,sim,z4 z5 z6,33,1,parcial
+2164,#7b7879,sim,z5,32,2,parcial
+3852,#415a3c,sim,z5 z6,32,3,parcial
+5650,#72513b,sim,z8,32,1,parcial
+10614,#2d5e28,sim,z4 z5 z6 z8,32,0,nenhuma
 10812,#3a5b35,sim,z8,32,0,nenhuma
-13150,#3f5a3a,sim,z4 z5 z6,31,0,nenhuma
-14286,#3e4e39,sim,z7,31,0,nenhuma
+13155,#385833,sim,z4 z5 z6,32,2,parcial
+17078,#356230,sim,z7,32,2,parcial
+1191,#865340,sim,z5 z6,31,4,parcial
+4690,#4a402c,sim,z7 z8,31,2,parcial
+4738,#474129,sim,z7 z8,31,4,parcial
+13153,#2d5d28,sim,z4 z5 z6,31,1,parcial
+13360,#386433,sim,z4 z5 z6,31,0,nenhuma
+14286,#3e4e39,sim,z7,31,11,parcial
+431,#7d7d7b,sim,z5 z6 z7 z8,30,6,parcial
+1206,#74612e,sim,z4 z5 z6,30,0,nenhuma
 10442,#375a32,sim,z7,30,0,nenhuma
-16750,#2f662a,sim,z7,30,0,nenhuma
-13153,#2d5d28,sim,z4 z5 z6,29,0,nenhuma
-4690,#4a402c,sim,z7 z8,29,0,nenhuma
-4738,#474129,sim,z7 z8,29,0,nenhuma
-17079,#3b5a36,sim,z7,29,0,nenhuma
+11022,#41643c,sim,z5 z6,30,0,nenhuma
+16750,#2f662a,sim,z7,30,12,parcial
+1222,#7f4a39,sim,z7,29,13,parcial
+4740,#3e5a20,sim,z7 z8,29,4,parcial
+6746,#364d31,sim,z4 z5,29,0,nenhuma
+17079,#3b5a36,sim,z7,29,4,parcial
+17851,#375b32,sim,z5,29,0,nenhuma
+838,#2e6129,sim,z8,28,6,parcial
+1271,#973c3d,sim,z4 z5,28,28,todas
+3868,#3d5138,sim,z5,28,3,parcial
 6212,#356430,sim,z6,28,0,nenhuma
-1222,#7f4a39,sim,z7,28,0,nenhuma
-4740,#3e5a20,sim,z7 z8,28,0,nenhuma
-838,#2e6129,sim,z8,28,0,nenhuma
-13155,#385833,sim,z4 z5 z6,27,0,nenhuma
-870,#3b4f36,sim,z6,26,0,nenhuma
-840,#31652c,sim,z8,26,0,nenhuma
-512,#355530,sim,z7,25,0,nenhuma
-15966,#385833,sim,z4 z5 z6,23,0,nenhuma
-15479,#2d4b28,sim,z7,21,0,nenhuma
+13354,#40603b,sim,z5 z6,28,0,nenhuma
+1181,#784f32,sim,z5 z6,27,2,parcial
+2230,#767274,sim,z4,27,16,parcial
+3869,#384e33,sim,z5 z6,27,3,parcial
+15935,#34582f,sim,z4 z5 z6,27,0,nenhuma
+307,#346d25,sim,z5 z6,26,1,parcial
+840,#31652c,sim,z8,26,3,parcial
+870,#3b4f36,sim,z6,26,6,parcial
+1193,#7c4e36,sim,z5 z6,26,0,nenhuma
+11019,#3b5336,sim,z5 z6,26,0,nenhuma
+11070,#30512b,sim,z5 z6,26,7,parcial
+512,#355530,sim,z7,25,25,todas
+1177,#7b4e35,sim,z5 z6,25,0,nenhuma
+3860,#34562f,sim,z5,25,5,parcial
+5047,#3e5639,sim,z4 z5 z6,25,1,parcial
+5645,#7a6378,sim,z8,25,1,parcial
+6744,#40523b,sim,z6,25,0,nenhuma
+11015,#3a4f35,sim,z5 z6,25,0,nenhuma
+11020,#365a31,sim,z5 z6,25,0,nenhuma
+1296,#796d77,sim,z5 z6,24,0,nenhuma
+5051,#40553b,sim,z4 z5 z6,24,1,parcial
+6477,#365931,sim,z5 z6,24,6,parcial
+13700,#385433,sim,z8,24,1,parcial
+13704,#415b3c,sim,z8,24,24,todas
+15966,#385833,sim,z4 z5 z6,24,7,parcial
+1454,#6e656c,sim,z8,23,0,nenhuma
+4727,#e2e1f6,sim,z4 z5 z6,23,0,nenhuma
+5045,#34512f,sim,z4 z5 z6,23,0,nenhuma
+5053,#365031,sim,z4 z5 z6,23,2,parcial
+5166,#365631,sim,z5 z6,23,0,nenhuma
+5651,#7d787b,sim,z8,23,1,parcial
+17838,#41543c,sim,z5,23,0,nenhuma
+17841,#366031,sim,z5,23,0,nenhuma
+1027,#764e3f,sim,z8,22,17,parcial
+4423,#775940,sim,z8,22,16,parcial
+5314,#81583b,sim,z6,22,0,nenhuma
+11323,#395a34,sim,z6,22,0,nenhuma
+16640,#344c2f,sim,z6,22,17,parcial
+17561,#32662d,sim,z6,22,0,nenhuma
+17562,#375a32,sim,z6,22,0,nenhuma
+1184,#7e5138,sim,z5 z6,21,2,parcial
+1264,#80533a,sim,z7,21,0,nenhuma
+12883,#958e9f,sim,z4 z6,21,20,parcial
+4728,#e7e4fb,sim,z4 z5 z6,20,2,parcial
+6482,#3c4e37,sim,z5 z6,20,8,parcial
+10756,#3b6c2c,sim,z4 z5 z6,20,0,nenhuma
 17849,#385a33,sim,z5,20,0,nenhuma
-1264,#80533a,sim,z7,20,0,nenhuma
-4826,#34602f,sim,z4 z5 z6,19,0,nenhuma
-431,#7d7d7b,sim,z6 z7 z8,19,0,nenhuma
 1263,#85473f,sim,z7,19,0,nenhuma
-15962,#376232,sim,z4 z5 z6,18,0,nenhuma
-10463,#2e5829,sim,z4 z6 z7,18,0,nenhuma
-15960,#32662d,sim,z4 z5 z6,17,0,nenhuma
-14932,#31532c,sim,z7,14,0,nenhuma
+1533,,nao,z6,19,2,parcial
+3867,#2d5328,sim,z5 z6,19,1,parcial
+4826,#34602f,sim,z4 z5 z6,19,0,nenhuma
+5151,#2f5a2a,sim,z5 z6 z7,19,0,nenhuma
+5152,#345d2f,sim,z5 z6 z7,19,0,nenhuma
+5181,#394c34,sim,z4 z5 z6,19,1,parcial
+6240,#3e5939,sim,z4 z5 z6,19,0,nenhuma
+6475,#405e3b,sim,z5 z6,19,2,parcial
+15962,#376232,sim,z4 z5 z6,19,2,parcial
+310,#3a742b,sim,z6,18,2,parcial
+2231,#7b7579,sim,z4,18,3,parcial
+5153,#3a6435,sim,z5 z6 z7,18,0,nenhuma
+6239,#396634,sim,z4 z5 z6,18,0,nenhuma
+6481,#374c32,sim,z5 z6,18,5,parcial
+6731,#e5def9,sim,z4 z5,18,0,nenhuma
+10463,#2e5829,sim,z4 z6 z7,18,18,todas
+13363,#34582f,sim,z4 z5 z6,18,0,nenhuma
+13699,#33512e,sim,z8,18,2,parcial
+16635,#3a5335,sim,z6,18,2,parcial
+314,#346725,sim,z5 z6 z7,17,4,parcial
+3854,#385a33,sim,z5 z6,17,0,nenhuma
+4733,#d7e4eb,sim,z4 z5 z6,17,0,nenhuma
+15960,#32662d,sim,z4 z5 z6,17,1,parcial
+309,#3f7730,sim,z5 z6,16,0,nenhuma
+6483,#2d5628,sim,z5 z6,16,0,nenhuma
+11894,#3e5f39,sim,z5,16,0,nenhuma
+14416,#325b2d,sim,z8,16,6,parcial
+1283,#41573c,sim,z5 z6,15,0,nenhuma
+4464,#737071,sim,z6,15,0,nenhuma
+5154,#3f663a,sim,z5 z6,15,0,nenhuma
+10757,#406031,sim,z4 z5 z6,15,0,nenhuma
+10758,#336124,sim,z4 z5 z6,15,0,nenhuma
+10760,#336624,sim,z4 z5 z6,15,1,parcial
+11811,#414a3c,sim,z4 z5,15,1,parcial
+11896,#32602d,sim,z5,15,0,nenhuma
+15404,#345c2f,sim,z4 z5 z6,15,0,nenhuma
+311,#39692a,sim,z6,14,0,nenhuma
+756,#2d5c28,sim,z8,14,14,todas
+3771,#394c34,sim,z6,14,3,parcial
+3857,#385333,sim,z5 z6,14,1,parcial
+3858,#3d5638,sim,z5,14,3,parcial
+3862,#3e4c39,sim,z5 z6,14,1,parcial
+4737,#e9e4fd,sim,z4 z5 z6,14,0,nenhuma
+5183,#2e5129,sim,z4 z5 z6,14,0,nenhuma
+5190,#3e4a39,sim,z4 z5 z6,14,1,parcial
+6379,#386533,sim,z4 z5 z6 z8,14,2,parcial
+6479,#41513c,sim,z6,14,6,parcial
+6748,#3d5338,sim,z5,14,0,nenhuma
+11317,#3e5e39,sim,z6,14,0,nenhuma
+13703,#315e2c,sim,z8,14,14,todas
+14932,#31532c,sim,z7,14,3,parcial
 14935,#404c3b,sim,z7,14,0,nenhuma
-14416,#325b2d,sim,z8,14,0,nenhuma
-14936,#304e2b,sim,z7,13,0,nenhuma
-14933,#374b32,sim,z7,13,0,nenhuma
-14931,#41503c,sim,z7,13,0,nenhuma
-10741,#406931,sim,z7,13,0,nenhuma
+308,#447935,sim,z5 z6,13,0,nenhuma
+1194,#81513b,sim,z5,13,0,nenhuma
+3855,#33662e,sim,z5 z6,13,1,parcial
+3863,#2e4e29,sim,z5 z6,13,1,parcial
+6476,#3b5c36,sim,z5 z6 z7,13,5,parcial
+6827,#e3dff7,sim,z8,13,0,nenhuma
+7150,#d7d9eb,sim,z5 z6,13,6,parcial
+10741,#406931,sim,z7,13,1,parcial
+10759,#386429,sim,z4 z5 z6,13,3,parcial
+14931,#41503c,sim,z7,13,1,parcial
+14933,#374b32,sim,z7,13,2,parcial
+14936,#304e2b,sim,z7,13,3,parcial
+15414,#3d6638,sim,z6,13,0,nenhuma
+17844,#3c5837,sim,z5,13,0,nenhuma
+313,#446435,sim,z6,12,0,nenhuma
+1192,#774c31,sim,z5 z6,12,1,parcial
+2229,#727e70,sim,z5 z6,12,0,nenhuma
+3856,#33512e,sim,z5 z6,12,1,parcial
+3864,#31572c,sim,z5,12,1,parcial
+4463,#786476,sim,z6,12,0,nenhuma
+4743,#445326,sim,z7,12,1,parcial
+5192,#34532f,sim,z5 z6,12,1,parcial
+5243,#344b2f,sim,z6,12,0,nenhuma
+7065,#4d472f,sim,z8,12,7,parcial
+10761,#436334,sim,z4 z5 z6,12,0,nenhuma
+10818,#2d6628,sim,z8,12,0,nenhuma
+13012,#3b5e36,sim,z8,12,0,nenhuma
+13158,#3e5f39,sim,z5 z6,12,2,parcial
 13159,#395c34,sim,z5 z6,12,0,nenhuma
 15971,#3d5f38,sim,z5 z6,12,0,nenhuma
-10818,#2d6628,sim,z8,12,0,nenhuma
-7065,#4d472f,sim,z8,12,0,nenhuma
+17668,#324b2d,sim,z7,12,0,nenhuma
+305,#3e722f,sim,z8,11,11,todas
+1287,#465e3c,sim,z5 z6 z7,11,0,nenhuma
+1543,#747e72,sim,z6,11,0,nenhuma
+3861,#395834,sim,z5,11,1,parcial
+4742,#48512a,sim,z7 z8,11,1,parcial
 5246,#2e5229,sim,z6,11,0,nenhuma
-14176,#2d5328,sim,z6,11,0,nenhuma
-17665,#41533c,sim,z6 z7,11,0,nenhuma
+5248,#3a5235,sim,z6,11,0,nenhuma
+5251,#3d5538,sim,z6,11,0,nenhuma
+6210,#405f3b,sim,z6,11,0,nenhuma
+6211,#30622b,sim,z6,11,0,nenhuma
+6480,#31542c,sim,z6 z7,11,1,parcial
+6833,#d8dfec,sim,z8,11,0,nenhuma
+7066,#3e5539,sim,z8,11,6,parcial
+7145,#e1e3f5,sim,z6 z7,11,11,todas
+7146,#e7dbfb,sim,z5 z6,11,11,todas
+10762,#3e612f,sim,z4 z5 z6,11,0,nenhuma
+10763,#395e2a,sim,z4 z5 z6,11,2,parcial
+11325,#2f642a,sim,z5 z6,11,0,nenhuma
+12133,#165b9d,sim,z4 z5,11,0,nenhuma
+14176,#2d5328,sim,z6,11,11,todas
+15403,#2f592a,sim,z4 z5 z6,11,1,parcial
 15482,#2d6028,sim,z7,11,0,nenhuma
-4742,#48512a,sim,z7 z8,11,0,nenhuma
-15899,#366031,sim,z8,11,0,nenhuma
-7066,#3e5539,sim,z8,11,0,nenhuma
-15969,#3e5f39,sim,z4 z5 z6,10,0,nenhuma
-4743,#445326,sim,z7,10,0,nenhuma
+15899,#366031,sim,z8,11,1,parcial
+15969,#3e5f39,sim,z4 z5 z6,11,1,parcial
+17665,#41533c,sim,z6 z7,11,2,parcial
+315,#386529,sim,z6,10,0,nenhuma
+4726,#dcdaf0,sim,z4 z6,10,0,nenhuma
+4731,#e1e9f5,sim,z4 z5 z6,10,0,nenhuma
+6380,#33622e,sim,z4 z5 z6 z8,10,2,parcial
+7064,#3d4a1f,sim,z8,10,3,parcial
+10335,#3c6237,sim,z5 z6,10,1,parcial
+12132,#2658ad,sim,z4 z5,10,0,nenhuma
+13161,#3a6235,sim,z5 z6,10,3,parcial
+13355,#3c6237,sim,z5 z6,10,0,nenhuma
 17080,#405d3b,sim,z7,10,0,nenhuma
-13158,#3e5f39,sim,z5 z6,9,0,nenhuma
+17563,#3d6138,sim,z6,10,0,nenhuma
+312,#3e6c2f,sim,z6,9,0,nenhuma
+317,#436034,sim,z8,9,9,todas
+4735,#e2edf6,sim,z4 z5,9,0,nenhuma
+4744,#3f5021,sim,z7,9,2,parcial
+5315,#875f41,sim,z6,9,0,nenhuma
+5408,#2853af,sim,z8,9,2,parcial
+6374,#3a5a35,sim,z6,9,1,parcial
+6375,#3f5c3a,sim,z6,9,1,parcial
+7063,#3d491f,sim,z8,9,7,parcial
+12885,#8c8d96,sim,z4 z6,9,8,parcial
+13120,#385b33,sim,z6,9,0,nenhuma
+15897,#40653b,sim,z8,9,3,parcial
+15933,#3e4e39,sim,z4,9,0,nenhuma
 15970,#395c34,sim,z5 z6,9,0,nenhuma
-65533,#40593b,sim,z7,9,0,nenhuma
 16661,#385833,sim,z7,9,0,nenhuma
-4744,#3f5021,sim,z7,9,0,nenhuma
-5408,#2853af,sim,z8,9,0,nenhuma
-15897,#40653b,sim,z8,9,0,nenhuma
-7063,#3d491f,sim,z8,9,0,nenhuma
-7064,#3d4a1f,sim,z8,9,0,nenhuma
+322,#7d5964,sim,z8,8,7,parcial
 369,#31522c,sim,z4 z5 z6,8,0,nenhuma
-13161,#3a6235,sim,z5 z6,8,0,nenhuma
 566,#7d647b,sim,z7 z8,8,0,nenhuma
-1230,#745c2e,sim,z4 z5 z6,7,0,nenhuma
-17667,#374d32,sim,z6 z7,7,0,nenhuma
-14934,#3c4e37,sim,z7,7,0,nenhuma
-10550,#41643c,sim,z7,7,0,nenhuma
-10797,#40613b,sim,z7,7,0,nenhuma
-16902,#335c2e,sim,z7,7,0,nenhuma
-10746,#3b672c,sim,z7,7,0,nenhuma
+1196,#764730,sim,z5 z6,8,0,nenhuma
+1288,#36612c,sim,z6,8,0,nenhuma
+1358,#81707f,sim,z5 z6,8,0,nenhuma
+2236,#95889f,sim,z6,8,0,nenhuma
+3853,#3c5837,sim,z5 z6,8,1,parcial
+4425,#6d5436,sim,z8,8,6,parcial
+5245,#3e5039,sim,z6,8,0,nenhuma
+6373,#356630,sim,z6 z8,8,1,parcial
+7151,#e7d6fb,sim,z5 z6,8,7,parcial
+7152,#e1def5,sim,z6,8,4,parcial
+10550,#41643c,sim,z7,8,8,todas
+10937,#34532f,sim,z6,8,1,parcial
+13160,#345a2f,sim,z5 z6,8,2,parcial
+15356,#2d5428,sim,z6,8,0,nenhuma
+16044,#3f623a,sim,z5 z6,8,0,nenhuma
+17568,#324a2d,sim,z6,8,0,nenhuma
+1230,#745c2e,sim,z4 z5 z6,7,5,parcial
+1254,#32612d,sim,z7,7,7,todas
+4424,#675b30,sim,z8,7,0,nenhuma
+5755,#2d5928,sim,z7,7,0,nenhuma
+5756,#33602e,sim,z7,7,0,nenhuma
 5757,#386233,sim,z7,7,0,nenhuma
 5758,#40643b,sim,z7,7,0,nenhuma
-5756,#33602e,sim,z7,7,0,nenhuma
 5759,#30582b,sim,z7,7,0,nenhuma
-5761,#3a6235,sim,z7,7,0,nenhuma
-5755,#2d5928,sim,z7,7,0,nenhuma
 5760,#3f653a,sim,z7,7,0,nenhuma
-1254,#32612d,sim,z7,7,0,nenhuma
-12398,#3a5835,sim,z4 z7,6,0,nenhuma
-15724,#404e3b,sim,z7,6,0,nenhuma
+5761,#3a6235,sim,z7,7,0,nenhuma
+6376,#2f5f2a,sim,z4 z6,7,2,parcial
+6486,#3d5338,sim,z5 z6,7,2,parcial
+10746,#3b672c,sim,z7,7,3,parcial
+10797,#40613b,sim,z7,7,7,todas
+11372,#40543b,sim,z5 z6,7,0,nenhuma
+11678,#3f623a,sim,z5 z6,7,0,nenhuma
+14413,#365931,sim,z8,7,2,parcial
+14934,#3c4e37,sim,z7,7,0,nenhuma
+15724,#404e3b,sim,z7,7,7,todas
+16902,#335c2e,sim,z7,7,6,parcial
+17667,#374d32,sim,z6 z7,7,4,parcial
+18072,#3c4e37,sim,z7,7,0,nenhuma
+318,#336224,sim,z8,6,6,todas
+1552,#766874,sim,z6,6,0,nenhuma
+6487,#2e4b29,sim,z5 z6,6,0,nenhuma
+6737,#dcddf0,sim,z6,6,0,nenhuma
+6828,#eaecfe,sim,z8,6,1,parcial
 10425,#33542e,sim,z7,6,0,nenhuma
-16898,#2f4e2a,sim,z7,6,0,nenhuma
 10443,#305d2b,sim,z7,6,0,nenhuma
-14413,#365931,sim,z8,6,0,nenhuma
-14415,#2d5828,sim,z8,6,0,nenhuma
-15968,#2d5d28,sim,z4 z6,5,0,nenhuma
-491,#7d4e37,sim,z6,5,0,nenhuma
+11374,#375432,sim,z4 z6,6,0,nenhuma
+12398,#3a5835,sim,z4 z7,6,1,parcial
+13118,#2d6028,sim,z6,6,0,nenhuma
+13687,#3d5138,sim,z5 z6,6,0,nenhuma
+14415,#2d5828,sim,z8,6,3,parcial
+15932,#385633,sim,z4,6,0,nenhuma
+16898,#2f4e2a,sim,z7,6,4,parcial
+17918,,nao,z5,6,0,nenhuma
+18073,#365631,sim,z7,6,0,nenhuma
+433,#366031,sim,z7 z8,5,0,nenhuma
+491,#7d4e37,sim,z6,5,2,parcial
+1182,#744c2e,sim,z5 z6,5,0,nenhuma
+1186,#73472d,sim,z5 z6,5,0,nenhuma
+1246,#80453a,sim,z7,5,5,todas
+1274,#9a4440,sim,z4 z5 z6,5,5,todas
+2238,#8b8395,sim,z6,5,1,parcial
+5162,#374b32,sim,z4 z6,5,0,nenhuma
+6377,#365c31,sim,z6,5,2,parcial
+6378,#3b5e36,sim,z5 z6,5,0,nenhuma
+6730,#e0dbf4,sim,z4 z5 z6,5,0,nenhuma
+6830,#e7d8fb,sim,z8,5,0,nenhuma
+10939,#3c4f37,sim,z6,5,0,nenhuma
+11017,#2f542a,sim,z5 z6,5,0,nenhuma
+11373,#3b5236,sim,z6,5,0,nenhuma
+11375,#32512d,sim,z4 z6,5,0,nenhuma
 15481,#32632d,sim,z7,5,0,nenhuma
-65042,,nao,z7,5,0,nenhuma
-1246,#80453a,sim,z7,5,0,nenhuma
-16298,#3d5538,sim,z7,5,0,nenhuma
-6128,#3e6439,sim,z4 z5,4,0,nenhuma
-16751,#375e32,sim,z7,4,0,nenhuma
-16061,#3f573a,sim,z7,4,0,nenhuma
-433,#366031,sim,z7 z8,4,0,nenhuma
-17668,#324b2d,sim,z7,4,0,nenhuma
-17083,#30652b,sim,z7,4,0,nenhuma
-15898,#30582b,sim,z8,4,0,nenhuma
+15968,#2d5d28,sim,z4 z6,5,0,nenhuma
+16298,#3d5538,sim,z7,5,1,parcial
 1009,#6e5b37,sim,z8,4,0,nenhuma
-65286,,nao,z5 z6,3,0,nenhuma
+1272,#924838,sim,z4 z5,4,0,nenhuma
+1452,#737471,sim,z8,4,0,nenhuma
+1579,#7b7779,sim,z6,4,0,nenhuma
+1582,#767574,sim,z6,4,0,nenhuma
+1998,#344e2f,sim,z5,4,0,nenhuma
+2235,#858a8f,sim,z6,4,0,nenhuma
+3609,#d9f2ed,sim,z5 z6,4,0,nenhuma
+3756,#255c2a,sim,z4 z6,4,0,nenhuma
+3758,#1a611f,sim,z4 z6,4,0,nenhuma
+5206,#3b6336,sim,z6,4,0,nenhuma
+5208,#30592b,sim,z6,4,0,nenhuma
+5213,#40613b,sim,z6,4,0,nenhuma
+5215,#365b31,sim,z6,4,0,nenhuma
+6128,#3e6439,sim,z4 z5,4,0,nenhuma
+6213,#3a5835,sim,z6,4,0,nenhuma
+6214,#3f5a3a,sim,z6,4,0,nenhuma
+6381,#2d5b28,sim,z4 z6,4,3,parcial
+6484,#32582d,sim,z5 z6,4,1,parcial
+6485,#385133,sim,z5 z6,4,0,nenhuma
+13126,#374d32,sim,z6,4,0,nenhuma
+15898,#30582b,sim,z8,4,0,nenhuma
+16041,#2f652a,sim,z5,4,0,nenhuma
+16061,#3f573a,sim,z7,4,4,todas
+16751,#375e32,sim,z7,4,4,todas
+16845,#32592d,sim,z5,4,0,nenhuma
+16846,#375b32,sim,z5,4,0,nenhuma
+16848,#2d6528,sim,z5,4,0,nenhuma
+17083,#30652b,sim,z7,4,1,parcial
 610,#335c2e,sim,z5 z6 z7,3,0,nenhuma
-16673,#32622d,sim,z7,3,0,nenhuma
-16669,#3a5335,sim,z7,3,0,nenhuma
-16668,#32512d,sim,z7,3,0,nenhuma
-16670,#3f553a,sim,z7,3,0,nenhuma
+759,#3c6337,sim,z8,3,3,todas
+1022,,nao,z7,3,0,nenhuma
+1580,#807a7e,sim,z6,3,0,nenhuma
+2152,#404b3b,sim,z5,3,0,nenhuma
+2166,#6e746c,sim,z5,3,0,nenhuma
+2183,#325a2d,sim,z5 z6,3,1,parcial
+3608,#dad9ee,sim,z4 z6,3,0,nenhuma
+3751,#376132,sim,z6,3,0,nenhuma
+4732,#dce6f0,sim,z5,3,0,nenhuma
+4736,#ddebf1,sim,z5,3,0,nenhuma
+5163,#3b5836,sim,z4 z6,3,0,nenhuma
+5323,#764630,sim,z5 z6,3,0,nenhuma
+6383,#376032,sim,z5 z6,3,1,parcial
+6741,#2f502a,sim,z4 z5 z6,3,0,nenhuma
+6999,#e7ddfb,sim,z4 z5 z6,3,0,nenhuma
+7147,#d7deeb,sim,z6,3,3,todas
+7149,#e2d9f6,sim,z5 z6,3,1,parcial
+7153,#dcdcf0,sim,z6,3,2,parcial
+7154,#ebe3ff,sim,z6,3,2,parcial
+10336,#375f32,sim,z6,3,1,parcial
 10427,#3b4f36,sim,z7,3,0,nenhuma
 10428,#364d31,sim,z7,3,0,nenhuma
-15491,#335e2e,sim,z7,3,0,nenhuma
-14412,#31652c,sim,z8,3,0,nenhuma
+10618,#3f5e3a,sim,z6,3,0,nenhuma
+10621,#394e34,sim,z6,3,0,nenhuma
 11384,#3d5d38,sim,z8,3,0,nenhuma
-12400,#31662c,sim,z4,2,0,nenhuma
-12401,#2e5e29,sim,z4 z7,2,0,nenhuma
-13160,#345a2f,sim,z5 z6,2,0,nenhuma
-6130,#304f2b,sim,z6,2,0,nenhuma
-1262,#784832,sim,z7,2,0,nenhuma
-412,#33622e,sim,z7,2,0,nenhuma
-605,#41593c,sim,z7,2,0,nenhuma
-385,#33592e,sim,z7,2,0,nenhuma
-414,#30582b,sim,z7,2,0,nenhuma
-6129,#2e5829,sim,z7 z8,2,0,nenhuma
-10813,#355830,sim,z8,2,0,nenhuma
-482,#32502d,sim,z8,2,0,nenhuma
-65302,,nao,z8,2,0,nenhuma
+11638,#3e5e39,sim,z4 z5 z6,3,0,nenhuma
+11677,#395b34,sim,z6,3,0,nenhuma
+14412,#31652c,sim,z8,3,0,nenhuma
+15491,#335e2e,sim,z7,3,3,todas
+15725,#31552c,sim,z6,3,3,todas
+15931,#33532e,sim,z4,3,0,nenhuma
+15940,#3a5035,sim,z4 z5 z6,3,0,nenhuma
+16045,#305a2b,sim,z5 z6,3,3,todas
+16668,#32512d,sim,z7,3,0,nenhuma
+16669,#3a5335,sim,z7,3,0,nenhuma
+16670,#3f553a,sim,z7,3,0,nenhuma
+16673,#32622d,sim,z7,3,0,nenhuma
+17666,#3c5037,sim,z7,3,0,nenhuma
+17880,#364a31,sim,z8,3,0,nenhuma
+323,#6e6055,sim,z8,2,2,todas
+385,#33592e,sim,z7,2,2,todas
 386,#2e4b29,sim,z8,2,0,nenhuma
+412,#33622e,sim,z7,2,0,nenhuma
+414,#30582b,sim,z7,2,0,nenhuma
+482,#32502d,sim,z8,2,0,nenhuma
+565,#706c6e,sim,z6,2,0,nenhuma
+605,#41593c,sim,z7,2,0,nenhuma
 1008,#674f30,sim,z8,2,0,nenhuma
-12402,#3e5b39,sim,z4,1,0,nenhuma
-12399,#41643c,sim,z4,1,0,nenhuma
-14184,#33602e,sim,z5,1,0,nenhuma
-1219,#795233,sim,z6,1,0,nenhuma
-15725,#31552c,sim,z6,1,0,nenhuma
-12407,#375e32,sim,z6,1,0,nenhuma
+1021,,nao,z7,2,0,nenhuma
+1215,#784d32,sim,z7,2,0,nenhuma
+1262,#784832,sim,z7,2,0,nenhuma
+1551,#7b6a79,sim,z6,2,0,nenhuma
+1576,#7e7a7c,sim,z6,2,0,nenhuma
+2234,#8a7e94,sim,z6,2,0,nenhuma
+3753,#344a2f,sim,z4 z6,2,0,nenhuma
+3859,#2d4a28,sim,z6,2,0,nenhuma
+5241,#3d4b38,sim,z6,2,0,nenhuma
+5244,#394d34,sim,z6,2,0,nenhuma
+5250,#2d5728,sim,z6,2,0,nenhuma
+5252,#385233,sim,z6,2,0,nenhuma
+5318,#825d3c,sim,z6,2,1,parcial
+5518,#7b6479,sim,z8,2,0,nenhuma
+5593,#8f2c49,sim,z8,2,2,todas
+6129,#2e5829,sim,z7 z8,2,0,nenhuma
+6130,#304f2b,sim,z6,2,0,nenhuma
+6242,#335f2e,sim,z4 z6,2,0,nenhuma
+6243,#386133,sim,z6,2,0,nenhuma
+6245,#2d6628,sim,z4 z5,2,0,nenhuma
+6384,#325d2d,sim,z6,2,1,parcial
+6478,#31662c,sim,z6,2,1,parcial
+6736,#d7dbeb,sim,z4,2,0,nenhuma
+7148,#ddd6f1,sim,z6,2,2,todas
+10619,#2f612a,sim,z6,2,0,nenhuma
+10813,#355830,sim,z8,2,0,nenhuma
+11322,#34582f,sim,z5,2,0,nenhuma
+11327,#3a5f35,sim,z6,2,0,nenhuma
+12131,#2156a8,sim,z4 z5,2,0,nenhuma
+12254,#7d5637,sim,z6,2,0,nenhuma
+12400,#31662c,sim,z4,2,1,parcial
+12401,#2e5e29,sim,z4 z7,2,1,parcial
+13011,#40603b,sim,z8,2,0,nenhuma
+13693,#40553b,sim,z6,2,0,nenhuma
+15934,#2e5129,sim,z4,2,0,nenhuma
+16634,#404c3b,sim,z6,2,0,nenhuma
+16636,#355130,sim,z6,2,1,parcial
+16641,#41613c,sim,z6,2,1,parcial
+16844,#41603c,sim,z6,2,0,nenhuma
+17566,#3c4f37,sim,z6,2,0,nenhuma
+18069,#40523b,sim,z7,2,0,nenhuma
+100,#040008,sim,z8,1,0,nenhuma
+320,#3c632d,sim,z8,1,1,todas
+418,#70756e,sim,z7,1,1,todas
+569,#7a6778,sim,z6,1,1,todas
+608,#30662b,sim,z8,1,0,nenhuma
+757,#325e2d,sim,z8,1,1,todas
+1007,#775b40,sim,z8,1,0,nenhuma
+1023,,nao,z7,1,0,nenhuma
+1050,#375132,sim,z6,1,0,nenhuma
+1114,#796a77,sim,z8,1,0,nenhuma
+1139,#727170,sim,z4,1,0,nenhuma
+1219,#795233,sim,z6,1,1,todas
 1234,#865d40,sim,z7,1,0,nenhuma
-16663,#2e5329,sim,z7,1,0,nenhuma
-16662,#3d4c38,sim,z7,1,0,nenhuma
-16664,#33562e,sim,z7,1,0,nenhuma
-16665,#375432,sim,z7,1,0,nenhuma
+1289,#3d5e33,sim,z6,1,0,nenhuma
+1535,,nao,z6,1,0,nenhuma
+1562,#80637e,sim,z6,1,0,nenhuma
+1573,#797877,sim,z6,1,0,nenhuma
+1575,#6e7d6c,sim,z6,1,0,nenhuma
+1581,#71726f,sim,z6,1,0,nenhuma
+1809,#6e686c,sim,z5,1,0,nenhuma
+1812,#7e667c,sim,z8,1,0,nenhuma
+1821,#766e74,sim,z4,1,0,nenhuma
+1855,#727570,sim,z4,1,0,nenhuma
+2232,#80777e,sim,z4,1,1,todas
+3682,#334b2e,sim,z6,1,0,nenhuma
+3749,#3c6437,sim,z4,1,0,nenhuma
+3761,#3c5237,sim,z6,1,0,nenhuma
+4462,#7c717a,sim,z6,1,0,nenhuma
+4583,#377828,sim,z5,1,0,nenhuma
+4636,#15479c,sim,z7,1,1,todas
+4764,#d6b28b,sim,z5,1,0,nenhuma
+4768,#c8b27d,sim,z5,1,0,nenhuma
 4825,#2f5e2a,sim,z7,1,0,nenhuma
-418,#70756e,sim,z7,1,0,nenhuma
-15360,#2e5829,sim,z7,1,0,nenhuma
-17664,#31552c,sim,z7,1,0,nenhuma
+5205,#366131,sim,z6,1,0,nenhuma
+5207,#40663b,sim,z6,1,0,nenhuma
+5214,#3b5e36,sim,z6,1,0,nenhuma
+5216,#31592c,sim,z6,1,0,nenhuma
+5242,#2d4e28,sim,z6,1,0,nenhuma
+5249,#324b2d,sim,z6,1,0,nenhuma
+5317,#7d5a37,sim,z6,1,1,todas
+5572,#90324a,sim,z5,1,1,todas
+5592,#932a4d,sim,z8,1,1,todas
+5594,#8a2a44,sim,z8,1,1,todas
+5707,#787c76,sim,z5,1,0,nenhuma
+5750,#7d6e7b,sim,z6,1,0,nenhuma
+5867,#827f80,sim,z6,1,0,nenhuma
+6382,#3d5838,sim,z6,1,0,nenhuma
+6743,#3a4b35,sim,z6,1,0,nenhuma
+6915,#e1ddf5,sim,z6,1,0,nenhuma
+7155,#e6e1fa,sim,z6,1,1,todas
+7156,#e0d9f4,sim,z6,1,1,todas
+7157,#dbd7ef,sim,z6,1,1,todas
+10208,#334c2e,sim,z5,1,0,nenhuma
+10337,#355c30,sim,z6,1,0,nenhuma
+10620,#344c2f,sim,z6,1,0,nenhuma
+10815,#40623b,sim,z8,1,0,nenhuma
+10928,#2d4c28,sim,z6,1,0,nenhuma
+11063,#354e30,sim,z5,1,1,todas
+11895,#2d5d28,sim,z5,1,0,nenhuma
+12128,#1a4da1,sim,z4,1,0,nenhuma
+12399,#41643c,sim,z4,1,0,nenhuma
+12402,#3e5b39,sim,z4,1,1,todas
+12407,#375e32,sim,z6,1,1,todas
+13014,#31592c,sim,z8,1,0,nenhuma
+13119,#33592e,sim,z6,1,0,nenhuma
+13688,#384f33,sim,z6,1,0,nenhuma
+13691,#354c30,sim,z6,1,0,nenhuma
+14184,#33602e,sim,z5,1,1,todas
+15296,#374e32,sim,z7,1,1,todas
+15360,#2e5829,sim,z7,1,1,todas
+15415,#395934,sim,z6,1,0,nenhuma
+15416,#34662f,sim,z6,1,0,nenhuma
 15478,#3f513a,sim,z7,1,0,nenhuma
+15939,#354e30,sim,z4,1,0,nenhuma
+16288,#3d6138,sim,z7,1,0,nenhuma
+16289,#31592c,sim,z7,1,0,nenhuma
+16290,#365b31,sim,z7,1,0,nenhuma
 16293,#2e4d29,sim,z7,1,0,nenhuma
 16294,#3e4b39,sim,z7,1,0,nenhuma
-16289,#31592c,sim,z7,1,0,nenhuma
-16288,#3d6138,sim,z7,1,0,nenhuma
-16290,#365b31,sim,z7,1,0,nenhuma
-17082,#355830,sim,z7,1,0,nenhuma
-15296,#374e32,sim,z7,1,0,nenhuma
+16662,#3d4c38,sim,z7,1,0,nenhuma
+16663,#2e5329,sim,z7,1,0,nenhuma
+16664,#33562e,sim,z7,1,1,todas
+16665,#375432,sim,z7,1,0,nenhuma
 16755,#365931,sim,z8,1,0,nenhuma
-10815,#40623b,sim,z8,1,0,nenhuma
-608,#30662b,sim,z8,1,0,nenhuma
-271,#355f30,sim,z8,1,0,nenhuma
-100,#040008,sim,z8,1,0,nenhuma
-1007,#775b40,sim,z8,1,0,nenhuma
+16841,#31632c,sim,z5,1,0,nenhuma
+16842,#366631,sim,z5,1,0,nenhuma
+17082,#355830,sim,z7,1,0,nenhuma
+17264,#3f4d3a,sim,z6,1,0,nenhuma
+17265,#385033,sim,z6,1,0,nenhuma
+17664,#31552c,sim,z7,1,0,nenhuma
+17881,#344c2f,sim,z8,1,0,nenhuma
+17919,,nao,z5,1,0,nenhuma
+18070,#30542b,sim,z7,1,0,nenhuma
+18100,#2e6629,sim,z6,1,0,nenhuma
+19197,,nao,z6,1,0,nenhuma
