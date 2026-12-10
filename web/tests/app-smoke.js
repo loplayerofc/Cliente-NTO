@@ -43,8 +43,8 @@ function readRel(p) {
   for (const s of scripts) {
     w.eval(readRel(s));
   }
-  // Dispara DOMContentLoaded para o app.js.
-  w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+  // O jsdom dispara DOMContentLoaded sozinho (uma vez). Não disparar à mão:
+  // senão initNav roda duas vezes e os cliques são contados em dobro.
   await sleep(50);
 
   const $ = (id) => w.document.getElementById(id);
@@ -100,6 +100,9 @@ function readRel(p) {
     console.log("após descartar, mochila:", $("inv-count").textContent);
   }
 
+  // Tela do mapa abre sem erro?
+  $("btn-map").dispatchEvent(new w.Event("click", { bubbles: true }));
+  console.log("tela do mapa visível:", !$("screen-map").classList.contains("hidden"));
   // Barra de ação: 10 slots com teclas 1–0; tecla 3 seleciona o terceiro.
   const hot = $("hotbar").querySelectorAll(".slot");
   console.log("slots na barra de ação:", hot.length, "| teclas:", [...hot].map((h) => h.getAttribute("data-key")).join(""));
@@ -107,12 +110,10 @@ function readRel(p) {
   w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "3", bubbles: true }));
   if (!$("hotbar").querySelectorAll(".slot")[2].classList.contains("selected")) errors.push("tecla 3 não selecionou o slot");
 
-  // Tela do mapa abre sem erro?
-  $("btn-map").dispatchEvent(new w.Event("click", { bubbles: true }));
-  console.log("tela do mapa visível:", !$("screen-map").classList.contains("hidden"));
   $("btn-zoom-in").dispatchEvent(new w.Event("click", { bubbles: true }));
   $("btn-zoom-out").dispatchEvent(new w.Event("click", { bubbles: true }));
   $("btn-inv-toggle").dispatchEvent(new w.Event("click", { bubbles: true }));
+
   if (!$("hud-inv").classList.contains("closed")) errors.push("botão mochila não fechou o painel");
   $("btn-map-back").dispatchEvent(new w.Event("click", { bubbles: true }));
 
