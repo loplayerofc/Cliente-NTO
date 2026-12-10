@@ -25,7 +25,7 @@
 5815
 10567
 11452
-65277
+# 65277 removido: ID invalido (acima do maximo do Tibia.dat, 18285)
 6686
 6685
 416

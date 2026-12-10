@@ -113,4 +113,4 @@ cid,arquivo_exportado,dimensoes,fundo_magenta,descricao_visual,familia_provavel,
 4525,item_4525.png,96x96,nao,grama verde,grama,alta,
 4521,item_4521.png,96x96,nao,grama verde,grama,alta,
 10472,item_10472.png,64x64,nao,pedra bege em blocos com juntas,piso de pedra,alta,
-65277,,,,,,,nao enviado (lote 2)
+65277,,,,,,,invalido: acima do maximo do Tibia.dat 8.60 (18285) e ausente do items.xml; nao exportar
