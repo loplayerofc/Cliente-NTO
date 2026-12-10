@@ -9,14 +9,14 @@
 //  atributo 0x1A = minimap color (u16 BGR/565).
 //
 //  Uso: node web/tools/parse-dat.js ["OtClient 1.7/data/things/860/Tibia.dat"]
-//  Saída: web/client/data/dat.json { spriteCount, itemCount, colors:{id:"#hex"} }
+//  Saída: web/data/dat.json { spriteCount, itemCount, colors:{id:"#hex"} }
 // ============================================================
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const IN = process.argv[2] || path.join(ROOT, "OtClient 1.7", "data", "things", "860", "Tibia.dat");
-const OUT = process.argv[3] || path.join(ROOT, "web", "client", "data", "dat.json");
+const OUT = process.argv[3] || path.join(ROOT, "web", "data", "dat.json");
 
 // atributos que têm payload
 const U16 = new Set([0x1a, 0x1b, 0x1e, 0x1f, 0x20]);

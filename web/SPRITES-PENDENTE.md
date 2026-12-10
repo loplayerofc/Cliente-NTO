@@ -32,7 +32,7 @@ Sem o `.spr`, não há como gerar o atlas de sprites do terreno nem dos itens.
 - **`Tibia.dat` 8.60** (`OtClient 1.7/data/things/860/Tibia.dat`, 1,4 MB, íntegro,
   idêntico ao cópia em `OLD/`). Cabeçalho: `signature=0x4c2c7993`,
   `items=18285`, `outfits=1977`, `effects=1231`, `missiles=171`.
-- **IDs de chão do mapa**: o recorte de Konoha (`web/client/data/world/`) usa
+- **IDs de chão do mapa**: o recorte de Konoha (`web/data/world/`) usa
   443 `clientId` distintos de chão (faixa 100–65533).
 - **Gateway** (`web/gateway/server.js`) sobe em `0.0.0.0:8080` e responde:
   `/health`, `/api/config`, `/api/status`, páginas estáticas, `items.json`,
