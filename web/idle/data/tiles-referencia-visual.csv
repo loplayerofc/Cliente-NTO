@@ -1,0 +1,21 @@
+cid,arquivo_exportado,dimensoes,fundo_magenta,descricao_visual,familia_provavel,confianca,observacao
+101,item_101.png,64x64,nao,terra escura lisa,terra,alta,
+103,item_103.png,128x96,nao,terra marrom com pedrinhas,terra,alta,
+10736,item_10736.png,64x64,nao,grama verde clara,grama,alta,
+10737,item_10737.png,128x128,nao,grama com flores e um objeto (criatura) sobreposto,grama com decoracao,media,o objeto sobreposto pode nao ser parte do chao
+10738,item_10738.png,128x128,nao,grama verde com flores brancas,grama com flores,alta,
+1128,item_1128.png,256x256,sim (75%),pedra cinza em blocos (sheet com fundo magenta),pedra,alta,sheet de 16 frames com fundo magenta
+11403,item_11403.png,256x256,sim (75%),terra escura (sheet com fundo magenta),terra,alta,sheet com fundo magenta
+13278,item_13278.png,64x256,nao,agua azul (faixa vertical),agua,alta,faixa de animacao
+13696,item_13696.png,256x256,sim (75%),pedra cinza (sheet com fundo magenta),pedra,alta,sheet com fundo magenta
+17954,item_17954.png,256x256,sim (75%),terra marrom escura (sheet com fundo magenta),terra,alta,sheet com fundo magenta
+4427,item_4427.png,256x256,sim (50%),terra avermelhada com manchas escuras (sheet),terra avermelhada,media,confirmar tipo
+4515,item_4515.png,96x96,nao,grama escura com pedras,grama com pedras,alta,
+4609,item_4609.png,32x192,nao,agua azul (6 frames),agua animada,alta,
+4610,item_4610.png,32x192,nao,agua azul (6 frames),agua animada,alta,
+4611,item_4611.png,32x192,nao,agua azul (6 frames),agua animada,alta,
+4612,item_4612.png,32x192,nao,agua azul (6 frames),agua animada,alta,
+4613,item_4613.png,32x192,nao,agua azul (6 frames),agua animada,alta,
+4614,item_4614.png,32x192,nao,agua azul (6 frames),agua animada,alta,
+4653,item_4653.png,32x512,nao,agua azul (16 frames),agua animada,alta,
+4654,item_4654.png,32x512,nao,agua azul (16 frames),agua animada,alta,
