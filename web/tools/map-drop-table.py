@@ -176,6 +176,11 @@ def main():
     for n, ids in names.items():
         by_norm.setdefault(norm(n), []).extend(ids)
 
+    id_to_name = {}
+    for n, ids in names.items():
+        for i in ids:
+            id_to_name.setdefault(i, n)
+
     kept, dropped, rows = [], [], []
     for p in table["pool"]:
         ids = []
@@ -192,11 +197,11 @@ def main():
         if ids:
             p["itemId"] = ids[0]
             kept.append(p)
-            rows.append([p["name"], p["group"], p["rarity"], p["etapaMin"], ids[0], how])
+            rows.append([p["name"], p["group"], p["rarity"], p["etapaMin"], ids[0], id_to_name.get(ids[0], ""), how])
         else:
             p["itemId"] = None
             dropped.append(p)
-            rows.append([p["name"], p["group"], p["rarity"], p["etapaMin"], "", "SEM CORRESPONDENCIA"])
+            rows.append([p["name"], p["group"], p["rarity"], p["etapaMin"], "", "", "SEM CORRESPONDENCIA"])
 
     table["pool"] = kept
     table["_mapeamento"] = {
@@ -210,7 +215,7 @@ def main():
         f.write("\n")
     with open(a.csv, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["name", "group", "rarity", "etapaMin", "itemId", "casamento"])
+        w.writerow(["name", "group", "rarity", "etapaMin", "itemId", "nomeNoItemsXml", "casamento"])
         w.writerows(rows)
 
     print(f"casados: {len(kept)} | removidos: {len(dropped)}")
