@@ -177,7 +177,7 @@
     },
     {
       "name": "Bandagem",
-      "itemId": 2795,
+      "itemId": 12382,
       "group": "consumivel",
       "rarity": "comum",
       "etapaMin": 1
@@ -254,7 +254,7 @@
     },
     {
       "name": "Elixir do Sapo Sennin",
-      "itemId": 14258,
+      "itemId": 9141,
       "group": "consumivel",
       "rarity": "lendario",
       "etapaMin": 15
@@ -268,7 +268,7 @@
     },
     {
       "name": "Papel de Selado",
-      "itemId": 2155,
+      "itemId": 2599,
       "group": "material",
       "rarity": "comum",
       "etapaMin": 1
@@ -415,7 +415,7 @@
     },
     {
       "name": "Estilete",
-      "itemId": 2543,
+      "itemId": 8309,
       "group": "ferramenta",
       "rarity": "incomum",
       "etapaMin": 1
@@ -520,7 +520,7 @@
     },
     {
       "name": "Kiba",
-      "itemId": 7900,
+      "itemId": 5467,
       "group": "arma",
       "rarity": "raro",
       "etapaMin": 6
@@ -632,7 +632,7 @@
     },
     {
       "name": "Colete ANBU",
-      "itemId": 12289,
+      "itemId": 13676,
       "group": "armadura",
       "rarity": "raro",
       "etapaMin": 13
@@ -653,7 +653,7 @@
     },
     {
       "name": "Traje Anbu Negro",
-      "itemId": 12289,
+      "itemId": 13677,
       "group": "armadura",
       "rarity": "epico",
       "etapaMin": 18
@@ -723,7 +723,7 @@
     },
     {
       "name": "Tiara Uzumaki",
-      "itemId": 14327,
+      "itemId": 2335,
       "group": "acessorio",
       "rarity": "raro",
       "etapaMin": 6
@@ -758,7 +758,7 @@
     },
     {
       "name": "Pergaminho: Kawarimi no Jutsu",
-      "itemId": 1976,
+      "itemId": 2175,
       "group": "jutsu",
       "rarity": "incomum",
       "etapaMin": 1
@@ -786,21 +786,21 @@
     },
     {
       "name": "Pergaminho: Katon: Gokakyu no Jutsu",
-      "itemId": 6120,
+      "itemId": 14381,
       "group": "jutsu",
       "rarity": "raro",
       "etapaMin": 13
     },
     {
       "name": "Pergaminho: Doton: Yomi Numa",
-      "itemId": 8702,
+      "itemId": 12266,
       "group": "jutsu",
       "rarity": "raro",
       "etapaMin": 13
     },
     {
       "name": "Pergaminho: Suiton: Suiryudan",
-      "itemId": 5952,
+      "itemId": 12267,
       "group": "jutsu",
       "rarity": "raro",
       "etapaMin": 14
@@ -835,7 +835,7 @@
     },
     {
       "name": "Pergaminho: Rasenshuriken",
-      "itemId": 11155,
+      "itemId": 10378,
       "group": "jutsu",
       "rarity": "lendario",
       "etapaMin": 22

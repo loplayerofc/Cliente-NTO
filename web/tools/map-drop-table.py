@@ -134,6 +134,25 @@ ALIASES = {
 }
 
 
+# Revisão de equivalências (REVISAO-EQUIVALENCIAS.md), só com IDs que têm ícone
+# no catálogo. Trocas sem ícone foram recusadas (ver web/idle/data/REVISAO-APLICADA.md).
+# Override tem prioridade sobre ALIASES e é checado contra o catálogo.
+OVERRIDES = {
+    "Colete ANBU": 13676,                       # [R]Anbu Armor (raro = [R])
+    "Traje Anbu Negro": 13677,                  # [E]Anbu Armor (épico = [E])
+    "Tiara Uzumaki": 2335,                      # ForeHead ornament (clã errado antes)
+    "Pergaminho: Rasenshuriken": 10378,         # Chakra Blade
+    "Bandagem": 12382,                          # white piece of cloth (faixa de pano)
+    "Papel de Selado": 2599,                    # label (tira de selo)
+    "Pergaminho: Katon: Gokakyu no Jutsu": 14381,  # Magic Flame Essence (fogo)
+    "Pergaminho: Kawarimi no Jutsu": 2175,      # jutsusbook (saía de gemmed book duplicado)
+    "Pergaminho: Doton: Yomi Numa": 12266,      # Desert Sulphur (terra)
+    "Pergaminho: Suiton: Suiryudan": 12267,     # Blue Sulphurs (água)
+    "Kiba": 5467,                               # Canine Fang (Kiba = presa)
+    "Estilete": 8309,                           # nail (lâmina pequena)
+    "Elixir do Sapo Sennin": 9141,              # blood crystal (sem poção livre com ícone)
+}
+
 def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
@@ -185,7 +204,13 @@ def main():
     for p in table["pool"]:
         ids = []
         how = "alias"
-        alias = ALIASES.get(p["name"])
+        if p["name"] in OVERRIDES:
+            oid = OVERRIDES[p["name"]]
+            if oid not in catalog_ids:
+                raise SystemExit(f"override sem ícone: {p['name']} -> {oid}")
+            ids = [oid]
+            how = "revisao"
+        alias = ALIASES.get(p["name"]) if not ids else None
         if alias:
             ids = [i for i in names.get(alias, []) if i in catalog_ids]
         if not ids:
