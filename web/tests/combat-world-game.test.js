@@ -172,7 +172,7 @@ test("mundo: limite de monstros vivos é respeitado", () => {
   const w = WC.createWorld(r, { x: 2030, y: 2030 });
   const rnd = rng(3);
   for (let i = 0; i < 50; i++) WC.spawnMonster(w, "mouse", rnd);
-  assert.ok(w.monsters.length <= w.maxMonsters);
+  assert.ok(w.monsters.length <= WC.TUNE.MAX_MONSTERS);
 });
 
 test("mundo: NPCs de Konoha são colocados em tiles andáveis", () => {

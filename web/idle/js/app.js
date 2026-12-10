@@ -12,6 +12,7 @@
   var MV = window.MapView;
   var CC = window.CombatCore;
   var WC = window.WorldCore;
+  var DevPanel = window.DevPanel;
 
   // PLACEHOLDER: estilos e cores disponíveis na criação
   var CFG = {
@@ -135,6 +136,7 @@
       app.region = MC.parseRegion(new Uint8Array(res[3]));
       app.dataOk = true;
       initView();
+      startDev();
     }).catch(function (err) {
       log("Dados indisponíveis: " + err.message);
     });
@@ -707,6 +709,58 @@
   }
 
   // Criada depois de carregar a paleta (MapView guarda a referência).
+  // ---------- Modo de desenvolvimento (?dev=1): recarga sem perder o personagem ----------
+
+  // Guarda personagem, mochila e tela na sessão do navegador (só usado com ?dev=1).
+  function saveSnapshot() {
+    if (!app.character) return;
+    var screen = ["screen-create", "screen-main", "screen-tree", "screen-map"].filter(isVisible)[0] || "screen-main";
+    try {
+      sessionStorage.setItem(DevPanel.SNAPSHOT_KEY, JSON.stringify({
+        character: app.character,
+        inv: app.inv,
+        screen: screen,
+        inKonoha: !!app.g,
+        hunt: !!(app.g && app.g.hunt)
+      }));
+    } catch (err) {
+      log("Não foi possível guardar a partida: " + err.message);
+    }
+  }
+
+  // Retoma o que foi guardado antes da recarga. A posição volta ao spawn de Konoha.
+  function restoreSnapshot() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(DevPanel.SNAPSHOT_KEY); } catch (err) { return false; }
+    if (!raw) return false;
+    var snap;
+    try { snap = JSON.parse(raw); } catch (err) { DevPanel.clearSnapshot(); return false; }
+    if (!snap || !snap.character) return false;
+    app.character = snap.character;
+    app.inv = snap.inv || IC.createInventory();
+    app.selected = -1;
+    app.last = Date.now();
+    $("log").innerHTML = "";
+    $("game-log").innerHTML = "";
+    log("Recarregado (desenvolvimento): personagem mantido.");
+    if (snap.inKonoha) {
+      enterKonoha();
+      if (snap.hunt && app.g) GC.setHunt(app.g, true);
+    }
+    renderMain();
+    renderInventory();
+    showScreen(snap.screen && snap.screen !== "screen-create" ? snap.screen : "screen-main");
+    if (!app.timer) app.timer = setInterval(tick, TICK_MS);
+    return true;
+  }
+
+  // Entrada do painel de desenvolvimento (só com ?dev=1).
+  function startDev() {
+    if (!DevPanel || !DevPanel.isDevUrl()) return;
+    restoreSnapshot();
+    DevPanel.init({ state: app, saveSnapshot: saveSnapshot });
+  }
+
   function initView() {
     var canvas = $("map-canvas");
     var mini = $("minimap-canvas");
@@ -721,5 +775,12 @@
   });
 
   // Expostos para testes em DOM simulado.
-  window.NarutibiaApp = { state: app, enterKonoha: enterKonoha, tick: tick, handleEvent: handleEvent };
+  window.NarutibiaApp = {
+    state: app,
+    enterKonoha: enterKonoha,
+    tick: tick,
+    handleEvent: handleEvent,
+    saveSnapshot: saveSnapshot,
+    restoreSnapshot: restoreSnapshot
+  };
 })();

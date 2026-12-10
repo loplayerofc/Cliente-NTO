@@ -18,8 +18,14 @@
   "use strict";
 
   // PLACEHOLDER: missões por saga (= etapas por saga) e sagas por rank.
-  var MISSIONS_PER_SAGA = 5;
-  var SAGAS_PER_RANK = 3;
+  // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
+  var TUNE = {
+    MISSIONS_PER_SAGA: 5,
+    SAGAS_PER_RANK: 3,
+    KILL_BASE: 4,
+    KILL_STEP: 1,
+    KILL_MAX: 15
+  };
 
   // PLACEHOLDER: nomes de sagas.
   var SAGA_NAMES = [
@@ -36,9 +42,6 @@
   var TALK_TARGETS = ["hokage", "tsunade", "iruka", "kakashi", "anko"];
 
   // PLACEHOLDER: quantidade de caça cresce com a saga, até um teto.
-  var KILL_BASE = 4;
-  var KILL_STEP = 1;
-  var KILL_MAX = 15;
 
   function createRun() {
     return { sagaIndex: 0, missionIndex: 0, count: 0 };
@@ -48,7 +51,7 @@
   function missionAt(run) {
     var s = run.sagaIndex;
     var m = run.missionIndex;
-    if (m === MISSIONS_PER_SAGA - 1) {
+    if (m === TUNE.MISSIONS_PER_SAGA - 1) {
       return {
         type: "talk",
         npc: TALK_TARGETS[s % TALK_TARGETS.length],
@@ -61,7 +64,7 @@
     return {
       type: "kill",
       monsters: KILL_PAIRS[(s * 4 + m) % KILL_PAIRS.length],
-      need: Math.min(KILL_MAX, KILL_BASE + s * KILL_STEP),
+      need: Math.min(TUNE.KILL_MAX, TUNE.KILL_BASE + s * TUNE.KILL_STEP),
       progress: run.count,
       saga: s + 1,
       number: m + 1
@@ -86,7 +89,7 @@
     run.missionIndex += 1;
     events.push({ type: "etapa", total: character.tree.counters.etapas });
 
-    if (run.missionIndex >= MISSIONS_PER_SAGA) {
+    if (run.missionIndex >= TUNE.MISSIONS_PER_SAGA) {
       var finished = run.sagaIndex;
       run.missionIndex = 0;
       run.sagaIndex += 1;
@@ -94,7 +97,7 @@
       var sagas = character.tree.counters.sagas;
       events.push({ type: "saga", name: sagaName(finished), total: sagas });
 
-      if (sagas % SAGAS_PER_RANK === 0) {
+      if (sagas % TUNE.SAGAS_PER_RANK === 0) {
         var next = nextRank(character.rank);
         if (next) {
           character.rank = next;
@@ -123,8 +126,9 @@
   }
 
   return {
-    MISSIONS_PER_SAGA: MISSIONS_PER_SAGA,
-    SAGAS_PER_RANK: SAGAS_PER_RANK,
+    TUNE: TUNE,
+    MISSIONS_PER_SAGA: TUNE.MISSIONS_PER_SAGA,
+    SAGAS_PER_RANK: TUNE.SAGAS_PER_RANK,
     SAGA_NAMES: SAGA_NAMES,
     KILL_PAIRS: KILL_PAIRS,
     TALK_TARGETS: TALK_TARGETS,

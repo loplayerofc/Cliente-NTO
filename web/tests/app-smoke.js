@@ -51,6 +51,10 @@ function sleep(ms) {
     });
   };
 
+  // Sorteio determinístico: o jogo usa Math.random; sem semente o teste oscila.
+  let seedState = 42;
+  w.Math.random = () => (seedState = (seedState * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+
   for (const s of scripts) {
     w.eval(readRel(s));
   }

@@ -61,3 +61,12 @@ nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código
 - `data/pool-itens.csv`: o mesmo pool em planilha, com a coluna `casamento` mostrando como cada `itemId` foi achado (`alias` = equivalente escolhido à mão).
 - `web/tools/map-drop-table.py`: regera o JSON e o CSV a partir da tabela original e do `items.xml`. Os equivalentes ficam no dicionário `ALIASES`.
 - `TABELA-DE-SACUE.md`: guia completo (regras, algoritmo, integração).
+
+## Ajuste ao vivo e simulação
+
+- Rodar com recarga automática: `node web/tools/dev-server.js --port 8090 --host 0.0.0.0`, e abrir `/?dev=1`. Ao salvar um arquivo, a página recarrega e mantém o personagem e a mochila (a posição volta ao spawn).
+- Painel DEV (botão no canto ou F10): aba **Ajustes** (valores de `js/tuning-params.js` com prévia de 10 min; **Salvar no arquivo** grava `data/tuning.json`, só com o que difere do padrão), **Simulação**, **Partida** (números ao vivo) e **Erros**.
+- Sem o servidor de desenvolvimento, o painel funciona mas não salva nem recarrega.
+- Simulação pelo terminal: `node web/tools/sim-idle.js --minutes 20 --seeds 1,2,3` (aplica `data/tuning.json`; use `--no-tuning` para ignorar, `--json` para saída estruturada). Sai com código 1 se houver violação de invariante.
+- Monstros e spawns: o jogador só nasce e caça dentro da área conectada do mapa (`MapCore.components`), para não ficar preso em bolsões fechados do `z5.bin`.
+- Testes novos: `spawn-reachable.test.js`, `tuning-params.test.js`; smoke de desenvolvimento: `NODE_PATH=... node web/tests/dev-smoke.js`.

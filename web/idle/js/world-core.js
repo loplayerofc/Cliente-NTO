@@ -24,23 +24,32 @@
     { id: "anko",    name: "Anko",       dx: -3, dy: 6 }
   ];
 
-  var MAX_MONSTERS = 6;      // PLACEHOLDER: monstros vivos ao mesmo tempo
-  var SPAWN_MIN = 6;         // distância mínima do jogador para nascer
-  var SPAWN_MAX = 14;        // distância máxima do jogador para nascer
-  var LEASH = 10;            // monstro não se afasta mais que isso do ponto de origem
+  // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
+  var TUNE = {
+    MAX_MONSTERS: 6,  // PLACEHOLDER: monstros vivos ao mesmo tempo
+    SPAWN_MIN: 6,  // distância mínima do jogador para nascer
+    SPAWN_MAX: 14,  // distância máxima do jogador para nascer
+    LEASH: 10  // monstro não se afasta mais que isso do ponto de origem
+  };
+
+  // Tamanho mínimo de componente para nascer (evita bolsões fechados do mapa).
+  var MIN_COMPONENT = 200;
 
   function createWorld(region, spawn) {
+    MC.components(region);
+    // Nasce no tile mais próximo que pertence a uma área grande e conectada.
+    var start = MC.spawnNear(region, spawn.x, spawn.y, MIN_COMPONENT, 300) ||
+      { x: spawn.x, y: spawn.y, comp: MC.componentAt(region, spawn.x, spawn.y) };
     var world = {
       region: region,
-      spawn: { x: spawn.x, y: spawn.y },
-      player: null,
+      spawn: { x: start.x, y: start.y },
+      comp: start.comp,
+      player: { x: start.x, y: start.y },
       monsters: [],
-      npcs: [],
-      maxMonsters: MAX_MONSTERS
+      npcs: []
     };
-    world.player = MC.findWalkableNear(region, spawn.x, spawn.y, 20) || { x: spawn.x, y: spawn.y };
     NPC_LAYOUT.forEach(function (n) {
-      var p = MC.findWalkableNear(region, spawn.x + n.dx, spawn.y + n.dy, 4);
+      var p = MC.findWalkableNear(region, start.x + n.dx, start.y + n.dy, 6, start.comp);
       if (p) world.npcs.push({ id: n.id, name: n.name, x: p.x, y: p.y });
     });
     return world;
@@ -129,6 +138,17 @@
     return best;
   }
 
+  // Monstro mais próximo (até maxDist) que tem caminho até `from`. Null se nenhum.
+  function nearestReachable(world, from, maxDist) {
+    var list = world.monsters
+      .filter(function (m) { return CC.dist(from, m) <= maxDist; })
+      .sort(function (a, b) { return CC.dist(from, a) - CC.dist(from, b); });
+    for (var i = 0; i < list.length; i++) {
+      if (nextStep(world, from, list[i].x, list[i].y)) return list[i];
+    }
+    return null;
+  }
+
   function removeMonster(world, monster) {
     var i = world.monsters.indexOf(monster);
     if (i >= 0) world.monsters.splice(i, 1);
@@ -136,16 +156,18 @@
 
   // Tenta nascer um monstro entre SPAWN_MIN e SPAWN_MAX do jogador.
   function spawnMonster(world, id, rng) {
-    if (world.monsters.length >= world.maxMonsters) return null;
+    if (world.monsters.length >= TUNE.MAX_MONSTERS) return null;
     var p = world.player;
     for (var tries = 0; tries < 60; tries++) {
-      var span = SPAWN_MAX - SPAWN_MIN;
+      var span = TUNE.SPAWN_MAX - TUNE.SPAWN_MIN;
       var dx = Math.floor(rng() * (span * 2 + 1)) - span;
       var dy = Math.floor(rng() * (span * 2 + 1)) - span;
       var d = Math.max(Math.abs(dx), Math.abs(dy));
-      if (d < SPAWN_MIN) continue;
+      if (d < TUNE.SPAWN_MIN) continue;
       var x = p.x + dx;
       var y = p.y + dy;
+      // Só nasce no mesmo componente do jogador: monstro inalcançável não serve para caça.
+      if (MC.componentAt(world.region, x, y) !== world.comp) continue;
       if (canEnter(world, x, y)) {
         var m = CC.createMonster(id, x, y);
         world.monsters.push(m);
@@ -160,16 +182,17 @@
     var dx = Math.floor(rng() * 3) - 1;
     var dy = Math.floor(rng() * 3) - 1;
     if (dx === 0 && dy === 0) return false;
-    if (Math.max(Math.abs(m.x + dx - m.home.x), Math.abs(m.y + dy - m.home.y)) > LEASH) return false;
+    if (Math.max(Math.abs(m.x + dx - m.home.x), Math.abs(m.y + dy - m.home.y)) > TUNE.LEASH) return false;
     return moveBy(world, m, dx, dy);
   }
 
   return {
+    TUNE: TUNE,
     NPC_LAYOUT: NPC_LAYOUT,
-    MAX_MONSTERS: MAX_MONSTERS,
-    SPAWN_MIN: SPAWN_MIN,
-    SPAWN_MAX: SPAWN_MAX,
-    LEASH: LEASH,
+    MAX_MONSTERS: TUNE.MAX_MONSTERS,
+    SPAWN_MIN: TUNE.SPAWN_MIN,
+    SPAWN_MAX: TUNE.SPAWN_MAX,
+    LEASH: TUNE.LEASH,
     createWorld: createWorld,
     npcById: npcById,
     occupied: occupied,
@@ -178,6 +201,8 @@
     nextStep: nextStep,
     pursue: pursue,
     nearestMonster: nearestMonster,
+    nearestReachable: nearestReachable,
+    MIN_COMPONENT: MIN_COMPONENT,
     removeMonster: removeMonster,
     spawnMonster: spawnMonster,
     wander: wander

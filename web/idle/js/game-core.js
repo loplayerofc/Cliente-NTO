@@ -23,18 +23,21 @@
 })(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC) {
   "use strict";
 
-  var PLAYER_STEP_MS = 110;   // andar manual
-  var HUNT_STEP_MS = 180;     // andar em caça automática
-  var HUNT_RANGE = 10;        // alcance para escolher alvo em caça
-  var MONSTER_SPAWN_MS = 600;
-  var SPAWN_CHANCE = 0.5;
-  var WANDER_CHANCE = 0.3;
-  var CHASE_STEP_MS = 500;
-  var WANDER_STEP_MS = 700;
-  var TALK_RANGE = 2;
-  var REGEN_SIGHT = 7;        // sem monstro a essa distância, o jogador recupera vida
-  var REGEN_MS = 1000;
-  var REGEN_PCT = 0.05;       // PLACEHOLDER: 5% da vida máxima por segundo fora de combate
+  // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
+  var TUNE = {
+    PLAYER_STEP_MS: 110,  // andar manual
+    HUNT_STEP_MS: 180,  // andar em caça automática
+    HUNT_RANGE: 10,  // alcance para escolher alvo em caça
+    MONSTER_SPAWN_MS: 600,
+    SPAWN_CHANCE: 0.5,
+    WANDER_CHANCE: 0.3,
+    CHASE_STEP_MS: 500,
+    WANDER_STEP_MS: 700,
+    TALK_RANGE: 2,
+    REGEN_SIGHT: 7,  // sem monstro a essa distância, o jogador recupera vida
+    REGEN_MS: 1000,
+    REGEN_PCT: 0.05  // PLACEHOLDER: 5% da vida máxima por segundo fora de combate
+  };
 
   function createGame(opts) {
     var g = {
@@ -104,7 +107,7 @@
   // Andar manual, respeitando o ritmo do passo.
   function move(g, dx, dy) {
     if (g.now < g.nextMoveAt) return [];
-    g.nextMoveAt = g.now + PLAYER_STEP_MS;
+    g.nextMoveAt = g.now + TUNE.PLAYER_STEP_MS;
     if (!WC.moveBy(g.world, g.world.player, dx, dy)) {
       return [{ type: "aviso", text: "Caminho bloqueado" }];
     }
@@ -115,7 +118,7 @@
   function talk(g, npcId) {
     var npc = WC.npcById(g.world, npcId);
     if (!npc) return [{ type: "aviso", text: "NPC não encontrado" }];
-    if (CC.dist(g.world.player, npc) > TALK_RANGE) {
+    if (CC.dist(g.world.player, npc) > TUNE.TALK_RANGE) {
       return [{ type: "aviso", text: "Chegue perto de " + npc.name }];
     }
     var events = [{ type: "conversa", npc: npc.name }];
@@ -205,11 +208,11 @@
         }
       } else if (d <= def.sight) {
         if (g.now >= m.nextMoveAt) {
-          m.nextMoveAt = g.now + CHASE_STEP_MS;
+          m.nextMoveAt = g.now + TUNE.CHASE_STEP_MS;
           WC.pursue(g.world, m, p.x, p.y);
         }
-      } else if (g.now >= m.nextMoveAt && g.rng() < WANDER_CHANCE) {
-        m.nextMoveAt = g.now + WANDER_STEP_MS;
+      } else if (g.now >= m.nextMoveAt && g.rng() < TUNE.WANDER_CHANCE) {
+        m.nextMoveAt = g.now + TUNE.WANDER_STEP_MS;
         WC.wander(g.world, m, g.rng);
       }
     });
@@ -220,9 +223,9 @@
     var p = g.world.player;
     var adjacent = g.world.monsters.some(function (m) { return CC.dist(p, m) <= 1; });
     if (adjacent || g.now < g.nextMoveAt) return [];
-    var target = WC.nearestMonster(g.world, p, HUNT_RANGE);
+    var target = WC.nearestReachable(g.world, p, TUNE.HUNT_RANGE);
     if (!target) return [];
-    g.nextMoveAt = g.now + HUNT_STEP_MS;
+    g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS;
     WC.pursue(g.world, p, target.x, target.y);
     return [];
   }
@@ -234,9 +237,9 @@
     if (m.type !== "talk") return [];
     var npc = WC.npcById(g.world, m.npc);
     if (!npc) return [];
-    if (CC.dist(g.world.player, npc) <= TALK_RANGE) return talk(g, m.npc);
+    if (CC.dist(g.world.player, npc) <= TUNE.TALK_RANGE) return talk(g, m.npc);
     if (g.now >= g.nextMoveAt) {
-      g.nextMoveAt = g.now + HUNT_STEP_MS;
+      g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS;
       WC.pursue(g.world, g.world.player, npc.x, npc.y);
     }
     return [];
@@ -244,9 +247,9 @@
 
   function trySpawn(g) {
     if (g.now < g.nextSpawnAt) return;
-    if (g.world.monsters.length >= g.world.maxMonsters) return;
-    g.nextSpawnAt = g.now + MONSTER_SPAWN_MS;
-    if (g.rng() >= SPAWN_CHANCE) return;
+    if (g.world.monsters.length >= WC.TUNE.MAX_MONSTERS) return;
+    g.nextSpawnAt = g.now + TUNE.MONSTER_SPAWN_MS;
+    if (g.rng() >= TUNE.SPAWN_CHANCE) return;
     var ids = Object.keys(CC.MONSTERS);
     var id = ids[Math.floor(g.rng() * ids.length)];
     WC.spawnMonster(g.world, id, g.rng);
@@ -256,10 +259,10 @@
   // Fora de combate, o jogador se recupera devagar.
   function regen(g) {
     var p = g.world.player;
-    var near = g.world.monsters.some(function (m) { return CC.dist(p, m) <= REGEN_SIGHT; });
+    var near = g.world.monsters.some(function (m) { return CC.dist(p, m) <= TUNE.REGEN_SIGHT; });
     if (near || g.hp >= g.hpMax || g.now < g.nextRegenAt) return;
-    g.nextRegenAt = g.now + REGEN_MS;
-    g.hp = Math.min(g.hpMax, g.hp + Math.max(1, Math.round(g.hpMax * REGEN_PCT)));
+    g.nextRegenAt = g.now + TUNE.REGEN_MS;
+    g.hp = Math.min(g.hpMax, g.hp + Math.max(1, Math.round(g.hpMax * TUNE.REGEN_PCT)));
   }
 
   function respawnIfDead(g) {
@@ -267,7 +270,7 @@
     g.deaths += 1;
     g.hp = g.hpMax;
     var sp = g.world.spawn;
-    g.world.player = MC.findWalkableNear(g.world.region, sp.x, sp.y, 20) || { x: sp.x, y: sp.y };
+    g.world.player = MC.findWalkableNear(g.world.region, sp.x, sp.y, 20, g.world.comp) || { x: sp.x, y: sp.y };
     return [{ type: "morte_jogador" }];
   }
 
@@ -289,9 +292,10 @@
   }
 
   return {
-    PLAYER_STEP_MS: PLAYER_STEP_MS,
-    HUNT_RANGE: HUNT_RANGE,
-    TALK_RANGE: TALK_RANGE,
+    TUNE: TUNE,
+    PLAYER_STEP_MS: TUNE.PLAYER_STEP_MS,
+    HUNT_RANGE: TUNE.HUNT_RANGE,
+    TALK_RANGE: TUNE.TALK_RANGE,
     createGame: createGame,
     refreshStats: refreshStats,
     activeSkills: activeSkills,
