@@ -1,0 +1,12 @@
+# dependências
+node_modules/
+package-lock.json
+
+# ambiente
+.env
+*.log
+
+# artefatos locais
+.DS_Store
+__pycache__/
+*.pyc
