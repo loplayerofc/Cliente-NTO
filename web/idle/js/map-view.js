@@ -1,24 +1,23 @@
-/* Narutibia Idle — visualização do mapa em canvas (Konoha) e minimapa.
- * Usa MapCore para ler a região e desenhar. O canvas ocupa a tela inteira
- * (estilo cliente Tibia); o zoom muda o tamanho do tile.
- * O personagem anda com WASD/setas. */
-(function () {
+/* Narutibia Idle — desenho do mundo em canvas (só renderização).
+ * Lê o estado da partida (GameCore) e o mapa de Konoha (MapCore).
+ * Tile de 64 px por padrão (escala da arte, SPRITES-NOVAS.md D3); zoom de 32 a 96 px.
+ * Sem sprites ainda: monstros, NPCs e jogador são formas provisórias. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory(require("./map-core.js"), require("./combat-core.js"));
+  } else {
+    root.MapView = factory(root.MapCore, root.CombatCore);
+  }
+})(typeof self !== "undefined" ? self : this, function (MC, CC) {
   "use strict";
 
-  var MC = window.MapCore;
-  // Tile de 64 px: escala da arte de sprites (SPRITES-NOVAS.md, D3). Zoom de 32 a 96 px.
   var TILE_DEFAULT = 64;
   var TILE_MIN = 32;
   var TILE_MAX = 96;
   var TILE_STEP = 8;
   var MINI_TILE = 3;
-  var STEP_MS = 110;
-  var REDRAW_MS = 100;
 
-  // Konoha (town 1), conforme web/idle/data/world/towns.json
-  var SPAWN = { x: 2051, y: 2038, z: 5 };
-
-  // Cor do personagem por rank (provisória)
+  // PLACEHOLDER: cor do personagem por rank.
   var RANK_COLOR = {
     aluno: "#9aa0a6",
     genin: "#f08a24",
@@ -26,205 +25,172 @@
     jounin: "#d7263d"
   };
 
-  var DIRS = {
-    ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
-    ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
-    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
-    ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
-  };
+  // Cria uma vista ligada a dois canvas (mundo e minimapa).
+  function create(canvas, mini, palette) {
+    var st = {
+      canvas: canvas,
+      ctx: canvas.getContext("2d"),
+      mini: mini || null,
+      miniCtx: mini ? mini.getContext("2d") : null,
+      palette: palette || {},
+      tile: TILE_DEFAULT
+    };
 
-  var st = {
-    loaded: null,
-    region: null,
-    palette: null,
-    canvas: null,
-    ctx: null,
-    mini: null,
-    miniCtx: null,
-    char: null,
-    pos: null,
-    tile: TILE_DEFAULT,
-    onInfo: null,
-    lastStep: 0,
-    timer: null
-  };
-
-  function load() {
-    if (!st.loaded) {
-      st.loaded = Promise.all([
-        fetch("data/world/z" + SPAWN.z + ".bin").then(function (r) {
-          if (!r.ok) throw new Error("mapa não encontrado (" + r.status + ")");
-          return r.arrayBuffer();
-        }),
-        fetch("data/palette.json").then(function (r) {
-          if (!r.ok) throw new Error("paleta não encontrada (" + r.status + ")");
-          return r.json();
-        })
-      ]).then(function (res) {
-        st.region = MC.parseRegion(res[0]);
-        st.palette = res[1];
-        st.pos = MC.findWalkableNear(st.region, SPAWN.x, SPAWN.y, 20) || { x: SPAWN.x, y: SPAWN.y };
-      });
+    function fit(c) {
+      var w = c.clientWidth || (typeof window !== "undefined" ? window.innerWidth : 800);
+      var h = c.clientHeight || (typeof window !== "undefined" ? window.innerHeight : 600);
+      if (c.width !== w) c.width = w;
+      if (c.height !== h) c.height = h;
     }
-    return st.loaded;
-  }
 
-  function info(text) {
-    if (st.onInfo) st.onInfo(text);
-  }
-
-  function rankColor(rank) {
-    return RANK_COLOR[rank] || "#ffffff";
-  }
-
-  // Ajusta o canvas ao tamanho real exibido (tela cheia).
-  function fitCanvas() {
-    var c = st.canvas;
-    var w = c.clientWidth || window.innerWidth;
-    var h = c.clientHeight || window.innerHeight;
-    if (c.width !== w) c.width = w;
-    if (c.height !== h) c.height = h;
-  }
-
-  function drawMain() {
-    fitCanvas();
-    var c = st.canvas;
-    var ctx = st.ctx;
-    var T = st.tile;
-    var cols = Math.ceil(c.width / T) + 1;
-    var rows = Math.ceil(c.height / T) + 1;
-    var left = st.pos.x - Math.floor(cols / 2);
-    var top = st.pos.y - Math.floor(rows / 2);
-
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, c.width, c.height);
-
-    for (var cy = 0; cy < rows; cy++) {
-      for (var cx = 0; cx < cols; cx++) {
-        var t = MC.tileAt(st.region, left + cx, top + cy);
-        ctx.fillStyle = MC.tileColor(st.palette, t);
-        ctx.fillRect(cx * T, cy * T, T, T);
-        if (t && (t.flags & MC.FLAG_BLOCK)) {
-          ctx.fillStyle = "rgba(0,0,0,0.35)";
+    function drawTiles(game, T, cols, rows, left, top) {
+      var ctx = st.ctx;
+      for (var cy = 0; cy < rows; cy++) {
+        for (var cx = 0; cx < cols; cx++) {
+          var t = MC.tileAt(game.world.region, left + cx, top + cy);
+          ctx.fillStyle = MC.tileColor(st.palette, t);
           ctx.fillRect(cx * T, cy * T, T, T);
+          if (t && (t.flags & MC.FLAG_BLOCK)) {
+            ctx.fillStyle = "rgba(0,0,0,0.35)";
+            ctx.fillRect(cx * T, cy * T, T, T);
+          }
         }
       }
     }
 
-    // Luz de noite: escurecimento leve com vinheta, como no cliente de referência.
-    var grad = ctx.createRadialGradient(c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
-      c.width / 2, c.height / 2, Math.max(c.width, c.height) * 0.7);
-    grad.addColorStop(0, "rgba(10,8,20,0)");
-    grad.addColorStop(1, "rgba(10,8,20,0.55)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, c.width, c.height);
+    function label(ctx, text, x, y, color) {
+      ctx.font = "bold 12px Verdana, Tahoma, sans-serif";
+      ctx.textAlign = "center";
+      var w = ctx.measureText(text).width + 10;
+      ctx.fillStyle = "rgba(0,0,0,0.55)";
+      ctx.fillRect(x - w / 2, y - 14, w, 16);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y - 2);
+    }
 
-    // Personagem no centro da tela, com nome e barra de vida fictícia (sem combate ainda).
-    var px = Math.floor(cols / 2) * T + T / 2;
-    var py = Math.floor(rows / 2) * T + T / 2;
-    ctx.beginPath();
-    ctx.arc(px, py, T * 0.38, 0, Math.PI * 2);
-    ctx.fillStyle = rankColor(st.char.rank);
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#ffffff";
-    ctx.stroke();
+    function drawEntities(game, T, left, top) {
+      var ctx = st.ctx;
+      var px = function (x) { return (x - left) * T + T / 2; };
+      var py = function (y) { return (y - top) * T + T / 2; };
 
-    var label = st.char.name;
-    ctx.font = "bold 12px Verdana, Tahoma, sans-serif";
-    ctx.textAlign = "center";
-    var w = ctx.measureText(label).width + 10;
-    var ly = py - T * 0.9;
-    ctx.fillStyle = "rgba(0,0,0,0.55)";
-    ctx.fillRect(px - w / 2, ly - 14, w, 16);
-    ctx.fillStyle = "#f6d55c";
-    ctx.fillText(label, px, ly - 2);
-  }
+      game.world.npcs.forEach(function (n) {
+        var x = px(n.x) - T * 0.3;
+        var y = py(n.y) - T * 0.3;
+        ctx.fillStyle = "#f6d55c";
+        ctx.fillRect(x, y, T * 0.6, T * 0.6);
+        ctx.strokeStyle = "#1b1b1b";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, T * 0.6, T * 0.6);
+        label(ctx, n.name, px(n.x), py(n.y) - T * 0.4, "#f6d55c");
+      });
 
-  function drawMini() {
-    if (!st.miniCtx) return;
-    var c = st.mini;
-    var ctx = st.miniCtx;
-    var cols = Math.floor(c.width / MINI_TILE);
-    var rows = Math.floor(c.height / MINI_TILE);
-    var left = st.pos.x - Math.floor(cols / 2);
-    var top = st.pos.y - Math.floor(rows / 2);
+      game.world.monsters.forEach(function (m) {
+        var def = CC.monsterDef(m.id);
+        var cx = px(m.x);
+        var cy = py(m.y);
+        ctx.beginPath();
+        ctx.arc(cx, cy, T * 0.33, 0, Math.PI * 2);
+        ctx.fillStyle = def.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#000";
+        ctx.stroke();
+        var bw = T * 0.7;
+        ctx.fillStyle = "#300";
+        ctx.fillRect(cx - bw / 2, cy - T * 0.5, bw, 4);
+        ctx.fillStyle = "#3ddc84";
+        ctx.fillRect(cx - bw / 2, cy - T * 0.5, bw * (m.hp / m.hpMax), 4);
+      });
 
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, c.width, c.height);
-    for (var cy = 0; cy < rows; cy++) {
-      for (var cx = 0; cx < cols; cx++) {
-        var t = MC.tileAt(st.region, left + cx, top + cy);
-        ctx.fillStyle = MC.tileColor(st.palette, t);
-        ctx.fillRect(cx * MINI_TILE, cy * MINI_TILE, MINI_TILE, MINI_TILE);
+      var p = game.world.player;
+      var ppx = px(p.x);
+      var ppy = py(p.y);
+      ctx.beginPath();
+      ctx.arc(ppx, ppy, T * 0.38, 0, Math.PI * 2);
+      ctx.fillStyle = RANK_COLOR[game.character.rank] || "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+      label(ctx, game.character.name, ppx, ppy - T * 0.9, "#f6d55c");
+    }
+
+    function drawMain(game) {
+      fit(st.canvas);
+      var c = st.canvas;
+      var ctx = st.ctx;
+      var T = st.tile;
+      var cols = Math.ceil(c.width / T) + 1;
+      var rows = Math.ceil(c.height / T) + 1;
+      var p = game.world.player;
+      var left = p.x - Math.floor(cols / 2);
+      var top = p.y - Math.floor(rows / 2);
+
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, c.width, c.height);
+      drawTiles(game, T, cols, rows, left, top);
+      drawEntities(game, T, left, top);
+
+      // Luz de noite: vinheta leve.
+      var grad = ctx.createRadialGradient(c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
+        c.width / 2, c.height / 2, Math.max(c.width, c.height) * 0.7);
+      grad.addColorStop(0, "rgba(10,8,20,0)");
+      grad.addColorStop(1, "rgba(10,8,20,0.55)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+    }
+
+    function drawMini(game) {
+      if (!st.miniCtx) return;
+      var c = st.mini;
+      var ctx = st.miniCtx;
+      var cols = Math.floor(c.width / MINI_TILE);
+      var rows = Math.floor(c.height / MINI_TILE);
+      var p = game.world.player;
+      var left = p.x - Math.floor(cols / 2);
+      var top = p.y - Math.floor(rows / 2);
+
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, c.width, c.height);
+      for (var cy = 0; cy < rows; cy++) {
+        for (var cx = 0; cx < cols; cx++) {
+          var t = MC.tileAt(game.world.region, left + cx, top + cy);
+          ctx.fillStyle = MC.tileColor(st.palette, t);
+          ctx.fillRect(cx * MINI_TILE, cy * MINI_TILE, MINI_TILE, MINI_TILE);
+        }
       }
+      ctx.fillStyle = "#f6d55c";
+      game.world.npcs.forEach(function (n) {
+        ctx.fillRect((n.x - left) * MINI_TILE, (n.y - top) * MINI_TILE, MINI_TILE + 1, MINI_TILE + 1);
+      });
+      ctx.fillStyle = "#ff3b3b";
+      game.world.monsters.forEach(function (m) {
+        ctx.fillRect((m.x - left) * MINI_TILE, (m.y - top) * MINI_TILE, MINI_TILE, MINI_TILE);
+      });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(Math.floor(cols / 2) * MINI_TILE - 1, Math.floor(rows / 2) * MINI_TILE - 1, MINI_TILE + 2, MINI_TILE + 2);
     }
-    ctx.fillStyle = "#ff3b3b";
-    ctx.fillRect(Math.floor(cols / 2) * MINI_TILE - 1, Math.floor(rows / 2) * MINI_TILE - 1, MINI_TILE + 2, MINI_TILE + 2);
+
+    return {
+      draw: function (game) {
+        if (!game || !st.ctx) return;
+        drawMain(game);
+        drawMini(game);
+      },
+      zoom: function (delta) {
+        st.tile = Math.max(TILE_MIN, Math.min(TILE_MAX, st.tile + delta * TILE_STEP));
+        return st.tile;
+      },
+      tile: function () { return st.tile; }
+    };
   }
 
-  function draw() {
-    if (!st.region || !st.ctx) return;
-    drawMain();
-    drawMini();
-  }
-
-  function move(dx, dy) {
-    var now = Date.now();
-    if (now - st.lastStep < STEP_MS) return;
-    st.lastStep = now;
-    var nx = st.pos.x + dx;
-    var ny = st.pos.y + dy;
-    if (MC.isWalkable(st.region, nx, ny)) {
-      st.pos = { x: nx, y: ny };
-      info("x " + nx + " • y " + ny + " • z " + SPAWN.z);
-    } else {
-      info("Caminho bloqueado");
-    }
-    draw();
-  }
-
-  function onKey(e) {
-    if (e.key === "+" || e.key === "=") { zoom(1); e.preventDefault(); return; }
-    if (e.key === "-" || e.key === "_") { zoom(-1); e.preventDefault(); return; }
-    var d = DIRS[e.key];
-    if (!d) return;
-    e.preventDefault();
-    move(d[0], d[1]);
-  }
-
-  // Muda o zoom: delta +1 aproxima, -1 afasta.
-  function zoom(delta) {
-    st.tile = Math.max(TILE_MIN, Math.min(TILE_MAX, st.tile + delta * TILE_STEP));
-    draw();
-  }
-
-  // Abre o mapa com o personagem informado. `mini` é opcional (minimapa).
-  function open(canvas, character, onInfo, mini) {
-    st.canvas = canvas;
-    st.ctx = canvas.getContext("2d");
-    st.mini = mini || null;
-    st.miniCtx = mini ? mini.getContext("2d") : null;
-    st.char = character;
-    st.onInfo = onInfo;
-    info("Carregando mapa de Konoha…");
-    load().then(function () {
-      info("x " + st.pos.x + " • y " + st.pos.y + " • z " + SPAWN.z);
-      draw();
-    }).catch(function (err) {
-      info("Erro: " + err.message);
-    });
-    document.addEventListener("keydown", onKey);
-    if (!st.timer) st.timer = setInterval(draw, REDRAW_MS);
-  }
-
-  function close() {
-    document.removeEventListener("keydown", onKey);
-    if (st.timer) {
-      clearInterval(st.timer);
-      st.timer = null;
-    }
-  }
-
-  window.MapView = { open: open, close: close, zoom: zoom, SPAWN: SPAWN };
-})();
+  return {
+    create: create,
+    TILE_DEFAULT: TILE_DEFAULT,
+    TILE_MIN: TILE_MIN,
+    TILE_MAX: TILE_MAX,
+    TILE_STEP: TILE_STEP,
+    RANK_COLOR: RANK_COLOR
+  };
+});

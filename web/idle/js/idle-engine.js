@@ -1,9 +1,10 @@
 /* ============================================================
- *  Narutibia Idle — motor de progresso (lógica pura)
+ *  Narutibia Idle — motor de progresso por missões (lógica pura)
  *
- *  Missões geram etapas; a cada N etapas vira uma saga; a cada
- *  M sagas sobe um rank. Os contadores ficam em character.tree,
- *  pelas funções de web/idle/js/shinobi-system.js.
+ *  Cada missão concluída vira uma etapa. Cinco etapas formam uma
+ *  saga. A cada três sagas o personagem sobe de rank.
+ *  Missões de caça (matar N de um monstro) e de conversa (falar com
+ *  um NPC). Não há tempo ocioso: o progresso vem da jogada.
  *
  *  Valores marcados como PLACEHOLDER precisam ser confirmados.
  * ============================================================ */
@@ -16,12 +17,11 @@
 })(typeof self !== "undefined" ? self : this, function (S) {
   "use strict";
 
-  // PLACEHOLDER: segundos por etapa, etapas por saga e sagas por rank
-  var ETAPA_SECONDS = 15;
-  var ETAPAS_PER_SAGA = 5;
+  // PLACEHOLDER: missões por saga (= etapas por saga) e sagas por rank.
+  var MISSIONS_PER_SAGA = 5;
   var SAGAS_PER_RANK = 3;
 
-  // PLACEHOLDER: nomes e textos de missão
+  // PLACEHOLDER: nomes de sagas.
   var SAGA_NAMES = [
     "Saga da Vila",
     "Saga da Floresta",
@@ -30,17 +30,42 @@
     "Saga do Templo"
   ];
 
-  var MISSION_TEXTS = [
-    "Treinando controle de chakra",
-    "Patrulhando os portões da vila",
-    "Entregando um recado ao Hokage",
-    "Caçando um bando de bandidos",
-    "Meditando junto ao rio",
-    "Praticando arremesso de shuriken"
-  ];
+  // Caça: cada missão aceita um par de monstros (ids de combat-core.js).
+  var KILL_PAIRS = [["mouse", "wolf"], ["boxer", "bandit"], ["icewolf", "samurai"]];
+  // Conversa: NPCs de world-core.js.
+  var TALK_TARGETS = ["hokage", "tsunade", "iruka", "kakashi", "anko"];
+
+  // PLACEHOLDER: quantidade de caça cresce com a saga, até um teto.
+  var KILL_BASE = 4;
+  var KILL_STEP = 1;
+  var KILL_MAX = 15;
 
   function createRun() {
-    return { progress: 0, stepInSaga: 0 };
+    return { sagaIndex: 0, missionIndex: 0, count: 0 };
+  }
+
+  // Missão atual, com o progresso já contado.
+  function missionAt(run) {
+    var s = run.sagaIndex;
+    var m = run.missionIndex;
+    if (m === MISSIONS_PER_SAGA - 1) {
+      return {
+        type: "talk",
+        npc: TALK_TARGETS[s % TALK_TARGETS.length],
+        need: 1,
+        progress: 0,
+        saga: s + 1,
+        number: m + 1
+      };
+    }
+    return {
+      type: "kill",
+      monsters: KILL_PAIRS[(s * 4 + m) % KILL_PAIRS.length],
+      need: Math.min(KILL_MAX, KILL_BASE + s * KILL_STEP),
+      progress: run.count,
+      saga: s + 1,
+      number: m + 1
+    };
   }
 
   function nextRank(rank) {
@@ -49,54 +74,65 @@
     return S.RANKS[idx + 1];
   }
 
-  function missionText(etapas) {
-    return MISSION_TEXTS[etapas % MISSION_TEXTS.length];
+  function sagaName(sagaIndex) {
+    return SAGA_NAMES[sagaIndex % SAGA_NAMES.length];
   }
 
-  // Avança o tempo em `seconds` e devolve os eventos ocorridos.
-  function tick(character, run, seconds) {
+  // Conclui a missão atual: etapa, e se fechar a saga, saga e possivelmente rank.
+  function completeMission(character, run) {
     var events = [];
-    if (!(seconds > 0)) return events;
+    S.addStep(character.tree);
+    run.count = 0;
+    run.missionIndex += 1;
+    events.push({ type: "etapa", total: character.tree.counters.etapas });
 
-    run.progress += seconds;
-    while (run.progress >= ETAPA_SECONDS) {
-      run.progress -= ETAPA_SECONDS;
-      S.addStep(character.tree);
-      run.stepInSaga += 1;
-      events.push({ type: "etapa", total: character.tree.counters.etapas });
+    if (run.missionIndex >= MISSIONS_PER_SAGA) {
+      var finished = run.sagaIndex;
+      run.missionIndex = 0;
+      run.sagaIndex += 1;
+      S.addSaga(character.tree);
+      var sagas = character.tree.counters.sagas;
+      events.push({ type: "saga", name: sagaName(finished), total: sagas });
 
-      if (run.stepInSaga >= ETAPAS_PER_SAGA) {
-        run.stepInSaga = 0;
-        S.addSaga(character.tree);
-        var sagas = character.tree.counters.sagas;
-        events.push({
-          type: "saga",
-          name: SAGA_NAMES[(sagas - 1) % SAGA_NAMES.length],
-          total: sagas
-        });
-
-        if (sagas % SAGAS_PER_RANK === 0) {
-          var next = nextRank(character.rank);
-          if (next) {
-            character.rank = next;
-            S.addRank(character.tree);
-            events.push({ type: "rank", rank: next });
-          }
+      if (sagas % SAGAS_PER_RANK === 0) {
+        var next = nextRank(character.rank);
+        if (next) {
+          character.rank = next;
+          S.addRank(character.tree);
+          events.push({ type: "rank", rank: next });
         }
       }
     }
     return events;
   }
 
+  // Um monstro morreu. Conta na missão de caça se for um dos alvos.
+  function onKill(character, run, monsterId) {
+    var m = missionAt(run);
+    if (m.type !== "kill" || m.monsters.indexOf(monsterId) < 0) return [];
+    run.count += 1;
+    if (run.count >= m.need) return completeMission(character, run);
+    return [];
+  }
+
+  // Falou com um NPC. Conclui a missão de conversa se for o alvo.
+  function onTalk(character, run, npcId) {
+    var m = missionAt(run);
+    if (m.type !== "talk" || m.npc !== npcId) return [];
+    return completeMission(character, run);
+  }
+
   return {
-    ETAPA_SECONDS: ETAPA_SECONDS,
-    ETAPAS_PER_SAGA: ETAPAS_PER_SAGA,
+    MISSIONS_PER_SAGA: MISSIONS_PER_SAGA,
     SAGAS_PER_RANK: SAGAS_PER_RANK,
     SAGA_NAMES: SAGA_NAMES,
-    MISSION_TEXTS: MISSION_TEXTS,
+    KILL_PAIRS: KILL_PAIRS,
+    TALK_TARGETS: TALK_TARGETS,
     createRun: createRun,
+    missionAt: missionAt,
     nextRank: nextRank,
-    missionText: missionText,
-    tick: tick
+    sagaName: sagaName,
+    onKill: onKill,
+    onTalk: onTalk
   };
 });
