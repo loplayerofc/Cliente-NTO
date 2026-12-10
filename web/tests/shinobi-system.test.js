@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const S = require("../client/js/shinobi-system.js");
+const S = require("../idle/js/shinobi-system.js");
 
 const CFG = { hairStyles: ["curto", "longo"], eyeStyles: ["normal", "afiado"] };
 

@@ -2,7 +2,7 @@
 
 ## O que está pronto
 
-Lógica pura em `web/client/js/shinobi-system.js`, com 16 testes em
+Lógica pura em `web/idle/js/shinobi-system.js`, com 16 testes em
 `web/tests/shinobi-system.test.js`.
 
 Rodar os testes:

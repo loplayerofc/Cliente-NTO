@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Narutibia Idle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section id="screen-create" class="screen hidden">
+      <h1>Criar shinobi</h1>
+      <form id="create-form">
+        <label>Nome <input name="name" maxlength="20" required></label>
+        <label>Vila <select name="village"></select></label>
+        <label>Estilo de cabelo <select name="hairStyle"></select></label>
+        <label>Estilo de olhos <select name="eyeStyle"></select></label>
+        <label>Cor do cabelo (0-132) <input name="hairColor" type="number" min="0" max="132" value="10"></label>
+        <label>Cor dos olhos (0-132) <input name="eyeColor" type="number" min="0" max="132" value="20"></label>
+        <button type="submit">Começar</button>
+        <p id="create-error" class="error"></p>
+      </form>
+      <p class="note">Vilas, estilos, cores e nomes de missão são placeholders.</p>
+    </section>
+
+    <section id="screen-main" class="screen hidden">
+      <header class="top">
+        <img id="portrait" alt="Retrato do shinobi" class="portrait">
+        <div class="grow">
+          <h2 id="char-name"></h2>
+          <p id="char-info"></p>
+        </div>
+        <button id="btn-tree">Árvore shuriken</button>
+      </header>
+
+      <div class="panel">
+        <div class="bar"><div id="mission-bar"></div></div>
+        <p id="mission-text"></p>
+        <p id="location"></p>
+        <button id="btn-konoha" class="hidden">Ir para Konoha</button>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>Contadores</h3>
+          <ul class="plain">
+            <li>Etapas: <span id="c-etapas">0</span></li>
+            <li>Sagas: <span id="c-sagas">0</span></li>
+            <li>Ranks: <span id="c-ranks">0</span></li>
+            <li>Pontos disponíveis: <strong id="c-points">0</strong></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Registro</h3>
+          <ul id="log" class="plain log"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-tree" class="screen hidden">
+      <header class="top">
+        <button id="btn-back">← Voltar</button>
+        <h2 class="grow">Árvore shuriken</h2>
+        <span>Pontos: <strong id="t-points">0</strong></span>
+      </header>
+      <p id="tree-msg" class="note"></p>
+      <h3>Elementos base</h3>
+      <div id="elements" class="grid"></div>
+      <h3>Fusões</h3>
+      <div id="fusions" class="grid"></div>
+      <p class="note">Respec indisponível: moeda e preço ainda não definidos.</p>
+      <button id="btn-respec" disabled>Respec</button>
+    </section>
+  </main>
+
+  <script src="js/shinobi-system.js"></script>
+  <script src="js/idle-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
