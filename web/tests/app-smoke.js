@@ -100,9 +100,20 @@ function readRel(p) {
     console.log("após descartar, mochila:", $("inv-count").textContent);
   }
 
+  // Barra de ação: 10 slots com teclas 1–0; tecla 3 seleciona o terceiro.
+  const hot = $("hotbar").querySelectorAll(".slot");
+  console.log("slots na barra de ação:", hot.length, "| teclas:", [...hot].map((h) => h.getAttribute("data-key")).join(""));
+  if (hot.length !== 10) errors.push("barra de ação deveria ter 10 slots");
+  w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "3", bubbles: true }));
+  if (!$("hotbar").querySelectorAll(".slot")[2].classList.contains("selected")) errors.push("tecla 3 não selecionou o slot");
+
   // Tela do mapa abre sem erro?
   $("btn-map").dispatchEvent(new w.Event("click", { bubbles: true }));
   console.log("tela do mapa visível:", !$("screen-map").classList.contains("hidden"));
+  $("btn-zoom-in").dispatchEvent(new w.Event("click", { bubbles: true }));
+  $("btn-zoom-out").dispatchEvent(new w.Event("click", { bubbles: true }));
+  $("btn-inv-toggle").dispatchEvent(new w.Event("click", { bubbles: true }));
+  if (!$("hud-inv").classList.contains("closed")) errors.push("botão mochila não fechou o painel");
   $("btn-map-back").dispatchEvent(new w.Event("click", { bubbles: true }));
 
   console.log("\nerros capturados:", errors.length ? errors : "nenhum");

@@ -1,10 +1,15 @@
 /* Narutibia Idle — visualização do mapa em canvas (Konoha) e minimapa.
- * Usa MapCore para ler a região e desenhar; o personagem anda com WASD/setas. */
+ * Usa MapCore para ler a região e desenhar. O canvas ocupa a tela inteira
+ * (estilo cliente Tibia); o zoom muda o tamanho do tile.
+ * O personagem anda com WASD/setas. */
 (function () {
   "use strict";
 
   var MC = window.MapCore;
-  var TILE = 32;
+  var TILE_DEFAULT = 32;
+  var TILE_MIN = 16;
+  var TILE_MAX = 48;
+  var TILE_STEP = 4;
   var MINI_TILE = 3;
   var STEP_MS = 110;
   var REDRAW_MS = 100;
@@ -37,6 +42,7 @@
     miniCtx: null,
     char: null,
     pos: null,
+    tile: TILE_DEFAULT,
     onInfo: null,
     lastStep: 0,
     timer: null
@@ -70,11 +76,22 @@
     return RANK_COLOR[rank] || "#ffffff";
   }
 
+  // Ajusta o canvas ao tamanho real exibido (tela cheia).
+  function fitCanvas() {
+    var c = st.canvas;
+    var w = c.clientWidth || window.innerWidth;
+    var h = c.clientHeight || window.innerHeight;
+    if (c.width !== w) c.width = w;
+    if (c.height !== h) c.height = h;
+  }
+
   function drawMain() {
+    fitCanvas();
     var c = st.canvas;
     var ctx = st.ctx;
-    var cols = Math.ceil(c.width / TILE);
-    var rows = Math.ceil(c.height / TILE);
+    var T = st.tile;
+    var cols = Math.ceil(c.width / T) + 1;
+    var rows = Math.ceil(c.height / T) + 1;
     var left = st.pos.x - Math.floor(cols / 2);
     var top = st.pos.y - Math.floor(rows / 2);
 
@@ -85,31 +102,42 @@
       for (var cx = 0; cx < cols; cx++) {
         var t = MC.tileAt(st.region, left + cx, top + cy);
         ctx.fillStyle = MC.tileColor(st.palette, t);
-        ctx.fillRect(cx * TILE, cy * TILE, TILE, TILE);
+        ctx.fillRect(cx * T, cy * T, T, T);
         if (t && (t.flags & MC.FLAG_BLOCK)) {
           ctx.fillStyle = "rgba(0,0,0,0.35)";
-          ctx.fillRect(cx * TILE, cy * TILE, TILE, TILE);
+          ctx.fillRect(cx * T, cy * T, T, T);
         }
       }
     }
 
-    var px = Math.floor(cols / 2) * TILE + TILE / 2;
-    var py = Math.floor(rows / 2) * TILE + TILE / 2;
+    // Luz de noite: escurecimento leve com vinheta, como no cliente de referência.
+    var grad = ctx.createRadialGradient(c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
+      c.width / 2, c.height / 2, Math.max(c.width, c.height) * 0.7);
+    grad.addColorStop(0, "rgba(10,8,20,0)");
+    grad.addColorStop(1, "rgba(10,8,20,0.55)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Personagem no centro da tela, com nome e barra de vida fictícia (sem combate ainda).
+    var px = Math.floor(cols / 2) * T + T / 2;
+    var py = Math.floor(rows / 2) * T + T / 2;
     ctx.beginPath();
-    ctx.arc(px, py, 12, 0, Math.PI * 2);
+    ctx.arc(px, py, T * 0.38, 0, Math.PI * 2);
     ctx.fillStyle = rankColor(st.char.rank);
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = "#ffffff";
     ctx.stroke();
 
-    ctx.font = "12px sans-serif";
+    var label = st.char.name;
+    ctx.font = "bold 12px Verdana, Tahoma, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 3;
-    ctx.strokeText(st.char.name, px, py - 18);
-    ctx.fillText(st.char.name, px, py - 18);
+    var w = ctx.measureText(label).width + 10;
+    var ly = py - T * 0.9;
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(px - w / 2, ly - 14, w, 16);
+    ctx.fillStyle = "#f6d55c";
+    ctx.fillText(label, px, ly - 2);
   }
 
   function drawMini() {
@@ -156,10 +184,18 @@
   }
 
   function onKey(e) {
+    if (e.key === "+" || e.key === "=") { zoom(1); e.preventDefault(); return; }
+    if (e.key === "-" || e.key === "_") { zoom(-1); e.preventDefault(); return; }
     var d = DIRS[e.key];
     if (!d) return;
     e.preventDefault();
     move(d[0], d[1]);
+  }
+
+  // Muda o zoom: delta +1 aproxima, -1 afasta.
+  function zoom(delta) {
+    st.tile = Math.max(TILE_MIN, Math.min(TILE_MAX, st.tile + delta * TILE_STEP));
+    draw();
   }
 
   // Abre o mapa com o personagem informado. `mini` é opcional (minimapa).
@@ -189,5 +225,5 @@
     }
   }
 
-  window.MapView = { open: open, close: close, SPAWN: SPAWN };
+  window.MapView = { open: open, close: close, zoom: zoom, SPAWN: SPAWN };
 })();

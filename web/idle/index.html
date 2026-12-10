@@ -75,44 +75,65 @@
       <button id="btn-respec" disabled>Respec</button>
     </section>
 
-    <section id="screen-map" class="screen hidden">
-      <header class="topbar">
-        <button id="btn-map-back" class="icon-btn"><img src="assets/tibia/topbuttons/skills.png" alt="">Painel</button>
-        <button id="btn-game-tree" class="icon-btn"><img src="assets/tibia/topbuttons/spelllist.png" alt="">Árvore</button>
-        <span class="grow title">Konoha</span>
-        <span id="map-info" class="note"></span>
-      </header>
+    <section id="screen-map" class="screen game-screen hidden">
+      <canvas id="map-canvas"></canvas>
 
-      <div class="game">
-        <aside class="left panel">
-          <img id="game-portrait" class="portrait" alt="">
-          <h3 id="game-name"></h3>
-          <p id="game-info" class="note"></p>
-          <div class="bar-label">Etapa<div class="bar"><div id="game-bar-etapa"></div></div></div>
-          <div class="bar-label">Saga<div class="bar"><div id="game-bar-saga"></div></div></div>
-          <div class="bar-label">Rank<div class="bar"><div id="game-bar-rank"></div></div></div>
-          <p>Pontos disponíveis: <strong id="game-points">0</strong></p>
-          <h4>Minimapa</h4>
-          <canvas id="minimap-canvas" width="192" height="144"></canvas>
-        </aside>
-
-        <div class="center">
-          <canvas id="map-canvas" width="640" height="480"></canvas>
-          <div class="panel console">
-            <h4>Console</h4>
-            <ul id="game-log" class="plain log"></ul>
-          </div>
+      <!-- Personagem (canto superior esquerdo) -->
+      <div class="hud-char">
+        <img id="game-portrait" class="hud-portrait" alt="">
+        <div class="hud-char-info">
+          <div id="game-name" class="hud-name"></div>
+          <div id="game-info" class="hud-sub"></div>
+          <div class="hud-bar hud-bar-etapa"><div id="game-bar-etapa"></div><span>Etapa</span></div>
+          <div class="hud-bar hud-bar-saga"><div id="game-bar-saga"></div><span>Saga</span></div>
+          <div class="hud-bar hud-bar-rank"><div id="game-bar-rank"></div><span>Rank</span></div>
+          <div class="hud-sub">Pontos: <strong id="game-points">0</strong></div>
         </div>
-
-        <aside class="right panel">
-          <h3>Mochila <span id="inv-count" class="note"></span></h3>
-          <p>Ouro: <img src="assets/tibia/game/slots/coins.png" class="mini-ico" alt=""> <strong id="inv-gold">0</strong></p>
-          <div id="inv-grid" class="inv-grid"></div>
-          <div id="inv-detail" class="note">Selecione um item.</div>
-          <button id="btn-drop" disabled>Descartar</button>
-        </aside>
       </div>
-      <p class="note">WASD ou setas para andar. Caminhos bloqueados não podem ser atravessados.</p>
+
+      <!-- Barra superior: botões e local -->
+      <div class="hud-top">
+        <div class="hud-toolbar">
+          <button id="btn-inv-toggle" class="hud-btn" title="Mochila"><img src="assets/tibia/topbuttons/inventory.png" alt="Mochila"></button>
+          <button id="btn-game-tree" class="hud-btn" title="Árvore shuriken"><img src="assets/tibia/topbuttons/spelllist.png" alt="Árvore"></button>
+          <button class="hud-btn" title="Missões (em breve)" disabled><img src="assets/tibia/topbuttons/questlog.png" alt="Missões"></button>
+          <button id="btn-zoom-in" class="hud-btn" title="Aproximar"><img src="assets/tibia/topbuttons/zoomin.png" alt="Aproximar"></button>
+          <button id="btn-zoom-out" class="hud-btn" title="Afastar"><img src="assets/tibia/topbuttons/zoomout.png" alt="Afastar"></button>
+          <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><img src="assets/tibia/topbuttons/logout.png" alt="Sair"></button>
+        </div>
+        <div class="hud-location"><span class="hud-loc-name">Konoha</span> <span id="map-info"></span></div>
+      </div>
+
+      <!-- Minimapa (canto superior direito) -->
+      <div class="hud-minimap"><canvas id="minimap-canvas" width="200" height="150"></canvas></div>
+
+      <!-- Chat / console (canto inferior esquerdo) -->
+      <div class="hud-chat">
+        <div class="hud-chat-head">CHAT</div>
+        <ul id="game-log" class="plain hud-chat-log"></ul>
+      </div>
+
+      <!-- Mochila (lateral direita, alternável) -->
+      <div id="hud-inv" class="hud-inv">
+        <h3>Mochila <span id="inv-count" class="note"></span></h3>
+        <p class="hud-sub">Ouro: <img src="assets/tibia/game/slots/coins.png" class="mini-ico" alt=""> <strong id="inv-gold">0</strong></p>
+        <div id="inv-grid" class="inv-grid"></div>
+        <div id="inv-detail" class="note">Selecione um item.</div>
+        <button id="btn-drop" disabled>Descartar</button>
+      </div>
+
+      <!-- Barra de ação (base) -->
+      <div class="hud-bottom">
+        <div class="hud-modes">
+          <div class="mode-btn" title="Em breve: combate ainda não existe">HUNT<span>ON</span></div>
+          <div class="mode-btn" title="Em breve: combate ainda não existe">TARGET<span>ON</span></div>
+          <div class="mode-btn" title="Em breve: seguir ainda não existe">SEGUIR<span>ON</span></div>
+        </div>
+        <div id="hotbar" class="hotbar"></div>
+        <div class="hud-level">Nv <strong id="hud-level">1</strong></div>
+      </div>
+
+      <p class="hud-hint">WASD ou setas: andar • 1–0: atalhos da mochila • + / −: zoom</p>
     </section>
   </main>
 

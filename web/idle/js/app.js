@@ -230,10 +230,44 @@
       ? "100%"
       : pct((counters.sagas % E.SAGAS_PER_RANK) / E.SAGAS_PER_RANK);
     $("game-points").textContent = S.available(c.tree);
+    $("hud-level").textContent = c.level;
     $("inv-gold").textContent = game.inv.gold;
   }
 
   // ---------- Mochila ----------
+
+  // Um slot da mochila (também usado pela barra de atalhos).
+  function slotElement(i, s, keyLabel) {
+    var d = document.createElement("div");
+    d.className = "slot" + (i === game.selected ? " selected" : "");
+    if (keyLabel) d.setAttribute("data-key", keyLabel);
+    if (s) {
+      var img = document.createElement("img");
+      img.src = itemIcon(s.sid);
+      img.alt = itemName(s.sid);
+      d.appendChild(img);
+      var frameKey = DROP.FRAME[s.rarity];
+      if (frameKey && game.catalog && game.catalog.rarity[frameKey]) {
+        var fr = document.createElement("img");
+        fr.className = "frame";
+        fr.src = game.catalog.rarity[frameKey];
+        fr.alt = "";
+        d.appendChild(fr);
+      }
+      if (s.count > 1) {
+        var n = document.createElement("span");
+        n.className = "count";
+        n.textContent = s.count;
+        d.appendChild(n);
+      }
+      d.title = itemName(s.sid) + (s.count > 1 ? " x" + s.count : "");
+    }
+    d.addEventListener("click", function () {
+      game.selected = i;
+      renderInventory();
+    });
+    return d;
+  }
 
   function renderInventory() {
     if (!game.inv) return;
@@ -242,40 +276,25 @@
     var used = 0;
 
     game.inv.slots.forEach(function (s, i) {
-      var d = document.createElement("div");
-      d.className = "slot" + (i === game.selected ? " selected" : "");
-      if (s) {
-        used += 1;
-        var img = document.createElement("img");
-        img.src = itemIcon(s.sid);
-        img.alt = itemName(s.sid);
-        d.appendChild(img);
-        var frameKey = DROP.FRAME[s.rarity];
-        if (frameKey && game.catalog && game.catalog.rarity[frameKey]) {
-          var fr = document.createElement("img");
-          fr.className = "frame";
-          fr.src = game.catalog.rarity[frameKey];
-          fr.alt = "";
-          d.appendChild(fr);
-        }
-        if (s.count > 1) {
-          var n = document.createElement("span");
-          n.className = "count";
-          n.textContent = s.count;
-          d.appendChild(n);
-        }
-        d.title = itemName(s.sid) + (s.count > 1 ? " x" + s.count : "");
-      }
-      d.addEventListener("click", function () {
-        game.selected = i;
-        renderInventory();
-      });
-      grid.appendChild(d);
+      if (s) used += 1;
+      grid.appendChild(slotElement(i, s, null));
     });
 
     $("inv-count").textContent = used + "/" + game.inv.capacity;
     $("inv-gold").textContent = game.inv.gold;
+    renderHotbar();
     renderDetail();
+  }
+
+  // Barra de ação: os 10 primeiros slots da mochila, com teclas 1–0.
+  function renderHotbar() {
+    var bar = $("hotbar");
+    if (!bar || !game.inv) return;
+    bar.innerHTML = "";
+    var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+    for (var i = 0; i < 10; i++) {
+      bar.appendChild(slotElement(i, game.inv.slots[i], keys[i]));
+    }
   }
 
   function renderDetail() {
@@ -418,6 +437,21 @@
     });
 
     $("btn-drop").addEventListener("click", dropSelected);
+
+    $("btn-inv-toggle").addEventListener("click", function () {
+      $("hud-inv").classList.toggle("closed");
+    });
+    $("btn-zoom-in").addEventListener("click", function () { MapView.zoom(1); });
+    $("btn-zoom-out").addEventListener("click", function () { MapView.zoom(-1); });
+
+    // Teclas 1–0: selecionam o slot da barra de ação (mochila).
+    document.addEventListener("keydown", function (e) {
+      if (!isVisible("screen-map")) return;
+      var n = e.key === "0" ? 9 : (e.key >= "1" && e.key <= "9" ? Number(e.key) - 1 : -1);
+      if (n < 0) return;
+      game.selected = n;
+      renderInventory();
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
