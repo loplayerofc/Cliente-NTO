@@ -1,10 +1,11 @@
-/* Narutibia Idle — visualização do mapa em canvas (Konoha).
+/* Narutibia Idle — visualização do mapa em canvas (Konoha) e minimapa.
  * Usa MapCore para ler a região e desenhar; o personagem anda com WASD/setas. */
 (function () {
   "use strict";
 
   var MC = window.MapCore;
   var TILE = 32;
+  var MINI_TILE = 3;
   var STEP_MS = 110;
   var REDRAW_MS = 100;
 
@@ -27,11 +28,13 @@
   };
 
   var st = {
-    loaded: null,     // promessa do carregamento (feito uma vez)
+    loaded: null,
     region: null,
     palette: null,
     canvas: null,
     ctx: null,
+    mini: null,
+    miniCtx: null,
     char: null,
     pos: null,
     onInfo: null,
@@ -67,8 +70,7 @@
     return RANK_COLOR[rank] || "#ffffff";
   }
 
-  function draw() {
-    if (!st.region || !st.ctx) return;
+  function drawMain() {
     var c = st.canvas;
     var ctx = st.ctx;
     var cols = Math.ceil(c.width / TILE);
@@ -91,7 +93,6 @@
       }
     }
 
-    // personagem no centro da tela
     var px = Math.floor(cols / 2) * TILE + TILE / 2;
     var py = Math.floor(rows / 2) * TILE + TILE / 2;
     ctx.beginPath();
@@ -109,6 +110,34 @@
     ctx.lineWidth = 3;
     ctx.strokeText(st.char.name, px, py - 18);
     ctx.fillText(st.char.name, px, py - 18);
+  }
+
+  function drawMini() {
+    if (!st.miniCtx) return;
+    var c = st.mini;
+    var ctx = st.miniCtx;
+    var cols = Math.floor(c.width / MINI_TILE);
+    var rows = Math.floor(c.height / MINI_TILE);
+    var left = st.pos.x - Math.floor(cols / 2);
+    var top = st.pos.y - Math.floor(rows / 2);
+
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, c.width, c.height);
+    for (var cy = 0; cy < rows; cy++) {
+      for (var cx = 0; cx < cols; cx++) {
+        var t = MC.tileAt(st.region, left + cx, top + cy);
+        ctx.fillStyle = MC.tileColor(st.palette, t);
+        ctx.fillRect(cx * MINI_TILE, cy * MINI_TILE, MINI_TILE, MINI_TILE);
+      }
+    }
+    ctx.fillStyle = "#ff3b3b";
+    ctx.fillRect(Math.floor(cols / 2) * MINI_TILE - 1, Math.floor(rows / 2) * MINI_TILE - 1, MINI_TILE + 2, MINI_TILE + 2);
+  }
+
+  function draw() {
+    if (!st.region || !st.ctx) return;
+    drawMain();
+    drawMini();
   }
 
   function move(dx, dy) {
@@ -133,10 +162,12 @@
     move(d[0], d[1]);
   }
 
-  // Abre o mapa com o personagem informado.
-  function open(canvas, character, onInfo) {
+  // Abre o mapa com o personagem informado. `mini` é opcional (minimapa).
+  function open(canvas, character, onInfo, mini) {
     st.canvas = canvas;
     st.ctx = canvas.getContext("2d");
+    st.mini = mini || null;
+    st.miniCtx = mini ? mini.getContext("2d") : null;
     st.char = character;
     st.onInfo = onInfo;
     info("Carregando mapa de Konoha…");

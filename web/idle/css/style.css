@@ -1,22 +1,32 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: "Verdana", "Tahoma", system-ui, sans-serif;
+  font-size: 14px;
   background: #15131a;
   color: #eee;
 }
-main { max-width: 960px; margin: 0 auto; padding: 16px; }
-h1, h2, h3 { margin: 8px 0; }
+main { max-width: 1280px; margin: 0 auto; padding: 12px; }
+h1, h2, h3, h4 { margin: 6px 0; }
+h3 { font-size: 15px; }
+h4 { font-size: 13px; color: #c9c3d6; }
 .hidden { display: none !important; }
-#map-canvas {
-  display: block;
-  width: 100%;
-  max-width: 640px;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  border: 1px solid #332f3d;
-  background: #000;
-  image-rendering: pixelated;
+.grow { flex: 1; }
+.top, .topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.title { font-size: 18px; font-weight: bold; }
+.portrait {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #222;
+  border: 1px solid #443e52;
 }
 .banner {
   margin: 0 0 12px;
@@ -26,26 +36,49 @@ h1, h2, h3 { margin: 8px 0; }
   color: #f6d55c;
   font-size: 0.9em;
 }
-.grow { flex: 1; }
-.top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.portrait { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; background: #222; }
 .panel, .card {
   background: #201d28;
   border: 1px solid #332f3d;
-  border-radius: 8px;
-  padding: 12px;
-  margin-bottom: 12px;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
 }
 .card { display: flex; flex-direction: column; gap: 6px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.bar { height: 14px; background: #2b2734; border-radius: 7px; overflow: hidden; }
-#mission-bar { height: 100%; width: 0; background: #e08a2b; transition: width 0.4s linear; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.bar {
+  height: 12px;
+  background: #2b2734;
+  border: 1px solid #443e52;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar > div {
+  height: 100%;
+  width: 0;
+  background: #e08a2b;
+  transition: width 0.4s linear;
+}
+#mission-bar { background: #e08a2b; }
+.bar-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-btn img { width: 20px; height: 20px; image-rendering: pixelated; }
+.mini-ico { width: 16px; height: 16px; vertical-align: middle; image-rendering: pixelated; }
 form { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
 label { display: flex; flex-direction: column; gap: 4px; }
 input, select, button {
   font: inherit;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: 4px;
   border: 1px solid #443e52;
   background: #2b2734;
   color: #eee;
@@ -53,7 +86,7 @@ input, select, button {
 button { cursor: pointer; }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 .plain { list-style: none; padding: 0; margin: 0; }
-.log { max-height: 260px; overflow-y: auto; }
+.log { max-height: 180px; overflow-y: auto; font-size: 13px; }
 .log li { padding: 2px 0; border-bottom: 1px solid #2b2734; }
 .error { color: #ff7b7b; min-height: 1em; }
 .note { color: #9a94a8; font-size: 0.9em; }
@@ -62,3 +95,80 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .elem-vento { border-left: 4px solid #7bd389; }
 .elem-terra { border-left: 4px solid #b08d57; }
 .elem-raio { border-left: 4px solid #f6d55c; }
+
+/* ----- Jogo: layout de 3 colunas (esquerda, centro, mochila) ----- */
+.game {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 250px;
+  gap: 10px;
+  align-items: start;
+}
+.game .left, .game .right { margin-bottom: 0; }
+.game .left { text-align: left; }
+.center { min-width: 0; }
+#map-canvas {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 2px solid #443e52;
+  background: #000;
+  image-rendering: pixelated;
+}
+#minimap-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #443e52;
+  background: #000;
+  image-rendering: pixelated;
+}
+.console { margin-top: 10px; margin-bottom: 0; }
+
+/* Mochila: slots com a imagem de barra de ação do OtClient */
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 40px);
+  gap: 4px;
+  margin: 6px 0;
+}
+.slot {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: #1b1822 url("../assets/tibia/game/actionbarslot.png") center / 100% 100% no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.slot img:not(.frame) {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.slot .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.slot .count {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000;
+}
+.slot.selected { outline: 2px solid #f6d55c; outline-offset: -2px; }
+#inv-detail { min-height: 2.4em; margin-bottom: 6px; }
+
+@media (max-width: 960px) {
+  .game { grid-template-columns: 1fr; }
+}
