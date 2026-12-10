@@ -8,15 +8,15 @@
 //  derivamos uma cor por item de chão a partir do NOME em
 //  serv/data/items/items.xml + id do item.
 //
-//  Saída: web/data/palette.json { "<clientId>": "#rrggbb" }
+//  Saída: web/idle/data/palette.json { "<clientId>": "#rrggbb" }
 // ============================================================
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const ITEMS_JSON = path.join(ROOT, "web", "data", "items.json");
+const ITEMS_JSON = path.join(ROOT, "web", "idle", "data", "items.json");
 const ITEMS_XML = path.join(ROOT, "serv", "data", "items", "items.xml");
-const OUT = path.join(ROOT, "web", "data", "palette.json");
+const OUT = path.join(ROOT, "web", "idle", "data", "palette.json");
 
 // família de cor por palavra-chave (ordem importa)
 const RULES = [

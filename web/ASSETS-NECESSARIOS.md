@@ -51,7 +51,7 @@ parte, com a mesma grade em todas as camadas para empilhar.
 | NPCs | sheet 32×32, 4 direções, 1 frame por direção | 5 (tutorial e Konoha) | P1 |
 | Layout da vila de tutorial (town 12) | mapa exportado do `nowo.otbm` ou desenhado | 1 mapa | P0 |
 
-O mapa de Konoha já existe em forma de dados (`web/data/world/`), mas só com
+O mapa de Konoha já existe em forma de dados (`web/idle/data/world/`), mas só com
 IDs de terreno do cliente, sem sprite. Para desenhar, é preciso mapear esses IDs
 para o tileset novo.
 

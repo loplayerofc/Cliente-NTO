@@ -11,8 +11,8 @@ banco e sem conta. O progresso fica na memória do navegador.
 | `web/idle/js/shinobi-system.js` | Regras de pontos, árvore shuriken, criação e rank. |
 | `web/idle/js/idle-engine.js` | Motor de progresso (missões, etapas, sagas e ranks). |
 | `web/idle/assets/` | HUD e ícones reaproveitados do cliente Tibia e do site, mais retratos. |
-| `web/data/` | Dados do mundo (Konoha), itens e paleta. |
-| `web/tools/` | Extratores que geram `web/data/` e o manifesto de assets. |
+| `web/idle/data/` | Dados do mundo (Konoha), itens e paleta. |
+| `web/tools/` | Extratores que geram `web/idle/data/` e o manifesto de assets. |
 | `web/tests/` | Testes da lógica (`node --test`). |
 | `serv/data/` | Fontes usadas pelos extratores: `items/items.otb`, `items/items.xml`, `world/nowo.otbm`, `XML/outfits.xml`. |
 | `OtClient 1.7/data/things/860/` | `Tibia.dat` (usado pelo extrator) e `Tibia.spr` (ponteiro do Git LFS, ver `web/SPRITES-PENDENTE.md`). |

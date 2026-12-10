@@ -8,7 +8,7 @@ copiando apenas o recorte geográfico pedido para buffers compactos.
 Uso:
     python3 web/tools/extract_map.py --x 2050 --y 2038 --r 400 --z 4 5 6 7 8
 
-Saída em web/data/world/:
+Saída em web/idle/data/world/:
     meta.json    { x0, y0, w, h, floors:[{z,file,tiles}], towns, waypoints }
     z<z>.bin     u32 x0,u32 y0,u32 w,u32 h + w*h*(u16 clientId, u8 flags)
                  flags: bit0 = item bloqueante, bit1 = líquido
@@ -65,8 +65,8 @@ def main():
     ap.add_argument("--y", type=int, default=2038)
     ap.add_argument("--r", type=int, default=400)
     ap.add_argument("--z", type=int, nargs="+", default=[4, 5, 6, 7, 8])
-    ap.add_argument("--out", default=os.path.join(ROOT, "web", "data", "world"))
-    ap.add_argument("--items", default=os.path.join(ROOT, "web", "data", "items.json"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "web", "idle", "data", "world"))
+    ap.add_argument("--items", default=os.path.join(ROOT, "web", "idle", "data", "items.json"))
     args = ap.parse_args()
 
     x0, y0 = args.x - args.r, args.y - args.r

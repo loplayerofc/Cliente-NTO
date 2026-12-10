@@ -2,7 +2,7 @@
 "use strict";
 // ============================================================
 //  parse-otb.js — converte serv/data/items/items.otb em JSON
-//  Saída: web/data/items.json
+//  Saída: web/idle/data/items.json
 //    { "100": { "cid": 100, "flags": 0, "stack": 0, "ground": 1 }, ... }
 //  Referência: src/items.cpp::loadFromOtb + src/itemloader.h
 // ============================================================
@@ -11,7 +11,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const IN = process.argv[2] || path.join(ROOT, "serv", "data", "items", "items.otb");
-const OUT = process.argv[3] || path.join(ROOT, "web", "data", "items.json");
+const OUT = process.argv[3] || path.join(ROOT, "web", "idle", "data", "items.json");
 
 const NODE_START = 0xfe;
 const NODE_END = 0xff;

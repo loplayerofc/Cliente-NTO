@@ -42,5 +42,5 @@ rodarem, acumular etapas, sagas e ranks, e gastar os pontos na árvore shuriken.
 ## Próxima fase (beta)
 
 - Usar os ícones de HUD e de itens reaproveitados.
-- Mapa de Konoha, a partir de `web/data/world/`.
+- Mapa de Konoha, a partir de `web/idle/data/world/`.
 - Salvamento local.

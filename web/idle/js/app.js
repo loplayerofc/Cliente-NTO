@@ -27,7 +27,7 @@
   function $(id) { return document.getElementById(id); }
 
   function showScreen(id) {
-    ["screen-create", "screen-main", "screen-tree"].forEach(function (s) {
+    ["screen-create", "screen-main", "screen-tree", "screen-map"].forEach(function (s) {
       $(s).classList.toggle("hidden", s !== id);
     });
   }
@@ -209,6 +209,17 @@
       showScreen("screen-tree");
     });
     $("btn-back").addEventListener("click", function () {
+      renderMain();
+      showScreen("screen-main");
+    });
+    $("btn-map").addEventListener("click", function () {
+      showScreen("screen-map");
+      MapView.open($("map-canvas"), game.character, function (t) {
+        $("map-info").textContent = t;
+      });
+    });
+    $("btn-map-back").addEventListener("click", function () {
+      MapView.close();
       renderMain();
       showScreen("screen-main");
     });
