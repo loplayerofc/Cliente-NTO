@@ -1,0 +1,107 @@
+name,group,rarity,etapaMin,itemId,nomeNoItemsXml,casamento
+Pocao de Vida Pequena,consumivel,comum,1,10541,Small Health Potion,alias
+Pocao de Chakra Pequena,consumivel,comum,1,10540,Small Chakra Potion,alias
+Onigiri,consumivel,comum,1,2689,bread,alias
+Bandagem,consumivel,comum,1,2795,erva medicinal,alias
+Pocao de Vida Media,consumivel,incomum,1,10364,Great Health Potion,alias
+Pocao de Chakra Media,consumivel,incomum,1,10365,Great Chakra Potion,alias
+Antidoto,consumivel,incomum,1,8474,antidote potion,alias
+Bolo de Ramen,consumivel,incomum,1,6278,cake,alias
+Pocao de Vida Forte,consumivel,raro,1,7588,strong health potion,alias
+Pocao de Chakra Forte,consumivel,raro,1,7589,strong mana potion,alias
+Elixir de Cura,consumivel,raro,1,8472,great spirit potion,alias
+Kit Medico de Senju,consumivel,raro,8,7242,life crystal,alias
+Pocao Major,consumivel,epico,10,14258,Divine Health Potion,alias
+Elixir de Chakra,consumivel,epico,14,14259,Demonic Chakra Potion,alias
+Elixir do Sapo Sennin,consumivel,lendario,15,14258,Divine Health Potion,alias
+Pergaminho em Branco,material,comum,1,1947,blank paper,alias
+Papel de Selado,material,comum,1,2155,pergaminho secreto,alias
+Corda Shinobi,material,comum,1,2120,rope,alias
+Erva Medicinal,material,comum,1,2795,erva medicinal,normalizado
+Tinta Sumi,material,incomum,1,8205,special flask,alias
+Raiz Medicinal,material,incomum,1,2798,blood herb,alias
+Fragmento de Ferramenta,material,incomum,1,7290,shard,alias
+Vial de Veneno,material,incomum,1,2006,vial,alias
+Pergaminho Selado,material,raro,1,11171,Shukaku Selead,alias
+Ampola de Veneno Puro,material,raro,1,12381,Demon Dust,alias
+Lacre de Selado,material,raro,1,11172,Matatabi Selead,alias
+Pedra de Aficao,material,raro,1,9980,crystal of power,alias
+Pergaminho Ancestral,material,epico,13,6120,spellbook of Dragha,alias
+Fragmento do Selo Uzumaki,material,epico,16,11179,Kurama Selead,alias
+Essencia de Bijuu,material,lendario,20,14382,Mistic Flame Essence,alias
+Kunai de Treino,ferramenta,comum,1,12295,Elite Kunai,alias
+Shuriken Comum,ferramenta,comum,1,2545,Shuriken,alias
+Papel Explosivo,ferramenta,comum,1,11452,Bomb Explosive,alias
+Senbon,ferramenta,comum,1,2543,Senbone,alias
+Kunai Padrao,ferramenta,incomum,1,12392,Sand Shuriken,alias
+Shuriken de Aco,ferramenta,incomum,1,2389,Demonic Shuriken,alias
+Bo Shuriken,ferramenta,incomum,1,10512,Bashousen,alias
+Estilete,ferramenta,incomum,1,2543,Senbone,alias
+Fuma Shuriken,ferramenta,raro,1,7426,Doton Shuriken,alias
+Kunai Composta,ferramenta,raro,1,12254,Kunai Explosive,alias
+Shuriken Gigante,ferramenta,raro,1,10490,Densetsu No Kaze,alias
+Shuriken Giratoria,ferramenta,raro,1,7427,Kage Raiton Shuriken,alias
+Shuriken de Placa Pesada,ferramenta,epico,10,7430,Kage Fire Shuriken,alias
+Fuma de Aco Negro,ferramenta,epico,12,7426,Doton Shuriken,alias
+Hiraishin no Kunai,ferramenta,lendario,21,10510,Hiraishin Kunai,alias
+Espada Curta,arma,comum,1,2383,Bandit Sword,alias
+Luva de Treino,arma,comum,1,12296,Gennin Glover,alias
+Katana,arma,incomum,1,7900,Katana,exato
+Nodachi,arma,incomum,1,2417,Ninja Sword,alias
+Luva de Taijutsu,arma,incomum,1,12258,Lee Glover,alias
+Kusarigama,arma,raro,1,11059,Blade Scythe,alias
+Tanto Anbu,arma,raro,1,2384,Dual Sword,alias
+Kiba,arma,raro,6,7900,Katana,alias
+Nuibari,arma,raro,6,11673,Spectro Sword,alias
+Kubikiriboucho,arma,epico,12,2658,Kubikiribocho,alias
+Kabutowari,arma,epico,13,12028,Kabutowari,exato
+Shibuki,arma,epico,15,10337,Shibuki,exato
+Hiramekarei,arma,epico,15,12256,Raijin Sword,alias
+Samehada,arma,lendario,24,12294,[Selead]Samehada,alias
+Espada Kusanagi,arma,lendario,26,10493,Chidori Katana,alias
+Colete de Treino,armadura,comum,1,2485,[N]Naruto Gennin Shirt,alias
+Roupa Genin,armadura,comum,1,12446,[N]Kiba Gennin Shirt,alias
+Sandalias Shinobi,armadura,comum,1,10411,[N]Gennin Boots,alias
+Colete Konoha,armadura,incomum,1,2486,[N]Tsunade Shirt,alias
+Roupa Chunin,armadura,incomum,1,2487,[N]Orochimaru Tunic,alias
+Manto Leve,armadura,incomum,1,12298,[N]Haku Coat,alias
+Roupa Jonin,armadura,raro,6,11241,[N]Jiraya Shirt,alias
+Colete Pesado,armadura,raro,1,8852,[N]Chouji Armor,alias
+Colete ANBU,armadura,raro,13,12289,[N]Anbu Armor,alias
+Jaqueta Uzumaki,armadura,epico,11,11678,[N]Yonbi Armor,alias
+Manto Akatsuki,armadura,epico,16,10494,[N]Akatsuki Tunic,alias
+Traje Anbu Negro,armadura,epico,18,12289,[N]Anbu Armor,alias
+Traje do Modo Sennin,armadura,lendario,23,11073,[N]Naruto Sennin Tunic,alias
+Bandana Konoha,acessorio,comum,1,2480,[-]Konoha ForeHead,alias
+Pulseira Simples,acessorio,comum,1,16472,Kote,alias
+Cinto de Corda,acessorio,comum,1,7731,elvenhair rope,alias
+Anel de Chakra,acessorio,incomum,1,11198,Red Ring,alias
+Colar de Contas,acessorio,incomum,1,15486,Star Necklace,alias
+Cinta Shinobi,acessorio,incomum,1,11669,Scarf Of Asuma,alias
+Bracelete de Aco,acessorio,raro,1,10443,Raikage Bracelet,alias
+Corrente de Selado,acessorio,raro,6,15781,Uzumaki Necklace,alias
+Tiara Uzumaki,acessorio,raro,6,14327,[N]Uchiha ForeHead,alias
+Anel Uchiha,acessorio,epico,12,15792,Akatsuki Ring,alias
+Colar Senju,acessorio,epico,17,15790,Hokage Necklace,alias
+Anel Rinnegan,acessorio,lendario,25,11199,Blue Ring,alias
+Pergaminho: Henge no Jutsu,jutsu,incomum,1,2155,pergaminho secreto,alias
+Pergaminho: Kawarimi no Jutsu,jutsu,incomum,1,1976,gemmed book,alias
+Pergaminho: Bunshin no Jutsu,jutsu,incomum,1,1973,grey small book,alias
+Pergaminho: Shunshin no Jutsu,jutsu,incomum,6,1976,gemmed book,alias
+Pergaminho: Kage Bunshin no Jutsu,jutsu,raro,13,1982,purple tome,alias
+Pergaminho: Katon: Gokakyu no Jutsu,jutsu,raro,13,6120,spellbook of Dragha,alias
+Pergaminho: Doton: Yomi Numa,jutsu,raro,13,8702,witches' grimoire,alias
+Pergaminho: Suiton: Suiryudan,jutsu,raro,14,5952,poem scroll,alias
+Pergaminho: Rasengan,jutsu,epico,14,5952,poem scroll,alias
+Pergaminho: Chidori,jutsu,epico,14,8702,witches' grimoire,alias
+Pergaminho: Amaterasu,jutsu,epico,18,14383,Demon Flame Essence,alias
+Pergaminho: Kamui,jutsu,epico,19,11191,Giant Eye,alias
+Pergaminho: Rasenshuriken,jutsu,lendario,22,11155,Magic Essence,alias
+Pergaminho: Tsukuyomi,jutsu,lendario,24,9662,Ghost's Tear,alias
+Pergaminho: Chibaku Tensei,jutsu,lendario,27,10558,Blue Sphere Piece,alias
+Emblema Konoha,tesouro,raro,21,2480,[-]Konoha ForeHead,alias
+Distintivo de Jonin,tesouro,raro,21,5785,medal of honour,alias
+Mascara ANBU,tesouro,epico,21,12333,[-]Anbu Mask,alias
+Selo Kage,tesouro,epico,23,11180,Juubi Selead,alias
+Selo do Kyuubi,tesouro,lendario,25,10705,Kyubi Tail,alias
+Estatua Gedo,tesouro,lendario,28,11057,Yata No Kagami,alias
