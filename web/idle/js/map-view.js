@@ -6,10 +6,11 @@
   "use strict";
 
   var MC = window.MapCore;
-  var TILE_DEFAULT = 32;
-  var TILE_MIN = 16;
-  var TILE_MAX = 48;
-  var TILE_STEP = 4;
+  // Tile de 64 px: escala da arte de sprites (SPRITES-NOVAS.md, D3). Zoom de 32 a 96 px.
+  var TILE_DEFAULT = 64;
+  var TILE_MIN = 32;
+  var TILE_MAX = 96;
+  var TILE_STEP = 8;
   var MINI_TILE = 3;
   var STEP_MS = 110;
   var REDRAW_MS = 100;

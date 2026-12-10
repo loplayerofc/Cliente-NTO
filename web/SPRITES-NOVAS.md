@@ -14,10 +14,9 @@ Os números abaixo saem dos dados reais do projeto (mapa, tabela de saque, HUD).
 | D4 | Paleta | **Noite de Konoha** (fria, com luzes quentes) |
 | D5 | Monstros e NPCs | **Entram nesta fase** |
 
-Consequência técnica: hoje `map-view.js` desenha cada tile com 32 px (`TILE = 32`).
-Com arte de 64 px, o motor precisa de `TILE = 64` (ou escala configurável). Com isso o
-campo de visão mostra menos tiles por tela, e o zoom passa a ir de 32 a 96 px por tile.
-Esta mudança será feita junto com a integração dos sprites, não antes.
+**Aplicado:** `map-view.js` agora usa `TILE = 64` (padrão), com zoom de 32 a 96 px (passo de 8).
+O campo de visão mostra menos tiles por tela. Os sprites ainda não existem, então o mapa
+continua desenhado com cores da paleta, só na nova escala.
 
 ## 1. Mapa (prioridade 1)
 
@@ -89,13 +88,37 @@ O HUD é interface, não escala de mundo. As medidas abaixo são de tela.
 
 | Asset | Especificação | Quantidade | Prioridade |
 |---|---|---|---|
-| Monstros de região | 64×64; 4 direções × 2 frames de andar | **4 a 6 tipos** = 32 a 48 frames | P0 |
+| Monstros de Konoha | 64×64; 4 direções × 2 frames de andar | **6 tipos** = 48 frames | P0 |
 | NPCs de Konoha | 64×64; 4 direções | **5** = 20 frames | P0 |
 | Efeito de dano / impacto | 64×64; 4 frames | 1 | P0 |
 | Efeito de elemento (fogo, água, vento, terra, raio) | 64×64; 4 frames cada | 5 | P1 |
 
-**Preciso de você:** os nomes e a quantidade exata de monstros e NPCs (ex.: quais monstros em cada
-região e quem são os 5 NPCs). Sem essa lista, a arte não tem o que desenhar.
+**Lista escolhida** (dos monstros e NPCs que já existem no projeto; os XMLs estão no histórico
+do commit `ee7a617`, pastas `serv/data/monster/1 a 100/` e `serv/data/npc/`, porque foram removidos
+do working tree em `c22c632`). Os looktypes são só referência de aparência: a arte é original.
+
+**Monstros** (são os mais frequentes na região de Konoha entre os de nível baixo; contagem de spawns no mapa):
+
+| Monstro | Looktype (ref.) | Experiência (ref.) | Spawns na região | Arte |
+|---|---|---|---|---|
+| Mouse | 798 | 10 | 204 | rato |
+| Boxer | 647 | 35 | 134 | lutador |
+| Samurai | 529 | 150 | 102 | samurai |
+| Bandit Sword | 648 | 55 | 63 | bandido com espada |
+| Wolf | 652 | 15 | 45 | lobo |
+| Ice Wolf | 1236 | 25 | 46 | lobo de gelo |
+
+**NPCs principais** (posição de spawn em `serv/data/world/nowo-spawn.xml`, mesmo commit):
+
+| NPC | Looktype (ref.) | Posição (x, y, z) |
+|---|---|---|
+| III Hokage | 713 | 2050, 1970, 4 |
+| Tsunade | 477 | 2049, 1958, 5 |
+| Iruka Sensei | 587 | 1984, 1946, 7 |
+| Kakashi | 165 | 2055, 2095, 7 |
+| Anko | 590 | 1972, 2029, 7 |
+
+Se você quiser trocar algum monstro ou NPC, é só dizer; a arte é feita depois da lista fechada.
 
 ## 6. Formato de entrega
 
@@ -109,6 +132,6 @@ região e quem são os 5 NPCs). Sem essa lista, a arte não tem o que desenhar.
 1. Corrigir o mapeamento de cores do mapa para os 148 tipos sem cor, para o mapa não parecer genérico.
 2. Agrupar os 218 tipos em famílias visuais, para a ordem de desenho ficar clara.
 3. Preparar o motor para ler os atlas (sprites) e cair para a cor atual se um sprite faltar.
-4. Preparar `TILE = 64` e o zoom de 32 a 96 px, para o motor já estar pronto quando a arte chegar.
+4. ~~Preparar `TILE = 64`~~ — feito (ver seção 0).
 5. Montar o sistema de camadas do personagem (corpo, cabelo, olhos), pronto para receber os PNGs.
 6. Revisar bugs, sistemas e ajustes de mapa e personagem, como você pediu.
