@@ -1,34 +1,10 @@
-# Lote 2 — pendentes (regenerado após a correção do extrator, ordem por ocorrências no z7).
+# Lote 2 — pendentes (7). Recebidos e classificados: ver web/idle/data/tiles-referencia-visual.csv.
 # IDs de OBJETO no Object Builder (painel da esquerda, a partir de 100). Exportar em PNG com transparência, nome = ID.
-# Já recebidos e classificados: ver web/idle/data/tiles-referencia-visual.csv.
-# Cobertura do z7 com os enviados + vila: 97.5%. Com estes 27: 98.8%.
-# 65277 e outros IDs acima de 18285 foram excluídos (não existem no cliente).
-# Já enviados que saíram do top 115 novo (mantidos, não precisam de reexport): 352 353 354 355 409 410 459 727 1152 1197 5188 5409 5815 6967 10472 12246 13162 15894 15967 16757 17547 17839
 
 17071
-4522
-4520
-4524
-4518
-4526
-4519
-4530
-622
-4527
-4528
 4812
 4814
-17278
 4813
-4523
 4810
-4529
 16946
-486
-1244
-4621
-4680
-4516
-4623
 17075
-4624

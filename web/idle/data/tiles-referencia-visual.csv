@@ -113,4 +113,24 @@ cid,arquivo_exportado,dimensoes,fundo_magenta,descricao_visual,familia_provavel,
 4525,item_4525.png,96x96,nao,grama verde,grama,alta,
 4521,item_4521.png,96x96,nao,grama verde,grama,alta,
 10472,item_10472.png,64x64,nao,pedra bege em blocos com juntas,piso de pedra,alta,
+17278,item_17278.png,96x96,nao,terra clara com manchas e pedrinhas,terra clara,media,
+486,item_486.png,64x64,nao,madeira em tabuas verticais,madeira,alta,
+622,item_622.png,96x128,nao,agua azul escura com textura,agua,alta,
+1244,item_1244.png,32x32,nao,tijolo marrom em fiadas,tijolo,alta,
+4516,item_4516.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4518,item_4518.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4519,item_4519.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4520,item_4520.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4522,item_4522.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4523,item_4523.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4524,item_4524.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4526,item_4526.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4527,item_4527.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4528,item_4528.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4529,item_4529.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4530,item_4530.png,96x96,nao,grama verde com textura,grama,alta,variacao identica (4516-4530)
+4621,item_4621.png,32x256,nao,borda de praia: agua com areia no topo,borda agua-areia,media,"faixa vertical 32x256, confirmar pares"
+4623,item_4623.png,32x256,nao,borda de praia: agua com areia no topo,borda agua-areia,media,"faixa vertical 32x256, confirmar pares"
+4624,item_4624.png,32x256,nao,borda de praia: agua clara com espuma na lateral,borda agua-areia,media,"faixa vertical 32x256, confirmar pares"
+4680,item_4680.png,32x32,nao,grama amarelo-verde,grama clara,alta,
 65277,,,,,,,invalido: acima do maximo do Tibia.dat 8.60 (18285) e ausente do items.xml; nao exportar
