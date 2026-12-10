@@ -1,0 +1,4789 @@
+id,nome
+100,void
+101,earth
+103,dirt
+104,sand
+106,grass
+108-109,flowers
+194,dirt
+10570,Wood
+231,sand
+280,earth ground
+293,grass
+294,pitfall
+351-353,dirt floor
+354-355,muddy floor
+356-367,dirt wall
+368,earth ground
+369-370,trapdoor
+371-382,stone wall
+383,hole
+384,rope spot
+385,small hole
+386-387,stalagmites
+388,lava hole
+389,lava hole
+390-391,stalagmites
+392,hole
+405,wooden flooring
+406,white marble tile
+407,black marble tile
+408-409,trapdoor
+410-411,stairs
+412,sandstone tile
+413,stone tile
+414,tiled floor
+415,stone tile
+416-417,stone tile
+418,stone tile
+419,sandstone tile
+420,tiled floor
+421-422,sandstone floor
+423,stairs
+424,stone tile
+425-426,stone tile
+427,trapdoor
+428,ladder
+429,trapdoor
+430,sewer grate
+431,stone floor
+432-433,stairs
+434-445,wooden floor
+446-447,wooden floor
+448-456,wooden floor
+457,white stone tile
+458,wooden floor
+459,stairs
+460,void
+461,closed trapdoor
+462,open trapdoor
+463,pedestal
+464,sandstone wall
+465,stone tile
+466,sandstone wall
+467,stone tile
+468,loose stone pile
+469,hole
+470,hole
+471-474,time tile
+475-476,hole
+477-478,ramp
+479-480,hole
+481,loose stone pile
+482,hole
+483,loose ice pile
+484,hole
+485,hole
+486,heap of snow
+487-488,ramp
+489,hole
+493,water
+598-601,lava
+670,snow
+671,ice
+708-711,tar
+724,cobbled pavement
+777-790,sandstone floor
+791,grass
+804,dirt
+806,dirt
+836,sand
+873-878,mountain
+891-902,rocks
+903-913,mountain
+914-917,archway
+918-919,mountain
+920-923,flat roof
+924,trapdoor
+925-944,tiled roof
+945-964,wooden roof
+965-966,chess board
+967-1015,mill board
+1016-1024,tic-tac-toe board
+1025-1035,brick wall
+1036-1048,framework wall
+1049-1059,stone wall
+1060-1070,sandstone wall
+1071,sandstone
+1072-1083,sandstone roof
+1084-1088,broken wall
+1089-1093,metal wall
+1095-1099,metal wall
+1100-1110,sandstone wall
+1111-1119,white stone wall
+1120-1127,archway
+1128-1153,ornamented wall
+1154-1157,wall fountain
+1158-1163,archway
+1164-1169,ornamented wall
+1170-1175,paravent
+1176-1193,ornamented wall
+1194-1195,wall fountain
+1196-1204,lava wall
+1205-1208,archway
+1209-1210,closed door
+12901-12917,stone wall
+12936-12947,stone wall
+12952-12953,pillar
+12977-12990,pillar
+12991-12998,pillar nature
+13011-13027,montanha
+13029-13037,encanaçao
+13038-13064,Mountain of plants
+13065-13067,Input
+13068-13086,Mountain
+13087-13101,Ice Mountain
+13130-13135,Stone
+13136-13138,Ice Stone
+13151-13155,Wardrobe
+13156-13163,bookcase
+13170-13177,bookcase
+13206-13213,Waterbox
+13214-13218,Crystal
+13244-13246,Pillar
+13324-13337,wood
+13685-13876,Wall of Konoha
+13961-13972,Metal Fittings
+14080-14131,Wall
+11744-11749,Wall slim
+11750-11755,Wall white
+11757-11767,Wall
+11793-11801,Wall white
+11816-11843,Grass
+11892-11943,Bridge
+17054-17055,Wall
+17072-17075,Robust Tree
+17081-17083,Wood Floor
+17064-17069,Desert Wall
+17057-17060,Brown Wall
+17034-17037,Metal Chair
+16179-16182,Wood Window
+16183-16190,Stone Window
+16231-16253,Old Wall
+16254-16266,Old Stone Wall
+16267-16272,Old Wood Window
+16305-16310,Wood Grain Window
+16134-16139,Tree
+16106-16120,Tent
+16088-16100,Tent
+16103-16105,Flower Vase
+16080-16087,Scaly Stone Staircase
+16029-16079,Scaly Stone Mountain
+16010-16027,Burnt Cement
+15733-15748,Ground Of Stones
+17070,Cornerstone
+17071,Cornerstone
+17063,Cornerstone
+17056,Window
+17061,Window
+16151,Repurposed Bush
+16147,Bush
+16146,Bush
+16144,Ancient Tree
+16145,Ancient Tree
+16133,Small Pine
+16140,Robust Small Pine
+16132,Icy Small Pine
+16142,dry trees
+16143,dry trees
+16131,Icy dry trees
+16101,Flower Pot
+16102,Flower Pot
+12169,Closed Door
+12170,Closed Door
+12171,Open Door
+12172,Closed Door
+12173,Closed Door
+12174,Open Door
+12175,Closed Door
+12176,Open Door
+12177,Closed Door
+12178,Open Door
+12183,Closed Door
+12184,Closed Door
+12185,Open Door
+12186,Closed Door
+12187,Closed Door
+12188,Open Door
+12189,Closed Door
+12190,Open Door
+12191,Closed Door
+12192,Open Door
+16290,Closed Door
+16291,Closed Door
+16292,Open Door
+16298,Closed Door
+16299,Closed Door
+16300,Open Door
+16154,Closed Door
+16155,Closed Door
+16156,Open Door
+16162,Closed Door
+16163,Closed Door
+16164,Open Door
+12197,Closed Door
+12198,Closed Door
+12199,Open Door
+12200,Closed Door
+12201,Closed Door
+12202,Open Door
+12203,Closed Door
+12204,Open Door
+12205,Closed Door
+12206,Open Door
+12211,Closed Door
+12212,Closed Door
+12213,Open Door
+12214,Closed Door
+12215,Closed Door
+12216,Open Door
+12217,Closed Door
+12218,Open Door
+12219,Closed Door
+12220,Open Door
+12225,Closed Door
+12226,Closed Door
+12227,Open Door
+12228,Closed Door
+12229,Closed Door
+12230,Open Door
+12231,Closed Door
+12232,Open Door
+12233,Closed Door
+12234,Open Door
+12239,Closed Door
+12240,Closed Door
+12241,Open Door
+12242,Closed Door
+12243,Closed Door
+12244,Open Door
+12245,Closed Door
+12246,Open Door
+12247,Closed Door
+12248,Open Door
+1249,Closed Door
+1250,Closed Door
+1251,Open Door
+1252,Closed Door
+1253,Closed Door
+1254,Open Door
+15989,Closed Door
+15990,Closed Door
+15991,Open Door
+15997,Closed Door
+15998,Closed Door
+15999,Open Door
+15918,Closed Door
+15919,Closed Door
+15920,Open Door
+15926,Closed Door
+15927,Closed Door
+15928,Open Door
+14401,Closed Door
+14402,Closed Door
+14403,Open Door
+14404,Closed Door
+14405,Closed Door
+14406,Open Door
+16519,Closed Door
+16520,Closed Door
+16521,Open Door
+16522,Closed Door
+16523,Closed Door
+16524,Open Door
+1211,Open Door
+1212,Closed Door
+1213,Closed Door
+1214,Open Door
+15923,Gate Of Expertise
+15924,Gate Of Expertise
+15931,Gate Of Expertise
+15932,Gate Of Expertise
+15994,Gate Of Expertise
+15995,Gate Of Expertise
+16002,Gate Of Expertise
+16003,Gate Of Expertise
+16303,Gate Of Expertise
+16304,Gate Of Expertise
+16284,Gate Of Expertise
+16285,Gate Of Expertise
+16286,Gate Of Expertise
+16287,Gate Of Expertise
+16167,Gate Of Expertise
+16168,Gate Of Expertise
+16159,Gate Of Expertise
+16160,Gate Of Expertise
+12179,Gate Of Expertise
+12180,Gate Of Expertise
+12181,Gate Of Expertise
+12182,Gate Of Expertise
+12193,Gate Of Expertise
+12194,Gate Of Expertise
+12195,Gate Of Expertise
+12196,Gate Of Expertise
+7047,Gate Of Expertise
+7048,Gate Of Expertise
+1245,Gate Of Expertise
+1246,Gate Of Expertise
+12207,Gate Of Expertise
+12208,Gate Of Expertise
+12209,Gate Of Expertise
+12210,Gate Of Expertise
+12221,Gate Of Expertise
+12222,Gate Of Expertise
+12223,Gate Of Expertise
+12224,Gate Of Expertise
+12235,Gate Of Expertise
+12236,Gate Of Expertise
+12237,Gate Of Expertise
+12238,Gate Of Expertise
+12249,Gate Of Expertise
+12250,Gate Of Expertise
+12251,Gate Of Expertise
+12252,Gate Of Expertise
+1259,Gate Of Expertise
+1260,Gate Of Expertise
+1261,Gate Of Expertise
+1262,Gate Of Expertise
+1229,Gate Of Expertise
+1230,Gate Of Expertise
+1227,Gate Of Expertise
+1228,Gate Of Expertise
+1295,stone
+1296-1352,stone
+1353,mossy stone
+1354-1359,stone
+1360-1363,fountain
+1364-1367,water basin
+1368-1369,draw well
+1370-1377,marble fountain
+1378,small basin
+1379-1384,mill
+1385,stairs
+1386,ladder
+1387,magic forcefield
+1388,ramp
+1389,ramp
+1390,ramp
+1391,ramp
+1392,ramp
+1393,ramp
+1394,ramp
+1395,ramp
+1396,stairs
+1397,mystic flame
+1398,ramp
+1399,ramp
+1400,ramp
+1401,ramp
+1402,ramp
+1403,ramp
+1404,ramp
+1405,ramp
+1406,grave
+1407-1409,gravestone
+1410,stone coffin
+1411,stone coffin
+1412-1414,stone coffin
+1415-1416,buried coffin
+1417,sarcophagus
+1418,sarcophagus
+1419,sarcophagus
+1420,sarcophagus
+1421-1422,campfire
+1423-1425,campfire
+1426,unlit campfire
+1427-1428,campfire
+1429-1434,sign
+1435,dragon flag
+1436,castle flag
+1437,flag of Tibia
+1438-1439,street sign
+1440-1441,sign
+1442,knight statue
+1443,knight statue
+1444,hero statue
+1445,monument
+1446,minotaur statue
+1447,goblin statue
+1448,angel statue
+1449,dwarven statue
+1450,watchdog statue
+1451,sandstone statue
+1452-1455,gargoyle statue
+1456-1459,pedestal
+1460,minotaur statue
+1461,minotaur statue
+1462,minotaur statue
+1463,goblin statue
+1464,goblin statue
+1465,goblin statue
+1466,pedestal
+1467-1468,cobra statue
+1469,pedestal
+1470-1475,cobra statue
+1476,knight statue
+1477,knight statue
+1478,knight statue
+1479-1480,street lamp
+1481-1485,coal basin
+1486,stone coal basin
+1487,fire field
+1488,fire field
+1489,fire field
+1490,poison field
+1491,energy field
+1492,fire field
+1493,fire field
+1494,fire field
+1495,energy field
+1496,poison field
+1497,magic wall
+1498,magic wall
+1499,rush wood
+1500,fire field
+1501,fire field
+1502,fire field
+1503,poison gas
+1504,energy field
+1505,smoke
+1506,searing fire
+1507,searing fire
+1508,ashes
+1509,lava
+1510,slits
+1511,blades
+1512,holes
+1513,spikes
+1514,pillar
+1515,marble pillar
+1516-1523,wooden railing
+1524-1532,stone railing
+1533-1538,fence
+1539,closed fence gate
+1540,open fence gate
+1541,closed fence gate
+1542,open fence gate
+1543-1547,fence
+1548,strange carving
+1549,sandstone pillar
+1550,sandstone statue
+1551,oriental pillar
+1552,ramp
+1553,ramp
+1554,ramp
+1555,ramp
+1556,ramp
+1557,ramp
+1558,ramp
+1559,ramp
+1560,obelisk
+1561,broken obelisk
+1562-1577,sandstone railing
+1578-1581,sandstone
+1582-1593,white stone railing
+1594-1601,metal railing
+1602-1614,big table
+1615,square table
+1616,small round table
+1617-1618,counter
+1619,small table
+1620-1621,counter
+1622-1633,table
+1634-1638,table
+1639,table
+1640-1641,table
+1642-1645,altar stone
+1646-1649,throne
+1650,wooden chair
+1651,wooden chair
+1652,wooden chair
+1653,wooden chair
+1654-1657,throne
+1658,sofa chair
+1659,sofa chair
+1660,sofa chair
+1661,sofa chair
+1662-1665,bench
+1666,red cushioned chair
+1667,red cushioned chair
+1668,red cushioned chair
+1669,red cushioned chair
+1670,green cushioned chair
+1671,green cushioned chair
+1672,green cushioned chair
+1673,green cushioned chair
+1674,rocking chair
+1675,rocking chair
+1676,rocking chair
+1677,rocking chair
+1678,small purple pillow
+1679,small green pillow
+1680,small red pillow
+1681,small blue pillow
+1682,small orange pillow
+1683,small turqoise pillow
+1684,small white pillow
+1685,heart pillow
+1686,blue pillow
+1687,red pillow
+1688,green pillow
+1689,yellow pillow
+1690,round blue pillow
+1691,round red pillow
+1692,round purple pillow
+1693,round turquoise pillow
+1694-1709,sofa
+1710-1713,wardrobe
+1714,drawers
+1715,drawers
+1716,drawers
+1717,drawers
+1718-1723,bookcase
+1724,dresser
+1725,dresser
+1726,dresser
+1727,dresser
+1728,pendulum clock
+1729,pendulum clock
+1730,pendulum clock
+1731,pendulum clock
+1732,locker
+1733,locker
+1734,locker
+1735,locker
+1736,standing mirror
+1737,standing mirror
+1738,box
+1739,crate
+1740,chest
+14139,Golden chest
+1741,box
+1742-1745,wooden coffin
+1746,treasure chest
+1747,chest
+1748,chest
+1749,chest
+1750,large trunk
+1751,large trunk
+1752,large trunk
+1753,large trunk
+1754,bed
+1755,bed
+1756,cot
+1757,cot
+1758,cot
+1759,cot
+1760,bed
+1761,bed
+1762,bed
+1763,bed
+1764,bed
+1765,bed
+1766,cot
+1767,cot
+1768,cot
+1769,cot
+1770,barrel
+1771,water cask
+1772,beer cask
+1773,wine cask
+1774,barrel
+1775,trough
+1776,lemonade cask
+1777,dustbin
+1778-1785,big wine cask
+1786-1793,oven
+1794-1802,red carpet
+1803-1808,oriental carpet
+1809,painting
+1810,blackboard
+1811,blackboard
+1812-1813,tapestry
+1814,painting
+1815,blackboard
+1816-1817,mirror
+1818,blackboard
+1819,banner
+1820,emblem
+1821-1824,banner
+1825-1828,painting
+1829-1830,scarab ornament 
+1831-1832,picture
+1833-1834,painting
+1835-1836,picture
+1837-1842,picture
+1843-1844,wall mirror
+1845,wall mirror
+1846-1847,wall mirror
+1848,wall mirror
+1849-1850,wall mirror
+1851,wall mirror
+1852-1854,picture
+1855-1856,purple tapestry
+1857,purple tapestry
+1858-1859,green tapestry
+1860,green tapestry
+1861-1862,yellow tapestry
+1863,yellow tapestry
+1864-1865,orange tapestry
+1866,orange tapestry
+1867-1868,red tapestry
+1869,red tapestry
+1870-1871,blue tapestry
+1872,blue tapestry
+1873-1876,cuckoo clock
+1877,cuckoo clock
+1878-1879,white tapestry
+1880,white tapestry
+1881,cuckoo clock
+1882-1883,demon trophy
+1884-1885,wolf trophy
+1886-1887,orc trophy
+1888-1889,behemnot trophy
+1890-1891,deer trophy
+1892-1893,cyclops trophy
+1894-1895,dragon trophy
+1896-1897,lion trophy
+1898-1899,minotaur trophy
+1900-1905,bloodspot
+1906-1908,cobwebs
+1909-1920,flowery wall
+1921-1933,mossy wall
+1935-1937,mossy wall
+1939-1944,mossy wall
+1945-1946,switch
+1947,blank paper
+1948,parchment
+1949,scroll
+1950,brown book
+1951,parchment
+1952,document
+1953,parchment
+1954,paper
+1955,black book
+1956,map
+1957,map
+1958,grey small book
+1959,brown thin book
+1960,brown square book
+1961,red square book
+1962,orange book
+1963,blue book
+1964,big blue demona book
+1965,green book
+1966,great green book
+1967,parchment
+1968,document
+1969,written parchment
+1970,holy tible
+1971,brown book
+1972,black book
+1973,grey small book
+1974,brown thin book
+1975,brown square book
+1976,gemmed book
+1977,orange book
+1978,blue book
+1979,big blue demona book
+1980,green book
+1981,fat green book
+1982,purple tome
+1983,green tome
+1984,blue tome
+1985,grey tome
+1986,red tome
+2005,bucket
+2006,vial
+2007,blue bottle
+2008,sake
+2009,green flask
+2010,broken bottle
+2011,blue amphora
+2012,mug
+2013,cup
+2014,jug
+2015,brown flask
+2016,pool
+2017,pool
+2018,pool
+2019,pool
+2020,pool
+2021,pool
+2022,broken bottle
+2023,amphora
+2024,broken brown glass
+2025,pool
+2026,pool
+2027,pool
+2028,pool
+2029,pool
+2030,pool
+2031,waterskin
+2032,bowl
+2033,golden mug
+2034,large amphora
+2035,plate
+2036,watch
+2037,wall lamp
+2038,lit wall lamp
+2039,wall lamp
+2040,lit wall lamp
+2041,candelabrum
+2042,candelabrum
+2043,used candelabrum
+2044,lamp
+2045,lamp
+2046,lamp
+2047,candlestick
+2048,candlestick
+2049,candlestick
+2050,torch
+2051,torch
+2052,torch
+2053,torch
+2054,torch
+2055,torch
+2056,torch
+2057,candelabrum
+2058,torch bearer
+2059,lit torch bearer
+2060,torch bearer
+2061,lit torch bearer
+2062,small oil lamp
+2063,small oil lamp
+2072,lute
+2073,drum
+2074,panpipes
+2075,simple fanfare
+2076,fanfare
+2077,royal fanfare
+2078,post horn
+2079,horn
+2080,piano
+2081,piano
+2082,piano
+2083,piano
+2084,harp
+2085,harp
+2086,purple key
+2087,wooden key
+2088,silver key
+2089,copper key
+2090,crystal key
+2091,golden key
+2092,bone key
+2093,water pipe
+2094,birdcage
+2095,birdcage
+2096,pumpkinhead
+2097,pumpkinhead
+2098,globe
+2099,water pipe
+2100,god flowers
+2101,indoor plant
+2102,flower bowl
+2103,honey flower
+2104,potted flower
+2105,christmas tree
+2106,big flowerpot
+2107,exotic flower
+2108,wooden doll
+2109,football
+2110,doll
+2112,teddy bear
+2113,model ship
+2114,piggy bank
+2115,broken piggy bank
+2116,rocking horse
+2117,rocking horse
+2118,rocking horse
+2119,rocking horse
+2120,rope
+17090,Ticket
+18487,Golden Ticket
+2137,some golden fruits
+2143,white pearl
+2146,small sapphire
+2147,small ruby
+2151,talon
+2153,pergaminho perdido
+2154,yellow gem
+2155,pergaminho secreto
+2156,red gem
+2157,gold nugget
+2158,Tarja Explosiva
+2159,scarab coin
+2148,Coin
+2152,Yen
+2160,Jp Iene
+18149,Ryo
+2162,magic lightwand
+2163,magic lightwand
+2175,jutsusbook
+2176,orb
+2177,life crystal
+2178,mind stone
+2180,orb of nature
+2181,terra rod
+2182,snakebite rod
+2183,hailstorm rod
+2184,crystal wand
+2191,wand of dragonbreath
+2192,crystal ball
+2193,ankh
+2194,mysterious fetish
+2216,ring of healing
+2217,spellbook
+2218,paw amulet
+2219,banana skin
+2220,dirty fur
+2221,old twig
+2222,some wood
+2223-2224,rubbish
+2225,piece of iron
+2226,fishbone
+2227,rotten meat
+2228,broken pottery
+2229,skull
+2230,bone
+2231,big bone
+2232,broken brown glass
+2233,broken green glass
+2234,broken sword
+2235,moldy cheese
+2236,torn book
+2237,dirty cape
+2239,burnt scroll
+2240,fish remains
+2241,rubbish
+2242-2243,rubbish
+2244,leaves
+2245,twigs
+2246,burnt down firewood
+2247,animal skull
+2248,humanoid remains
+2249,smoke
+2250-2255,wooden trash
+2256-2257,metal trash
+2258,golden trash
+2259,stone rubbish
+2260,blank rune
+2261,destroy field rune
+2262,energy bomb rune
+2263-2264,spell rune
+2265,intense healing rune
+2266,antidote rune
+2267,spell rune
+2268,sudden death rune
+2269,wild growth rune
+2270,spell rune
+2271,icicle rune
+2272,mega pill
+2273,ultimate healing rune
+2274,avalanche rune
+2275-2276,spell rune
+2277,energy field rune
+2278,paralyze rune
+2279,energy wall rune
+2280-2284,spell rune
+2285,medicine
+2286,poison bomb rune
+2287,light magic missile rune
+2288,Kawarime
+2289,poison wall rune
+2290,convince creature rune
+2291,chameleon rune
+2292,stalagmite rune
+2293,magic wall rune
+2294,spell rune
+2295,holy missile rune
+2296-2300,spell rune
+2301,fire field rune
+2302,fireball rune
+2303,fire wall rune
+2304,great fireball rune
+2305,firebomb rune
+2306-2307,spell rune
+2308,soulfire rune
+2309,spell rune
+2310,desintegrate rune
+2311,heavy magic missile rune
+2312,spell rune
+2313,explosion rune
+2314,spell rune
+2315,thunderstorm rune
+2316,animate dead rune
+2317,dead human
+2318,brooch
+2319,strange symbol
+2320,skull of Ratha
+2322,voodoo doll
+2324,broom
+2325,black book
+2327,ankh
+2328,phoenix egg
+2329,bill document
+2330,bag
+2331,present
+2332,Waldo's post horn
+2333,letter to Markwin
+2334,mailbox
+2335,ForeHead ornament
+2336,gem holder
+2337,right horn
+2338,left horn
+2339,damaged ForeHead
+2340,ForeHead piece
+2341,ForeHead adornment
+2344,oil lamp
+2345,spy report
+2346,tear of daraman
+2347,cookbook
+2348,ancient rune
+2349,blue note
+2350,sword hilt
+2351,cobrafang dagger
+2352,crystal arrow
+2353,burning heart
+2354,ornamented ankh
+2355,stuffed rabbit
+2356,small oil lamp
+2359,small oil lamp
+2360,portable hole
+2361,frozen starlight
+2362,carrot of doom
+2363,blood orb
+2548,pitch fork
+2549,rake
+2551,broom
+2552,hoe
+2553,pick
+2554,shovel
+2555,anvil
+2556,wooden hammer
+2557,carpenter hammer
+2558,saw
+2559,small axe
+2560,mirror
+2561,baking tray
+2562,pot
+2563,pan
+2564,fork
+2565,spoon
+2566,knife
+2567,wooden spoon
+2568,cleaver
+2569,oven spatula
+2570,rolling pin
+2571-2573,bowl
+2574,white vase
+2575,yellow vase
+2576,blue vase
+2577,green vase
+2578,closed trap
+2579,trap
+2580,fishing rod
+2581,telescope
+2582,telescope
+2583,telescope
+2584,telescope
+2585,ship's telescope
+2586,ship's telescope
+2587,ship's telescope
+2588,ship's telescope
+2589,locker
+2590,locker
+2591,locker
+2592,locker
+2593,mailbox
+2594,depot chest
+2595,parcel
+2596,stamped parcel
+2599,label
+2600,inkwell
+2601-2605,coal basin
+2606-2609,altar
+2610-2613,sacrifical stone
+2614-2615,altar
+2616-2623,sacrifical stone
+2624,black token
+2625,white token
+2626,white pawn
+2627,white castle
+2628,white knight
+2629,white bishop
+2630,white queen
+2631,white king
+2632,black pawn
+2633,black castle
+2634,black knight
+2635,black bishop
+2636,black queen
+2637,black king
+2638-2639,tic-tac-toe token
+2666,meat
+2667,fish
+2668,salmon
+2669,northern pike
+2670,shrimp
+2671,ham
+2672,dragon ham
+2673,pear
+2674,red apple
+2675,orange
+2676,banana
+2677,blueberry
+2678,coconut
+2679,cherry
+2680,strawberry
+2681,grapes
+2682,melon
+2683,pumpkin
+2684,carrot
+2685,tomato
+2686,corncob
+2687,cookie
+2688,candy cane
+2689,bread
+14564,saco de dinheiro
+2691,brown bread
+2692,flour
+2693,lump of dough
+2694,bunch of wheat
+2695,egg
+2696,cheese
+2697,snowy dead tree
+2698,snowy fir tree
+2699,magic tree
+2700,fir tree
+2701,sycamore
+2702,willow
+2703,plum tree
+2704,red maple
+2705,pear tree
+2706,yellow maple
+2707,beech
+2708,poplar
+2709-2710,dead tree
+2711,dwarf tree
+2712,pine
+2713-2720,dead tree
+2721,old rush wood
+2722,old tree
+2723-2724,cactus
+2725,palm
+2726,coconut palm
+2727-2736,cactus
+2737,wheat
+2738,wheat
+2739,wheat
+2740,moon flowers
+2741,moon flower
+2742,white flower
+2743,heaven blossom
+2744,red rose
+2745,blue rose
+2746,yellow rose
+2747,grave flower
+2748,love flower
+2749,pink royal blossom
+2750,yellow royal blossom
+2751,red royal blossom
+2752,sunflowers
+2753,sunflower
+2754,tulip
+2755-2758,water lily
+2759,orange star
+2760,goat grass
+2761,orchid
+2762-2766,rose bush
+2767,bush
+2768,small fir tree
+2769,bush
+2770,branch
+2771-2772,swamp plant
+2773,mud whip
+2774,swamp plant
+2775,swamp lilly
+2776,swamp plant
+2777,bog fingers plant
+2778,swamp plant
+2779,frog leaf
+2780,swamp plant
+2781,jungle grass
+2782,jungle grass
+2783,swamp flower
+2784,dry bush
+2785,blueberry bush
+2786,blueberry bush
+2787,white mushroom
+2788,red mushroom
+2789,brown mushroom
+2790,orange mushroom
+2791,wood mushroom
+2792,dark mushroom
+2793,erva antidote
+2794,erva antidote
+2795,erva medicinal
+2796,green mushroom
+2797,stone
+2798,blood herb
+2799,stone herb
+2800,Silver Star Coin
+2801,Golden Star Coin
+2802,sling herb
+2803,Diamond Star Coin
+2804,shadow herb
+2805,troll green
+2806,dead sasuke
+2807,sasuke dead
+2808,dead cyclops
+2809,slain skeleton
+2810,dead troll
+2811,dead troll
+2813,dead rat
+2814,dead rat
+2815,dead karasu
+2816,dead hinata
+2817,dead snake
+2818,dead snake
+2819,dead snake
+2820,dead orc
+2821,dead orc
+2822,dead spider
+2823,dead darksnake
+2824,dead rotworm
+2825,dead rotworm
+2826,dead sand
+2827,dead wolf
+2828,dead shinobifire
+2829,dead wolf
+2830,dead minotaur
+2831,dead minotaur
+2832,dead minotaur
+2833,dead minotaur
+2834,dead minotaur
+2835,dead deer
+2836,dead deer
+2837,dead deer
+2838,dead deer
+2839,dead dog
+2840,dead dog
+2841,dead dog
+2842,dead dog
+2843,slain skeleton
+2844,dead dragon
+2845,dead snake
+2846,dead dog
+2847,slain hidan
+2848,dead sandcs2
+2849,dead gamaguren
+2850,dead bear
+2851,dead bear
+2852,dead kakashi
+2853,slain ghoul
+2854-2856,slain anbu
+2857,dead shinobiofsound
+2858,dead giant spider
+2859,dead giant spider
+2860,dead orc
+2861,dead orc
+2862,dead orc
+2863,dead orc
+2864,dead orc
+2865,dead orc
+2866,dead minotaur
+2867,dead minotaur
+2868,dead minotaur
+2869-2870,dead minotaur
+2871,dead giantice
+2872,dead minotaur
+2873,dead minotaur
+2874-2875,dead boxer
+2876,dead minotaur
+2877,dead pain
+2878,dead minotaur
+2879-2880,dead minotaur
+2881,dead gaara
+2882,dead gaara
+2883,dead dragon
+2884,dead dragon
+2885,dead spider
+2886,dead fire devil
+2887,dead fire devil
+2889,dead lion
+2894,dead bear
+2896,dead bear
+2897,dead scorpion
+2900,dead wasp
+2901,dead wasp
+2902,dead bug
+2903,dead soundshinobi
+2904,dead sasori
+2905,dead sheep
+2906,dead sheep
+2907,dead sheep
+2908,dead orochimaru
+2909,dead beholder
+2910,dead beholder
+2911-2912,dead cyclops
+2913,remains of a ghost
+2914,dead sheep
+2915,dead sheep
+2916,dead mizuki
+2918,slain demon
+2919,slain demon
+2920,dead orc
+2921,dead orc
+2922,slain skeleton
+2923,slain skeleton
+2924,dead prisioneira
+2926,dead wolf
+2927,dead wolf
+2928,dead troll
+2929,dead troll
+2930,dead naruto
+2931,dead behemoth
+2932,dead killer bee
+2933,dead behemoth
+2934,dead behemoth
+2935,dead pig
+2936,dead pig
+2937,dead pig
+2938,dead renegade
+2939,dead orc
+2940,dead goblin
+2941,dead goblin
+2942,dead goblin
+2943,dead goblin
+2944,dead shinobiarcher
+2945,dead elf
+2946,dead elf
+2947,dead elf
+2948,dead elf
+2949,slain mummy
+2950,slain mummy
+2951,slain mummy
+2952,dead stone golem
+2953,dead stone golem
+2954,dead stone golem
+2955,dead stone golem
+2956,slain vampire
+2957,dead shinobi
+2958,slain vampire
+2959,slain vampire
+2960,dead dwarf
+2961,dead dwarf
+2962,dead dwarf
+2963,dead dwarf
+2964,dead rotworm
+2965,dead scorpion
+2966,dead orc
+2967,dead slainshinobi
+2968,dead orc
+2969,dead wolf
+2970,dead wolf
+2971,dead wolf
+2972,dead orc
+2973,dead orc
+2974,dead orc
+2975,slain skeleton
+2976,slain skeleton
+2977,remains of a ghost
+2978,remains of a ghost
+2979,dead elf
+2980,dead elf
+2981,dead elf
+2982,dead elf
+2983,dead dwarf
+2984,dead dwarf
+2985,dead dwarf
+2986,dead dwarf
+2987,dead dwarf
+2988,dead dwarf
+2989,dead djinn
+2990,dead djinn
+2991,dead djinn
+2992,dead rabbit
+2993,dead rabbit
+2995,dead troll
+2996,dead troll
+2997,dead troll
+2998,slain banshee
+2999,slain banshee
+3000,slain banshee
+3001,dead djinn
+3002,dead djinn
+3003,dead djinn
+3004,dead ancient scarab
+3005,dead ancient scarab
+3006,dead ancient scarab
+3007,dead cobra
+3008,dead cobra
+3009,dead cobra
+3010,dead larva
+3011,dead larva
+3012,dead larva
+3013,dead scarab
+3014,dead scarab
+3015,dead scarab
+3016,dead pharaoh
+3017,dead pharaoh
+3018,dead pharaoh
+3019,dead hyaena
+3020,dead hyaena
+3021,dead hyaena
+3022,dead gargoyle
+3023,dead gargoyle
+3024,dead gargoyle
+3025,slain lich
+3026,slain lich
+3027,slain lich
+3028,slain crypt shambler
+3029,slain crypt shambler
+3030,slain crypt shambler
+3031,slain bonebeast
+3032,slain bonebeast
+3033,slain bonebeast
+3034,dead pharaoh
+3035,dead pharaoh
+3036,dead pharaoh
+3037,dead djinn
+3038,dead djinn
+3039,dead djinn
+3040,dead djinn
+3041,dead djinn
+3042,dead djinn
+3043,dead badger
+3044,dead badger
+3045,dead badger
+3046,dead skunk
+3047,dead skunk
+3048,dead skunk
+3049,dead gazer
+3050,dead gazer
+3051,dead gazer
+3052,dead beholder
+3053,dead beholder
+3054,dead beholder
+3055,dead yeti
+3056,dead yeti
+3057,dead yeti
+3058,dead human
+3059,dead human
+3060,dead human
+3061-3063,dead human
+3064,dead human
+3065,dead human
+3066,dead human
+3067,dead troll
+3068,dead spider
+3069,dead cyclops
+3070,dead troll
+3071,dead troll
+3072,dead troll
+3073,dead rat
+3074,dead rat
+3075,dead rat
+3076,dead rat
+3077,dead snake
+3078,dead snake
+3079,dead snake
+3080,dead orc
+3081,dead orc
+3082,dead spider
+3083,dead spider
+3084,dead rotworm
+3085,dead rotworm
+3086,dead wolf
+3087,dead wolf
+3088,dead wolf
+3089,dead wolf
+3090,dead minotaur
+3091,dead minotaur
+3092,dead minotaur
+3093,dead minotaur
+3094,dead minotaur
+3095,dead deer
+3096,dead deer
+3097,dead deer
+3098,dead deer
+3099,dead dog
+3100,dead dog
+3101-3102,dead dog
+3103,dead skeleton
+3104,dead dragon
+3105,dead dragon
+3106,dead dragon
+3107,dead dragon
+3108,remains of a ghost
+3109,dead bear
+3110,dead bear
+3111,dead bear
+3112,dead bear
+3113,slain ghoul
+3114,slain ghoul
+3115,slain ghoul
+3116,slain ghoul
+3117,dead cyclops
+3118,dead cyclops
+3119,dead rabbit
+3120,dead rabbit
+3121,dead rabbit
+3122-3127,dead dragon
+3128,dead human
+3129,dead human
+3130,dead human
+3131,dead human
+3132,dead human
+3133,dead human
+3134,dead human
+3135-3136,ladder
+3137,trapdoor
+3138,stairway
+3139-3151,wooden floor
+3152-3157,stone floor
+3158-3168,strange carving
+3169,carved stone tile
+3170-3172,strange carving
+3173-3176,ornamented floor
+3177,carved stone tile
+3178-3181,ornamented floor
+3182-3187,strange carving
+3188-3189,stone roof
+3190-3201,strange carving
+3202,strange carving
+3203-3214,strange carving
+3215,strange carving
+3216-3217,wooden tile
+3218,stone roof
+3219-3220,stone stairway
+3221-3223,stone roof
+3224-3225,wooden roof
+3226-3241,stone roof
+3242-3245,wooden flooring
+3263,jungle grass
+3264-3265,ground
+3298-3309,jungle grass
+3310,mud stain
+3311,pitfall
+3312-3322,ant trail
+3323,anthill
+3324,pitfall
+3325-3347,rock
+3348,dried grass roof
+3349-3360,wooden roof
+3361-3422,stone wall
+3423-3438,bamboo wall
+3439-3446,stone archway
+3447-3448,bamboo wall
+3449,window
+3450-3451,bamboo wall
+3452,window
+3453,broken bamboo
+3454-3466,stone wall
+3467,window
+3468-3470,stone wall
+3471,window
+3472-3475,stone wall
+3476-3479,stone archway
+3480-3495,stone wall
+3496-3498,grass wall
+3499,window
+3500-3501,grass wall
+3502,window
+3503,grass wall
+3504-3505,grass archway
+3506-3507,liane
+3508-3532,palisade
+3533-3534,stone wall
+3535,closed door
+3536,closed door
+3537,open door
+3538,closed door
+3539,open door
+3540,gate Of Expertise
+3541,gate Of Expertise
+3542,closed door
+3543,open door
+3544,closed door
+3545,closed door
+3546,open door
+3547,closed door
+3548,open door
+3549,gate Of Expertise
+3550,gate Of Expertise
+3551,closed door
+3552,open door
+3569-3574,waterfall
+3587-3596,small boat
+3597-3598,sail
+3599-3600,paddle
+3601-3602,boat
+3603-3609,stone
+3610-3614,stones
+3615-3631,stone
+3632-3635,mossy stone
+3636-3677,stone
+3678,ladder
+3679,ramp
+3680,ramp
+3681,ramp
+3682,ramp
+3683,ramp
+3684,ramp
+3685,ramp
+3686,ramp
+3687,stone stairs
+3688,stone stairs
+3689-3696,large cauldron
+3697-3708,statue
+3709-3710,small pagoda
+3711-3728,statue
+3729-3732,dried well
+3733-3736,poison well
+3737-3738,statue
+3739-3742,huntress statue
+3743-3744,lantern
+3745-3755,bamboo fence
+3756-3765,bridge
+3766,pillar
+3767,broken pillar
+3768-3791,bridge
+3792-3793,stone wall
+3794-3801,bamboo wall
+3802-3804,statue
+3805,carved stone table
+3806,carved stone table
+3807,tusk table
+3808,tusk table
+3809,bamboo table
+3810,bamboo table
+3811,small trunk
+3812,time table
+3813,tusk chair
+3814,tusk chair
+3815,tusk chair
+3816,tusk chair
+3817,ivory chair
+3818,ivory chair
+3819,ivory chair
+3820,vory chair
+3821,small trunk
+3822-3825,bookcase
+3826-3827,bamboo shelf
+3828-3829,bookcase
+3830-3831,bookcase
+3832,bamboo drawer
+3833,bamboo drawer
+3834,bamboo drawer
+3835,bamboo drawer
+3836,hammock
+3837,hammock
+3838,hammock
+3839,hammock
+3840,hammock
+3841,hammock
+3842,hammock
+3843,hammock
+3844-3847,grass
+3848-3851,hay
+3852-3859,bear skin rug
+3860,skunk skin rug
+3861-3866,hung cloak
+3867-3870,cloth wall
+3871,pile of chopped wood
+3872,block of wood
+3873,some pieces of wood
+3874-3881,fishing net
+3882-3895,big footprint
+3896-3897,cloth wall
+3898-3899,tiger skin
+3900,strange carving
+3901,furniture package
+3902,furniture package
+3903,furniture package
+3904,furniture package
+3905,furniture package
+3906,furniture package
+3907,furniture package
+3908,furniture package
+3909,furniture package
+3910,furniture package
+3911,furniture package
+3912,furniture package
+3913,furniture package
+3914,furniture package
+3915,furniture package
+3916,furniture package
+3917,furniture package
+3918,furniture package
+3919,furniture package
+3920,furniture package
+3921,furniture package
+3922,furniture package
+3923,furniture package
+3924,furniture package
+3925,furniture package
+3926,furniture package
+3927,furniture package
+3928,furniture package
+3929,furniture package
+3930,furniture package
+3931,furniture package
+3932,furniture package
+3933,furniture package
+3934,furniture package
+3935,furniture package
+3936,furniture package
+3937,furniture package
+3938,furniture package
+3941-3942,cup
+3943,wall candle
+3944,lit wall candle
+3945,wall candle
+3946,lit wall candle
+3947,wall lamp
+3948,lit wall lamp
+3949,wall lamp
+3950,lit wall lamp
+3951,drum
+3952,didgeridoo
+3953,war drum
+3954,bear
+3955,voodoo doll
+3956,elephant tusk
+3957,war horn
+3976,worm
+3977-3980,crane
+3981,mailbox
+3984,jungle grass
+3985,jungle grass
+3986-4005,thorn bush
+4006,orange tree
+4007,thread tree
+4008,jungle dweller bush
+4009,amazonian tree
+4010-4013,bush
+4014-4015,plant
+4016,dragons nest tree
+4017,purple kiss bush
+4018,plant
+4019-4024,jungle umbrella
+4025-4034,bamboo plant
+4035-4037,tree
+4038-4040,small trunk
+4041-4067,skinny branch
+4068-4072,wild vines
+4073-4112,liana
+4113-4133,tree
+4134,chill nettle
+4135,monkey tail
+4136,fairy queen
+4137,crane plant
+4138,jungle bells
+4139,dawn singer
+4140,turtle sprouter
+4141,bees ballroom
+4142,giant jungle rose
+4143,jungle rose
+4144-4147,titans orchid
+4148,purple cardinal
+4149,witches cauldron plant
+4150-4151,weeds
+4152-4154,meadow star
+4155,tulip
+4156,dew kisser flower
+4157-4158,dew kisser flowers
+4159-4162,velvet petal
+4163,wild plant
+4164-4166,pearl flower
+4167-4171,mushrooms
+4172-4176,moldy mushroom
+4177-4180,mushrooms
+4181,pack of mushrooms
+4182,small mushroom
+4183,small mushrooms
+4184,giant mushroom
+4185,large pearl flower
+4186-4201,log
+4202-4207,vine
+4208,jungle maw
+4209,jungle maw
+4210-4215,log
+4216-4222,small trunk
+4223-4238,branch
+4239-4250,log covered in moss
+4251,dead lizard
+4252,dead elephant
+4253,dead crab
+4254,dead crab
+4255,dead crab
+4256,dead lizard
+4257,dead lizard
+4258,dead lizard
+4259,dead lizard
+4260,dead lizard
+4261,dead lizard
+4262,dead lizard
+4263,dead lizard
+4264,dead lizard
+4265,dead chicken
+4266,dead chicken
+4267,dead chicken
+4268,dead ape
+4269,dead ape
+4270,dead ape
+4271,dead ape
+4272,dead ape
+4273,dead ape
+4274,dead ape
+4275,dead ape
+4276,dead ape
+4277,dead crocodile
+4278,dead crocodile
+4279,dead crocodile
+4280,dead carniphila
+4281,dead carniphila
+4282,dead carniphila
+4283,dead hydra
+4284,dead hydra
+4285,dead hydra
+4286,dead panda
+4287,dead panda
+4288,dead panda
+4289,dead centipede
+4290,dead centipede
+4291,dead centipede
+4292,dead tiger
+4293,dead tiger
+4294,dead tiger
+4295,dead elephant
+4296,dead elephant
+4297,dead elephant
+4298,dead bat
+4299,dead bat
+4300,dead bat
+4301,dead flamingo
+4302,dead flamingo
+4303,dead flamingo
+4304,dead dworc
+4305,dead dworc
+4306,dead dworc
+4307,dead dworc
+4308,dead dworc
+4309,dead dworc
+4310,dead dworc
+4311,dead dworc
+4312,dead dworc
+4313,dead butterfly
+4314,dead parrot
+4315,dead parrot
+4316,dead parrot
+4317,dead terror bird
+4318,dead terror bird
+4319,dead terror bird
+4320,dead tarantula
+4321,dead tarantula
+4322,dead tarantula
+4323,dead serpent spawn
+4324,dead serpent spawn
+4325,dead serpent spawn
+4326,lifeless nettle
+4327,lifeless nettle
+4394-4402,red carpet
+4403,mast
+4404,wooden lamp
+4405-4421,rocks
+4456-4467,rocks
+4468-4513,mountain
+4514-4525,rocks
+4526-4553,grass
+4554-4566,rocks
+4570-4579,rocks
+4580-4594,grass
+4595-4607,rocks
+4608-4613,shallow water
+4614,shallow water
+4615,shallow water
+4616,shallow water
+4617,shallow water
+4618,shallow water
+4619,shallow water
+4620-4625,shallow water
+4632-4643,shallow water
+4644-4663,shallow water
+4664-4666,shallow water
+4667-4690,dirt
+4691-4712,swamp
+4713-4736,swamp
+4737-4748,snow
+4749-4755,swamp
+4760-4783,sand
+4784-4795,grass
+4796-4819,dirt
+4820-4825,shallow water
+4826-4827,mountain
+4828-4831,shallow water
+4832-4833,dirt
+4834-4837,stairs
+4838,stone herb
+4839,bottle
+4840,small mushroom
+4842,old parchment
+4843,giant ape's hair
+4845,silver brooch
+4848,icicle
+4849,flour
+4850,hydra egg
+4851,life crystal
+4852,black stone
+4853,sheet of tracing paper
+4854,sheet of tracing paper
+4855,elven poetry book
+4856,ice pick
+4857,wrinkled parchment
+4858,funeral urn
+4859,small cask
+4860,wooden trash
+4861,cobra statue
+4862,metal trash
+4863,ectoplasm container
+4864,ectoplasm container
+4865,butterfly conservation kit
+4866,butterfly conservation kit
+4867,butterfly conservation kit
+4868,butterfly conservation kit
+4869,botanist's container
+4870-4872,botanist's container
+4873,brooch
+4874,dwarven pickaxe
+4875,hydra eggs
+4876-4882,swamp
+4883-4905,ship
+4906-4912,ship cabin wall
+4913,closed door
+4914,closed door
+4915,open door
+4916,closed door
+4917,closed door
+4918,open door
+4919,ship railing
+4920-4921,ship cabin wall
+4922-4941,ship railing
+4942-4953,mast
+4954-4961,sail
+4962-4965,steering wheel
+4966-4971,rudder blade
+4972,ventilation grille
+4973,bollard
+4974,ship
+4975-4976,mast
+4977,ship
+4978-4987,hawser
+4988-4989,cleat
+4990,white flag
+4991,pirate flag
+4992-4994,exotic butterfly
+4995,ice stalagmite
+4996,big anphora
+4997,stone rubbish
+4998-5001,hawser
+5002-5008,ship cabin wall
+5009,metal wall
+5010-5011,ornamented wall
+5012-5013,lava wall
+5014,exotic butterfly
+5015,mandrake
+5016-5017,skull
+5018-5019,some skulls
+5020-5021,burning skull
+5022,orichalcum pearl
+5023-5024,magic forcefield
+5025-5044,wooden lamp
+5045,flat roof
+5046,monkey statue
+5047-5054,flat roof
+5055,monkey statue
+5056,monkey statue
+5057-5060,small snake head
+5061-5067,lava wall
+5068-5070,electric sparks
+5071-5073,electric iron bars
+5074-5075,lava fountain
+5076-5079,stony pond
+5080,panda teddy
+5081,trapdoor
+5082,closed door
+5083,open door
+5084,closed door
+5085,open door
+5086,furniture package
+5087,furniture package
+5088,furniture package
+5089,butterfly conservation kit
+5091,treasure map
+5092-5096,palm
+5097,mango
+5098,closed door
+5099,closed door
+5100,open door
+5101,closed door
+5102,open door
+5103,gate Of Expertise
+5104,gate Of Expertise
+5105,closed door
+5106,open door
+5107,closed door
+5108,closed door
+5109,open door
+5110,closed door
+5111,open door
+5112,gate Of Expertise
+5113,gate Of Expertise
+5114,closed door
+5115,open door
+5116,closed door
+5117,closed door
+5118,open door
+5119,closed door
+5120,open door
+5121,gate Of Expertise
+5122,gate Of Expertise
+5123,closed door
+5124,open door
+5125,closed door
+5126,closed door
+5127,open door
+5128,closed door
+5129,open door
+5130,gate Of Expertise
+5131,gate Of Expertise
+5132,closed door
+5133,open door
+5134,closed door
+5135,closed door
+5136,open door
+5137,closed door
+5138,closed door
+5139,open door
+5140,closed door
+5141,closed door
+5142,open door
+5143,closed door
+5144,closed door
+5145,open door
+5146-5155,framework wall
+5156-5157,mango tree
+5158-5201,striped marquee
+5202-5253,marquee
+5254-5255,wooden railing
+5256-5257,window
+5258,stairs
+5259,stairs
+5260,stairs
+14720,stairs
+14721,stairs
+5261-5275,wooden wall
+5276-5277,wooden wall window
+5278,closed door
+5279,closed door
+5280,open door
+5281,closed door
+5282,closed door
+5283,open door
+5284,closed door
+5285,open door
+5286,closed door
+5287,open door
+5288,closed door
+5289,open door
+5290,closed door
+5291,open door
+5292,gate Of Expertise
+5293,gate Of Expertise
+5294,gate Of Expertise
+5295,gate Of Expertise
+5296-5301,wooden plank
+5302,wooden planks
+5303-5304,white stone wall window
+5305-5307,white stone railing
+5308,white stone pillar
+5309-5314,white stone railing
+5315-5320,wooden railing
+5321-5331,wooden pillar
+5332-5389,sign
+5390-5391,tree
+5392,dead tree
+5393,tree
+5394,dead tree
+5395,tree
+5396-5399,plant
+5400-5401,window
+5402-5404,bamboo lamp
+5405-5410,shallow water
+5411-5412,rocks
+5413-5416,coral reef
+5417,sea star
+5418,coral
+5419-5420,bubbles
+5421,algae
+5422-5423,coral reef
+5424-5425,water wheel
+5426,stearing wheell
+5427-5438,shallow water
+5439-5441,steering wheel
+5442-5443,damaged mast
+5444,broken anchor
+5445-5449,damaged mast
+5450,damaged ship cabin
+5451,damaged mast
+5452-5453,damaged ship cabin
+5454-5455,damaged ship railing
+5456-5459,damaged ship
+5460,damaged ventilation grill
+5463,sugar cane
+5464,sugar cane
+5465,burning sugar cane
+5468,fire bug
+5469-5470,distilling machine
+5471,sugar cane
+5472-5473,chain ball
+5474-5475,torture locker
+5476-5477,pillory
+5478-5479,stone wall
+5480,cat's paw
+5481-5482,little scope
+5483-5484,wall chain cuffs
+5485-5495,straw mat
+5496,straw mat
+5497,straw mat
+5498,straw mat
+5499,straw mat
+5500,straw mat
+5501,straw mat
+5502,straw mat
+5503,straw mat
+5504,wooden pillar
+5505-5512,pulley
+5513,distilling machine
+5514,distilling machine
+5515,closed door
+5516,open door
+5517,closed door
+5518,open door
+5519-5520,stone wall
+5521,wooden railing
+5522,dead quara
+5523,dead quara
+5524,dead quara
+5525,dead quara
+5526,dead quara
+5527,demon dust
+5528,demon dust
+5529,dead quara
+5530,dead quara
+5531,dead quara
+5532,dead quara
+5533,dead quara
+5534,dead quara
+5535,dead quara
+5536,dead quara
+5537,dead quara
+5538,dead quara
+5539,rum cask
+5540,dead carrion worm
+5541,dead carrion worm
+5542,dead carrion worm
+17832,rope-ladder
+5543,rope-ladder
+5544,cart
+5545,ladder
+5546-5548,cart
+5549-5552,sugar cane
+5553,rum flask
+5554,gold fish
+5555-5556,hay
+5557-5560,mossy wall
+5561-5562,small branches
+5563-5564,slimy wall
+5565,slain skeleton
+5566,slain pirate ghost
+5567,slain pirate ghost
+5568,slain pirate ghost
+5569-5577,blue carpet
+5578-5586,green carpet
+5587-5595,brown carpet
+5596-5597,swords
+5598-5613,catapult
+5614-5615,pirate tapestry
+5616,pirate tapestry
+5617-5618,pirate emblem
+5619-5624,rubble
+5625,dead tortoise
+5626,dead tortoise
+5627,dead tortoise
+5628,dead thornback tortoise
+5629,dead thornback tortoise
+5630,dead thornback tortoise
+5631-5638,dirt wall
+5639-5646,stone wall
+5647,dirt wall
+5648,stone wall
+5649-5651,dirt wall
+5652-5654,stone wall
+5655-5658,map
+5659,blooming griffinclaw
+5660-5665,water source
+5666,dead mammoth
+5667,dead mammoth
+5668,dead mammoth
+5669,mysterious voodoo skull
+5670,enigmatic voodoo skull
+5671-5674,pirate statue
+5675-5676,treasure chest
+5677,tortoise's nest
+5678,tortoise egg
+5679-5680,shells
+5681,some broken shells
+5682,piece of a shell
+5683,dirt wall
+5684,stone wall
+5685,dirt wall
+5686,stone wall
+5687,dry griffinclaw
+5688,dead blood crab
+5689,dead blood crab
+5690,dead blood crab
+5691,trapdoor
+5692-5703,ballista
+5704-5705,shark
+5706,treasure map
+5707-5709,rocks
+5710,light shovel
+5711-5726,ground
+5727,dead seagull
+5728,dead seagull
+5729,dead seagull
+5731,hole
+5732,closed bars
+5733,closed bars
+5734,open bars
+5735,closed bars
+5736,closed bars
+5737,open bars
+5738,shark
+5739-5740,fountain
+5743-5744,wooden flooring
+5745,closed door
+5746,open door
+5747,rocks
+5748,closed door
+5749,open door
+5750-5754,rocks
+5755-5761,turtle
+5762,dead quara
+5763,ladder
+5764,ventilation grille
+5765,dead toad
+5766,dead toad
+5767,dead toad
+5768-5770,drawbridge
+5771-5774,metal fittings
+5777-5778,marksman target
+5779-5784,arrow
+5785,medal of honour
+5786,wooden whistle
+5787-5788,target
+5789-5790,stuck axe
+5791,stuffed dragon
+5792-5797,dice
+5798,abacus
+5799,golden figurine
+5802,message in a bottle
+5803,arbalest
+5804,nose ring
+5805,golden goblet
+5806,silver goblet
+5807,bronze goblet
+5808,cerebro
+5809,soul stone
+5810,pirate voodoo doll
+5811,mermaid
+5812,skull candle
+5813,skull candle
+5814-5827,melting ground
+5828-5839,gravel
+5840-5851,melting ground
+5852-5853,weapon rack
+5854-5855,lance
+5856-5857,weapon rack
+5858-5859,scimitar
+5860-5863,armor rack
+5865,juice squeezer
+5866-5868,rocks
+5869-5874,swamp source
+5875,Crystal
+5876,lizard leather
+5877,green dragon leather
+5878,minotaur leather
+5879,giant spider silk
+5880,iron ore
+5881,lizard scale
+5882,red dragon scale
+5883,ape fur
+5884,fighting spirit
+5885,warrior's sweat
+5886,spool of yarn
+5887,piece of royal steel
+5888,piece of hell steel
+5889,piece of draconian steel
+5890,chicken feather
+5891,enchanted chicken wing
+5892,huge chunk of crude iron
+5893,perfect behemoth fang
+5894,bat wing
+5895,fish fin
+5896,bear paw
+5897,wolf paw
+5898,beholder eye
+5899,turtle shell
+5900,dwarven beard
+5901,wood
+5902,honeycomb
+5907,slingshot
+5908,obsidian knife
+5919,dragon claw
+5920,green dragon scale
+5922,holy orchid
+5924,damaged steel ForeHead
+5925,hardened bone
+5926,pirate backpack
+5927,pirate bag
+5928,empty goldfish bowl
+5929,goldfish bowl
+5931,ferumbras remains
+5932,ferumbras remains
+5933,ferumbras remains
+5934,dead frog
+5935,dead frog
+5936,dead frog
+5944,soul orb
+5945,mermaid comb
+5946,comb
+5947,elane's crossbow
+5948,red dragon leather
+5951,fish tail
+5952,poem scroll
+5953,marijuana
+5954,demon horn
+5956,lossing lottery ticket
+5957,lottery ticket
+5958,winning lottery ticket
+5960,dead troll
+5961,dead spider
+5962,dead cyclops
+5963,slain skeleton
+5964,dead rat
+5965,dead human
+5966,dead orc
+5967,dead rotworm
+5968,dead wolf
+5969,dead minotaur
+5970,dead deer
+5971,dead dog
+5972,slain skeleton
+5973,dead dragon
+5974,dead spider
+5975,dead bear
+5976,slain ghoul
+5977,dead giant spider
+5978,dead orc
+5979,dead orc
+5980,dead orc
+5981,dead minotaur
+5982,dead minotaur
+5983,dead minotaur
+5984,dead dragon
+5985,dead fire devil
+5986,dead lion
+5987,dead bear
+5988,dead scorpion
+5989,dead wasp
+5990,dead bug
+5991,dead sheep
+5992,dead beholder
+5993,remains of a ghost
+5994,dead sheep
+5995,slain demon
+5996,dead orc
+5997,dead wolf
+5998,dead troll
+5999,dead behemoth
+6000,dead pig
+6001,dead orc
+6002,dead goblin
+6003,dead elf
+6004,slain mummy
+6005,dead stone golem
+6006,slain vampire
+6007,dead dwarf
+6008,dead orc
+6009,dead wolf
+6010,dead orc
+6011,dead elf
+6012,dead elf
+6013,dead dwarf
+6014,dead dwarf
+6015,dead dwarf
+6016,dead djinn
+6017,dead rabbit
+6018,dead troll
+6019,slain banshee
+6020,dead djinn
+6021,dead scarab
+6022,dead human
+6023,dead larva
+6024,dead scarab
+6025,dead pharaoh
+6026,dead hyaena
+6027,dead gargoyle
+6028,slain lich
+6029,slain crypt shambler
+6030,slain bonebeast
+6031,dead pharaoh
+6032,dead djinn
+6033,dead djinn
+6034,dead badger
+6035,dead skunk
+6036,dead gazer
+6037,slain beholder
+6038,dead yeti
+6039,dead crab
+6040,dead lizard
+6041,dead lizard
+6042,dead chicken
+6043,dead ape
+6044,dead ape
+6045,dead ape
+6046,dead crocodile
+6047,dead carniphila
+6048,dead hydra
+6049,dead panda
+6050,dead centipede
+6051,dead tiger
+6052,dead elephant
+6053,dead bat
+6054,dead flamingo
+6055,dead dworc
+6056,dead parrot
+6057,dead terror bird
+6058,dead dworc
+6059,dead dworc
+6060,dead tarantula
+6061,dead serpent spawn
+6062,lifeless nettle
+6063,dead quara
+6064,dead quara
+6065,dead quara
+6066,dead quara
+6067,dead quara
+6068,demon dust
+6069,dead carrion worm
+6070,slain skeleton
+6071,slain pirate ghost
+6072,dead tortoise
+6073,dead thornback tortoise
+6074,dead mammoth
+6075,dead blood crab
+6076,dead seagull
+6077,dead toad
+6078,ferumbras remains
+6079,dead frog
+6080,dead human
+6081,dead human
+6082,dead human
+6083,dead human
+6084,dead human
+6085,large trunk
+6086,label
+6087,certificado exame chunin
+6088,music sheet
+6089,music sheet
+6090,music sheet
+6091,very noble-looking watch
+6092,very noble-looking watch
+6093,crystal ring
+6097,hook
+6098,eye patch
+6099,brutus bloodbeard's hat
+6100,lethal lissy's shirt
+6102,deadeye devious' eye patch
+6103,unholy book
+6104,jewel case
+6105,Striker's favourite pillow
+6106,green flask
+6107,Simon the Beggar's favorite staff
+6108,atlas
+6109,weapon rack
+6110,weapon rack
+6111,armor rack
+6112,armor rack
+6113,letter to Eremo
+6114,furniture package
+6115,furniture package
+6116-6117,electric sparks
+6118,treasure map
+6119,poem scroll
+6120,spellbook of Dragha
+6121-6122,sign
+6123,piano
+6124,damaged logbook
+6125,tortoise egg from Nargor
+6126,peg leg
+6127-6130,hole
+6133-6137,tree wall
+6138,roof
+6139-6152,tree wall
+6153-6159,roof
+6160-6171,grass
+6172,grass roof
+6173-6174,hole
+6175-6177,tree archway
+6178-6179,window
+6180-6189,tree
+6190-6191,branch
+6192,closed door
+6193,closed door
+6194,open door
+6195,closed door
+6196,closed door
+6197,open door
+6198,closed door
+6199,open door
+6200,closed door
+6201,open door
+6202,closed door
+6203,open door
+6204,closed door
+6205,open door
+6206,gate Of Expertise
+6207,gate Of Expertise
+6208,gate Of Expertise
+6209,gate Of Expertise
+6210-6215,bamboo roof
+6216-6219,grass
+6220-6225,branches
+6226-6231,flower
+6232-6233,branch
+6234-6237,plant archway
+6238-6248,plant wall
+6249,closed door
+6250,closed door
+6251,open door
+6252,closed door
+6253,closed door
+6254,open door
+6255,closed door
+6256,open door
+6257,closed door
+6258,open door
+6259,closed door
+6260,open door
+6261,closed door
+6262,open door
+6263,gate Of Expertise
+6264,gate Of Expertise
+6265,gate Of Expertise
+6266,gate Of Expertise
+6267,stone rubbish
+6268-6270,plant wall
+6271-6274,leaves
+6275-6276,branches
+6277,lump of cake dough
+6278,cake
+6279,decorated cake
+6280,party cake
+6281-6284,brick wall
+6285-6286,cracks
+6289-6290,lava wall
+6291-6299,cracks
+6302,dead wyvern
+6303,dead wyvern
+6304,dead wyvern
+6305,dead wyvern
+6306,slain undead dragon
+6307,slain undead dragon
+6308,slain undead dragon
+6309,slain undead dragon
+6310,slain lost soul
+6311,slain lost soul
+6312,slain hand of cursed fate
+6313,slain hand of cursed fate
+6314,slain hand of cursed fate
+6315,slain hand of cursed fate
+6316,slain betrayed wraith
+6317,slain betrayed wraith
+6318,slain betrayed wraith
+6319,slain lost soul
+6320,slain destroyer
+6321,slain destroyer
+6322,slain destroyer
+6323,slain destroyer
+6324,slain hellfire fighter
+6325,slain hellfire fighter
+6326,slain hellfire fighter
+6327,slain hellfire fighter
+6328,slain dark torturer
+6329,slain dark torturer
+6330,slain dark torturer
+6331,slain dark torturer
+6332,dead hellhound
+6333,dead hellhound
+6334,dead hellhound
+6335,dead hellhound
+6336,dead juggernaut
+6337,dead juggernaut
+6338,dead juggernaut
+6339,dead juggernaut
+6340,slain nightmare
+6341,slain nightmare
+6342,slain nightmare
+6343,slain nightmare
+6344,slain phantasm
+6345,slain phantasm
+6346,slain phantasm
+6347,slain phantasm
+6348,slain spectre
+6349,slain spectre
+6350,slain spectre
+6351,slain spectre
+6353,swamp
+6354,slain blightwalker
+6355,slain blightwalker
+6356,oven
+6357,oven
+6358,oven
+6359,oven
+6360,oven
+6361,oven
+6362,oven
+6363,oven
+6364,slain diabolic imp
+6365,slain diabolic imp
+6366,slain diabolic imp
+6367,slain diabolic imp
+6368,bookcase
+6369,bookcase
+6370,bookcase
+6371,bookcase
+6372,furniture package
+6373,furniture package
+6374-6386,debris
+6387,birthday card
+6388,christmas card
+6389,ground
+6390,fountain
+6392,hawser
+6393,valentine's cake
+6394,cream cake
+6395-6407,bone wall
+6408-6412,bone archway
+6413,bone pillar
+6414-6415,bone window
+6416-6422,bone wall
+6423-6430,tree
+6431-6432,branch
+6434,blue tapestry
+6435,demon trophy
+6436-6437,framework window
+6438-6439,framework window
+6440-6441,brick window
+6442-6443,brick window
+6444-6445,stone window
+6446-6447,stone window
+6448-6449,marble window
+6450-6451,tree window
+6452-6453,tree window
+6454-6455,sandstone window
+6456-6457,sandstone window
+6458-6459,bamboo window
+6460-6461,bamboo window
+6462-6463,sandstone window
+6464-6465,sandstone window
+6466-6467,stone window
+6468-6469,stone window
+6470-6471,wooden window
+6472-6473,wooden window
+6474-6475,planks
+6476-6488,debris
+6489-6490,christmas branch
+6491,firefly
+6492,bat decoration
+6493,bat decoration
+6495,firefly
+6496,bat decoration
+6497,present bag
+6499,diploma
+6500,Renegade Essence
+14383,Demon Flame Essence
+14382,Mistic Flame Essence
+14381,Magic Flame Essence
+13925,Nukenin Taslisma
+13894,Money Bag
+6501,gingerbreadman
+6502,christmas wreath
+6503-6504,red christmas garland
+6505,blue christmas garland
+6506,red christmas bundle
+6507,red christmas bundle
+6508,blue christmas bundle
+6509,green christmas bundle
+6510,green christmas bundle
+6511,blue christmas bundle
+6512,santa doll
+6513,christmas wreath
+6514-6515,christmas garland
+6516,plaguesmith remains
+6517,christmas wreath
+6518-6519,christmas garland
+6520,plaguesmith remains
+6521,plaguesmith remains
+6522,plaguesmith remains
+6523,gingerbread recipe
+6524-6525,skeleton decoration
+6526,skeleton decoration
+6527,christmas token
+6529,infernal bolt
+6530,pair of old worn soft boots
+6532,defiler remains
+6533,book
+6534,imperor's trident
+6535,plasmother remains
+6536,countess sorrow's frozen tear
+6537,mr punish's handcuffs
+6538,valentine's card
+6539,handmaiden's protector
+6540,massacre's shell piece
+6541-6545,coloured egg
+6546,dracola's eye
+6547,magic sulphur
+6548,violet sulphur
+6549,green sulphur
+6550,demon dust
+6552,defiler remains
+6553,ruthless axe
+6556-6557,tic-tac-toe token
+6558,concentrated demonic blood
+6560,dead human
+6561,ceremonial ankh
+6567,santa doll
+6568,panda teddy
+6569,candy
+6570-6571,surprise bag
+6572,party trumpet
+6573,party trumpet
+6574,bar of chocolate
+6575,red balloon
+6576,fireworks rocket
+6577,green balloon
+6579,tibia doll
+6580-6593,snow
+6594,snow
+6595-6597,snow
+6598,snow
+6599-6608,snow
+6609,snow drift
+6610-6626,snow
+6627-6682,shallow water
+6683-6686,ice
+6687-6694,shallow water
+6695-6718,ice
+6719-6726,icy mountain
+6727-6738,ice wall
+6739-6749,frozen wall
+6750-6755,igloo
+6756-6760,snow
+6761-6762,frozen wall
+6763-6767,ice archway
+6768-6772,ice wall
+6773-6774,fur wall
+6775,fur pillar
+6776-6787,fur wall
+6788-6789,fur wall window
+6790-6791,fur wall window
+6792,fur archway
+6793-6794,barbarian banner
+6795,closed door
+6796,open door
+6797,closed door
+6798,open door
+6799,closed door
+6800,open door
+6801,closed door
+6802,open door
+6803,fur archway
+6804-6821,fur
+6822-6838,snow
+6839-6840,wooden wall
+6841,wooden pillar
+6842-6849,wooden wall
+6850,ornamented wall
+6851-6852,stone base
+6853,ornamented wall
+6854-6856,stone base
+6857,ornamented wall
+6858-6859,stone base
+6860,ornamented wall
+6861-6867,stone base
+6869-6881,ice
+6882-6885,archway
+6886-6888,strut
+6889-6890,tusks
+6891,closed door
+6892,closed door
+6893,open door
+6894,closed door
+6895,open door
+6896,gate Of Expertise
+6897,gate Of Expertise
+6898,closed door
+6899,open door
+6900,closed door
+6901,closed door
+6902,open door
+6903,closed door
+6904,open door
+6905,gate Of Expertise
+6906,gate Of Expertise
+6907,closed door
+6908,open door
+6909,ice ramp
+6910,ice ramp
+6911,ice ramp
+6912,ice ramp
+6913,ice ramp
+6914,ice ramp
+6915,ice ramp
+6916,ice ramp
+6917-6924,hole
+6925-6937,ice
+6939-6950,snow
+6951-6952,ice
+6953-6965,ice railing
+6966,icicles
+6967,ice floor
+6968-6969,wooden railing
+6970-6971,mammoth skull
+6972,bone totem
+6973,mammoth totem
+6974-6977,mammoth skull
+6978-6979,mammoth fur
+6980,sliver
+6981-6983,rope
+6984-6985,fish
+6986,pillar
+6987-6988,wooden dragon
+6989-6990,wooden bull
+6991-6992,wooden yeti
+6993-6998,wooden decoration
+6999-7019,snowy stone
+7020-7022,snowy dead tree
+7023,snowy pine tree
+7024,tree
+7025-7026,nordic wall window
+7027-7028,nordic wall window
+7029-7030,ice wall window
+7031-7032,ice wall window
+7033,closed door
+7034,closed door
+7035,open door
+7036,closed door
+7037,open door
+7038,gate Of Expertise
+7039,gate Of Expertise
+7040,closed door
+7041,open door
+7042,closed door
+7043,closed door
+7044,open door
+7045,closed door
+7046,open door
+7049,closed door
+7050,open door
+7051-7052,ice archway
+7053,trap door
+7054,closed door
+7055,open door
+7056,closed door
+7057,open door
+7058,skull pillar
+7059,glowing skull pillar
+7060-7061,ice archway
+7062-7090,frozen mud
+7091,dead frost dragon
+7092,dead frost dragon
+7093,dead frost dragon
+7094,dead frost dragon
+7095-7101,wooden railing
+7102-7105,dirt wall
+7106,water gazer
+7107,ice
+7108-7109,water gazer
+7110-7120,ice
+7121-7130,rail
+7131-7132,cart
+7133-7136,emergency bumper
+7137-7139,bloodspot
+7140,mead horn
+7141,mead horn
+7142,bucket
+7143-7144,wooden archway
+7145-7157,ice
+7158,rainbow trout
+7159,green perch
+7160-7161,frozen chest
+7162,frozen drawer
+7163-7166,frozen chair
+7167-7168,frozen pendulum clock
+7169-7170,frozen trough
+7171,snowman
+7172,snowman
+7173,snowman
+7174,lying bear
+7175,sleeping bear
+7176,standing mammoth
+7177,sleeping mammoth
+7178,baby seal
+7183-7184,baby seal doll
+7185-7186,some crack
+7187-7188,raft
+7189,case
+7190-7199,raft
+7200,fragile ice
+7201-7212,raft
+7213-7227,ship rudder
+7228-7231,figurehead
+7232-7233,spikes
+7234-7235,shield
+7236,ice hole
+7237,ice hole
+7238-7241,shield
+7242,life crystal
+7243-7244,jug
+7245,cucumber
+7246,waterskin
+7247,mushroom spores
+7248,leaf
+7249,flower
+7250,hydra tongue
+7251,magic sulphur
+7252,baby seal
+7253,flask with paint
+7254-7255,case
+7256,dead braindeath
+7257,dead braindeath
+7258,dead braindeath
+7259,case
+7260,dead braindeath
+7261,plant
+7262-7263,roof
+7264-7267,sled
+7268-7271,husky
+7272,raft
+7273-7276,carved stone table
+7277-7280,stone throne
+7281,life crystal
+7282,dead ice golem
+7283,dead ice golem
+7284,dead ice golem
+7285,dead ice golem
+7286,waterskin
+7289,frost charm
+7290,shard
+7291-7292,ice wall
+7293,ice wall
+7294,ice wall
+7295-7296,ice wall
+7297-7298,ice wall
+7299-7300,ice wall
+7301-7302,ice wall
+7303-7312,frozen human
+7314,red dragon scale
+7315,life crystal
+7316,dead husky
+7317,dead husky
+7318,dead husky
+7319,dead husky
+7320,dead chakoya
+7321,dead chakoya
+7322,dead chakoya
+7323,dead chakoya
+7324,dead chakoya
+7325,dead chakoya
+7326,dead chakoya
+7327,dead chakoya
+7328,dead chakoya
+7329,dead chakoya
+7330,dead frost giant
+7331,dead frost giant
+7332,dead frost giant
+7333,dead frost giant
+7334,dead penguin
+7335,dead penguin
+7336,dead penguin
+7337,dead penguin
+7338,dead silver rabbit
+7339,dead silver rabbit
+7340,dead silver rabbit
+7341,dead silver rabbit
+7344,dead crystal spider
+7345,dead crystal spider
+7346,dead crystal spider
+7347,dead crystal spider
+7348,old cobbled pavement
+7349,ashes
+7350,sandstone
+7351,black marble tile
+7352,dirt
+7353,stone flooring
+7354,melting ground
+7355,stone flooring
+7356,rock
+7357,wooden flooring
+7358,sandstone
+7359-7360,fire
+7361,ash
+7362,sarcophagus
+7363,piercing bolt
+7364,sniper arrow
+7365,onyx arrow
+7370,silver goblet
+7371,bronze goblet
+7388,vile axe
+7393,demon trophy
+7394,wolf trophy
+7395,orc trophy
+7396,behemoth trophy
+7397,deer trophy
+7398,cyclops trophy
+7399,dragon lord trophy
+7400,lion trophy
+7401,minotaur trophy
+7439,berserk potion
+7440,chakra potion
+7441,ice cube
+7442,ice cube
+7443,heal potion
+7444,ice cube
+7445,ice cube
+7446,ice mammoth
+7447,ice statue
+7448,ice statue
+7465-7473,searing fire
+7479,dwarven beard
+7481-7483,crate
+7484,box
+7485,whoopee cushion
+7486,animal bed
+7487,toy mouse
+7488,special flask
+7489,special flask
+7490,magical inkwell
+7491,contract
+7492,signed contract
+7493,orb
+7494,special flask
+7495-7496,blue bottle
+7498,package of potions
+7499,cigarette
+7500,bale of white cloth
+7501,bale of yellowed cloth
+7502,slain mummy
+7503,heavy package
+7504-7507,fire shrine
+7508-7511,ice shrine
+7512-7515,energy shrine
+7516-7519,earth shrine
+7520-7523,coffin
+7524-7525,coffin
+7526,dwarven beard
+7527,coal basin
+7528,blank poetry parchment
+7529,parchment
+7530,parchment
+7531,parchment
+7532,parchment
+7533,parchment
+7534,parchment
+7535,parchment
+7536,remains of a spider egg
+7537,spider egg
+7538-7543,spider web
+7544,spider web
+7545,spider web
+7546-7548,spider web
+7552,large seashell
+7553,large seashell
+7554-7557,spider victim
+7560-7561,coffin
+7564-7565,empty coffin
+7566,remains of a spider egg
+7575,buoy
+7576-7581,buoy line
+7582,fine vase
+7583,elven vase
+7584,ship wall
+7585,spider egg
+7586,remains of a spider egg
+7587,bag
+7588,strong health potion
+7589,strong mana potion
+10540,Small Chakra Potion
+10365,Great Chakra Potion
+14259,Demonic Chakra Potion
+10541,Small Health Potion
+10364,Great Health Potion
+14258,Divine Health Potion
+18363,Super Injection Health
+18364,Super Injection Chakra
+11125,Stamina Injection
+7632-7633,giant shimmering pearl
+7634,empty potion flask
+7635,empty potion flask
+7636,empty potion flask
+7637,dead cat
+7638,dead cat
+7639,dead cat
+7640,dead cat
+7641-7652,rock ground
+7653-7654,grass
+7655,empty flower bowl
+7656-7664,grass
+7665,empty flower bowl
+7666-7669,grass
+7670,flower bowl
+7671-7672,gravel
+7673,empty flower bowl
+7674-7678,flower bowl
+7679,empty flower bowl
+7680-7695,flower bowl
+7696,intelligence reports
+7698,jewel case
+7699,beard
+7700,disguise kit
+7701,wooden trash
+7702,building plans for a ship
+7703,suspicious documents
+7704,book
+7705,file AH-X17L89
+7706,barrel
+7707,crate
+7709-7710,grass
+7711,waterball
+7712-7715,beach chair
+7716-7718,parasol
+7719,wooden floor
+7720,building plans for a ship
+7721,building plans for a ship
+7722,document
+7723,document
+7724,paper
+7725,blank paper
+7726,paper
+7727,blank paper
+7731,elvenhair rope
+7732,seeds
+7733,flower
+7734,waterskin
+7735,spellwand
+7736,root
+7737,purple bag
+7738,grey bag
+7739,golden bag
+7740,dead cyclops smith
+7741,dead cyclops smith
+7742,dead cyclops smith
+7743,dead cyclops
+7752,headchopper
+7753,war axe
+7759,small enchanted sapphire
+7760,small enchanted ruby
+7761,small enchanted emerald
+7762,small enchanted amethyst
+7771,headchopper
+7772,war axe
+7778,bed
+7779,bed
+7780,bed
+7781,bed
+7782,bed
+7783,bed
+7784,bed
+7785,bed
+7786,hammock
+7787,bed
+7788,bed
+7789,bed
+7790,bed
+7791,bed
+7792,bed
+7793,bed
+7794,bed
+7795,bed
+7796,bed
+7797,bed
+7798,bed
+7799,bed
+7800,bed
+7801,bed
+7802,bed
+7803,bed
+7804,bed
+7805,bed
+7806,bed
+7807,bed
+7808,bed
+7809,bed
+7810,bed
+7811,bed
+7812,bed
+7813,bed
+7814,bed
+7815,bed
+7816,bed
+7817,bed
+7818,bed
+7819,bed
+7820,bed
+7821,bed
+7822,bed
+7823,obsidian statue
+7824,dragon statue
+7825,monk statue
+7826,sea monster statue
+7827,large telescope
+7828,astro clock
+7829-7832,astronomical map
+7833-7837,ground
+7838,flash arrow
+7839,shiver arrow
+7840,flaming arrow
+7841,straw mat
+7842,straw mat
+7843,straw mat
+7844,document of the follower
+7845,document of the officer
+7846,document of the leader
+7847,dead cyclops drone
+7848,dead cyclops drone
+7849,dead cyclops drone
+7850,earth arrow
+7885,lee glove
+7886,sasuke bandage
+7908,dead troll
+7909,walnut
+7910,peanut
+7911-7918,machine
+7919,globe
+7920-7923,picture
+7924,stone stairs
+7925,stone stairs
+7926,dead troll champion
+7927,dead troll champion
+7928,dead troll
+7929,dead troll
+7930,dead island troll
+7931,dead island troll
+7932,burried hole
+7933,hole
+7934,test-tube holder
+7935,potion stand
+7936,trophy stand
+7938,weaved hole
+7940,cave entrance
+7943-7954,shallow water
+7959,firlefanz
+7960,mysterious package
+7961,mysterious package
+7962,mysterious package
+7963,marlin
+7964,marlin trophy
+7965,badger fur
+7966,birthday cake
+7969,dead frost dragon hatchling
+7970,dead frost dragon hatchling
+7971,dead frost dragon hatchling
+7975-7976,earth
+7977-7986,sparkling gems
+7987-8008,earth
+8009-8010,bone
+8011-8014,flowery wall
+8015,earth
+8017-8020,earth
+8021-8028,rifty earth
+8030-8032,rifty earth
+8033-8045,sand
+8048-8057,earth
+8058,purple fire
+8059,grave
+8062,poisonous gas
+8072,yellow pillow
+8075,bed
+8076,bed
+8077,hammock
+8078,hammock
+8109,some special leaves
+8110,present
+8111,exploding cookie
+8112,scarab cheese
+8117-8133,earth
+8135-8138,earth
+8139,snowy pine tree
+8168-8169,earth
+8170,trapdoor
+8174,lava wall
+8175,staw mat
+8182,fighting spirit
+8187,magical watch
+8188,secret letter
+8189,poem scroll
+8190,nature magic spellbook
+8194,birthday cake
+8202-8203,cave entrance
+8204,easily inflammable sulphur
+8205,special flask
+8208,ice cream cone
+8210,cave entrance
+8211-8213,cave entrance
+8233-8236,dragon head
+8237-8239,jagged stones
+8242-8248,archway
+8249-8256,hole
+8257,grass
+8258,rocks
+8260,rock
+8262-8265,piece of broken amulet
+8267,parchment
+8268,sun dial
+8269,slain lich
+8271,slain lich
+8272,slain lich
+8273,slain lich
+8274,slain lich
+8275,void
+8276-8277,trapdoor
+8278,rope spot
+8279,trapdoor
+8280,stairs
+8281,trapdoor
+8282-8283,stairs
+8284,trapdoor
+8285,stairs
+8286,trapdoor
+8287,wooden flooring
+8288-8291,demon oak
+8292,mud
+8293,hallowed axe
+8294-8295,stone wall
+8296,ship's telescope
+8297,bait
+8300,flawless ice crystal
+8301,areia sulphur
+8302,iced soil
+8303,energy soil
+8304,eternal flames
+8307,slain sea serpent
+8308,slain sea serpent
+8309,nail
+8310,neutral matter
+8311,slain sea serpent
+8312,slain sea serpent
+8313,birch
+8314,bare pine
+8315-8322,sand dune
+8323,hole
+8324-8325,sand dune
+8326-8334,dried grass
+8335-8346,sand
+8347-8360,dried grass
+8362-8364,earth
+8365,rifty earth
+8366-8367,earth
+8369,earth
+8370,secret letter
+8371,earth
+8372,stairs
+8373,stairs
+8374,stairs
+8375,stairs
+8376,stairs
+8377,stairs
+8378,stairs
+8379,stairs
+8380,tunnel entrance
+8381-8385,tunnel entrance
+8386-8415,skeletal remains
+8416-8417,sand
+8418-8421,hydra statue
+8422,druid statue
+8423,brown pavement
+8424,earth
+8425-8431,brown pavement
+8432-8434,earth
+8435-8446,cracked earth
+8447-8458,earth
+8459,strange statue
+8460-8471,earth
+8472,great spirit potion
+8473,ultimate health potion
+8474,antidote potion
+8475-8517,stone wall
+8518-8525,decorated stone wall
+8526-8533,gem
+8534-8537,buttress
+8538-8540,stone pillar
+8541-8542,closed door
+8543,open door
+8544-8545,closed door
+8546,open door
+8547,closed door
+8548,open door
+8549,closed door
+8550,open door
+8551,closed door
+8552,open door
+8553,closed door
+8554,open door
+8555,gate Of Expertise
+8556,gate Of Expertise
+8557,gate Of Expertise
+8558,gate Of Expertise
+8559-8566,stairs
+8567,hole
+8568,sand
+8569,rock
+8570,ice
+8571,ice block
+8572,mushroom
+8573,magma hole
+8574,ice sculpture
+8575,magma hole
+8577,
+8578,grass
+8579,hole
+8580,grate
+8581,wooden cart
+8582,branch
+8583,dead tree
+8584,jerom's family necklace
+8585,hole
+8586,dirt
+8587,sturdy chest
+8588-8589,skeletal remains
+8590,stone tile
+8591,grass
+8592,rope spot
+8593,dead cockroach
+8594,dirt
+8595,stairs
+8596,trapdoor
+8597,wooden flooring
+8598,stone flooring
+8599,ladder
+8600,branch
+8601,steel axe
+8603-8604,mill
+8605-8612,brick wall
+8613,bricklayers' kit
+8614,tusk
+8615-8616,dwarven statue
+8625-8626,dwarven statue
+8631,lava wall
+8632,whirlpool
+8633-8636,large crystal
+8637-8640,crystal
+8641-8642,crucible
+8643-8648,mould
+8649-8668,steaming hot lava
+8669-8670,bellow
+8671,anzil
+8672-8673,steaming hot lava
+8674-8677,muzzle
+8678-8683,tool parts
+8684-8687,chimney
+8688,chimney
+8689,chimney
+8690,chimney
+8691,chimney
+8692,furniture package
+8693,disguise kit
+8694,deed of ownership
+8695,wooden floor
+8696,closed door
+8697,open door
+8698,golden trophy
+8699,picture
+8700,note pinned on the wall
+8701,note
+8702,witches' grimoire
+8703,coffin
+8704,small health potion
+8707,student book
+8709,stairs
+8710,cockroach leg
+8711,glowing shovel
+8712,glowing rope
+8713,glowing fish
+8715,stairs
+8716,stairs
+8717,pocket tool
+8728-8729,wagon
+8730,wagon handle
+8731-8732,wagon
+8733,wagon handle
+8734-8737,covered wagon
+8738-8739,covered wagon handle
+8740-8743,pile of rocks
+8744-8747,bundle of logs
+8748-8751,pile of rubble
+8753,magic barrier
+8754,energy barrier
+8755,fire barrier
+8756,energy barrier
+8757,fire barrier
+8758,energy barrier
+8759,fire barrier
+8760,valuable vase
+8761,invitation
+8763,letter to Chantalle
+8768,letter
+8769,closed door
+8770-8776,demon oak
+8777-8778,sorcerer statue
+8779-8780,statue
+8822-8823,bricklayers' kit
+8824-8833,sparkling gems
+8834-8835,sorcerer statue
+8836-8837,guardian statue
+8838,potato
+8839,plum
+8840,raspberry
+8841,lemon
+8842,cucumber
+8843,onion
+8844,jalapeno pepper
+8845,beetroot
+8846,lump of chocolate dough
+8847,chocolate cake
+8848,baking tray
+8859,spider fangs
+8860,spiderwebs
+8919,spell rune
+8920,wand of starstorm
+8921,wand of draconia
+8922,wand of voodoo
+8924,hellforged axe
+8925,solar axe
+8926,demonwing axe
+8933,slain earth elemental
+8934,slain earth elemental
+8935,slain earth elemental
+8936,slain earth elemental
+8937,slain count
+8938,slain count
+8939,slain count
+8940,slain count
+8941,slain wyrm
+8942,slain wyrm
+8943,slain wyrm
+8944,slain wyrm
+8945-8946,
+8947,slain rotworm queen
+8948,slain rotworm queen
+8949,slain rotworm queen
+8950,slain rotworm queen
+8951,slain bog raider
+8952,slain bog raider
+8953,slain bog raider
+8954,slain bog raider
+8955,slain reaper
+8956,slain reaper
+8957,slain reaper
+8958,slain reaper
+8959,white marble tile
+8960,slain halloween pumpkin
+8961,slain halloween pumpkin
+8962,slain halloween pumpkin
+8963,slain halloween pumpkin
+8964,slain fire elemental
+8965,slain ice elemental
+8966,slain energy elemental
+8967,slain energy elemental
+8968,slain ice elemental
+8969,slain fire elemental
+8970,Santiago's piano
+8971,gland
+8972,large hole
+8973,archway
+8974-8975,oracle figurine
+8976,golden falcon
+8977,tibiacity encyclopedia
+8978,key of numerous locks
+8979,TibiaHispano emblem
+8984,abacus
+8985,norseman doll
+8986-9001,tree
+9002,tibiacity encyclopedia
+9003,golden falcon
+9004,golden newspaper
+9005,yummy gummy worm
+9006-9007,toy spider
+9008-9012,
+9013-9018,fallen tree
+9019,vampire doll
+9020,vampire lord token
+9021-9024,dirt
+9025,muddy floor
+9026-9042,earth
+9043-9058,grass
+9059,sand
+9060,
+9061,framework wall
+9062-9066,wooden wall
+9067,wooden floor
+9068-9072,frozen mud
+9084,iron pillar
+9085,iron construction
+9107,dead mutated human
+9114,bulb of garlic
+9117,Julius' map
+9118-9133,stone wall
+9135-9139,stone wall
+9140,archway
+9141,blood crystal
+9142-9143,stone wall
+9144-9146,white marble floor
+9159-9164,archway
+9165-9166,closed door
+9167,open door
+9168-9169,closed door
+9170,open door
+9171,closed door
+9172,open door
+9173,closed door
+9174,open door
+9175,closed door
+9176,open door
+9177,closed door
+9178,open door
+9179,gate Of Expertise
+9180,gate Of Expertise
+9181,gate Of Expertise
+9182,gate Of Expertise
+9183-9186,stone wall
+9187-9190,stone wall
+9191,torn book
+9192-9206,iron floor
+9207-9223,iron wall
+9224-9234,wooden floor
+9235-9238,sun clock
+9239-9240,vampire bride statue
+9241-9242,vampire lord statue
+9243-9244,statue
+9245-9248,metal pieces
+9249-9251,golden ornament
+9252-9262,copper pipes
+9263-9266,iron wall
+9267-9268,closed door
+9269,open door
+9270-9271,closed door
+9272,open door
+9273,closed door
+9274,open door
+9275,closed door
+9276,open door
+9277,closed door
+9278,open door
+9279,closed door
+9280,open door
+9281,gate Of Expertise
+9282,gate Of Expertise
+9283,gate Of Expertise
+9284,gate Of Expertise
+9285-9287,archway
+9288-9293,stone wall
+9294-9299,broken stone wall
+9300-9303,stone railing
+9304,stone pillar
+9305,broken stone pillar
+9306,statue
+9307-9319,golden ornament
+9320-9326,archway
+9327-9330,copper pipes
+9331-9332,steam
+9333-9334,slime
+9335-9336,archway
+9337-9340,golden ornament
+9341-9342,steam
+9343-9346,copper pipes
+9347-9348,copper wheel
+9349-9350,boiler
+9351-9352,copper pipe
+9353-9368,golden ornament
+17458-17475,arvore
+17224-17299,Konoha Wall
+9369,blood crystal
+9370-9386,stone wall
+9387-9392,stone railing
+9393-9404,small tower
+9405-9414,stone wall
+9415-9416,moss
+9417-9418,small roof
+9419-9422,stone pile
+9423,stone railing
+9424-9433,tapestry
+9434,stone wall
+9435-9438,heavy wooden chair
+9439,large candelabrum
+9440,fire basin
+9441,blood basin
+9442,family banner
+9445-9446,brass throne
+9447,blood goblet
+9448,blood skull
+9449-9459,tapestry
+9460-9465,eaves gutter
+9466-9469,rain barrel
+9470,palisade
+9471-9486,gate
+9487-9494,stone gargoyle
+9495-9502,banner
+9503-9504,orc trophy
+9505-9506,trophy of a strange fish
+9507-9508,trophy of a strange being
+9509-9510,bat
+9511-9512,candle
+9513-9514,shield and sword
+9515-9520,shield
+9521-9522,skeleton
+9523-9530,archway
+9531,mechanism
+9532-9533,gate
+9534,mechanism
+9535-9560,roof
+9561,piano
+9562-9566,large gem
+9567-9568,small gems
+9569-9570,wooden floor
+9571-9572,metal hand
+9573,corkscrew stairs
+9574,corkscrew stairs
+9575-9582,street lamp
+9583,wall mirror
+9584-9585,painting
+9586-9587,water
+9588-9595,large well
+9596,stone pedestal
+9597-9599,statue
+9600,water
+9601-9604,large well
+9605,wall mirror
+9606,stairs
+9607-9610,small balcony
+9611-9623,old carpet
+9624,closed trapdoor
+9625,open trapdoor
+9626-9630,old carpet
+9631,metal piece
+9632,swamp
+9633,dust of Arthei
+9634,dust of Boreth
+9635,dust of Lersatio
+9636,dust of Marziel
+9637-9638,wall mirror
+9639-9646,jutty
+9647-9652,small balcony
+9653,CM token
+9654,slain vampire bride
+9655,wooden pole
+9658,slain vampire bride
+9659,slain vampire bride
+9660,slain vampire bride
+9663-9668,old piece of paper
+9669-9670,wall mirror
+9671,sandstone floor
+9672,white marble floor
+9673,stone floor
+9674,bottle of bug milk
+9675,sample of venorean spice
+9676,sample of sand wasp honey
+9677,jug of embalming fluid
+9678,piece of royal satin
+9679,bowl of evergreen flowers
+9680,research notes
+9681,archway
+9682-9685,drawbridge
+9686,crate
+9687,crate
+9688,chest
+9689,cask of brown ale
+9690,gear wheel
+9691,large crystal
+9692,ring
+9693,jester doll
+9694,head of a jester doll
+9695,torso of a jester doll
+9696,part of a jester doll
+9697,part of a jester doll
+9698,part of a jester doll
+9699,part of a jester doll
+9700-9707,acid
+9708-9713,burnt wall
+9714-9719,mosaik
+9720-9726,large window
+9729-9730,small window
+9731-9732,bloodspot
+9733,alchemist's formulas
+9734,animal cure
+9735,ForeHead
+9736,armor
+9737-9740,ghost charm
+9741,ghost residue
+9742,charged ghost charm
+9745,box ramp
+9746,box ramp
+9747-9750,lit wall lamp
+9751-9752,statue
+9753-9758,tree
+9759-9766,roof
+9767,armillary sphere
+9768-9769,street lamp
+9770-9771,wall lamp
+9772-9773,ghost charm
+9774,brocade backpack
+9775,brocade bag
+9779,crystal column
+9784-9791,crystal column
+9792-9799,earth
+9800,iron floor
+9801,dead worker golem
+9802,dead worker golem
+9803,dead worker golem
+9804,dead worker golem
+9831,dead mutated bat
+9832,dead mutated bat
+9833-9834,old carpet
+9835-9836,velvet tapestry
+9837,velvet tapestry
+9838-9845,wall lamp
+9846,corkscrew stairs
+9847-9866,stone carving
+9867,dead haunted treeling
+9868,dead haunted treeling
+9869,dead haunted treeling
+9870,dead haunted treeling
+9871,dead mutated rat
+9872,dead mutated rat
+9873,dead mutated rat
+9874,dead mutated rat
+9875,slain zombie
+9876,slain zombie
+9877,slain zombie
+9878,slain zombie
+9913,dead mutated tiger
+9914,dead mutated tiger
+9915,dead nightstalker
+9916,dead nightstalker
+9917,dead nightstalker
+9918,dead nightstalker
+9919,dead nightmare scion
+9920,dead nightmare scion
+9921,dead nightmare scion
+9922,dead nightmare scion
+9923,dead hellspawn
+9924,dead hellspawn
+9925,dead hellspawn
+9926,dead hellspawn
+9927,flower wreath
+9928,leaf legs
+9929,flower dress
+9930,rust remover
+9931,coconut shoes
+9934,old worn firewalker boots
+9935,dead gozzler
+9936,dead gozzler
+9937,dead gozzler
+9938,dead gozzler
+9939-9940,gate
+9941,crystal of focus
+9942,crystal of balance
+9943-9947,gate
+9948-9949,dracoyle statue
+9950-9952,gate
+9953-9954,dracoyle statue
+9955,vampiric crest
+9956,magical torch
+9957,yalahar coal basin
+9958,royal tapestry
+9959,silky tapestry
+9960,slain death blob
+9961,slain mercury blob
+9962,slain acid blob
+9963,slain death blob
+9964,slain mercury blob
+9965,slain acid blob
+9966,glob of mercury
+9967,glob of acid slime
+9968,glob of tar
+9969,black skull
+9970,small topaz
+9971,gold ingot
+9974,furniture package
+9975,crystal table
+9976,crystal pedestal
+9977,crystal pedestal
+9978,crystal pedestal
+9979,crystal pedestal
+9980,crystal of power
+9981,figure azerus
+9982-9991,flower pot
+9992,rotworm stew
+9993,hydra tongue salad
+9994,roasted dragon wings
+9995,fried tropical terrorbird
+9996,banana chocolate shake
+9997,veggie casserole
+9998,filled jalapeño peppers
+9999,blessed steak
+10000,carrot cake
+10001,northern fishburger
+10002,dead war golem
+10003,dead war golem
+10004,dead war golem
+10005,dead war golem
+10006,cookbook
+10007,dead mutated human
+10008,dead mutated human
+10009,dead mutated human
+10017,football
+10018,voodoo doll
+10020,red dragon claw
+10021,pair of worn soft boots
+10022,worn firewalker boots
+10029-10030,label
+10032,purple key
+10034,metal fitting
+10064,Gunbai
+10378,Chakra Blade
+10337,Shibuki
+11160,Espadão
+17496,Nunoboko
+15779,Shichiseiken
+11223,Demon Blade
+3967,[Released]Samehada
+12256,Raijin Sword
+10524,Kusanagi
+2658,Kubikiribocho
+12028,Kabutowari
+11059,Blade Scythe
+12294,[Selead]Samehada
+12293,Kunai Staff
+10510,Hiraishin Kunai
+10493,Chidori Katana
+7900,Katana
+11673,Spectro Sword
+12255,Raiton Sword
+2384,Dual Sword
+2416,Dual Ninja Sword
+2417,Ninja Sword
+2383,Bandit Sword
+12295,Elite Kunai
+15482,Demon Slayer
+2391,Magestic Glover
+2397,Demon Glover
+15484,Kage Glover
+11088,Katon Furie Glover
+12288,Slayer Glover
+15483,Red Glover
+11679,Salamander Glover
+12316,Raikage Glover
+12261,Black Glover
+12284,Taijutsu Chakra Glover
+7898,Sharp Glover
+12257,Dual Slayer
+12283,Lee Taijutsu Glover
+12327,Jounin Glover
+12258,Lee Glover
+12303,Sound Glover
+12296,Gennin Glover
+10707,[Akatsuki]Densetsu No Kaze
+7430,Kage Fire Shuriken
+16379,Kaguya Cetro
+10512,Bashousen
+10490,Densetsu No Kaze
+11123,Barisuta
+11099,Enchanted Cetro
+11147,Rikudou Cetro
+12254,Kunai Explosive
+2380,Densetsu
+7426,Doton Shuriken
+2381,Densetsu
+7427,Kage Raiton Shuriken
+2070,Shukaku Spear
+11080,War Shuriken
+2378,Densetsu
+2389,Demonic Shuriken
+11452,Bomb Explosive
+2543,Senbone
+12392,Sand Shuriken
+2545,Shuriken
+2485,[N]Naruto Gennin Shirt
+12446,[N]Kiba Gennin Shirt
+13514,[R]Kiba Gennin Shirt
+13515,[E]Kiba Gennin Shirt
+13516,[L]Kiba Gennin Shirt
+2483,[N]Sakura Gennin Skirt
+13517,[R]Sakura Gennin Skirt
+13518,[E]Sakura Gennin Skirt
+13519,[L]Sakura Gennin Skirt
+12290,[-]Akatsuki Tunic
+10494,[N]Akatsuki Tunic
+13520,[R]Akatsuki Tunic
+13521,[E]Akatsuki Tunic
+13522,[L]Akatsuki Tunic
+10449,[N]Gaara Tunic
+13523,[R]Gaara Tunic
+13524,[E]Gaara Tunic
+13525,[L]Gaara Tunic
+8852,[N]Chouji Armor
+13529,[R]Chouji Armor
+13530,[E]Chouji Armor
+13531,[L]Chouji Armor
+10706,[N]Dressing Kunoichi
+13532,[R]Dressing Kunoichi
+13533,[E]Dressing Kunoichi
+13534,[L]Dressing Kunoichi
+10354,[N]Hinata Coat
+18302,[R]Hinata Coat
+18303,[E]Hinata Coat
+18304,[L]Hinata Coat
+15785,[N]Sasuke Taka Coat
+18994,[R]Sasuke Taka Coat
+18995,[E]Sasuke Taka Coat
+18996,[L]Sasuke Taka Coat
+11241,[N]Jiraya Shirt
+13535,[R]Jiraya Shirt
+13536,[E]Jiraya Shirt
+13537,[L]Jiraya Shirt
+11073,[N]Naruto Sennin Tunic
+13538,[R]Naruto Sennin Tunic
+13539,[E]Naruto Sennin Tunic
+13540,[L]Naruto Sennin Tunic
+11678,[N]Yonbi Armor
+13541,[R]Yonbi Armor
+13542,[E]Yonbi Armor
+13543,[L]Yonbi Armor
+2486,[N]Tsunade Shirt
+13544,[R]Tsunade Shirt
+13545,[E]Tsunade Shirt
+13546,[L]Tsunade Shirt
+12298,[N]Haku Coat
+13661,[R]Haku Coat
+13662,[E]Haku Coat
+13663,[L]Haku Coat
+12289,[N]Anbu Armor
+13676,[R]Anbu Armor
+13677,[E]Anbu Armor
+13678,[L]Anbu Armor
+2487,[N]Orochimaru Tunic
+13667,[R]Orochimaru Tunic
+13668,[E]Orochimaru Tunic
+13669,[L]Orochimaru Tunic
+12291,[N]Chakra Armor
+7381,[N]Chyio Skirt
+13670,[R]Chyio Skirt
+13671,[E]Chyio Skirt
+13672,[L]Chyio Skirt
+2479,[N]Straw Hat Campones
+2481,[N]Suna ForeHead
+13562,[R]Suna ForeHead
+13563,[E]Suna ForeHead
+13564,[L]Suna ForeHead
+14310,[-]Menma Mask
+12333,[-]Anbu Mask
+12332,[-]Anbu Mask
+12331,[-]Anbu Mask
+15791,[-]Leader Anbu Mask
+12328,[N]Akatsuki Hat
+13565,[R]Akatsuki Hat
+13566,[E]Akatsuki Hat
+13567,[L]Akatsuki Hat
+12445,[N]Puppet Hat
+13568,[R]Puppet Hat
+13569,[E]Puppet Hat
+13570,[L]Puppet Hat
+2462,[N]Haku Mask
+13658,[R]Haku Mask
+13659,[E]Haku Mask
+13660,[L]Haku Mask
+2480,[-]Konoha ForeHead
+11677,[N]Nibi Mask
+13580,[R]Nibi Mask
+13581,[E]Nibi Mask
+13582,[L]Nibi Mask
+11066,[N]Kakashi Mask
+18296,[R]Kakashi Mask
+18297,[E]Kakashi Mask
+18298,[L]Kakashi Mask
+11071,[N]Black Anbu Mask
+18293,[R]Black Anbu Mask
+18294,[E]Black Anbu Mask
+18295,[L]Black Anbu Mask
+3968,[N]Jiraya ForeHead
+13583,[R]Jiraya ForeHead
+13584,[E]Jiraya ForeHead
+13585,[L]Jiraya ForeHead
+15783,[N]Hanzou ForeHead
+18299,[R]Hanzou ForeHead
+18300,[E]Hanzou ForeHead
+18301,[L]Hanzou ForeHead
+7423,[N]Naruto Pants
+2654,[N]Orochimaru LegRobe
+13604,[R]Orochimaru LegRobe
+13605,[E]Orochimaru LegRobe
+13606,[L]Orochimaru LegRobe
+10495,[N]Gaara Pants
+13607,[R]Gaara Pants
+13608,[E]Gaara Pants
+13609,[L]Gaara Pants
+12302,[-]Shinobi Pants
+10708,[N]Kunoichi Skirt
+13613,[R]Kunoichi Skirt
+13614,[E]Kunoichi Skirt
+13615,[L]Kunoichi Skirt
+3983,[N]Hooligan Pants
+13616,[R]Hooligan Pants
+13617,[E]Hooligan Pants
+13618,[L]Hooligan Pants
+12300,[N]Icy Pants
+13655,[R]Icy Pants
+13656,[E]Icy Pants
+13657,[L]Icy Pants
+12301,[N]Chakra Pants
+15761,[R]Chakra Pants
+15762,[E]Chakra Pants
+15763,[L]Chakra Pants
+15776,[N]Red Wind Pants
+15749,[R]Red Wind Pants
+15750,[E]Red Wind Pants
+15751,[L]Red Wind Pants
+15771,[N]Renegade Pants
+15755,[R]Renegade Pants
+15756,[E]Renegade Pants
+15757,[L]Renegade Pants
+2452,[N]Hooligan Fighter Pants
+15758,[R]Hooligan Fighter Pants
+15759,[E]Hooligan Fighter Pants
+15760,[L]Hooligan Fighter Pants
+10411,[N]Gennin Boots
+11162,[N]Devil Boots
+13634,[R]Devil Boots
+13635,[E]Devil Boots
+13636,[L]Devil Boots
+12317,[N]Speed Boots
+13640,[R]Speed Boots
+13641,[E]Speed Boots
+13642,[L]Speed Boots
+12325,[-]Shinobi Boots
+10380,[N]Jounin Boots
+17497,[R]Jounin Boots
+17498,[E]Jounin Boots
+17499,[L]Jounin Boots
+12442,[N]Chakra Boots
+13637,[R]Chakra Boots
+13638,[E]Chakra Boots
+13639,[L]Chakra Boots
+12315,[N]Zabuza Boots
+13643,[R]Zabuza Boots
+13644,[E]Zabuza Boots
+13645,[L]Zabuza Boots
+15481,[N]Orochimaru Boots
+15480,[R]Orochimaru Boots
+15479,[E]Orochimaru Boots
+15478,[L]Orochimaru Boots
+10414,[N]Jiraya Slipper
+17500,[R]Jiraya Slipper
+17501,[E]Jiraya Slipper
+17502,[L]Jiraya Slipper
+12313,[N]Akatsuki Boots
+13646,[R]Akatsuki Boots
+13647,[E]Akatsuki Boots
+13648,[L]Akatsuki Boots
+10402,[N]Kage Boots
+14297,[R]Kage Boots
+14298,[E]Kage Boots
+14299,[L]Kage Boots
+17624,[N]Slipper Bunny
+17632,[R]Slipper Bunny
+17640,[E]Slipper Bunny
+17648,[L]Slipper Bunny
+12292,Shuriken Shield
+12635,Fire Rainbow Shield
+12636,Ice Rainbow shield
+11105,Akatsuki shield
+16479,Kage Shuriken Shield
+11100,Chakra Kurama Shield
+7428,Chakra Shuriken Shield
+11057,Yata No Kagami
+10719,Box Speed
+11682,Green Ring
+11198,Red Ring
+11199,Blue Ring
+16472,Kote
+10443,Raikage Bracelet
+15792,Akatsuki Ring
+11669,Scarf Of Asuma
+10300,Fusion Ring
+10392,Fusion Kote Bracelet
+11056,Obito Ring
+11110,Kaguya Selo
+11124,Hearth Kakuzu
+11106,Uzumaki Token
+11109,Kurama Eye
+18797,Zetsu Doll
+18799,Minato Doll
+18801,Tsunade Doll
+18802,Tobi Doll
+18803,Tenten Doll
+18826,Tobirama Doll
+18885,Naruto Doll
+18891,Gaara Doll
+18854,Ino Doll
+18842,Kakuzu Doll
+18834,Konan Doll
+18847,jiraya Doll
+18843,Kakashi Doll
+18812,Sakura Doll
+17163,Medal Of Rank[D]
+17162,Medal Of Rank[C]
+17161,Medal Of Rank[B]
+17164,Medal Of Rank[A]
+17165,Medal Of Rank[S]
+17166,Medal Of Rank[SS]
+11021-11031,marca
+10846,Dead Bandit Sword
+10800,Dead Black Wolf
+10845,Dead Boxer
+10799,Dead Fire Shinobi
+10934,Dead Karasu
+10838,Dead Kuroari
+10895,Dead Master Shinobi
+10802,Dead Samurai
+10837,Dead Sanshuuo
+10909,Dead Sword Man
+10817,Dead Wolf
+10918,Dead Black Shinobi
+10987,Dead Advanced Salamander
+10883,Dead Advanced Nukenin
+10812,Dead Anbu
+10972,Dead Aracnideo
+10975,Dead Baby Dragon
+12061,Dead Baby Platium Dragon
+10794,Dead Dark Snake
+10981,Dead Devil
+10974,Dead Dino
+10793,Dead Dog Fear
+10973,Dead Gedou Dog
+10858,Dead Zetsu
+10820,Dead Gerotora
+10874,Dead Human Mutated
+10907,Dead Renegade
+10935,Dead Kabutomushi
+10910,Dead Kamon
+10985,Dead Mummy
+10877,Dead Nukenin
+12040,Dead Scorpion
+12074,Dead Tsunade
+12075,Dead Kaguya
+12078,Dead Kimimaro
+12080,Dead Danzou
+12082,Dead Kurenai
+12084,Dead Haku
+10768,Dead Nagato
+10769,Dead Kabuto
+17894,Dead Kankuro
+10771,Dead Killer Bee
+17882,Dead Naruto
+17885,Dead Shikamaru
+17900,Dead Itachi
+10774,Dead Jiraya
+17905,Dead Minato
+10776,Dead Kakuzu
+17903,Dead Obito
+17887,Dead Hinata
+10780,Dead Raikage
+10781,Dead Menma
+10796,Dead Assassin
+10798,Dead Fish
+10797,Dead Sand Creature
+10815,Dead Assassino
+10816,Dead Snake
+10825,Dead Anbu
+10828,Dead Dosu
+10830,Dead Kimimaro
+10831,Dead Jiroubou
+10832,Dead Sakon
+10833,Dead Kidomaru
+10834,Dead Tayuya
+10835,Dead Gama-Bunta
+10839,Dead Katsuyu
+10842,Dead Yoth Furie
+10859,Dead Tobi
+10860,Dead Kisame
+10863,Dead Kakuzu
+10864,Dead Hidan
+10865,Dead Anko
+10868,Dead Sasuke
+10869,Dead Itachi
+10875,Dead Sasori
+10879,Dead Orochimaru
+10887,Dead Mizuki
+10900,Dead Yoth
+10912,Dead Shinobi Archer
+10913,Dead Zabuza
+10917,Dead Bandit
+10919,Dead Master Shaolin
+10920,Dead Shaolin
+10936,Dead Wolf
+10938,Dead Kabuto
+10939,Dead Tsunade
+17908,Dead Temari
+17913,Dead Shisui
+17891,Dead Gaara
+10946,Dead Kankuro
+17895,Dead Killer Bee
+10948,Dead Naruto
+10949,Dead Itachi
+17910,Dead Jiraya
+10951,Dead Minato
+10952,Dead Kakuzu
+10953,Dead Obito
+10954,Dead Hinata
+17886,Dead Kiba
+17884,Dead Sakura
+10957,Dead Raikage
+10958,Dead Menma
+10959,Dead Danzou
+10960,Dead Hagoromo
+17893,Dead Kakashi
+10962,Dead Madara
+10963,Dead Nagato
+17890,Dead Lee
+17888,Dead Neji
+17883,Dead Sasuke
+10967,Dead Kaguya
+10968,Dead Tobirama
+10969,Dead Tenten
+17899,Dead Hashirama
+10971,Dead Desert Scorpion
+10977,Dead Vampire
+10978,Dead Demon Skeleton
+10979,Dead Mistic Renegade
+10980,Dead Spectro
+10983,Dead Vampire
+10984,Dead Salamander
+10989,Dead Juugo
+10990,Dead Karin
+10991,Dead Hiruzen
+10992,Dead Boruto
+10993,Dead Mitsuki
+10994,Dead Sarada
+10995,Dead Yagura
+10996,Dead Ashura
+17898,Dead Guy
+17914,Dead Orochimaru
+10999,Dead Deidara
+17889,Dead Ino
+11001,Dead Darui
+17897,Dead Sai
+11003,Dead Asuma
+11004,Dead Mu
+11005,Dead Guren
+11006,Dead Sasori
+11007,Dead Hidan
+11008,Dead Onoki
+17907,Dead Suigetsu
+11010,Dead Kisame
+11011,Dead Shin
+16178,Dead Wyda
+16177,Dead Drasilla
+16153,Dead Dragon Lord
+19259,Bag
+11149,Minato Vocation
+11150,Hashirama Vocation
+11151,Madara Vocation
+11205,Tobirama Vocation
+11133,Obito Vocation
+11127,Danzou Vocation
+11684,Raikage Vocation
+11672,Shisui Vocation
+14300,Itachi Vocation
+16367,Kaguya Vocation
+14301,Tsunade Vocation
+17813,Guren Vocation
+14302,Guy Vocation
+12068,Hiruzen Vocation
+12069,Deidara Vocation
+19266,Mifune Vocation
+19267,Kabuto Vocation
+11171,Shukaku Selead
+11172,Matatabi Selead
+11173,Isobu Selead
+11175,Son Goku Selead
+11176,Kokuou Selead
+11174,Saiken Selead
+11177,Choumei Selead
+11178,Gyuki Selead
+11179,Kurama Selead
+11180,Juubi Selead
+2138,Yin Yang Necklace
+15781,Uzumaki Necklace
+15485,Replic Hokage Necklace
+15773,Desert Necklace
+15782,Inukuza Necklace
+15490,Skull Blue Necklace
+15488,Uchiha Necklace
+15487,Nara Necklace
+15489,Aburame Necklace
+15790,Hokage Necklace
+15770,Necklace Of Uchiha
+15486,Star Necklace
+17439,Rikudou Sennin Necklace
+14565,Ursinho
+14566,Ursinha
+10712,[N]Soldier Pill
+16473,[T]Soldier Pill
+16474,[G]Soldier Pill
+16475,[S]Soldier Pill
+16476,[D]Soldier Pill
+16477,[E]Soldier Pill
+12280,Raiton Element
+12277,Fuuton Element
+12269,Katon Element
+12276,Suiton Element
+12279,Doton Element
+16123,Purple Key
+16125,Grey Key
+16126,Orange Key
+16127,Blue Key
+16129,White Key
+16128,Yellow Key
+17200,Silver Key
+17201,Bronze Key
+19186,Golden Key
+17203,Stell Key
+17204,Coral Key
+17205,Rose Key
+17206,Blue-Violet Key
+17207,Mauve Key
+17208,Azure Key
+17209,Blue-Azure Key
+17210,Magic-Blue Key
+17211,Viridian Key
+17212,Holly Key
+17213,Merg-Coral Key
+17214,Merg-Violet Key
+17215,Mantie Key
+10697,Ichibi Tail
+10698,Nibi Tail
+10699,Isobu Tail
+10700,Yonbi Tail
+10701,Gobi Tail
+10703,Rokubi Tail
+10702,Nanabi Tail
+10704,Hachibi Tail
+10705,Kyubi Tail
+12287,Shunshin Kunai
+17089,Raitom Symbol
+17084,Suiton Symbol
+17085,Fuuton Symbol
+17086,Doton Symbol
+17087,Katon Symbol
+12281,Pergaminho Da Lua
+12282,Pergaminho Do Sol
+11709,stairs
+12557,ramp
+12558,ramp
+12559,ramp
+12560,ramp
+12561,ramp
+12562,ramp
+12563,ramp
+12564,ramp
+1,stairs
+8305,mother soil
+8306,Small Refine
+16324,Strong Refine
+5921,Enhancement Crystal
+5904,Magic Sulphurs
+13927,Virus Sample
+13926,Mummy Dust
+13923,Spider Trap
+11191,Giant Eye
+10558,Blue Sphere Piece
+10690,Akatsuki Fragment
+11155,Magic Essence
+12267,Blue Sulphurs
+12380,Vampire dust
+11189,Vampire Wing
+12381,Demon Dust
+12382,white piece of cloth
+12383,green piece of cloth
+12384,red piece of cloth
+12385,blue piece of cloth
+12386,brown piece of cloth
+12387,yellow piece of cloth
+17438,Wings of Fire
+17437,Wings of Ice
+17435,White line
+17436,Golden line
+5467,Canine Fang
+9662,Ghost's Tear
+12268,Pink Sulphur
+12266,Desert Sulphur
+5930,Freezing Star
+17428,Blue Leaf
+17427,CYan Leaf
+17429,Lilac Leaf
+17426,Yellow Leaf
+17425,Red Leaf
+12388,Salamander Claw
+17420,ramp
+17419,ramp
+17418,ramp
+17417,ramp
+12326,[N]Sandaime Helmet
+13577,[R]Sandaime Helmet
+13578,[E]Sandaime Helmet
+13579,[L]Sandaime Helmet
+2495,[N]Sandaime Shirt
+13526,[R]Sandaime Shirt
+13527,[E]Sandaime Shirt
+13528,[L]Sandaime Shirt
+17621,[N]Sandaime Pants
+17810,[R]Sandaime Pants
+17811,[E]Sandaime Pants
+17812,[L]Sandaime Pants
+17615,[N]Sandaime Boots
+17695,[R]Sandaime Boots
+17697,[E]Sandaime Boots
+17699,[L]Sandaime Boots
+12314,[N]Hebi Shirt
+13673,[R]Hebi Shirt
+13674,[E]Hebi Shirt
+13675,[L]Hebi Shirt
+10412,[N]Hebi LegRobe
+13625,[R]Hebi LegRobe
+13626,[E]Hebi LegRobe
+13627,[L]Hebi LegRobe
+17616,[N]Hebi Boots
+17696,[R]Hebi Boots
+17698,[E]Hebi Boots
+17700,[L]Hebi Boots
+14327,[N]Uchiha ForeHead
+17687,[R]Uchiha ForeHead
+17690,[E]Uchiha ForeHead
+17693,[L]Uchiha ForeHead
+14356,[N]Uchiha Tunic
+17667,[R]Uchiha Tunic
+17676,[E]Uchiha Tunic
+17685,[L]Uchiha Tunic
+14328,[N]Uchiha Pants
+17688,[R]Uchiha Pants
+17691,[E]Uchiha Pants
+17694,[L]Uchiha Pants
+14326,[N]Uchiha Boots
+17686,[R]Uchiha Boots
+17689,[E]Uchiha Boots
+17692,[L]Uchiha Boots
+14341,[N]Dragon ForeHead
+17659,[R]Dragon ForeHead
+17668,[E]Dragon ForeHead
+17677,[L]Dragon ForeHead
+14342,[N]Dragon Armor
+17660,[R]Dragon Armor
+17669,[E]Dragon Armor
+17678,[L]Dragon Armor
+14343,[N]Dragon Pants
+17661,[R]Dragon Pants
+17670,[E]Dragon Pants
+17679,[L]Dragon Pants
+14344,[N]Dragon Boots
+17662,[R]Dragon Boots
+17671,[E]Dragon Boots
+17680,[L]Dragon Boots
+18328,[N]Nomura ForeHead
+18399,[R]Nomura ForeHead
+18407,[E]Nomura ForeHead
+18415,[L]Nomura ForeHead
+18330,[N]Nomura Armor
+18401,[R]Nomura Armor
+18409,[E]Nomura Armor
+18417,[L]Nomura Armor
+18327,[N]Nomura Pants
+18398,[R]Nomura Pants
+18406,[E]Nomura Pants
+18414,[L]Nomura Pants
+18329,[N]Nomura Boots
+18400,[R]Nomura Boots
+18408,[E]Nomura Boots
+18416,[L]Nomura Boots
+10496,[N]Nidaime ForeHead
+13586,[R]Nidaime ForeHead
+13587,[E]Nidaime ForeHead
+13588,[L]Nidaime ForeHead
+7463,[N]Nidaime Armor
+13550,[R]Nidaime Armor
+13551,[E]Nidaime Armor
+13552,[L]Nidaime Armor
+17630,[N]Nidaime Pants
+17638,[R]Nidaime Pants
+17646,[E]Nidaime Pants
+17654,[L]Nidaime Pants
+12443,[N]Nidaime Boots
+13649,[R]Nidaime Boots
+13650,[E]Nidaime Boots
+13651,[L]Nidaime Boots
+12441,[N]Yondaime Tunic
+13556,[R]Yondaime Tunic
+13557,[E]Yondaime Tunic
+13558,[L]Yondaime Tunic
+18321,[N]Yondaime Pants
+13628,[R]Yondaime Pants
+13629,[E]Yondaime Pants
+13630,[L]Yondaime Pants
+15775,[N]Yondaime Boots
+15764,[R]Yondaime Boots
+15765,[E]Yondaime Boots
+15766,[L]Yondaime Boots
+11041,[N]Tobi Mask
+13592,[R]Tobi Mask
+13593,[E]Tobi Mask
+15784,[L]Tobi Mask
+10448,[N]Madara Armor
+13547,[R]Madara Armor
+13548,[E]Madara Armor
+13549,[L]Madara Armor
+17631,[N]Madara Pants
+17639,[R]Madara Pants
+17647,[E]Madara Pants
+17655,[L]Madara Pants
+11666,[N]Madara Boots
+17503,[R]Madara Boots
+17504,[E]Madara Boots
+17505,[L]Madara Boots
+12329,[N]Hokage Hat
+13595,[R]Hokage Hat
+13596,[E]Hokage Hat
+13597,[L]Hokage Hat
+8854,[N]Shodaime Armor
+13553,[R]Shodaime Armor
+13554,[E]Shodaime Armor
+13555,[L]Shodaime Armor
+10415,[N]Shodaime Pants
+13622,[R]Shodaime Pants
+13623,[E]Shodaime Pants
+13624,[L]Shodaime Pants
+14351,[N]Shodaime Boots
+17666,[R]Shodaime Boots
+17675,[E]Shodaime Boots
+17684,[L]Shodaime Boots
+10080,[N]Kurama Forehead
+14284,[R]Kurama Forehead
+14285,[E]Kurama Forehead
+14286,[L]Kurama Forehead
+10079,[N]Kurama Tunic
+14287,[R]Kurama Tunic
+14288,[E]Kurama Tunic
+14289,[L]Kurama Tunic
+10078,[N]Kurama Pants
+14290,[R]Kurama Pants
+14291,[E]Kurama Pants
+14292,[L]Kurama Pants
+10077,[N]Kurama Boots
+14293,[R]Kurama Boots
+14294,[E]Kurama Boots
+14295,[L]Kurama Boots
+17626,[N]Susano Forehead
+17634,[R]Susano Forehead
+17642,[E]Susano Forehead
+17650,[L]Susano Forehead
+17627,[N]Susano Tunic
+17635,[R]Susano Tunic
+17643,[E]Susano Tunic
+17651,[L]Susano Tunic
+17628,[N]Susano Pants
+17636,[R]Susano Pants
+17644,[E]Susano Pants
+17652,[L]Susano Pants
+17629,[N]Susano Boots
+17637,[R]Susano Boots
+17645,[E]Susano Boots
+17653,[L]Susano Boots
+1998,Suna Backpack
+1999,Konoha Backpack
+2001,Sound Backpack
+2002,Kiri Backpack
+2004,Ame Backpack
+11050,Edo Tensei Backpack
+11048,Konoha Especial Backpack
+1988,Iwa backpack
+11426,Kumo backpack
+1993,Pink Backpack
+1987,bag
+10375,Konoha Bag
+1992,Suna Bag
+10374,Kiri Bag
+17456,Red Backpack
+17455,Green Backpack
+17451,Purple Backpack
+17452,Orange Backpack
+11237,Necromantic Backpack
+11032,Lovely Backpack
+11046,Florest Backpack
+18439,Wolf Backpack
+11238,Taurus Backpack
+11044,Shell Backpack
+14372,Noel Backpack
+17454,Diamond Backpack
+11045,Crystal Backpack
+18559,Bluish Backpack
+18558,Love Backpack
+17457,Camouflage Backpack
+5949,Beach Backpack
+5950,Beach Bag
+7342,Fur Backpack
+7343,Fur Bag
+15250,Scroll
+18292,Puppet Chakra Control
+14007,[M]Kusanagi
+11676,[M]Hiraishin
+14460,Ground
+14461,Crystal
+14462,Crystal
+14463,Dry Twigs
+14464,Crystal
+14465,Ice Crystal
+14466,Ground
+18089,Stone
+14357,shallow water
+14311-14323,shallow water
+18001-18012,shallow water
+18025-18027,shallow water
+17738-17752,shallow water
+18320,Gold Token
+17873,Permission Parchament
+18554,Permission Parchament
+18555,Permission Parchament
+18556,Permission Parchament
+18557,Permission Parchament
+13893,Gold Bar
+11680,Candy
+10203,Red Orb
+10201,Blue Orb
+10199,Black Orb
+18442,Comun Box
+18441,Especial Box
+18446,Luxurious Box
+18449,Legendary Box
+18358,Mystery Box
+16641,Black Mystery Box
+18488,Trap Rune
+18489,Explosive Rune
+18490,Explosive Paper
+18491,Trap Paper
+11090,[N]Konan Akatsuki Tunic
+18311,[R]Konan Akatsuki Tunic
+18312,[E]Konan Akatsuki Tunic
+18313,[L]Konan Akatsuki Tunic
+11067,[N]Rikudou Tunic
+18317,[R]Rikudou Tunic
+18318,[E]Rikudou Tunic
+18319,[L]Rikudou Tunic
+11079,[N]Rikudou Sennin Tunic
+18314,[R]Rikudou Sennin Tunic
+18315,[E]Rikudou Sennin Tunic
+18316,[L]Rikudou Sennin Tunic
+11706,[N]Hagoromo Tunic
+18985,[R]Hagoromo Tunic
+18986,[E]Hagoromo Tunic
+18987,[L]Hagoromo Tunic
+11122,[N]Tobi War Mask
+17656,[R]Tobi War Mask
+17657,[E]Tobi War Mask
+17658,[L]Tobi War Mask
+14345,[N]Tobi War Tunic
+17663,[R]Tobi War Tunic
+17672,[E]Tobi War Tunic
+17681,[L]Tobi War Tunic
+14346,[N]Tobi War Pants
+17664,[R]Tobi War Pants
+17673,[E]Tobi War Pants
+17682,[L]Tobi War Pants
+14347,[N]Tobi War Boots
+17665,[R]Tobi War Boots
+17674,[E]Tobi War Boots
+17683,[L]Tobi War Boots
+12393,[Natal-2020]Noel Hat
+2326,Green Present
+2123,Red Present
+2445,Blue Present
+6566,Yellow Present
+18461,Red Tapestry
+18464,Orange Tapestry
+18467,Yellow Tapestry
+18470,Green Tapestry
+18473,Blue Tapestry
+18476,Purple Tapestry
+18479,Pink Tapestry
+18482,Black Tapestry
+18485,White Tapestry
+19269,Custom Carpet
+19270,Custom Carpet
+19271,Furry Carpet
+19272,Furry Carpet
+19273,Carpet
+19274,Carpet
+19275,Velvet Carpet
+19276,Velvet Carpet
+19277,Red Carpet
+19278,Red Carpet
+19279,Blue Carpet
+19280,Blue Carpet
+19281,Green Carpet
+19282,Green Carpet
+19287,Black Fur Carpet
+19288,Black Fur Carpet
+19289,Bear Leather Carpet
+19290,Bear Leather Carpet
+19291,Pink Carpet
+19292,Pink Carpet
+19293,Gaming Carpet
+19294,Gaming Carpet
+19297,Star Carpet
+19298,Star Carpet
+19299,Custom Carpet II
+19300,Custom Carpet II
+10204,Purple Orb
+10528,Sharingan Selo
+5943,Heart
+13922,Brain
+19268,Skull
+18451,Quester Chest
+18453,Doll Chest
+18455,Dungeon Chest
+18454,Fragmented Chest
+9727,Stone
+16830,Stone
