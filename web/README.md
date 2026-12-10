@@ -12,7 +12,6 @@ o histórico continua no Git.
 | `data/` | Dados do mundo: `items.json`, `palette.json` e `world/` (recorte de Konoha). |
 | `tools/` | Extratores que geram `data/` e o manifesto de assets. |
 | `tests/` | Testes da lógica (`node --test`). |
-| `serve.py` | Servidor estático antigo do cliente removido. Hoje não tem uso. |
 | `*.md` | Documentação de sprites, sistemas Shinobi, assets necessários e status. |
 
 ## Rodar a versão teste

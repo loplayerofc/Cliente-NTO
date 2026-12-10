@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<npc name="Hiromi" script="data/npc/scripts/default.lua" walkinterval="2000" floorchange="0">
-	<health now="100" max="100"/>
-	<look type="604" head="57" body="59" legs="40" feet="76" addons="0"/>
-	<parameters>
-		<parameter key="module_shop" value="1"/>
-		<parameter key="shop_buyable" value="Konoha Bag,10375,500;Suna Bag,1992,500;Kiri Bag,10374,500;Konoha Backpack,1999,1000;Kiri Backpack,2002,1000;Suna Backpack,1998,1000;Sound Backpack,2001,1000;Ame Backpack,2004,1000;Pink Star Backpack,1993,10000;Kumo Backpack,11426,1000;Iwa Backpack,1988,1000;Edo Tensei Backpack,11050,10000;Konoha Especial Backpack,11048,10000"/>
-	</parameters>
-</npc>

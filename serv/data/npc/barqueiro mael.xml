@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<npc name="Barqueiro Mael" script="data/npc/scripts/travel/viajarvip.lua" walkinterval="2000" speed="0" floorchange="0">
-<health now="100" max="100"/>
-<look type="1897" head="19" body="113" legs="95" feet="115" addons="0"/>
-  <parameters>
-    <parameter key="message_greet" value="Ola, seja bem vindo vejo que é um cliente vip atualmente estamos tendo apenas 1 cidade para Aventureiros vip porem por ser um aventureiro exclusivo você possui passagem gratuida para qualquer cidade, então para onde deseja {viajar}?." />
-  </parameters>
-</npc>

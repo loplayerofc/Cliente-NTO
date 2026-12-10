@@ -1,36 +1,40 @@
-# Cliente-NTO — Narutibia
+# Narutibia — versão web (idle)
 
-Servidor OTX/TFS 8.60 (Narutibia / Wonsr) + cliente desktop OTClient 1.7 + site Znote,
-e agora também uma **versão web** do cliente.
+Projeto: versão idle do Narutibia que roda só no navegador. Sem servidor, sem
+banco e sem conta. O progresso fica na memória do navegador.
 
 ## Estrutura
 
-| Pasta                | Conteúdo                                                     |
-| -------------------- | ------------------------------------------------------------ |
-| `src/`               | código-fonte C++ do servidor OTX (protocolo 8.60)            |
-| `serv/`              | runtime do servidor (`OtxWonsr.exe`, `config.lua`, `data/`)   |
-| `serv/data/world/`   | mapa `nowo.otbm` (87 MB) + spawns + houses                    |
-| `OtClient 1.7/`      | cliente desktop OTClientV8                                   |
-| `site Wonsr Close/`  | site Znote AAC (PHP)                                          |
-| `OLD/`               | arquivos legados do cliente                                   |
-| **`web/`**           | **cliente web + gateway (nova implementação)**                |
+| Caminho | Conteúdo |
+| ------- | -------- |
+| `web/idle/` | Versão teste (alpha). Site estático, pronto para publicar. |
+| `web/idle/js/shinobi-system.js` | Regras de pontos, árvore shuriken, criação e rank. |
+| `web/idle/js/idle-engine.js` | Motor de progresso (missões, etapas, sagas e ranks). |
+| `web/idle/assets/` | HUD e ícones reaproveitados do cliente Tibia e do site, mais retratos. |
+| `web/data/` | Dados do mundo (Konoha), itens e paleta. |
+| `web/tools/` | Extratores que geram `web/data/` e o manifesto de assets. |
+| `web/tests/` | Testes da lógica (`node --test`). |
+| `serv/data/` | Fontes usadas pelos extratores: `items/items.otb`, `items/items.xml`, `world/nowo.otbm`, `XML/outfits.xml`. |
+| `OtClient 1.7/data/things/860/` | `Tibia.dat` (usado pelo extrator) e `Tibia.spr` (ponteiro do Git LFS, ver `web/SPRITES-PENDENTE.md`). |
+| `web/*.md` | Documentação de sprites, sistemas, assets e status. |
 
-## Versão web
-
-```bash
-cd web/gateway
-npm install
-npm start          # http://localhost:8080
-```
-
-O cliente web roda o **mapa real** de Konoha extraído do `nowo.otbm`, com as 50
-vocações Naruto, HUD, chat, inventário e combate. Funciona em modo demo sem o
-servidor OT, e o gateway já implementa RSA + XTEA + protocolo 8.60 para conexão real.
-
-Detalhes completos em [`web/README.md`](web/README.md).
-
-Para apenas visualizar o cliente sem o gateway:
+## Rodar localmente
 
 ```bash
-python3 web/serve.py     # http://localhost:8080 (modo demo)
+python3 -m http.server 8090 --directory web/idle
+# abra http://localhost:8090
 ```
+
+## Testes
+
+```bash
+node --test web/tests/shinobi-system.test.js web/tests/idle-engine.test.js
+```
+
+## Publicar
+
+Site estático: no Render, Static Site com **Publish directory** `web/idle` e sem comando de build.
+
+## Fase atual
+
+Alpha. Ver `web/idle/ALPHA.md`.
