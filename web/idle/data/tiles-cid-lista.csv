@@ -1,0 +1,219 @@
+cid,cor_na_paleta,tem_cor,andares,ocorrencias,ocorrencias_com_bloqueio,bloqueio_em_alguma_ocorrencia
+256,#385233,sim,z4 z5 z6 z7 z8,75930,64,alguma
+26624,,nao,z4 z5 z6 z7 z8,74400,3,alguma
+41728,,nao,z4 z5 z6 z7,64298,64298,alguma
+54528,,nao,z4 z5 z6 z7 z8,60197,1142,alguma
+1024,#355430,sim,z4 z5 z6 z7 z8,45537,4205,alguma
+512,#355530,sim,z4 z5 z6 z7 z8,40114,0,nenhuma
+1536,#40543b,sim,z4 z5 z6 z7 z8,39782,3,alguma
+1280,#914937,sim,z4 z5 z6 z7 z8,37953,43,alguma
+768,#3f603a,sim,z4 z5 z6 z7 z8,37772,403,alguma
+26368,,nao,z4 z5 z6 z7 z8,36093,12,alguma
+25856,,nao,z4 z5 z6 z8,33852,151,alguma
+32768,,nao,z4 z5 z6 z7 z8,30145,27186,alguma
+46592,,nao,z5 z6 z7 z8,20624,836,alguma
+61440,,nao,z4 z5 z6 z7 z8,20096,20076,alguma
+61952,,nao,z4 z5 z6 z7,19920,19920,alguma
+61696,,nao,z4 z5 z6 z7 z8,19860,19860,alguma
+7936,#41573c,sim,z4 z5 z6 z7 z8,19811,19648,alguma
+11776,#2f592a,sim,z4 z5 z6 z7 z8,19019,56,alguma
+12032,#3d5338,sim,z4 z5 z6 z7 z8,18735,57,alguma
+11520,#34562f,sim,z4 z5 z6 z7 z8,18591,52,alguma
+8704,#962850,sim,z8,16205,0,nenhuma
+35584,,nao,z4 z5 z6 z7 z8,16036,0,nenhuma
+19200,,nao,z7 z8,14675,14642,alguma
+56832,,nao,z6 z7 z8,12205,12200,alguma
+44288,,nao,z4 z5 z6 z7 z8,9339,4129,alguma
+51200,,nao,z4 z5 z6 z7,7974,0,nenhuma
+59136,,nao,z5 z6 z7,7423,0,nenhuma
+24320,,nao,z4 z5 z6 z7 z8,6821,5765,alguma
+38912,,nao,z4 z5 z6 z7 z8,6108,2858,alguma
+27136,,nao,z4 z5 z6 z7,5532,896,alguma
+54784,,nao,z5 z6 z7 z8,5427,5427,alguma
+16128,#385b33,sim,z4 z5 z6 z7 z8,4596,115,alguma
+42240,,nao,z4 z5 z6 z7 z8,4045,611,alguma
+53248,,nao,z4 z5 z6 z7 z8,3945,3945,alguma
+62208,,nao,z4 z5 z6 z7,3911,3911,alguma
+39168,,nao,z4 z6 z7 z8,3847,3847,alguma
+8192,#375332,sim,z5 z6 z7 z8,3772,3772,alguma
+64256,,nao,z4 z5 z6 z7 z8,3498,3498,alguma
+45312,,nao,z4 z5 z6 z7 z8,3390,3290,alguma
+46848,,nao,z5 z6 z7 z8,3181,1023,alguma
+52992,,nao,z4 z5 z6 z7 z8,3050,1178,alguma
+40960,,nao,z4 z5 z6 z7 z8,2744,1900,alguma
+29952,,nao,z7 z8,2742,2663,alguma
+51968,,nao,z4 z5 z6 z7 z8,2713,955,alguma
+48128,,nao,z5 z6 z7 z8,2673,691,alguma
+41472,,nao,z4 z5 z6 z7,2367,2,alguma
+55040,,nao,z4 z5 z6 z7 z8,2332,946,alguma
+8448,#d59844,sim,z7 z8,2273,2273,alguma
+52736,,nao,z4 z5 z6 z7 z8,2063,1600,alguma
+18176,#396234,sim,z7 z8,2032,2032,alguma
+64768,,nao,z4 z6 z7 z8,2001,53,alguma
+7424,#3e5239,sim,z5 z6 z7 z8,1964,41,alguma
+7680,#786e76,sim,z5 z6 z7 z8,1961,37,alguma
+51456,,nao,z4 z5 z6 z7 z8,1953,0,nenhuma
+6912,#e6e0fa,sim,z5 z6 z7 z8,1907,0,nenhuma
+7168,#356430,sim,z5 z6 z7 z8,1874,3,alguma
+14592,#3c5037,sim,z5 z6 z7 z8,1822,48,alguma
+41216,,nao,z4 z5 z6 z7,1693,281,alguma
+14080,#305a2b,sim,z4 z5 z6 z7 z8,1591,1591,alguma
+39424,,nao,z4 z5 z6 z7 z8,1575,1575,alguma
+47616,#3c4c37,sim,z5 z6 z7 z8,1545,708,alguma
+44800,,nao,z4 z5 z6 z7 z8,1489,1082,alguma
+14848,#2d5228,sim,z4 z5 z6 z7 z8,1464,57,alguma
+46080,,nao,z4 z5 z6 z7 z8,1464,932,alguma
+5632,#64422d,sim,z7 z8,1348,3,alguma
+55296,,nao,z4 z5 z6 z7 z8,1308,1188,alguma
+53504,,nao,z5 z6 z7 z8,1229,1229,alguma
+49408,,nao,z5 z6 z7 z8,1217,1058,alguma
+53760,#34512f,sim,z4 z5 z6 z7 z8,1183,1182,alguma
+3328,#3e5a39,sim,z5 z6 z7,1178,950,alguma
+25088,,nao,z4 z5 z6 z7 z8,1109,1097,alguma
+24832,,nao,z4 z5 z6 z7 z8,993,983,alguma
+24576,,nao,z4 z5 z6 z7 z8,985,938,alguma
+50432,,nao,z6 z7,962,0,nenhuma
+54272,,nao,z4 z5 z6 z7 z8,936,936,alguma
+54016,,nao,z4 z5 z6 z7 z8,921,921,alguma
+25344,,nao,z4 z5 z6 z7 z8,894,882,alguma
+33536,,nao,z5 z6 z7 z8,842,0,nenhuma
+48640,,nao,z5 z6 z7 z8,807,713,alguma
+63488,,nao,z5 z6 z7,785,785,alguma
+47872,,nao,z5 z6 z7 z8,784,777,alguma
+46336,,nao,z5 z6 z7 z8,782,748,alguma
+48384,,nao,z5 z6 z7 z8,770,766,alguma
+47360,,nao,z5 z6 z7 z8,757,751,alguma
+52224,,nao,z4 z5 z6 z7 z8,746,289,alguma
+51712,,nao,z4 z5 z6 z7 z8,744,295,alguma
+47104,,nao,z5 z6 z7 z8,736,726,alguma
+52480,,nao,z4 z5 z6 z7 z8,722,286,alguma
+48896,,nao,z5 z6 z7 z8,715,715,alguma
+49152,,nao,z5 z6 z7 z8,711,711,alguma
+16640,#344c2f,sim,z6 z8,577,127,alguma
+43264,,nao,z5 z6 z7,568,568,alguma
+41984,,nao,z4 z5 z6 z7 z8,533,230,alguma
+17408,#d79b46,sim,z5 z6,523,0,nenhuma
+27904,,nao,z6 z7 z8,497,497,alguma
+42496,,nao,z4 z5 z6 z7 z8,492,430,alguma
+22528,,nao,z4 z5 z6 z7 z8,489,251,alguma
+28160,,nao,z4 z6 z7 z8,474,30,alguma
+59392,,nao,z4 z5 z6 z7,472,0,nenhuma
+45056,,nao,z5 z6 z7,468,337,alguma
+45568,,nao,z4 z5 z6 z7,467,379,alguma
+56320,,nao,z6 z7,458,0,nenhuma
+17664,#31552c,sim,z8,456,456,alguma
+43008,,nao,z5 z6 z7,451,451,alguma
+43520,#3a6135,sim,z6 z7,441,441,alguma
+23296,#405e3b,sim,z4 z5 z6 z8,434,44,alguma
+42752,,nao,z4 z5 z6 z7,431,431,alguma
+44032,,nao,z4 z5 z6 z7,428,428,alguma
+44544,,nao,z4 z5 z6 z7,425,425,alguma
+64512,,nao,z7 z8,420,420,alguma
+23808,#2d6228,sim,z4 z5 z6 z7 z8,396,0,nenhuma
+4096,#3b5336,sim,z5 z7,366,0,nenhuma
+20224,,nao,z5 z7 z8,352,109,alguma
+22784,,nao,z4 z5 z6 z8,342,0,nenhuma
+12800,#366331,sim,z4 z5 z6 z7 z8,337,63,alguma
+23552,,nao,z4 z5 z6 z8,333,0,nenhuma
+9216,#396134,sim,z7 z8,329,329,alguma
+22272,,nao,z4 z5 z6 z7 z8,324,0,nenhuma
+24064,,nao,z4 z5 z6 z7 z8,317,31,alguma
+43776,,nao,z4 z5 z6 z7,310,310,alguma
+20480,,nao,z7 z8,291,0,nenhuma
+32256,,nao,z6 z7,290,272,alguma
+58880,,nao,z6 z7,277,270,alguma
+55808,,nao,z4 z5 z6 z7 z8,267,0,nenhuma
+57600,#3e5f39,sim,z6 z7 z8,264,264,alguma
+20736,,nao,z7 z8,264,0,nenhuma
+18432,,nao,z7 z8,256,26,alguma
+57344,,nao,z6 z7 z8,252,252,alguma
+20992,,nao,z7 z8,246,0,nenhuma
+23040,,nao,z4 z5 z6 z8,240,0,nenhuma
+3840,#315a2c,sim,z7 z8,215,1,alguma
+21760,#2e6229,sim,z7 z8,211,0,nenhuma
+45824,,nao,z7,207,0,nenhuma
+21504,,nao,z7 z8,205,0,nenhuma
+22016,,nao,z7 z8,201,0,nenhuma
+21248,,nao,z7 z8,198,0,nenhuma
+39680,,nao,z5 z6 z7,185,43,alguma
+5376,#3a4f35,sim,z7,172,9,alguma
+15872,#3b5e36,sim,z8,168,126,alguma
+6144,#41543c,sim,z7,167,1,alguma
+14336,#2f612a,sim,z4 z5 z6 z7 z8,161,60,alguma
+5120,#3c6237,sim,z7,157,0,nenhuma
+62720,,nao,z7,151,13,alguma
+4352,#305f2b,sim,z7,151,0,nenhuma
+27648,,nao,z7,149,149,alguma
+3584,#375032,sim,z7,144,0,nenhuma
+25600,,nao,z4 z5 z6 z8,140,139,alguma
+16384,#355430,sim,z8,136,136,alguma
+40192,,nao,z4 z5 z6 z8,126,126,alguma
+55552,,nao,z7 z8,111,0,nenhuma
+33024,,nao,z7,98,2,alguma
+37888,,nao,z7,96,0,nenhuma
+30720,,nao,z7 z8,95,0,nenhuma
+38400,,nao,z8,88,88,alguma
+5888,#868f90,sim,z7,81,1,alguma
+13824,#405f3b,sim,z5 z6 z7 z8,74,66,alguma
+4864,#356430,sim,z7,73,0,nenhuma
+49664,,nao,z7,72,0,nenhuma
+35840,,nao,z8,72,0,nenhuma
+11264,#355130,sim,z4 z5 z6 z7 z8,69,69,alguma
+12544,#355730,sim,z4 z5 z6 z7 z8,68,68,alguma
+32512,,nao,z6 z7,68,0,nenhuma
+28672,,nao,z4 z8,64,62,alguma
+2560,#415f3c,sim,z7,62,0,nenhuma
+12288,#355130,sim,z5 z6 z7 z8,58,58,alguma
+13312,#3f503a,sim,z4 z6 z7 z8,55,55,alguma
+49920,,nao,z6 z7,54,0,nenhuma
+30208,,nao,z7 z8,54,53,alguma
+4608,#355f30,sim,z7,53,0,nenhuma
+13056,#365131,sim,z5 z6 z7 z8,52,52,alguma
+13568,#355b30,sim,z4 z5 z7 z8,51,51,alguma
+10752,#3c622d,sim,z5 z6 z7 z8,51,51,alguma
+11008,#3f533a,sim,z4 z5 z6 z7 z8,49,49,alguma
+50176,,nao,z7,47,0,nenhuma
+1792,#7e707c,sim,z7,47,0,nenhuma
+19712,,nao,z7 z8,46,0,nenhuma
+18944,,nao,z7 z8,44,0,nenhuma
+26112,,nao,z4 z5 z6 z7 z8,40,35,alguma
+18688,,nao,z7 z8,40,0,nenhuma
+34048,,nao,z7 z8,39,0,nenhuma
+19456,,nao,z7 z8,36,0,nenhuma
+15360,#2e5829,sim,z8,32,0,nenhuma
+33280,,nao,z7 z8,31,2,alguma
+50688,,nao,z7,28,0,nenhuma
+33792,,nao,z7 z8,28,0,nenhuma
+17920,#344b2f,sim,z8,28,28,alguma
+30464,,nao,z6 z7,22,0,nenhuma
+61184,,nao,z7 z8,20,1,alguma
+57088,,nao,z4 z6 z7,18,0,nenhuma
+16896,#3a5835,sim,z8,12,0,nenhuma
+31232,,nao,z7,11,0,nenhuma
+34304,,nao,z7 z8,11,0,nenhuma
+28928,,nao,z4 z5 z6 z7,10,8,alguma
+6400,#385c33,sim,z7 z8,10,1,alguma
+34560,,nao,z7,10,0,nenhuma
+34816,,nao,z7,9,0,nenhuma
+38656,,nao,z8,9,9,alguma
+26880,,nao,z5 z6,8,8,alguma
+64000,,nao,z7,7,7,alguma
+32000,,nao,z7,7,0,nenhuma
+31744,,nao,z7,7,0,nenhuma
+31488,,nao,z7,7,0,nenhuma
+1650,#35632b,sim,z4 z5 z6 z7 z8,5,0,nenhuma
+3,,nao,z4 z5 z6 z7 z8,5,0,nenhuma
+801,#3f613a,sim,z4 z5 z6 z7 z8,5,0,nenhuma
+28416,,nao,z4 z7,5,4,alguma
+60160,,nao,z6,5,5,alguma
+30976,,nao,z7,5,0,nenhuma
+6656,#1c51a3,sim,z8,4,0,nenhuma
+60928,,nao,z7,2,0,nenhuma
+39936,,nao,z7,2,2,alguma
+40448,,nao,z7,2,2,alguma
+15616,#2d4c28,sim,z8,2,0,nenhuma
+57856,,nao,z8,2,2,alguma
+29184,#7b6679,sim,z4,1,0,nenhuma
+16129,#33582e,sim,z6,1,0,nenhuma
+38913,,nao,z7,1,0,nenhuma
+29440,,nao,z8,1,1,alguma
