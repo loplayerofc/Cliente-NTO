@@ -19,3 +19,7 @@ cid,arquivo_exportado,dimensoes,fundo_magenta,descricao_visual,familia_provavel,
 4614,item_4614.png,32x192,nao,agua azul (6 frames),agua animada,alta,
 4653,item_4653.png,32x512,nao,agua azul (16 frames),agua animada,alta,
 4654,item_4654.png,32x512,nao,agua azul (16 frames),agua animada,alta,
+4655,item_4655.png,32x512,nao,agua azul (16 frames),agua animada,alta,mesma familia de 4653 e 4654
+6838,item_6838.png,128x128,nao,gelo ou neve clara com veios azuis,gelo,media,confirmar tipo no mapa
+6869,item_6869.png,192x192,sim (75%),agua clara ciano (sheet com 9 frames e fundo magenta),agua clara animada,alta,sheet com fundo magenta
+799,item_799.png,32x32,nao,gelo claro (tile unico),gelo,media,mesma familia de 6838
