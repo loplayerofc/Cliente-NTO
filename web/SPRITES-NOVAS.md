@@ -60,12 +60,12 @@ o círculo sai e as camadas (corpo, cabelo, olhos) são desenhadas na ordem corr
 | Asset | Especificação | Quantidade | Prioridade |
 |---|---|---|---|
 | Ícones dos itens da tabela de saque | 64×64 PNG | **104 ids únicos** (a tabela tem 106 entradas; os ids repetidos são 2) | P0 |
-| Ícones de itens que a revisão pediu e ainda não têm imagem | 64×64 PNG | **21 ids** (ver `web/idle/data/REVISAO-APLICADA.md`); só se as trocas forem aceitas | P1 |
+| Ícones de itens que a revisão pediu e ainda não têm imagem | 64×64 PNG | **20 ids** das 24 sugestões da revisão (as outras 4 já têm ícone; ver `web/idle/data/REVISAO-APLICADA.md`); só se as trocas forem aceitas | P1 |
 | Molduras de raridade (comum, incomum, raro, épico, lendário) | 64×64 | 5 (hoje há 4: falta a do incomum) | P0 |
 | Moedas (ouro e Premium Points) | 64×64 | 2 | P0 |
 | Ícones de categoria | arma, armadura, acessório, consumível, material, ferramenta, jutsu, tesouro | 8 | P1 |
 
-**Total: 104 ícones para o pool atual, mais até 21 se as trocas da revisão forem aceitas (até 125).**
+**Total: 104 ícones para o pool atual, mais até 20 se as trocas da revisão forem aceitas (até 124).**
 Com a arte nova, a tabela de saque deixa de depender dos ícones antigos.
 
 ## 4. HUD (prioridade 1)
