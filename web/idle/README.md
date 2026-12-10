@@ -34,3 +34,11 @@ com **Publish directory** `web/idle` e sem comando de build.
 
 Vilas, estilos, cores, tempos de etapa, número de etapas por saga, sagas por rank,
 nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código.
+
+## Tabela de saque
+
+- `data/drop-table.json`: regras, faixas, pesos por raridade, bônus de rank e os 106 itens do pool (todos com `itemId` do `items.xml`).
+- `js/drop-core.js` (`DropCore`): sorteio conforme `TABELA-DE-SACUE.md` (seções 3, 5 e 6). Testes em `web/tests/drop-core.test.js`.
+- `data/pool-itens.csv`: o mesmo pool em planilha, com a coluna `casamento` mostrando como cada `itemId` foi achado (`alias` = equivalente escolhido à mão).
+- `web/tools/map-drop-table.py`: regera o JSON e o CSV a partir da tabela original e do `items.xml`. Os equivalentes ficam no dicionário `ALIASES`.
+- `TABELA-DE-SACUE.md`: guia completo (regras, algoritmo, integração).

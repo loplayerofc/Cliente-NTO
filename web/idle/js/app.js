@@ -5,6 +5,7 @@
   var S = window.ShinobiSystem;
   var E = window.IdleEngine;
   var INV = window.InventoryCore;
+  var DROP = window.DropCore;
 
   // PLACEHOLDER: estilos e cores disponíveis na criação
   var CFG = {
@@ -30,8 +31,8 @@
     timer: null,
     selected: -1,
     catalog: null,       // items-catalog.json
-    byId: {},            // sid -> item do catalogo
-    lootPool: []         // sids que podem cair
+    byId: {},            // itemId -> item do catalogo
+    table: null          // drop-table.json (tabela de saque)
   };
 
   function $(id) { return document.getElementById(id); }
@@ -85,7 +86,7 @@
   // ---------- Catálogo de itens ----------
 
   function loadCatalog() {
-    return fetch("data/items-catalog.json")
+    var cat = fetch("data/items-catalog.json")
       .then(function (r) {
         if (!r.ok) throw new Error("catálogo não encontrado (" + r.status + ")");
         return r.json();
@@ -93,15 +94,19 @@
       .then(function (cat) {
         game.catalog = cat;
         game.byId = {};
-        game.lootPool = [];
         cat.items.forEach(function (it) {
           game.byId[it.id] = it;
-          game.lootPool.push(it.id);
         });
-      })
-      .catch(function (err) {
-        log("Itens indisponíveis: " + err.message);
       });
+    var table = fetch("data/drop-table.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("tabela de saque não encontrada (" + r.status + ")");
+        return r.json();
+      })
+      .then(function (t) { game.table = t; });
+    return Promise.all([cat, table]).catch(function (err) {
+      log("Dados indisponíveis: " + err.message);
+    });
   }
 
   // ---------- Criação ----------
@@ -163,14 +168,18 @@
   function handleEvent(ev) {
     if (ev.type === "etapa") {
       log("Etapa " + ev.total + " concluída.");
-      var rankIdx = S.RANKS.indexOf(game.character.rank);
-      INV.addGold(game.inv, 1 + rankIdx * 2); // PLACEHOLDER: ouro por etapa
-      var loot = INV.rollLoot(Math.random, game.lootPool);
-      if (loot) {
-        var res = INV.addItem(game.inv, loot.sid, loot.count, loot.rarity);
-        var name = itemName(loot.sid) + (loot.rarity !== "normal" ? " (" + loot.rarity + ")" : "");
-        if (res.added === 0) log("Mochila cheia: " + name + " ficou no chão.");
-        else log("Você encontrou: " + name + ".");
+      var rankIdx = Math.max(0, S.RANKS.indexOf(game.character.rank));
+      var gold = DROP.ouroDaEtapa(ev.total, rankIdx);
+      INV.addGold(game.inv, gold);
+      log("+" + gold + " de ouro.");
+      if (game.table && Math.random() < game.table.rules.itemChancePerEtapa) {
+        var loot = DROP.sortearSaque(game.table, ev.total, rankIdx, Math.random);
+        if (loot) {
+          var res = INV.addItem(game.inv, loot.itemId, loot.count, loot.rarity);
+          var name = itemName(loot.itemId) + (loot.rarity !== "comum" ? " (" + loot.rarity + ")" : "");
+          if (res.added === 0) log("Mochila cheia: " + name + " ficou no chão.");
+          else log("Você encontrou: " + name + ".");
+        }
       }
       renderInventory();
     } else if (ev.type === "saga") {
@@ -235,10 +244,11 @@
         img.src = itemIcon(s.sid);
         img.alt = itemName(s.sid);
         d.appendChild(img);
-        if (s.rarity !== "normal" && game.catalog && game.catalog.rarity[s.rarity]) {
+        var frameKey = DROP.FRAME[s.rarity];
+        if (frameKey && game.catalog && game.catalog.rarity[frameKey]) {
           var fr = document.createElement("img");
           fr.className = "frame";
-          fr.src = game.catalog.rarity[s.rarity];
+          fr.src = game.catalog.rarity[frameKey];
           fr.alt = "";
           d.appendChild(fr);
         }
