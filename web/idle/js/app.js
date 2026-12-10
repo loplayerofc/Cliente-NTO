@@ -47,6 +47,11 @@
     });
   }
 
+  // form.name é propriedade nativa do formulário: acessar por namedItem.
+  function field(form, name) {
+    return form.elements.namedItem(name);
+  }
+
   function fillSelect(sel, values, labels) {
     sel.innerHTML = "";
     values.forEach(function (v) {
@@ -112,20 +117,21 @@
   // ---------- Criação ----------
 
   function initCreate() {
-    fillSelect($("create-form").village, S.VILLAGES, LABELS.village);
-    fillSelect($("create-form").hairStyle, CFG.hairStyles);
-    fillSelect($("create-form").eyeStyle, CFG.eyeStyles);
+    var form = $("create-form");
+    fillSelect(field(form, "village"), S.VILLAGES, LABELS.village);
+    fillSelect(field(form, "hairStyle"), CFG.hairStyles);
+    fillSelect(field(form, "eyeStyle"), CFG.eyeStyles);
 
     $("create-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target;
       var input = {
-        name: f.name.value,
-        village: f.village.value,
-        hairStyle: f.hairStyle.value,
-        eyeStyle: f.eyeStyle.value,
-        hairColor: Number(f.hairColor.value),
-        eyeColor: Number(f.eyeColor.value)
+        name: field(f, "name").value,
+        village: field(f, "village").value,
+        hairStyle: field(f, "hairStyle").value,
+        eyeStyle: field(f, "eyeStyle").value,
+        hairColor: Number(field(f, "hairColor").value),
+        eyeColor: Number(field(f, "eyeColor").value)
       };
       try {
         game.character = S.createCharacter(input, CFG);
