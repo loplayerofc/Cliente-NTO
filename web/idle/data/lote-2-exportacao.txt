@@ -1,10 +1,2 @@
-# Lote 2 — pendentes (7). Recebidos e classificados: ver web/idle/data/tiles-referencia-visual.csv.
-# IDs de OBJETO no Object Builder (painel da esquerda, a partir de 100). Exportar em PNG com transparência, nome = ID.
-
-17071
-4812
-4814
-4813
-4810
-16946
-17075
+# Lote 2 — concluido. Todos os 27 IDs pendentes foram recebidos e classificados.
+# Classificacao: web/idle/data/tiles-referencia-visual.csv (65277 segue invalido e fora do lote).

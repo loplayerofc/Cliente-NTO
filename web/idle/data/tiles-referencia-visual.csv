@@ -133,4 +133,11 @@ cid,arquivo_exportado,dimensoes,fundo_magenta,descricao_visual,familia_provavel,
 4623,item_4623.png,32x256,nao,borda de praia: agua com areia no topo,borda agua-areia,media,"faixa vertical 32x256, confirmar pares"
 4624,item_4624.png,32x256,nao,borda de praia: agua clara com espuma na lateral,borda agua-areia,media,"faixa vertical 32x256, confirmar pares"
 4680,item_4680.png,32x32,nao,grama amarelo-verde,grama clara,alta,
+17075,item_17075.png,32x32,nao,piso claro cinza-azulado com moldura branca; topo com detalhe escuro,piso claro com moldura,media,topo pode ter sobreposicao de objeto
+4810,item_4810.png,32x192,nao,faixa azul escura vertical,agua (faixa),alta,mesma cor de 4809/4811/4812/4813/4814: frames de animacao
+4812,item_4812.png,32x192,nao,faixa azul escura vertical,agua (faixa),alta,frame de animacao (grupo 4809-4814)
+4813,item_4813.png,32x192,nao,faixa azul escura vertical,agua (faixa),alta,frame de animacao (grupo 4809-4814)
+4814,item_4814.png,32x192,nao,faixa azul escura vertical,agua (faixa),alta,frame de animacao (grupo 4809-4814)
+16946,item_16946.png,192x1152,nao,"agua azul-ciano com textura, faixa longa 192x1152",agua (sheet animada),media,provavel sheet de frames 192x192; confirmar
+17071,item_17071.png,32x32,nao,piso claro cinza-azulado com moldura branca,piso claro com moldura,alta,
 65277,,,,,,,invalido: acima do maximo do Tibia.dat 8.60 (18285) e ausente do items.xml; nao exportar
