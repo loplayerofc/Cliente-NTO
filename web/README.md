@@ -8,6 +8,9 @@ e as 50 vocações Naruto do projeto original.
 > Konoha, HUD, chat, inventário, skills, battle list e combate em modo demo.
 > O gateway implementa RSA + XTEA + protocolo 8.60 e está pronto para falar com o
 > servidor OT — falta apenas o servidor estar acessível no host configurado.
+>
+> Sprites reais do Tibia ainda não estão integrados (o `Tibia.spr` é ponteiro do
+> Git LFS e não está disponível no ambiente). Veja [`SPRITES-PENDENTE.md`](SPRITES-PENDENTE.md).
 
 ---
 
