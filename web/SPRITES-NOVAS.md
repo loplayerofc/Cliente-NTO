@@ -23,12 +23,12 @@ continua desenhado com cores da paleta, só na nova escala.
 
 ## 1. Mapa (prioridade 1)
 
-**Dados:** 801×801 tiles por andar, andares z4 a z8. São **218 tipos de tile** distintos (lista completa em
+**Dados:** 801×801 tiles por andar, andares z4 a z8. São **971 tipos de tile** distintos (lista completa em
 `web/idle/data/tiles-cid-lista.csv`, com ocorrências e andares).
 
-**Atenção — bug encontrado:** só **70** desses tipos têm cor na paleta atual (`palette.json`).
-Os outros **148** aparecem com uma cor de fallback, por isso o mapa atual parece genérico.
-A nova arte resolve isso, mas o mapeamento cid → sprite precisa existir antes.
+**Cores:** com o mapa corrigido, **960** dos 971 tipos têm cor na paleta atual (`palette.json`).
+Os outros **11** (`tem_cor = nao` no CSV) usam cor de fallback. O bug antigo (só 70 cores) veio do extrator
+e foi corrigido. A arte ainda precisa do mapeamento cid → sprite.
 
 | Asset | Especificação | Quantidade | Prioridade |
 |---|---|---|---|
@@ -38,10 +38,10 @@ A nova arte resolve isso, mas o mapeamento cid → sprite precisa existir antes.
 | Telhados e casas | 128×128 ou 192×192 (multi-tile) | ~12 | P0 |
 | Árvores, flores, rochas, arbustos | 64×64 ou 128×128 com sombra | ~20 | P1 |
 | Decoração (lanternas, barris, placas, bancos) | 64×64 | ~15 | P2 |
-| Mapeamento cid → sprite | JSON `cid → nome do sprite` para os 218 tipos | 1 arquivo | P0 |
+| Mapeamento cid → sprite | JSON `cid → nome do sprite` para os 971 tipos | 1 arquivo | P0 |
 | Flag de passabilidade por sprite | JSON `nome → bloqueia` (o motor já usa o bit 0) | 1 arquivo | P0 |
 
-**Como começar:** agrupar os 218 tipos em famílias visuais (ex.: "grama", "parede de madeira") e
+**Como começar:** agrupar os 971 tipos em famílias visuais (ex.: "grama", "parede de madeira") e
 desenhar uma família por vez. Eu gero o agrupamento inicial a partir do CSV, se você quiser.
 
 ## 2. Personagens (prioridade 1)
@@ -133,8 +133,8 @@ Se você quiser trocar algum monstro ou NPC, é só dizer; a arte é feita depoi
 
 ## 7. O que eu faço enquanto a arte não chega
 
-1. Corrigir o mapeamento de cores do mapa para os 148 tipos sem cor, para o mapa não parecer genérico.
-2. Agrupar os 218 tipos em famílias visuais, para a ordem de desenho ficar clara.
+1. Cobrir os 11 tipos sem cor na paleta (`tem_cor = nao` no CSV).
+2. Agrupar os 971 tipos em famílias visuais, para a ordem de desenho ficar clara.
 3. Preparar o motor para ler os atlas (sprites) e cair para a cor atual se um sprite faltar.
 4. ~~Preparar `TILE = 64`~~ — feito (ver seção 0).
 5. Montar o sistema de camadas do personagem (corpo, cabelo, olhos), pronto para receber os PNGs.
