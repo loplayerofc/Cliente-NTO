@@ -38,7 +38,7 @@ com **Publish directory** `web/idle` e sem comando de build.
 - `js/combat-core.js`: jogador e monstros (HP, ataque, fusões, maestria). PLACEHOLDER de números.
 - `js/world-core.js`: NPCs, spawn de monstros e perseguição (BFS limitado).
 - `js/game-core.js`: partida em Konoha: tick, caça automática, saque, morte e regeneração.
-- `js/map-core.js`, `js/map-view.js`: mapa de Konoha (`data/world/z5.bin`) e desenho em canvas (tile 64 px).
+- `js/map-core.js`, `js/map-view.js`: mapa de Konoha (`data/world/z7.bin`, andar de caminhada) e desenho em canvas (tile 64 px).
 - `js/inventory-core.js`, `js/drop-core.js`: mochila e tabela de saque.
 - `js/shop-core.js`: loja (lógica pronta, ainda sem tela).
 - `js/app.js`: interface, ligada ao GameCore.
@@ -68,5 +68,5 @@ nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código
 - Painel DEV (botão no canto ou F10): aba **Ajustes** (valores de `js/tuning-params.js` com prévia de 10 min; **Salvar no arquivo** grava `data/tuning.json`, só com o que difere do padrão), **Simulação**, **Partida** (números ao vivo) e **Erros**.
 - Sem o servidor de desenvolvimento, o painel funciona mas não salva nem recarrega.
 - Simulação pelo terminal: `node web/tools/sim-idle.js --minutes 20 --seeds 1,2,3` (aplica `data/tuning.json`; use `--no-tuning` para ignorar, `--json` para saída estruturada). Sai com código 1 se houver violação de invariante.
-- Monstros e spawns: o jogador só nasce e caça dentro da área conectada do mapa (`MapCore.components`), para não ficar preso em bolsões fechados do `z5.bin`.
+- Monstros e spawns: o jogador só nasce e caça dentro da área conectada do mapa (`MapCore.components`), para não ficar preso em bolsões fechados (o andar 5 é quase todo vazio). Um monstro só nasce se o jogador achar caminho até ele, então muros longos não geram monstros inalcançáveis.
 - Testes novos: `spawn-reachable.test.js`, `tuning-params.test.js`; smoke de desenvolvimento: `NODE_PATH=... node web/tests/dev-smoke.js`.

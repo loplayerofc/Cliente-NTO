@@ -87,7 +87,7 @@ test("findWalkableNear com compId só aceita o componente pedido", () => {
 });
 
 test("dados reais: o spawn de Konoha cai numa área grande e conectada", () => {
-  const file = path.join(__dirname, "..", "idle", "data", "world", "z5.bin");
+  const file = path.join(__dirname, "..", "idle", "data", "world", "z7.bin");
   const r = MC.parseRegion(fs.readFileSync(file));
   MC.components(r);
   const world = WC.createWorld(r, { x: 2051, y: 2038 });

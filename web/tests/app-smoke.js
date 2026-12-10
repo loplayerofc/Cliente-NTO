@@ -36,7 +36,7 @@ function sleep(ms) {
   });
   w.HTMLCanvasElement.prototype.getContext = function () { return ctxStub; };
 
-  // fetch local: lê os arquivos de web/idle (inclusive binários, como z5.bin).
+  // fetch local: lê os arquivos de web/idle (inclusive binários, como z7.bin).
   w.fetch = (url) => {
     const p = String(url).replace(/^\.?\//, "");
     const full = path.join(ROOT, p);

@@ -49,7 +49,7 @@ function loadTable() {
 }
 
 function loadRegion() {
-  const buf = fs.readFileSync(path.join(IDLE, "data", "world", "z5.bin"));
+  const buf = fs.readFileSync(path.join(IDLE, "data", "world", "z7.bin"));
   return MC.parseRegion(new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength));
 }
 

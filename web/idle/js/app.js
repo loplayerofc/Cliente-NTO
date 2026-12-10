@@ -32,7 +32,7 @@
   var MAX_DT_MS = 1000;   // evita saltos grandes quando a aba fica em segundo plano
   var KONOHA = S.TOWN.KONOHA;
   var TUTORIAL = S.TOWN.TUTORIAL;
-  var WORLD_FILE = "data/world/z5.bin";   // Konoha (andar 5)
+  var WORLD_FILE = "data/world/z7.bin";   // Konoha (andar 7: andar de caminhada da vila)
   var KONOHA_SPAWN = { x: 2051, y: 2038 };
 
   var app = {

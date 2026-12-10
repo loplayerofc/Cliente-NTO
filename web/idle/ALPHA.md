@@ -15,7 +15,7 @@ rodarem, acumular etapas, sagas e ranks, e gastar os pontos na árvore shuriken.
 | Criação | nome, vila, cabelo, olhos, cores; nível 8; spawn no tutorial (town 12), depois Konoha (town 1) | pronto |
 | Progresso | missões → etapas → sagas → ranks (idle, sem penalidade de morte) | pronto |
 | Recompensa | ouro e 35% de saque por etapa concluída (não por abate) | pronto |
-| Mapa | Konoha (`data/world/z5.bin`), tile de 64 px, minimapa, zoom | pronto (sem sprites reais) |
+| Mapa | Konoha (`data/world/z7.bin`, andar 7), tile de 64 px, minimapa, zoom | pronto (sem sprites reais) |
 | Combate | caça automática, monstros (6 tipos), morte e regeneração; a conversa da saga é automática com a caça ligada | protótipo, números não equilibrados |
 | Árvore shuriken | maestria dos 5 elementos, 10 fusões, layout, equipar 2 ativas e 1 passiva, respec com PP | pronto |
 | Mochila | 20 slots, ícones do site, descarte, atalhos 1–0 | pronto |

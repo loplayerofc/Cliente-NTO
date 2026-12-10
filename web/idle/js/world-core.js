@@ -168,11 +168,11 @@
       var y = p.y + dy;
       // Só nasce no mesmo componente do jogador: monstro inalcançável não serve para caça.
       if (MC.componentAt(world.region, x, y) !== world.comp) continue;
-      if (canEnter(world, x, y)) {
-        var m = CC.createMonster(id, x, y);
-        world.monsters.push(m);
-        return m;
-      }
+      // Só nasce se o jogador achar caminho até ele (muro longo separa áreas do mesmo componente).
+      if (!canEnter(world, x, y) || !nextStep(world, p, x, y)) continue;
+      var m = CC.createMonster(id, x, y);
+      world.monsters.push(m);
+      return m;
     }
     return null;
   }
