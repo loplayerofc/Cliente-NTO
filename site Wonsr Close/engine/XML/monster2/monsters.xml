@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<monsters>
+             <!-- saga -->
+	    <monster name="Mizuki " file="saga/mizukii.xml"/>
+		<monster name="Kakashi Sensei " file="saga/kakashitreino.xml"/>
+		<monster name="Kakashi Sensei  " file="saga/kakashitreino2.xml"/>
+		<monster name="Haku " file="saga/hakusaga.xml"/>
+		<monster name="Zabuza Momochi " file="saga/zabuzasaga.xml"/>
+		<monster name="Orochimaru " file="saga/orochimarusaga4.xml"/>
+		<monster name="Gaara " file="saga/gaaragenin.xml"/>
+		<monster name="Kankuro " file="saga/kankurogenin.xml"/>
+		<monster name="Temari " file="saga/temarigenin.xml"/>
+		<monster name="Neji " file="saga/nejigenin.xml"/>
+		<monster name="Rock Lee " file="saga/rockleegenin.xml"/>
+		<monster name="Tenten " file="saga/tentengenin.xml"/>
+		<monster name="gaarademonchunin" file="saga/gaarademonchunin.xml"/>
+		<monster name="Gaara  " file="saga/gaarachunin.xml"/>
+		<monster name="Kankuro  " file="saga/kankurochunin.xml"/>
+		<monster name="Temari  " file="saga/temarichunin.xml"/>
+		<monster name="Kabuto  " file="saga/kabutosaga6.xml"/>
+		<monster name="Orochimaru  " file="saga/orochimarusaga6.xml"/>
+		<monster name="Sasuke  " file="saga/sasukesaga7.xml"/>
+		<monster name="Jiroubou " file="saga/jiroubousaga8.xml"/>
+		<monster name="Kidomaru " file="saga/kidomarusaga8.xml"/>
+		<monster name="Sakon " file="saga/sakonsaga8.xml"/>
+		<monster name="Tayuya " file="saga/tayuyasaga8.xml"/>
+		<monster name="Kimimaro " file="saga/kimimarosaga8.xml"/>
+		<monster name="Uchiha Sasuke " file="saga/sasukesaga8.xml"/>
+		<monster name="Sasori " file="saga/sasorisaga9.xml"/>
+		<monster name="Deidara " file="saga/deidarasaga9.xml"/>
+		<monster name="Sai" file="saga/saisaga10.xml"/>
+		<monster name="Orochimaru     " file="saga/orochimarusaga10.xml"/>
+		<monster name="Sasuke     " file="saga/sasukesaga10.xml"/>
+		<monster name="Kakuzu " file="saga/kakuzusaga11.xml"/>
+		<monster name="Kakuzu  " file="saga/kakuzusaga11mask.xml"/>
+		<monster name="Hidan " file="saga/hidansaga11.xml"/>
+		<monster name="Orochimaru      " file="saga/orochimarusaga12.xml"/>
+		<monster name="Deidara     " file="saga/deidarasaga13m1.xml"/>
+		<monster name="   Itachi" file="saga/itachisaga13g.xml"/>
+		<monster name="    Itachi" file="saga/itachisaga13one.xml"/>
+		<monster name="    Itachi " file="saga/itachisaga13two.xml"/>
+		<monster name=" Killer Bee" file="saga/beesaga14one.xml"/>
+		<monster name="Killer Bee " file="saga/beesaga14two.xml"/>
+		<monster name="Hachibi " file="saga/hachibisaga14.xml"/>
+		<monster name="Gamabunta " file="saga/gamabuntasaga15.xml"/>
+		<monster name="Pain " file="saga/painsaga15.xml"/>
+		<!-- Saga -->
+		<monster name="Sasukee" file="saga/sasukee.xml"/>
+		<monster name="Sakuraa" file="saga/sakuraa.xml"/>
+		<monster name="Mizukii" file="saga/mizukii.xml"/>
+		<monster name="Kakashitreino" file="saga/kakashitreino.xml"/>
+		<monster name="Kakashitreino2" file="saga/kakashitreino2.xml"/>
+		<monster name="Hakusaga3" file="saga/hakusaga.xml"/>
+		<monster name="Zabuzasaga3" file="saga/zabuzasaga.xml"/>
+		<monster name="Orochimarusaga4" file="saga/orochimarusaga4.xml"/>
+		<monster name="Gaarasaga4" file="saga/gaaragenin.xml"/>
+		<monster name="Kankurosaga4" file="saga/kankurogenin.xml"/>
+		<monster name="Temarisaga4" file="saga/temarigenin.xml"/>
+		<monster name="Nejisaga4" file="saga/nejigenin.xml"/>
+		<monster name="Leesaga4" file="saga/rockleegenin.xml"/>
+		<monster name="Tentensaga4" file="saga/tentengenin.xml"/>
+		<monster name="gaarademonchuninsaga5" file="saga/gaarademonchunin.xml"/>
+		<monster name="Gaarasaga5" file="saga/gaarachunin.xml"/>
+		<monster name="Kankurosaga5" file="saga/kankurochunin.xml"/>
+		<monster name="Temarisaga5" file="saga/temarichunin.xml"/>
+		<monster name="Kabutosaga6" file="saga/kabutosaga6.xml"/>
+		<monster name="Orochimarusaga6" file="saga/orochimarusaga6.xml"/>
+		<monster name="Sasukesaga7" file="saga/sasukesaga7.xml"/>
+		<monster name="Jiroubousaga8" file="saga/jiroubousaga8.xml"/>
+		<monster name="Kidomarusaga8" file="saga/kidomarusaga8.xml"/>
+		<monster name="Sakonsaga8" file="saga/sakonsaga8.xml"/>
+		<monster name="Tayuyasaga8" file="saga/tayuyasaga8.xml"/>
+		<monster name="Kimimarosaga8" file="saga/kimimarosaga8.xml"/>
+		<monster name="Sasukesaga8" file="saga/sasukesaga8.xml"/>
+		<monster name="Sasorisaga9" file="saga/sasorisaga9.xml"/>
+		<monster name="Deidarasaga9" file="saga/deidarasaga9.xml"/>
+		<monster name="Orochimarusaga10" file="saga/orochimarusaga10.xml"/>
+		<monster name="Sasukesaga10" file="saga/sasukesaga10.xml"/>
+		<monster name="Kakuzusaga11" file="saga/kakuzusaga11.xml"/>
+		<monster name="Kakuzusaga11mask" file="saga/kakuzusaga11mask.xml"/>
+		<monster name="Hidansaga11" file="saga/hidansaga11.xml"/>
+		<monster name="Orochimarusaga12" file="saga/orochimarusaga12.xml"/>
+		<monster name="deidarasaga13" file="saga/deidarasaga13m1.xml"/>
+		<monster name="Itachigen" file="saga/itachisaga13g.xml"/>
+		<monster name="itachisaga13one" file="saga/itachisaga13one.xml"/>
+		<monster name="itachisaga13two" file="saga/itachisaga13two.xml"/>
+		<monster name="beesaga14one" file="saga/beesaga14one.xml"/>
+		<monster name="beesaga14two" file="saga/beesaga14two.xml"/>
+		<monster name="hachibisaga14" file="saga/hachibisaga14.xml"/>
+		<monster name="ninja" file="saga/ninja.xml"/>	
+		<monster name="Gamabuntasaga15" file="saga/gamabuntasaga15.xml"/>
+		<monster name="Painsaga15" file="saga/painsaga15.xml"/>
+
+	 	   
+	  <monster name="kiba" file="examechunin/kiba.xml"/>
+	  <monster name="neji" file="examechunin/neji.xml"/>
+	  <monster name="temari" file="examechunin/temari.xml"/>
+	  <monster name="gaara" file="examechunin/gaara.xml"/>
+	  <monster name="sasukeee" file="examechunin/sasuke.xml"/>
+	  <monster name="shikamaru" file="examechunin/shikamaru.xml"/>
+	  
+	  	<!-- Dota -->
+	<monster name="Gerador Azul I" file="Dota/Gerador Azul I.xml"/>
+	<monster name="Gerador Azul II" file="Dota/Gerador Azul II.xml"/>
+	<monster name="Gerador Azul III" file="Dota/Gerador Azul III.xml"/>
+    <monster name="Gerador Vermelho I" file="Dota/Gerador Vermelho I.xml"/>
+	<monster name="Gerador Vermelho II" file="Dota/Gerador Vermelho II.xml"/>
+	<monster name="Gerador Vermelho III" file="Dota/Gerador Vermelho III.xml"/>
+	
+	<monster name="The Juubi Boss" file="The Juubi Boss.xml"/>
+	<monster name="The Kurama Boss" file="The Kurama Boss.xml"/>
+	<monster name="The Hidan Boss" file="The Hidan Boss.xml"/>
+	   
+	                                            <!-- edo tensei -->
+	 <monster name="edo Uzumaki Naruto" file="edotensei/edonaruto.xml"/>
+	 <monster name="edo Uchiha Obito" file="edotensei/edoobito.xml"/>
+	 <monster name="edo Senju Tobirama" file="edotensei/edotobirama.xml"/>
+	 <monster name="edo Uchiha Sasuke" file="edotensei/edosasuke.xml"/>
+	 <monster name="edo Uchiha Itachi" file="edotensei/edoitachi.xml"/>
+	 <monster name="edo Senju Hashirama" file="edotensei/edohashirama.xml"/>
+	 <monster name="edo Hinata Hyuga" file="edotensei/edohinata.xml"/>
+	 <monster name="edo jiraya" file="edotensei/edojiraya.xml"/>
+	 <monster name="edo gaara" file="edotensei/edogaara.xml"/>
+	 <monster name="edo Shikamaru Nara" file="edotensei/edoshikamaru.xml"/>
+	 <monster name="edo Hatake Kakashi" file="edotensei/edokakashi.xml"/>
+	 <monster name="edo Killer Bee" file="edotensei/edobee.xml"/>
+	 <monster name="Edo Sakura Haruno" file="edotensei/edosakura.xml"/>
+	 <monster name="edo Rock Lee" file="edotensei/edolee.xml"/>
+	 <monster name="edo Senju Tsunade" file="edotensei/edotsunade.xml"/>
+	 <monster name="edo Koori Haku" file="edotensei/edohaku.xml"/>
+	 <monster name="edo guren" file="edotensei/edoguren.xml"/>
+	 <monster name="edo Otsutsuki Kaguya" file="edotensei/edokaguya.xml"/>
+	 <monster name="edo kankuro" file="edotensei/edokankuro.xml"/>
+	 <monster name="edo Namikaze Minato" file="edotensei/edominato.xml"/>
+	 <monster name="edo orochimaru" file="edotensei/edoorochimaru.xml"/>
+	 <monster name="edo Uchiha Shisui" file="edotensei/edoshisui.xml"/>
+	 <monster name="edo sai" file="edotensei/edosai.xml"/>
+	 <monster name="edo Ay" file="edotensei/edoraikage.xml"/>
+	 <monster name="edo Uchiha Madara" file="edotensei/edomadara.xml"/>
+	 <monster name="edo Akasuna Sasori" file="edotensei/edosasori.xml"/>
+	 <monster name="edo onoki" file="edotensei/edoonoki.xml"/>
+	 <monster name="edo Suigetsu Hozuki" file="edotensei/edosuigetsu.xml"/>
+	 <!-- <monster name="edo Mitsashi Tenten" file="edotensei/edosuigetsu.xml"/> -->
+	 <monster name="edo ino Yamanaka" file="edotensei/edoino.xml"/>
+	 
+	                                                  <!--kuchyoses-->
+	<monster name="explosivespider" file="kuchyose/kuchyose spider.xml"/>
+	<monster name="explosiveowl" file="kuchyose/kuchyose owl.xml"/>
+	<monster name="explosivebird" file="kuchyose/kuchyose bird.xml"/>												  
+	<monster name="kuchyose gamabunta" file="kuchyose/kuchyose gamabunta.xml"/>  
+	<monster name="kuchyose sanshuuo" file="kuchyose/kuchyose sanshuuo.xml"/>  
+	<monster name="kuchyose karasu" file="kuchyose/kuchyose karasu.xml"/>  
+	<monster name="kuchyose kuroari" file="kuchyose/kuchyose kuroari.xml"/>  
+	<monster name="kuchyose corvo" file="kuchyose/kuchyose corvo.xml"/>
+	<monster name="kuchyose sasori" file="kuchyose/kuchyose sasori.xml"/> 
+	<monster name="kuchyose kazekage" file="kuchyose/kuchyose kazekage.xml"/>  
+	<monster name="kuchyose hawk" file="kuchyose/kuchyose hawk.xml"/>  
+	<monster name="kuchyose manda" file="kuchyose/kuchyose manda.xml"/>  
+	<monster name="kuchyose bull" file="kuchyose/kuchyose bull.xml"/>  
+	<monster name="kuchyose bisuke" file="kuchyose/kuchyose bisuke.xml"/>  
+	<monster name="kuchyose gedou" file="kuchyose/kuchyose gedou.xml"/>  
+	<monster name="kuchyose juubi" file="kuchyose/kuchyose juubi.xml"/>  
+	<monster name="kuchyose jya" file="kuchyose/kuchyose jya.xml"/>  
+	<monster name="kuchyose katsuyu" file="kuchyose/kuchyose katsuyu.xml"/>  
+	<monster name="kuchyose nezumi" file="kuchyose/kuchyose nezumi.xml"/>  
+	<monster name="kuchyose mokujin" file="kuchyose/kuchyose mokujin.xml"/>  
+	<monster name="kuchyose goremu" file="kuchyose/kuchyose goremu.xml"/>  
+	<monster name="kuchyose gedou mazou" file="kuchyose/kuchyose gedou mazou.xml"/>  
+	<monster name="kuchyose choujuu giga" file="kuchyose/kuchyose choujuu giga.xml"/>  
+	<monster name="pain ningendo" file="kuchyose/pain ningendo.xml"/>  
+	<monster name="pain gakido" file="kuchyose/pain gakido.xml"/>  
+	<monster name="pain chikushodo" file="kuchyose/pain chikushodo.xml"/>  
+	<monster name="pain jigokudo" file="kuchyose/pain jigokudo.xml"/>  
+	<monster name="pain shurato" file="kuchyose/pain shurato.xml"/>  
+	<monster name="pain deva" file="kuchyose/pain deva.xml"/>  
+	<monster name="heart1" file="kuchyose/heart1.xml"/>  
+	<monster name="heart2" file="kuchyose/heart2.xml"/>  
+	<monster name="heart3" file="kuchyose/heart3.xml"/>  
+	<monster name="heart4" file="kuchyose/heart4.xml"/>  
+	<monster name="kuchyose enma" file="kuchyose/kuchyose enma.xml"/>  
+	
+	<monster name="clone das sombras" file="clone das sombras.xml"/>      
+	<monster name="clone" file="clone.xml"/>  
+    <monster name="limbo" file="limbo.xml"/>        
+	<monster name="croni" file="croni.xml"/>      
+	<monster name="crone" file="crone.xml"/>    
+	<monster name="Arcanjo" file="blood/Arcanjo.xml"/>    
+	<monster name="zombie event" file="zombie event.xml"/>    
+	<monster name="grade" file="blood/grade.xml"/>    
+	<monster name="Guarda do Portao" file="blood/Guarda do Portao.xml"/>    
+	
+	<monster name="fire susano" file="quest uchiha/fire susano.xml"/>
+	<monster name="pilar protector" file="quest uchiha/pilar protector.xml"/>
+	<monster name="sasuke susanoo" file="quest uchiha/sasuke susanoo.xml"/>
+	<monster name="susanoo" file="quest uchiha/susanoo.xml"/>
+	<monster name="susano" file="quest uchiha/susanoo.xml"/>
+	<monster name="uchiha sasuke" file="quest uchiha/uchiha sasuke.xml"/>
+	
+	                                        <!--- bijuus -->
+	<monster name="shukaku" file="bijuu/shukaku.xml"/>       <!--localizado em suna -->
+	<monster name="choumei" file="bijuu/choumei.xml"/>       <!-- localizado em suna -->
+	<monster name="gyuki" file="bijuu/gyuki.xml"/>           <!--localizado em kumogakure -->
+	<monster name="isobu" file="bijuu/isobu.xml"/>           <!--localizado em kirigakure -->
+	<monster name="kokuou" file="bijuu/kokuou.xml"/> 
+	<monster name="kurama" file="bijuu/kurama.xml"/>         <!--localizado em konoha -->
+	<monster name="matatabi" file="bijuu/matatabi.xml"/>
+	<monster name="saiken" file="bijuu/saiken.xml"/>
+	<monster name="son goku" file="bijuu/son goku.xml"/>     <!--localizado no covil akat-->
+	
+	<monster name="cursed tayuya" file="castle/cursed tayuya.xml"/> 
+	<monster name="sheele" file="castle/sheele.xml"/> 
+	<monster name="guren" file="castle/guren.xml"/> 
+	<monster name="fuyuki" file="castle/fuyuki.xml"/> 
+	<monster name="kentaro" file="castle/kentaro.xml"/> 
+	<monster name="renegade anbu" file="castle/renegade anbu.xml"/> 
+	<monster name="king" file="castle/king.xml"/> 
+	
+	<monster name="ribaiasan" file="iwa/ribaiasan.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="bikaku" file="iwa/bikaku.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="fenix" file="iwa/fenix.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="human lizard" file="iwa/human lizard.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="kabuto" file="iwa/kabuto.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="kushina" file="iwa/kushina.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="tofu" file="iwa/tofu.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="xiang" file="iwa/xiang.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="vampire" file="iwa/vampire.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	
+	 
+	                                       <!-- hunts de konoha--> 
+	<monster name="trainer" file="hunts konoha/trainer.xml"/> 
+	<monster name="beezer" file="hunts konoha/beezer.xml"/>                      <!-- nivel:1_____________life:450___________exp:5   --> 
+	<monster name="mouse" file="hunts konoha/mouse.xml"/>                        <!-- nivel:1_____________life:50____________exp:10  -->
+    <monster name="snake" file="hunts konoha/snake.xml"/>                        <!-- nivel:30____________life:350___________exp:25  -->
+	<monster name="spider" file="hunts konoha/spider.xml"/>                      <!-- nivel:30____________life:950___________exp:25  -->
+    <monster name="mind bat" file="hunts konoha/mind bat.xml"/>                  <!-- nivel:30____________life:50____________exp:30  -->
+    <monster name="wolf" file="hunts konoha/wolf.xml"/>                          <!-- nivel:30____________life:450___________exp:5   -->
+	<monster name="black wolf" file="hunts konoha/black wolf.xml"/>              <!-- nivel:30____________life:2150__________exp:30  -->
+    <monster name="boxer" file="hunts konoha/boxer.xml"/>                        <!-- nivel:50____________life:2250__________exp:35  -->
+    <monster name="bandit sword" file="hunts konoha/bandit sword.xml"/>          <!-- nivel:75____________life:3250__________exp:130 -->
+	<monster name="samurai" file="hunts konoha/samurai.xml"/>                    <!-- nivel:100___________life:9250__________exp:500 -->
+	<monster name="farmer" file="hunts/farmer.xml"/>                             <!-- nivel:100___________life:15500 ________exp:780  -->
+	<monster name="assassin fuuton" file="hunts konoha/assassin fuuton.xml"/>    <!-- nivel:100___________life:13250_________exp:450 -->
+	<monster name="fire shinobi" file="hunts konoha/fire shinobi.xml"/>          <!-- nivel:100___________life:9250 _________exp:400 -->
+	<monster name="tiger" file="hunts konoha/tiger.xml"/>                        <!-- nivel:150___________life:15250_________exp:810 -->
+	<monster name="bear" file="hunts konoha/bear.xml"/>                          <!-- nivel:150___________life:20250_________exp:810 -->
+    <monster name="sanshuuo" file="hunts konoha/sanshuuo.xml"/>                  <!-- nivel:150___________life:29250_________exp:800 -->
+    <monster name="karasu" file="hunts konoha/karasu.xml"/>                      <!-- nivel:150___________life:20050_________exp:800 -->
+    <monster name="kuroari" file="hunts konoha/kuroari.xml"/>                    <!-- nivel:150___________life:20250_________exp:800 -->  
+    <monster name="master shinobi" file="hunts konoha/master shinobi.xml"/>      <!-- nivel:150___________life:26250_________exp:790 -->  
+	<monster name="human mutated" file="hunts konoha/human mutated.xml"/>        <!-- nivel:200___________life:52000_________exp:1800-->
+	<monster name="sword farmer" file="hunts konoha/sword farmer.xml"/>          <!-- nivel:200___________life:52000_________exp:2400-->
+	<monster name="zombie cidada" file="hunts konoha/zombie cidada.xml"/>        <!-- nivel:200___________life:52000_________exp:2300-->
+	<monster name="rukongai" file="hunts konoha/rukongai.xml"/>                  <!-- nivel:200___________life:52000_________exp:2300-->
+	<monster name="hebi" file="hunts/hebi.xml"/>                                 <!-- nivel 250___________life:75000_________exp:3900-->
+	<monster name="ningen hebi" file="hunts konoha/ningen hebi.xml"/>            <!-- nivel 250___________life:75000_________exp:3900-->
+	<monster name="huntsman" file="hunts konoha/huntsman.xml"/>                  <!-- nivel 250___________life:71000_________exp:4100-->
+	<monster name="anbu" file="hunts/anbu.xml"/>                                 <!-- nivel:300___________life:105000________exp:4400-->
+	<monster name="fish" file="hunts konoha/fish.xml"/>                          <!-- nivel:300___________life:115000________exp:5100-->
+	<monster name="water snake" file="hunts/water snake.xml"/>                   <!-- nivel 400___________life:185000________exp:9100 -->
+	<monster name="senjuu kyodaijya" file="hunts/senjuu kyodaijya.xml"/>         <!-- nivel 400___________life:185000________exp:9500 -->
+    <monster name="kaishan" file="hunts konoha/kaishan.xml"/>                    <!-- nivel:400___________life:145000________exp:10100 -->
+    <monster name="human icy" file="hunts konoha/human icy.xml"/>                <!-- nivel:400___________life:130000________exp:10100 -->
+    <monster name="sword killer" file="hunts konoha/sword killer.xml"/>          <!-- nivel:400___________life:170000________exp:11100 -->
+    <monster name="dashou kaishan" file="hunts konoha/dashou kaishan.xml"/>      <!-- nivel:400___________life:195000________exp:12100 --> 	
+	<monster name="akimichi" file="hunts/akimichi.xml"/>
+	<monster name="dark kikai" file="hunts/dark kikai.xml"/>
+	<monster name="gaiko" file="hunts/gaiko.xml"/>
+	<monster name="golem" file="hunts/golem.xml"/>
+	<monster name="shaman" file="hunts/shaman.xml"/>
+	<monster name="rattlesnake" file="hunts/rattlesnake.xml"/>
+	<monster name="raiton assassin" file="hunts/raiton assassin.xml"/>
+	<monster name="magic lizard" file="hunts/magic lizard.xml"/>
+	<monster name="assassin masked" file="hunts/assassin masked.xml"/>
+	
+													<!-- hunts suna e amegakure-->
+	<monster name="sand bug" file="hunts suna/sand bug.xml"/>                    <!-- nivel:1__________life:950 ___________exp:20 -->  
+	<monster name="sand cros" file="hunts suna/sand cros.xml"/>                  <!-- nivel:1__________life:1020 __________exp:40 -->  
+	<monster name="suna bunshin" file="hunts suna/suna bunshin.xml"/>            <!-- nivel:70_________life:5020 __________exp:100 -->   
+	<monster name="sand storm" file="hunts suna/sand storm.xml"/>                <!-- nivel:100________life:16650  ________exp:450 -->
+	<monster name="assassin sword" file="hunts suna/assassin sword.xml"/>        <!-- nivel:100________life:11650  ________exp:350 -->
+	<monster name="akai" file="hunts suna/akai.xml"/>                            <!-- nivel:170________life:19650  ________exp:810 -->
+	<monster name="human" file="hunts suna/human.xml"/>                          <!-- nivel:170________life:17650  ________exp:810 -->            
+	<monster name="desert shaolin" file="hunts suna/desert shaolin.xml"/>        <!-- nivel:200________life:22650 _________exp:1060 --> 
+	<monster name="jounin renegade" file="hunts suna/jounin renegade.xml"/>      <!-- nivel:200________life:26650 _________exp:1160 --> 
+	<monster name="corrupted" file="hunts suna/corrupted.xml"/>                  <!-- nivel:200________life:27650 _________exp:1260 --> 
+	<monster name="posion karasu" file="hunts suna/posion karasu.xml"/>          <!-- nivel:200________life:22650 _________exp:1260 --> 
+	<monster name="mitsuri" file="hunts suna/mitsuri.xml"/>                      <!-- nivel:250________life:22650 _________exp:1660 --> 
+	<monster name="sword man" file="hunts konoha/sword man.xml"/>                <!-- nivel:250 _______life:31250 _________exp:1950 -->
+	<monster name="black shinobi" file="hunts suna/black shinobi.xml"/>          <!-- nivel:300________life:115000  _______exp:4400 -->
+	<monster name="salamander" file="hunts suna/salamandra.xml"/>                <!-- nivel:300________life:125000 ________exp:4900 --> 
+	<monster name="bisuke" file="hunts suna/bisuke.xml"/>                        <!-- nivel:350________life:155000 ________exp:6900 --> 
+	<monster name="bull" file="hunts suna/bull.xml"/>                            <!-- nivel:350________life:175000 ________exp:7100 --> 
+	<monster name="konchu" file="hunts suna/konchu.xml"/>                        <!-- nivel:350________life:161880 ________exp:7100 --> 
+	<monster name="yoshiaki" file="hunts suna/yoshiaki.xml"/>                    <!-- nivel:400________life:185000 ________exp:8900 --> 
+	<monster name="ibuse" file="hunts suna/ibuse.xml"/>                          <!-- nivel:450________life:215000 ________exp:10400 -->  	
+	<monster name="dragon lord" file="hunts suna/dragon lord.xml"/>              <!-- nivel:450________life:205000 ________exp:12200 --> 
+	<monster name="shurata" file="hunts suna/shurata.xml"/>                      <!-- nivel:450________life:165000 ________exp:11200 --> 
+	<monster name="sirius" file="hunts suna/sirius.xml"/>                        <!-- nivel:450________life:795000 ________exp:13200 --> 
+	<monster name="prider" file="hunts suna/prider.xml"/>                        <!-- nivel:450________life:1395000 _______exp:13200 -->                             	                        
+	<monster name="devil skeleton" file="hunts suna/devil skeleton.xml"/>                        
+	 
+																<!--hunts -->
+	<monster name="renegade" file="hunts/renegade.xml"/>                         <!-- nivel:100_________life:17000 ________exp:500  -->
+	<monster name="bunny" file="hunts/bunny.xml"/>                       		 <!-- nivel:100_________life:17000 ________exp:500  -->
+	<monster name="d-bunny" file="hunts/d-bunny.xml"/>                        	 <!-- nivel:100_________life:17000 ________exp:500  -->
+	<monster name="gedou dog" file="hunts/gedou dog.xml"/>                       <!-- nivel:100_________life:14000 ________exp:580  --> 
+	<monster name="sound shinobi" file="hunts/sound shinobi.xml"/>               <!-- nivel:100_________life:15500 ________exp:700  -->  
+	<monster name="dosu" file="hunts/dosu.xml"/>                                 <!-- nivel:100_________life:14500 ________exp:650  -->
+	<monster name="bandit" file="hunts/bandit.xml"/>                             <!-- nivel:100_________life:15500 ________exp:780  -->
+	<monster name="traveller" file="hunts/traveller.xml"/>                       <!-- nivel:100_________life:15500 ________exp:780  -->
+	<monster name="insect" file="hunts/insect.xml"/>                             <!-- nivel:150_________life:33250 ________exp:1435 -->
+	<monster name="dark snake" file="hunts/dark snake.xml"/>                     <!-- nivel:150_________life:45000 ________exp:1420 -->
+	<monster name="nukenin" file="hunts/nukenin.xml"/>                           <!-- nivel:150_________life:40000 ________exp:1800 --> 
+	<monster name="dog fear" file="hunts/dog fear.xml"/>                         <!-- nivel:150_________life:43500 ________exp:1650  -->
+	<monster name="shinobi getsugakure" file="hunts/shinobi getsugakure.xml"/>   <!-- nivel:150_________life:41500 ________exp:1650  -->
+	<monster name="giant fear" file="hunts/giant fear.xml"/>                     <!-- nivel:200_________life:60000 ________exp:2200 -->
+	<monster name="shinobi skys" file="hunts/shinobi skys.xml"/>                 <!-- nivel:200_________life:52000 ________exp:2350 -->
+	<monster name="kabutomushi" file="hunts/kabutomushi.xml"/>                   <!-- nivel:200_________life:49000 _______ exp:1900 -->
+	<monster name="skeleton" file="hunts/skeleton.xml"/>                         <!-- nivel:250_________life:69000 ________exp:3400 -->
+	<monster name="advanced nukenin" file="hunts/advanced nukenin.xml"/>         <!-- nivel:250_________life:70000 ________exp:3000 --> 	
+	<monster name="snake najin" file="hunts/snake najin.xml"/>                   <!-- nivel:250_________life:65000 ________exp:2900 -->
+	<monster name="venom snake" file="hunts/venom snake.xml"/>                   <!-- nivel:250_________life:58000 ________exp:3100 -->
+	<monster name="hard skeleton" file="hunts/hard skeleton.xml"/>               <!-- nivel:250_________life:70000 ________exp:3000 -->
+	<monster name="giant furie" file="hunts/giant furie.xml"/>                   <!-- nivel:250_________life:61000 ________exp:3400 -->
+	<monster name="bat" file="hunts/bat.xml"/>                                   <!-- nivel:250_________life:45000 ________exp:3900 -->
+	<monster name="tayuya" file="hunts/tayuya.xml"/>                             <!-- nivel:250_________life:72000 ________exp:4100 -->
+	<monster name="kimimaro" file="hunts/kimimaro.xml"/>                         <!-- nivel:250_________life:79000 ________exp:4500 -->
+	<monster name="jiroubou" file="hunts/jiroubou.xml"/>                         <!-- nivel:250_________life:70000 ________exp:3600 -->
+	<monster name="sakon" file="hunts/sakon.xml"/>                               <!-- nivel:250_________life:54500 ________exp:3400 -->
+	<monster name="devil" file="hunts/devil.xml"/>                               <!-- nivel:300_________life:91000 ________exp:4400 -->	
+	<monster name="gerotora" file="hunts/gerotora.xml"/>                         <!-- nivel:300_________life:85000 ________exp:4300 -->	
+	<monster name="vampire mutated" file="hunts/vampire mutated.xml"/>           <!-- nivel:300_________life:95000 ________exp:4900 -->	
+	<monster name="kyodaijya" file="hunts/kyodaijya.xml"/>                       <!-- nivel:300_________life:85000 ________exp:5300 -->	
+	<monster name="gamakichi" file="hunts/gamakichi.xml"/>                       <!-- nivel:300_________life:85000 ________exp:4900 -->	
+	<monster name="baby dragon" file="hunts/baby dragon.xml"/>                   <!-- nivel:300_________life:99000 ________exp:4800 -->	
+	<monster name="elite jounin" file="hunts/elite jounin.xml"/>                 <!-- nivel:350_________life:125000 ________exp:7900 -->	
+	<monster name="gen zetsu" file="hunts/gen zetsu.xml"/>                       <!-- nivel:350_________life:115000 ________exp:8100 -->	
+	<monster name="spectro" file="hunts/spectro.xml"/>                           <!-- nivel:350_________life:137500 ________exp:8500 -->	
+	<monster name="spy akatsuki" file="hunts/spy akatsuki.xml"/>          		 <!-- nivel:350_________life:115000 ________exp:8000 -->	
+	<monster name="gedou skeleton" file="hunts/gedou skeleton.xml"/>             <!-- nivel:400_________life:155000 ________exp:8900 -->	
+	<monster name="scorpion" file="hunts/scorpion.xml"/>                         <!-- nivel:400_________life:185000 ________exp:9900 -->	
+	<monster name="dino" file="hunts/dino.xml"/>                                 <!-- nivel:400_________life:145000 ________exp:9200 -->	
+	<monster name="wyda" file="hunts/wyda.xml"/>                                 <!-- nivel:400_________life:175000 ________exp:10100 -->	
+	<monster name="ultimate skeleton" file="hunts/ultimate skeleton.xml"/>       <!-- nivel:400_________life:185000 ________exp:9900 -->	
+	<monster name="zetsu negro" file="hunts/zetsu negro.xml"/>                   <!-- nivel:450_________life:195000 ________exp:13200 -->	
+	<monster name="aracnideo" file="hunts/aracnideo.xml"/>                       <!-- nivel:450_________life:424000 ________exp:16550 -->	
+	<monster name="serious anbu" file="hunts/serious anbu.xml"/>                 <!-- nivel:450_________life:175000 ________exp:13900 -->	
+	<monster name="hebi shiro" file="hunts/hebi shiro.xml"/>                     <!-- nivel:450_________life:195210 ________exp:11900 -->	
+	<monster name="unknow" file="hunts/unknow.xml"/>                             <!-- nivel:500_________life:245200 ________exp:16200 -->	
+	<monster name="shiro kyodaijya" file="hunts/shiro kyodaijya.xml"/>           <!-- nivel:500_________life:285000 ________exp:16900 -->	
+	<monster name="orochi howaito" file="hunts/orochi howaito.xml"/>             <!-- nivel:500_________life:295000 ________exp:17800 -->	
+ 
+	                                                     <!--kirigakure hunts -->
+	<monster name="ice wolf" file="kirigakure/ice wolf.xml"/>                    <!-- nivel 1_________life:450 ________exp:5  -->
+	<monster name="yoth" file="kirigakure/yoth.xml"/>                            <!-- nivel 100_________life:17000 ________exp:700  -->
+	<monster name="yoth furie" file="kirigakure/yoth furie.xml"/>                <!-- nivel 150_________life:33250 ________exp:1400  -->
+	<monster name="warrior wolf" file="kirigakure/warrior wolf.xml"/>                <!-- nivel 150_________life:33250 ________exp:1400  -->
+	<monster name="ice renegade" file="kirigakure/ice renegade.xml"/>            <!-- nivel 400_________life:155000 ________exp:9200  -->
+	<monster name="demi" file="kirigakure/demi.xml"/>                            <!-- nivel 400_________life:145000 ________exp:9300  -->
+	<monster name="kamon" file="kirigakure/kamon.xml"/>                          <!-- nivel 400_________life:175000 ________exp:9700  -->
+	<monster name="ice worm" file="kirigakure/ice worm.xml"/>                    <!-- nivel 450_________life:215000 ________exp:13550 -->
+	<monster name="frost dragon" file="kirigakure/frost dragon.xml"/>            <!-- nivel 500_________life:545000 ________exp:18200 -->
+	<monster name="ryu dragon" file="kirigakure/ryu dragon.xml"/>                <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="storm" file="kirigakure/storm.xml"/>              			 <!-- nivel 500_________life:245200 ________exp:17200 -->
+	<monster name="alado" file="kirigakure/alado.xml"/>               			 <!-- nivel 500_________life:245200 ________exp:17200 -->
+	
+	                                                     <!--kumogakure hunts -->
+	
+	<monster name="shinobi" file="kumogakure/shinobi.xml"/>                            <!-- nivel 200_________life:49000 ________exp:1700  -->
+	<monster name="tutor" file="kumogakure/tutor.xml"/>                                <!-- nivel 250_________life:54500 ________exp:3500  -->
+	<monster name="especialist huntsman" file="kumogakure/especialist huntsman.xml"/>  <!-- nivel 350_________life:145000 ________exp:7100  -->
+	<monster name="giant skeleton" file="kumogakure/giant skeleton.xml"/>              <!-- nivel 400_________life:125000 ________exp:9700  -->
+	<monster name="master samurai" file="kumogakure/master samurai.xml"/>              <!-- nivel 400_________life:125000 ________exp:8700  -->
+	<monster name="strong anbu" file="kumogakure/strong anbu.xml"/>                    <!-- nivel 400_________life:145000 ________exp:9100  -->
+	<monster name="shinobi spy" file="kumogakure/shinobi spy.xml"/>                    <!-- nivel 400_________life:155000 ________exp:10600  -->
+	<monster name="quimera" file="kumogakure/quimera.xml"/>                            <!-- nivel 400_________life:165000 ________exp:9300  -->
+	<monster name="tsuyoi kyojin" file="kumogakure/tsuyoi kyojin.xml"/>                <!-- nivel 450_________life:185000 ________exp:12200  -->
+	<monster name="okami" file="kumogakure/okami.xml"/>                                <!-- nivel 450_________life:175000 ________exp:13600  -->
+	<monster name="drasilla" file="kumogakure/drasilla.xml"/>                          <!-- nivel 500_________life:475000 ________exp:21000  -->
+	<monster name="purple kyodaijya" file="kumogakure/purple kyodaijya.xml"/>          <!-- nivel 500_________life:205200 ________exp:17500  -->
+	<monster name="corruped" file="kumogakure/corruped.xml"/>                          <!-- nivel 500_________life:205200 ________exp:16200  -->
+	<monster name="diablo" file="kumogakure/diablo.xml"/>                              <!-- nivel 500_________life:245200 ________exp:17200  -->
+	
+                                                   	<!-- boss hunts-->
+	<monster name="kiba boss" file="boss hunts/kiba boss.xml"/>
+	<monster name="demon" file="boss hunts/demon.xml"/>
+	<monster name="kioji" file="boss hunts/kioji.xml"/>
+	<monster name="riki" file="boss hunts/riki.xml"/>
+	<monster name="ichiro" file="boss hunts/ichiro.xml"/>
+	<monster name="raiden" file="boss hunts/raiden.xml"/>
+	
+	               <!-- especial boos -->
+		<monster name="infernal demon" file="especial boss/infernal demon.xml"/>
+		
+		<!-- akatsuki e anbu -->
+		<monster name="itachi akatsuki" file="akatsuki/itachi akatsuki.xml"/> 
+		<monster name="sasuke akatsuki" file="akatsuki/sasuke akatsuki.xml"/> 
+		<monster name="killer bee akatsuki" file="akatsuki/killer bee akatsuki.xml"/> 
+		<monster name="kakuzu akatsuki" file="akatsuki/kakuzu akatsuki.xml"/> 
+		<monster name="hinata akatsuki" file="akatsuki/hinata akatsuki.xml"/> 
+		<monster name="raikage akatsuki" file="akatsuki/raikage akatsuki.xml"/> 
+		<monster name="sai akatsuki" file="akatsuki/sai akatsuki.xml"/> 
+		<monster name="deidara akatsuki" file="akatsuki/deidara akatsuki.xml"/> 
+		<monster name="lee akatsuki" file="akatsuki/lee akatsuki.xml"/> 
+		<monster name="minato akatsuki" file="akatsuki/minato akatsuki.xml"/> 
+		<monster name="flame boos" file="akatsuki/flame boos.xml"/> 
+		<monster name="Wall1" file="akatsuki/wall1.xml"/> 
+		<monster name="Wall2" file="akatsuki/wall2.xml"/> 
+		<monster name="anbu trainer" file="akatsuki/anbu trainer.xml"/> 
+		<monster name="tutor anbu" file="akatsuki/tutor anbu.xml"/> 
+		<monster name="capitao anbu" file="akatsuki/capitao anbu.xml"/> 
+		
+		
+													<!-- boss quest -->
+													
+	<monster name="puppet sasori" file="boss quest/puppet sasori.xml"/>                     <!-- easy white skull    chyio tunic -->
+	<monster name="kisame" file="boss quest/kisame.xml"/>                                   <!-- easy white skull    samehada-->
+	<monster name="kakashi" file="boss quest/kakashi.xml"/>                                 <!-- easy white skull    chidori katana-->
+	<monster name="red renegade" file="boss quest/red renegade.xml"/>                       <!-- easy white skull    red pants-->
+	<monster name="enma" file="boss quest/enma.xml"/>                                       <!-- easy white skull    sarutobi set-->
+	<monster name="sarutobi" file="boss quest/sarutobi.xml"/>                               <!-- easy white skull    sarutobi set-->
+
+	<monster name="aoi tako" file="boss quest/aoi tako.xml"/>                               <!-- medium red skull    kurama amulet--> 
+	<monster name="midori no tako" file="boss quest/midori no tako.xml"/>                   <!-- medium red skull    kurama amulet--> 
+	<monster name="utsukushi tako" file="boss quest/utsukushi tako.xml"/>                   <!-- medium red skull    kurama amulet--> 
+	<monster name="demon zabuza" file="boss quest/demon zabuza.xml"/>                       <!-- medium red skull    zabuza sword--> 
+	<monster name="demon dragon lord" file="boss quest/demon dragon lord.xml"/>             <!-- medium red skull    set dragon, eexplosive kunai--> 
+	<monster name="tako na kami" file="boss quest/tako na kami.xml"/>                       <!-- medium red skull    kurama amulet--> 
+	<monster name="hidan" file="boss quest/hidan.xml"/>                                     <!-- medium red skull    foice hidan--> 
+	<monster name="orochimaru" file="boss quest/orochimaru.xml"/>                           <!-- medium red skull    slayer,kage,raijin--> 	
+	<monster name="sasuke" file="boss quest/sasuke.xml"/>                                   <!-- medium red skull    sasuke legrobe--> 
+	<monster name="freezing golem" file="boss quest/freezing golem.xml"/>                   <!-- medium red skull    kage boots--> 
+	<monster name="demon slayer" file="boss quest/demon slayer.xml"/>                       <!-- medium red skull    kage glover/kote --> 
+	
+	<monster name="desert temari" file="boss quest/desert temari.xml"/>                     <!-- hard black skull    densetsu temari-->
+	<monster name="uchiha itachi" file="boss quest/uchiha itachi.xml"/>                     <!-- hard black skull    yata no kagami-->
+	<monster name="itachi susanoo" file="boss quest/itachi susanoo.xml"/>                   <!-- hard black skull    yata no kagami-->
+	<monster name="masked men" file="boss quest/masked men.xml"/>                           <!-- hard black skull    tobi mask-->
+	<monster name="madara" file="boss quest/madara.xml"/>                                   <!-- hard black skull    madara set-->    
+	<monster name="shiroi" file="boss quest/shiroi.xml"/>                                   <!-- hard black skull    demon glover--> 	
+	<monster name="demon skeleton" file="boss quest/demon skeleton.xml"/>                   <!-- hard black skull    kage fire -->
+	<monster name="rikudou sennin" file="boss quest/rikudou sennin.xml"/>                   <!-- hard black skull    selo bijuu -->
+	<monster name="nidaime" file="boss quest/nidaime.xml"/>                                 <!-- hard black skull    nidaime set-->
+	<monster name="hashirama" file="boss quest/hashirama.xml"/>                             <!-- hard black skull    hashirama set-->
+	<monster name="jinpachi munashi" file="boss quest/jinpachi munashi.xml"/>               <!-- hard black skull    shibuki-->
+	<monster name="kinkaku" file="boss quest/kinkaku.xml"/>                                 <!-- hard black skull    bashosen --> 
+	<monster name="kyuubi" file="boss quest/kyuubi.xml"/>                                   <!-- hard black skull    kurama set --> 
+	<monster name="danzou" file="boss quest/danzou.xml"/>                                   <!-- hard black skull    kurama set --> 
+	<monster name="zetsu" file="boss quest/zetsu.xml"/>                                   <!-- hard black skull    kurama set --> 
+	<monster name="uchiha tobi" file="boss quest/uchiha tobi.xml"/>                                   <!-- hard black skull    kurama set --> 
+	
+	
+	<monster name="takafumi" file="boss quest/takafumi.xml"/>                                   <!-- hard black skull    kurama set --> 
+	
+	
+	
+	                           <!-- desativados -->
+	<monster name="yondaime hokage" file="boss quest/yondaime hokage.xml"/>                 <!-- hard black skull    sennin legs-->
+	<monster name="midori kurage" file="boss quest/midori kurage.xml"/>                     <!-- medium red skull--> 
+	<monster name="kakuzu" file="boss quest/kakuzu.xml"/>                                   <!-- hard black skull -->
+	<monster name="sambi" file="boss quest/sambi.xml"/>                                     <!-- medium red skull--> 
+	<monster name="killer bee" file="boss quest/killer bee.xml"/>                           <!-- easy white skull    bee sword-->
+		
+	                                                      <!-- mobs quest -->
+	<monster name="icy wyda" file="mob quest/icy wyda.xml"/>
+	<monster name="anbu edo" file="mob quest/anbu edo.xml"/>
+	<monster name="bunshin demon slayer" file="mob quest/bunshin demon slayer.xml"/>
+	<monster name="bunshin nidaime" file="mob quest/bunshin nidaime.xml"/>
+	<monster name="icy bat" file="mob quest/icy bat.xml"/>
+	<monster name="mutation creature" file="mob quest/mutation creature.xml"/>
+	<monster name="bunshin temari" file="mob quest/bunshin temari.xml"/>
+	<monster name="water bunshin" file="mob quest/water bunshin.xml"/>
+	<monster name="black spider" file="mob quest/black spider.xml"/>
+	<monster name="kaibutsu" file="mob quest/kaibutsu.xml"/>
+	<monster name="sansara" file="mob quest/sansara.xml"/>
+	<monster name="margus" file="mob quest/margus.xml"/>
+	<monster name="manda" file="mob quest/manda.xml"/>
+	<monster name="wamu" file="mob quest/wamu.xml"/>
+	<monster name="mummy" file="mob quest/mummy.xml"/>
+	<monster name="jinpachi" file="mob quest/jinpachi.xml"/>
+	<monster name="kyuubi manto" file="mob quest/kyuubi manto.xml"/>   <!-- quest kurama set nivel 300 -->
+	<monster name="suna renegade" file="mob quest/suna renegade.xml"/>
+	<monster name="suna renegado" file="mob quest/suna renegado.xml"/>
+	<monster name="bunshin yondaime" file="mob quest/bunshin yondaime.xml"/>
+	<monster name="sandaime bunshin" file="mob quest/sandaime bunshin.xml"/>
+	<monster name="supreme skeleton" file="mob quest/supreme skeleton.xml"/>
+	<monster name="statue of dragon" file="mob quest/statue of dragon.xml"/>
+	<monster name="bunshin masked men" file="mob quest/bunshin masked men.xml"/>
+	<monster name="chakra" file="mob quest/chakra.xml"/>
+	<monster name="mutated zetsu" file="mob quest/mutated zetsu.xml"/>
+	<monster name="bunshin danzou" file="mob quest/bunshin danzou.xml"/>
+	<monster name="rikudou" file="mob quest/rikudou.xml"/>
+	
+</monsters>

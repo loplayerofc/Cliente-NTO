@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Ashura" nameDescription="a Ashura[Boss]" race="blood" experience="88790" speed="750" manacost="0">
+	<health now="24455000" max="24455000"/>
+	<look type="1704" head="0" body="94" legs="79" feet="79" corpse="5527"/>
+	<targetchange interval="9000" chance="10"/>
+	<strategy attack="90" defense="20"/>
+	<flags>
+		<flag summonable="1"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag boss="1"/>
+		<flag illusionable="0"/>
+		<flag convinceable="1"/>
+		<flag pushable="0"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="1"/>
+		<flag targetdistance="1"/>
+		<flag staticattack="65"/>
+		<flag passive="0" /> 
+		<flag runonhealth="0"/>
+		<flag skull="5"/>
+	</flags>  
+  <script>
+    <event name="tpquests"/>
+  </script>
+	<attacks>
+		<attack name="melee" interval="1000" min="-0" max="-0"/>
+		<attack name="areaminato" interval="5800" chance="80" radius="4" target="1" min="-41440" max="-49440">
+		</attack>
+		<attack name="areadoashura" interval="1900" chance="100" radius="4" target="1" min="-40440" max="-46440">
+		</attack>
+		<attack name="Senpou Mokuton Shin Susenju" interval="3700" chance="100" radius="4" target="1" min="-32440" max="-38440">
+		</attack>
+	</attacks>
+
+	<voices interval="10000" chance="100">
+		<voice sentence="Treine Bastante se quiser ser reconhecido.." yell="1"/>
+	</voices>
+			<loot>
+		<item id="12441" countmax="1" chance="1000"/><!-- jp ienes -->
+	</loot>
+</monster>

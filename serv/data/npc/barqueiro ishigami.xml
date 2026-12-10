@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Barqueiro Ishigami" script="data/npc/scripts/travel/viajar ilha.lua" walkinterval="2000" speed="0" floorchange="0">
+<health now="100" max="100"/>
+<look type="1914" head="19" body="113" legs="95" feet="115" addons="0"/>
+  <parameters>
+    <parameter key="message_greet" value="Hey, ta afim de se {aventurar} hoje?, levo aventureiros de ranks baixos para explorar esse vasto mundo feito pelo nosso Deus, cobro uma taxa relativamente baixa!." />
+  </parameters>
+</npc>

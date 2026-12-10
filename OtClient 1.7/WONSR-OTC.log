@@ -1,0 +1,309 @@
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 09 2021 23:56:09
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Connecting to: 51.81.48.153:7171
+Login to 51.81.48.153:7172
+ERROR: protected lua call failed: /modules/game_bot/functions/config.lua:103: attempt to concatenate local 'name' (a nil value)
+stack traceback:
+	[C]: in function '__concat'
+	/modules/game_bot/functions/config.lua:103: in function 'save'
+	/modules/game_bot/functions/config.lua:258: in function 'save'
+	[string "/targetbot/target.lua"]:202: in function 'save'
+	[string "/targetbot/looting.lua"]:17: in function <[string "/targetbot/looting.lua"]:15>
+ERROR: protected lua call failed: /modules/game_bot/functions/config.lua:103: attempt to concatenate local 'name' (a nil value)
+stack traceback:
+	[C]: in function '__concat'
+	/modules/game_bot/functions/config.lua:103: in function 'save'
+	/modules/game_bot/functions/config.lua:258: in function 'save'
+	[string "/targetbot/target.lua"]:202: in function 'save'
+	[string "/targetbot/looting.lua"]:17: in function <[string "/targetbot/looting.lua"]:15>
+ERROR: protected lua call failed: /modules/game_bot/functions/config.lua:103: attempt to concatenate local 'name' (a nil value)
+stack traceback:
+	[C]: in function '__concat'
+	/modules/game_bot/functions/config.lua:103: in function 'save'
+	/modules/game_bot/functions/config.lua:258: in function 'save'
+	[string "/targetbot/target.lua"]:202: in function 'save'
+	[string "/targetbot/looting.lua"]:17: in function <[string "/targetbot/looting.lua"]:15>
+ERROR: protected lua call failed: /modules/game_bot/functions/config.lua:103: attempt to concatenate local 'name' (a nil value)
+stack traceback:
+	[C]: in function '__concat'
+	/modules/game_bot/functions/config.lua:103: in function 'save'
+	/modules/game_bot/functions/config.lua:258: in function 'save'
+	[string "/targetbot/target.lua"]:202: in function 'save'
+	[string "/targetbot/looting.lua"]:17: in function <[string "/targetbot/looting.lua"]:15>
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 00:19:09
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Connecting to: 51.81.48.153:7171
+Login to 51.81.48.153:7172
+ERROR: unable to open file for writing '/config.otml': not found
+ERROR: unable to open file for writing '/bot/vithrax_1.3/storage.json': not found
+ERROR: [BOT] Can't create bot directory in C:\Users\jeanf\AppData\Roaming\OTClientV8\WONSR-OTC\
+ERROR: unable to open file for writing '/config.otml': not found
+ERROR: [BOT] Can't create bot directory in C:\Users\jeanf\AppData\Roaming\OTClientV8\WONSR-OTC\
+ERROR: unable to open file for writing '/config.otml': not found
+ERROR: [BOT] Can't create bot directory in C:\Users\jeanf\AppData\Roaming\OTClientV8\WONSR-OTC\
+ERROR: unable to open file for writing '/config.otml': not found
+ERROR: [BOT] Can't create bot directory in C:\Users\jeanf\AppData\Roaming\OTClientV8\WONSR-OTC\
+ERROR: failed to save OTMM minimap: failed to create file '/minimap.otmm': not found
+ERROR: unable to open file for writing '/actionbar.otml': not found
+Exiting application..
+ERROR: unable to open file for writing '/config.otml': not found
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 00:22:20
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Connecting to: 51.81.48.153:7171
+Login to 51.81.48.153:7172
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: [BOT] /modules/game_bot/executor.lua:89: [string "/targetbot/looting.lua"]:186: '=' expected near 'containers'
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: [BOT] /modules/game_bot/executor.lua:89: [string "/targetbot/looting.lua"]:198: '=' expected near 'check'
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:06:34
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:06:46
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:07:00
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:07:40
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:08:17
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:08:48
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:09:02
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Exiting application..
+GPU ANGLE (NVIDIA GeForce GTX 750 Ti Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/jeanf/Desktop/OtClient 1.7/'
+== application started at Mar 10 2021 01:09:12
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+Connecting to: 51.81.48.153:7171
+Login to 51.81.48.153:7172
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+Exiting application..
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: Failed to import UI styles from '/bot/vithrax_1.3//targetbot/looting.otui': base style 'Panels', is not defined
+ERROR: unable to open file for writing '/bot/vithrax_1.3/storage.json': not found
+ERROR: unable to open file for writing '/bot/vithrax_1.3/storage.json': not found
+ERROR: unable to open file for writing '/bot/vithrax_1.3/storage.json': not found
+ERROR: unable to open file for writing '/bot/vithrax_1.3/storage.json': not found
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:14:46
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+FATAL ERROR: Unable to load module 'client_entergame': /modules/client_entergame/client_entergame.lua:8: attempt to call field 'getWidgetById' (a nil value)
+stack traceback:
+	[C]: in function 'getWidgetById'
+	/modules/client_entergame/client_entergame.lua:8: in main chunk
+	[C]: in function 'ensureModuleLoaded'
+	/init.lua:67: in function 'loadModules'
+	/init.lua:116: in main chunk
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:15:45
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+FATAL ERROR: Unable to load module 'client_entergame': /modules/client_entergame/client_entergame.lua:8: attempt to call field 'getWidgetById' (a nil value)
+stack traceback:
+	[C]: in function 'getWidgetById'
+	/modules/client_entergame/client_entergame.lua:8: in main chunk
+	[C]: in function 'ensureModuleLoaded'
+	/init.lua:67: in function 'loadModules'
+	/init.lua:116: in main chunk
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:32:22
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+ERROR: Unable to find module 'client_entergame' required by 'client'
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:34:50
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:45:12
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+ERROR: failed to load UI from 'entergame.otui': '# Fundo escuro para legibilidade' is not a defined style
+FATAL ERROR: Unable to load module 'client_entergame': /modules/client_entergame/entergame.lua:293: attempt to index upvalue 'enterGame' (a nil value)
+stack traceback:
+	[C]: in function '__index'
+	/modules/client_entergame/entergame.lua:293: in function 'init'
+	/modules/client_entergame/entergame.otmod:7:[@onLoad]:1: in main chunk
+	[C]: in function 'ensureModuleLoaded'
+	/init.lua:67: in function 'loadModules'
+	/init.lua:116: in main chunk
+GPU ANGLE (Radeon RX 5500 XT Direct3D11 vs_5_0 ps_5_0) (Google Inc.)
+OpenGL OpenGL ES 3.0.0 (ANGLE 2.1.0.54a3d7cbcadb)
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:46:18
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan 17 2021 for arch x86
+ERROR: failed to load UI from 'entergame.otui': '# Fundo escuro para legibilidade' is not a defined style
+FATAL ERROR: Unable to load module 'client_entergame': /modules/client_entergame/entergame.lua:293: attempt to index upvalue 'enterGame' (a nil value)
+stack traceback:
+	[C]: in function '__index'
+	/modules/client_entergame/entergame.lua:293: in function 'init'
+	/modules/client_entergame/entergame.otmod:7:[@onLoad]:1: in main chunk
+	[C]: in function 'ensureModuleLoaded'
+	/init.lua:67: in function 'loadModules'
+	/init.lua:116: in main chunk
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:51:24
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+ERROR: failed to load UI from 'entergame.otui': '# Fundo escuro para legibilidade' is not a defined style
+FATAL ERROR: Unable to load module 'client_entergame': /modules/client_entergame/entergame.lua:293: attempt to index upvalue 'enterGame' (a nil value)
+stack traceback:
+	[C]: in function '__index'
+	/modules/client_entergame/entergame.lua:293: in function 'init'
+	/modules/client_entergame/entergame.otmod:7:[@onLoad]:1: in main chunk
+	[C]: in function 'ensureModuleLoaded'
+	/init.lua:67: in function 'loadModules'
+	/init.lua:116: in main chunk
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:52:10
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+ERROR: failed to load UI from 'entergame.otui': '# Fundo escuro para legibilidade' is not a defined style
+FATAL ERROR: Unable to load module 'client_entergame': /modules/client_entergame/entergame.lua:293: attempt to index upvalue 'enterGame' (a nil value)
+stack traceback:
+	[C]: in function '__index'
+	/modules/client_entergame/entergame.lua:293: in function 'init'
+	/modules/client_entergame/entergame.otmod:7:[@onLoad]:1: in main chunk
+	[C]: in function 'ensureModuleLoaded'
+	/init.lua:67: in function 'loadModules'
+	/init.lua:116: in main chunk
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:54:20
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 22:59:04
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 23:02:29
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 23:14:31
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+ERROR: protected lua call failed: /modules/client_entergame/entergame.otui:187: [@onClick]:2: attempt to call field 'showRegister' (a nil value)
+stack traceback:
+	[C]: in function 'showRegister'
+	/modules/client_entergame/entergame.otui:187: [@onClick]:2: in function </modules/client_entergame/entergame.otui:187: [@onClick]:1>
+ERROR: protected lua call failed: /modules/client_entergame/entergame.otui:187: [@onClick]:2: attempt to call field 'showRegister' (a nil value)
+stack traceback:
+	[C]: in function 'showRegister'
+	/modules/client_entergame/entergame.otui:187: [@onClick]:2: in function </modules/client_entergame/entergame.otui:187: [@onClick]:1>
+ERROR: protected lua call failed: /modules/client_entergame/entergame.otui:187: [@onClick]:2: attempt to call field 'showRegister' (a nil value)
+stack traceback:
+	[C]: in function 'showRegister'
+	/modules/client_entergame/entergame.otui:187: [@onClick]:2: in function </modules/client_entergame/entergame.otui:187: [@onClick]:1>
+ERROR: protected lua call failed: /modules/client_entergame/entergame.otui:187: [@onClick]:2: attempt to call field 'showRegister' (a nil value)
+stack traceback:
+	[C]: in function 'showRegister'
+	/modules/client_entergame/entergame.otui:187: [@onClick]:2: in function </modules/client_entergame/entergame.otui:187: [@onClick]:1>
+Connecting to: 51.81.48.153:7171
+Exiting application..
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 23:14:46
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+Connecting to: 51.81.48.153:7171
+Exiting application..
+GPU Radeon RX 5500 XT (ATI Technologies Inc.)
+OpenGL 4.6.0 Compatibility Profile Context 26.9.1.260820
+[Atlas] Texture size is: 4096x4096 (max: 16384x16384)
+Found work dir at 'C:/Users/Vitor/Desktop/NTO Shinobi/OtClient 1.7/'
+== application started at Dec 03 2026 23:15:51
+Wonsr 2.6.1 rev 0 (alpha) made by otclient.ovh built on Jan  2 2021 for arch x86
+Connecting to: 51.81.48.153:7171
+Exiting application..

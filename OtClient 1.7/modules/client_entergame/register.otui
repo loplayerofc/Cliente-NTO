@@ -1,0 +1,111 @@
+MainWindow
+  id: registerWindow
+  !text: tr('CRIAR CONTA - NTO SHINOBI')
+  size: 310 340
+  anchors.horizontalCenter: parent.horizontalCenter
+  anchors.verticalCenter: parent.verticalCenter
+  margin-top: 55
+  image-source:
+  background-color: #0b0d14ee
+  border-width: 1
+  border-color: #d97706aa
+  padding: 20 24 20 24
+  color: #f59e0b
+  font: verdana-11px-rounded
+  visible: false
+
+  MenuLabel
+    !text: tr('Nova Conta (Login)')
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-top: 12
+    color: #e5e7eb
+    text-auto-resize: true
+
+  TextEdit
+    id: regAccountEdit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 4
+    height: 26
+    padding: 4 8 4 8
+    image-source:
+    background-color: #161925
+    border-width: 1
+    border-color: #374151
+    color: #ffffff
+
+  MenuLabel
+    !text: tr('E-mail')
+    anchors.left: parent.left
+    anchors.top: prev.bottom
+    margin-top: 10
+    color: #e5e7eb
+    text-auto-resize: true
+
+  TextEdit
+    id: regEmailEdit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 4
+    height: 26
+    padding: 4 8 4 8
+    image-source:
+    background-color: #161925
+    border-width: 1
+    border-color: #374151
+    color: #ffffff
+
+  MenuLabel
+    !text: tr('Senha')
+    anchors.left: parent.left
+    anchors.top: prev.bottom
+    margin-top: 10
+    color: #e5e7eb
+    text-auto-resize: true
+
+  PasswordTextEdit
+    id: regPasswordEdit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 4
+    height: 26
+    padding: 4 8 4 8
+    image-source:
+    background-color: #161925
+    border-width: 1
+    border-color: #374151
+    color: #ffffff
+
+  Button
+    !text: tr('CADASTRAR')
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 16
+    height: 32
+    image-source:
+    background-color: #d97706
+    border-width: 1
+    border-color: #fbbf24
+    color: #ffffff
+    $hover:
+      background-color: #f59e0b
+    @onClick: EnterGame.doRegister()
+
+  Button
+    !text: tr('VOLTAR')
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 8
+    height: 28
+    image-source:
+    background-color: #1f2937cc
+    border-width: 1
+    border-color: #4b5563
+    color: #e5e7eb
+    @onClick: EnterGame.hideRegister()

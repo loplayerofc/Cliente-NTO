@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<weapons>
+           <!-- sword's-->
+	<melee id="10064" event="script" value="sword/gunbai.lua"/>
+	<melee id="10378" event="script" value="sword/chakra blade.lua"/>
+	<melee id="10337" event="script" value="sword/shibuki.lua"/>
+	<melee id="11160" event="script" value="sword/espadao.lua"/>
+	<melee id="17496" event="script" value="sword/nonuboko.lua"/>
+	<melee id="15779" event="script" value="sword/shichiseiken.lua"/>
+	<melee id="11223" event="script" value="sword/demon blade.lua"/>
+	<melee id="3967" event="script" value="sword/samehada liberada.lua"/>
+	<melee id="12256" event="script" value="sword/raijin.lua"/>
+	<melee id="2658" event="script" value="sword/kubikiribocho.lua"/>
+	<melee id="12028" event="script" value="sword/kabutowari.lua"/>
+	<melee id="11059" event="script" value="sword/blade scythe.lua"/>
+	<melee id="12294" event="script" value="sword/samehada selada.lua"/>
+	<melee id="12293" event="script" value="sword/kunai staff.lua"/>
+	<melee id="10510" event="script" value="sword/hiraishin.lua"/>
+	<melee id="10493" event="script" value="sword/chidorikatana.lua"/>
+	<melee id="7900" event="script" value="sword/katana.lua"/>
+	<melee id="11673" event="script" value="sword/spectro.lua"/>
+	<melee id="12255" event="script" value="sword/raiton.lua"/>
+	<melee id="2384" event="script" value="sword/dual.lua"/>
+	<melee id="2416" event="script" value="sword/dual ninja.lua"/>
+	<melee id="2417" event="script" value="sword/ninja.lua"/>
+	<melee id="2383" event="script" value="sword/bandit.lua"/>
+	<melee id="12295" event="script" value="sword/elite kunai.lua"/>
+	
+	<melee id="10524" level="375" event="function" value="sword/kusanagi"> <!-- Kusanagi -->
+		<vocation id="10"/>
+	</melee>
+	
+	      <!-- glover's -->
+	<melee id="15482" event="script" value="glover/demon slayer.lua"/>
+	<melee id="2391" event="script" value="glover/magestic glover.lua"/>
+	<melee id="2397" event="script" value="glover/demon glover.lua"/>
+	<melee id="15484" event="script" value="glover/kage glover.lua"/>
+	<melee id="11088" event="script" value="glover/katon furie glover.lua"/>
+	<melee id="12288" event="script" value="glover/slayer glover.lua"/>
+	<melee id="15483" event="script" value="glover/red glover.lua"/>
+	<melee id="11679" event="script" value="glover/salamander.lua"/>
+	<melee id="12316" event="script" value="glover/raikage glover.lua"/>
+	<melee id="12261" event="script" value="glover/black glover.lua"/>
+	<melee id="12284" event="script" value="glover/taijutsu glover.lua"/>
+	<melee id="7898" event="script" value="glover/sharp glover.lua"/>
+	<melee id="12257" event="script" value="glover/dual slayer.lua"/>
+	<melee id="12283" event="script" value="glover/lee taijutsu.lua"/>
+	<melee id="12327" event="script" value="glover/jounin glover.lua"/>
+	<melee id="12258" event="script" value="glover/lee glover.lua"/>
+	<melee id="12303" event="script" value="glover/sound glover.lua"/>
+	<melee id="12296" event="script" value="glover/genin glover.lua"/>
+	
+	
+	
+	      <!-- distance -->
+	<distance id="10707" event="script" value="distance/akatsuki densetsu.lua"/>
+	<distance id="7430" event="script" value="distance/kage fire shuriken.lua"/>
+	<distance id="16379" event="script" value="distance/kaguya cetro.lua"/>
+	<distance id="10512" event="script" value="distance/bashousen.lua"/>
+	<distance id="10490" event="script" value="distance/densetsu no kaze.lua"/>
+	<distance id="11123" event="script" value="distance/barisuta.lua"/>
+	<distance id="11099" event="script" value="distance/enchanted cetro.lua"/>
+	<distance id="11147" event="script" value="distance/rikudou cetro.lua"/>
+	<distance id="12254" event="script" value="distance/kunai explosive.lua"/>
+	<distance id="2380" event="script" value="distance/densetsu.lua"/>
+	<distance id="2381" event="script" value="distance/densetsu.lua"/>
+	<distance id="2378" event="script" value="distance/densetsu.lua"/>
+	<distance id="7426" event="script" value="distance/doton shuriken.lua"/>
+	<distance id="7427" event="script" value="distance/kage raiton shuriken.lua"/>
+	<distance id="2070" event="script" value="distance/shukaku spear.lua"/>
+	<distance id="11080" event="script" value="distance/war shuriken.lua"/>
+	<distance id="2389" event="script" value="distance/demonic shuriken.lua"/>
+	<distance id="11452" event="script" value="distance/bomb explosive.lua"/>
+	<distance id="2543" event="script" value="distance/senbone.lua"/>
+	<distance id="12392" event="script" value="distance/sand shuriken.lua"/>
+	<distance id="2545" event="script" value="distance/shuriken.lua"/>
+
+</weapons>

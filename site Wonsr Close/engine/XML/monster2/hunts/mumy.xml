@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Mumy" nameDescription="Mumy[Monster]" race="blood" experience="9600" speed="450" manacost="0">
+	<health now="155000" max="155000"/>
+	<look type="576" head="0" body="94" legs="79" feet="79" corpse="10985"/>
+	<targetchange interval="5000" chance="8"/>
+	<strategy attack="90" defense="20"/>
+	<flags>
+		<flag summonable="1"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag illusionable="0"/>
+		<flag convinceable="1"/>
+		<flag pushable="0"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="1"/>
+		<flag targetdistance="1"/>
+		<flag staticattack="65"/>
+		<flag passive="0" /> <flag runonhealth="0"/>
+	</flags>  
+	<attacks>
+		<attack name="melee" interval="1000" min="-110" max="-140"/>
+		<attack name="manadrain" interval="1000" chance="10" range="7" min="-360" max="-400">
+			<attribute key="areaEffect" value="redshimmer"/>
+
+		</attack>
+		<attack name="Fogofogo" interval="3000" chance="1000" radius="4" target="0" min="-1340" max="-2500">
+		</attack>
+		<attack name="Kageyose no Jutsu" interval="3000" chance="1000" radius="4" target="0" min="-2740" max="-3800">
+		</attack>
+		<attack name="Katon Dragon no Jutsu" interval="2500" chance="100" radius="4" target="0" min="-2440" max="-3500">
+		</attack>
+		<attack name="Wrath of Nature" interval="2500" chance="100" radius="4" target="0" min="-4440" max="-5600">
+		</attack>
+	</attacks>
+	<defenses armor="80" defense="80">
+		<defense name="healing" interval="1000" chance="100" min="100" max="100">
+			<attribute key="areaEffect" value="blueshimmer"/>
+	</defense>
+		<defense name="speed" interval="4000" chance="40" speedchange="450" duration="8000">
+			<attribute key="areaEffect" value="redshimmer"/>
+		</defense>
+	</defenses>
+	<elements>
+		 
+		 
+		 
+		<element deathPercent="0"/>
+	</elements>
+	<immunities>
+		 
+		 
+		 
+		 
+		<immunity invisible="0"/>
+	</immunities>
+	<voices interval="5000" chance="10">
+		<voice sentence="Suiton Bomba.." yell="1"/>
+		<voice sentence="Fubuki no jutsu..."/>
+	</voices>
+	<loot>
+		<item id="12387" countmax="3" chance="5000"/><!-- yellow cloth -->
+		<item id="2459" countmax="1" chance="8000"/><!-- suna helmet -->
+		<item id="12291" countmax="1" chance="8000"/><!-- chakra armor -->
+		<item id="13926" countmax="1" chance="6000"/><!-- mumy dust -->
+	</loot>
+</monster>

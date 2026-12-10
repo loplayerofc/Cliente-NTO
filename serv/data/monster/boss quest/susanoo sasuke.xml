@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Susanoo Sasuke" nameDescription="a Susanoo Sasuke[BOSS]" race="blood" experience="195800" speed="550" manacost="0">
+	<health now="6065000" max="6065000"/>
+	<look type="1933" />
+	<targetchange interval="9000" chance="100"/>
+	<strategy attack="90" defense="20"/>
+	<flags>
+		<flag summonable="1"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag boss="1"/>
+		<flag illusionable="0"/>
+		<flag convinceable="1"/>
+		<flag pushable="0"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="1"/>
+		<flag targetdistance="3"/>
+		<flag staticattack="65"/>
+		<flag passive="0" /> 
+		<flag runonhealth="0"/>
+		<flag skull="3"/>
+	</flags>
+	  <script>
+    <event name="tpquests"/>
+  </script>
+	<attacks>
+		<attack name="melee" interval="1000" min="-1010" max="-1140"/>
+		<attack name="Fogofogo" interval="1000" chance="60" radius="4" target="0" min="-4440" max="-5600">
+		</attack>
+		<attack name="Kirin" interval="2500" chance="100" radius="4" target="0" min="-12340" max="-16260">
+		</attack>
+		<attack name="Susano Atack" interval="1900" chance="100" radius="4" target="0" min="-2540" max="-27260">
+		</attack>
+	</attacks>
+	<defenses armor="80" defense="80">
+		<defense name="healing" interval="180000" chance="100" min="38000" max="38000">
+			<attribute key="areaEffect" value="blueshimmer"/>
+	</defense>
+		<defense name="speed" interval="4000" chance="40" speedchange="450" duration="390000">
+		</defense>
+		<defense name="speed" interval="4000" chance="40" speedchange="450" duration="8000">
+			<attribute key="areaEffect" value="redshimmer"/>
+		</defense>
+	</defenses>
+	<elements>
+		<element raitonPercent="30"/>
+		<element suitonPercent="-20"/>
+	</elements>
+	<voices interval="5000" chance="10">
+		<voice sentence="Katon no jutsu.." yell="1"/>
+		<voice sentence="Kirin.." yell="1"/>
+	</voices>
+</monster>

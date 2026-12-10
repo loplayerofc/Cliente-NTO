@@ -1,0 +1,129 @@
+[27/09/2020 20:56:10] [ADM] Killua [501]: Comprou 1 Florest Backpack por 1133 Demon Flame Essences.
+[06/10/2020 20:52:30] Tenten [491]: Comprou 1 [E]Nidaime ForeHead por 1084 blue piece of cloths.
+[08/11/2020 16:44:24] Reryson Faz Kakashi [583]: Comprou 1 Kage Fire Shuriken por 928 Jp Ienes.
+[08/11/2020 19:49:16] Gambaiten [499]: Comprou 1 Kage Fire Shuriken por 928 Jp Ienes.
+[08/11/2020 19:50:01] Gambaiten [499]: Comprou 1 Kage Fire Shuriken por 928 Jp Ienes.
+[08/11/2020 21:08:06] Black Eye [466]: Comprou 1 Kage Fire Shuriken por 928 Jp Ienes.
+[08/11/2020 21:11:39] Senhor Jabiroca [497]: Comprou 1 Kage Fire Shuriken por 928 Jp Ienes.
+[08/11/2020 21:13:01] Mono Shaco [347]: Comprou 1 Kage Fire Shuriken por 928 Jp Ienes.
+[17/11/2020 18:36:26] Lost You [550]: Comprou 1 [N]Nidaime Boots por 804 Demon Flame Essences.
+[18/11/2020 10:39:21] Lost You [567]: Comprou 1 [N]Nidaime Boots por 804 Demon Flame Essences.
+[18/11/2020 10:39:26] Lost You [567]: Comprou 1 [N]Nidaime Boots por 804 Demon Flame Essences.
+[22/11/2020 12:00:24] Namikaze Minato [540]: Comprou 1 [L]Jiraya Shirt por 709 Demon Flame Essences.
+[16/12/2020 13:07:23] Leozao No Jutsu [429]: Comprou 1 [E]Shodaime Armor por 3817 Jp Ienes.
+[17/12/2020 11:49:37] Betin Drogado [499]: Comprou 1 [E]Shodaime Armor por 3817 Jp Ienes.
+[17/12/2020 11:53:25] Linguinha Legalize [474]: Comprou 1 [E]Shodaime Armor por 3817 Jp Ienes.
+[17/12/2020 19:03:08] Linguinha Legalize [495]: Comprou 1 [E]Shodaime Armor por 3817 Jp Ienes.
+[20/12/2020 12:03:35] Draak Come Puta [454]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:03:42] Hatsu [514]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:04:39] Hatsu [514]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:04:58] Draak Come Puta [454]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:06:58] Draak Come Puta [454]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:09:39] Deus [531]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:10:23] Deus [531]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[20/12/2020 12:12:08] Surgeon [472]: Comprou 1 [E]Madara Pants por 3062 Jp Ienes.
+[26/12/2020 21:58:02] [ADMIN] Wonsr [504]: Comprou 1 [N]Yondaime Pants por 26 Ryos.
+[27/12/2020 14:40:35] Slayer_maru [545]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[27/12/2020 14:41:04] [Tutor] Draak [150]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[27/12/2020 14:41:15] Fernandes Porta Nike [591]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[27/12/2020 14:42:09] Surfa Na Paralyze [507]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[27/12/2020 14:42:13] _tubaraum_ [501]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[27/12/2020 14:44:09] Black Noir [587]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[27/12/2020 14:48:38] Uchiha Obito [524]: Comprou 1 [N]Madara Armor por 33 Ryos.
+[30/12/2020 12:01:03] Shinra [561]: Comprou 1 [N]Madara Pants por 39 Ryos.
+[03/01/2021 12:00:31] Fernandes Porta Nike [606]: Comprou 1 [R]Hokage Hat por 62 Ryos.
+[03/01/2021 12:00:40] Shinra [563]: Comprou 1 [R]Hokage Hat por 62 Ryos.
+[03/01/2021 12:00:41] Suispiro [576]: Comprou 1 [R]Hokage Hat por 62 Ryos.
+[03/01/2021 12:00:46] Itachi Mvp [600]: Comprou 1 [R]Hokage Hat por 62 Ryos.
+[06/01/2021 12:01:53] Matheuszoly [548]: Comprou 1 [N]Yondaime Pants por 78 Ryos.
+[08/01/2021 21:04:22] Czz [537]: Comprou 1 [N]Yondaime Pants por 78 Ryos.
+[08/01/2021 21:18:17] Edward Elric [469]: Comprou 1 [N]Yondaime Pants por 78 Ryos.
+[10/01/2021 12:01:54] Ngc Deree [580]: Comprou 1 [R]Madara Boots por 39 Ryos.
+[10/01/2021 12:02:13] Vitinhoflash [564]: Comprou 1 [R]Madara Boots por 39 Ryos.
+[10/01/2021 12:03:02] Shinra [580]: Comprou 1 [R]Madara Boots por 39 Ryos.
+[10/01/2021 12:06:20] Tonyzynnn [465]: Comprou 1 [R]Madara Boots por 39 Ryos.
+[13/01/2021 12:02:27] Koori Haku [532]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:02:49] Balao [600]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:04:33] Santana Dashadao [502]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:05:47] Vitinhosapo [548]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:06:02] Noah [532]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:07:30] Ngc Deree [583]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:08:52] The King [516]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[13/01/2021 12:09:27] Meriva Dashadao [551]: Comprou 1 [R]Shodaime Boots por 48 Ryos.
+[20/01/2021 12:01:10] Vitinhosapo [546]: Comprou 1 [E]Yondaime Tunic por 46 Ryos.
+[20/01/2021 12:01:32] Tanka Tuto [568]: Comprou 1 [E]Yondaime Tunic por 46 Ryos.
+[20/01/2021 12:01:53] Mostarda Azeda [463]: Comprou 1 [E]Yondaime Tunic por 46 Ryos.
+[20/01/2021 12:02:02] _suicide_ [580]: Comprou 1 [E]Yondaime Tunic por 46 Ryos.
+[20/01/2021 12:02:07] Morty [493]: Comprou 1 [E]Yondaime Tunic por 46 Ryos.
+[20/01/2021 12:02:35] Sand Man [504]: Comprou 1 [E]Yondaime Tunic por 46 Ryos.
+[24/01/2021 12:01:58] Mifune Mvp [512]: Comprou 1 [N]Hokage Hat por 32 Ryos.
+[27/01/2021 12:07:22] Mostarda Azeda [484]: Comprou 1 [R]Shodaime Pants por 96 Ryos.
+[27/01/2021 12:08:43] Amicus Curiae [554]: Comprou 1 [R]Shodaime Pants por 96 Ryos.
+[27/01/2021 12:08:45] Santana Dashadao [583]: Comprou 1 [R]Shodaime Pants por 96 Ryos.
+[27/01/2021 12:09:14] Sasuke Carreta [578]: Comprou 1 [R]Shodaime Pants por 96 Ryos.
+[27/01/2021 12:09:21] Flash [514]: Comprou 1 [R]Shodaime Pants por 96 Ryos.
+[27/01/2021 12:09:33] Belattrix [586]: Comprou 1 [R]Shodaime Pants por 96 Ryos.
+[31/01/2021 12:11:42] Mifune Mvp [512]: Comprou 1 [N]Hokage Hat por 69 Ryos.
+[03/02/2021 12:01:29] Emerss Ty [568]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[03/02/2021 12:01:32] Queiroz De Magebot [555]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[03/02/2021 12:03:19] Hearts Infinitys [515]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[03/02/2021 12:03:32] Flash [504]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[03/02/2021 12:03:51] Baiano Rush [603]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[03/02/2021 12:03:51] NeRd KaTchAu [519]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[03/02/2021 12:05:48] Cyrus [504]: Comprou 1 [R]Madara Pants por 82 Ryos.
+[07/02/2021 12:02:31] Mostarda Azeda [533]: Comprou 1 [E]Tobi Mask por 98 Ryos.
+[07/02/2021 12:03:21] Try Tostop Me [541]: Comprou 1 [E]Tobi Mask por 98 Ryos.
+[07/02/2021 12:03:44] NeRd KaTchAu [561]: Comprou 1 [E]Tobi Mask por 98 Ryos.
+[07/02/2021 12:03:46] Areola [558]: Comprou 1 [E]Tobi Mask por 98 Ryos.
+[07/02/2021 12:04:16] Light Deusa Coelho [568]: Comprou 1 [E]Tobi Mask por 98 Ryos.
+[10/02/2021 22:43:58] Rei Tipo Gangstar [544]: Comprou 1 [N]Shodaime Boots por 51 Ryos.
+[10/02/2021 22:44:08] Lagertha Lothbrok [481]: Comprou 1 [N]Shodaime Boots por 51 Ryos.
+[10/02/2021 22:44:21] Ragnar Lothbrok [516]: Comprou 1 [N]Shodaime Boots por 51 Ryos.
+[10/02/2021 22:48:22] Drakath [576]: Comprou 1 [N]Shodaime Boots por 51 Ryos.
+[14/02/2021 12:07:47] Darius [522]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:07:59] Paraiso [575]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:09:28] Drakath [567]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:10:27] Emerss Ty [574]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:10:30] Vitinhoflash [592]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:10:32] Okami Kyoshi [582]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:10:33] NeRd KaTchAu [583]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:10:46] Sulfite [570]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[14/02/2021 12:12:48] Pirata Que Estica [513]: Comprou 1 [E]Madara Armor por 76 Ryos.
+[17/02/2021 12:04:51] Light Deusa Coelho [533]: Comprou 1 [R]Yondaime Tunic por 53 Ryos.
+[17/02/2021 12:04:52] NeRd KaTchAu [595]: Comprou 1 [R]Yondaime Tunic por 53 Ryos.
+[17/02/2021 12:04:55] Bolsonade Te Trapa [509]: Comprou 1 [R]Yondaime Tunic por 53 Ryos.
+[17/02/2021 12:07:29] VeM Pro CHURRAS [505]: Comprou 1 [R]Yondaime Tunic por 53 Ryos.
+[17/02/2021 12:07:30] Fumus Boni Iuris [574]: Comprou 1 [R]Yondaime Tunic por 53 Ryos.
+[21/02/2021 12:01:36] Vitinho [569]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:01:36] NeRd KaTchAu [587]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:01:39] Emerss Ty [584]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:01:46] Drakath [556]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:01:49] Wiiss [598]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:01:51] Vulgo Rayleigh [599]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:01:54] Sulfite [591]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[21/02/2021 12:02:58] VeM Pro CHURRAS [583]: Comprou 1 [E]Madara Boots por 52 Ryos.
+[24/02/2021 12:00:53] VeM Pro CHURRAS [582]: Comprou 1 [N]Madara Pants por 75 Ryos.
+[24/02/2021 12:02:36] Bolsonade Limpacave [578]: Comprou 1 [N]Madara Pants por 75 Ryos.
+[01/03/2021 01:00:19] Tio Sasuke [478]: Comprou 1 [N]Shodaime Boots por 58 Ryos.
+[07/03/2021 12:11:09] Hadesno [510]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:11:19] Sasuke Carreta [568]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:12:34] Tenyush [580]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:12:56] Emi Nem [601]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:13:41] Zipp Kaguya [541]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:14:04] Wiiss [574]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:17:39] To_ny Vapo [546]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[07/03/2021 12:21:31] Earainha Nevida [577]: Comprou 1 [R]Madara Armor por 39 Ryos.
+[10/03/2021 12:01:08] Hadesno [506]: Comprou 1 [R]Shodaime Boots por 72 Ryos.
+[10/03/2021 12:01:23] Queiroz De Magebot [584]: Comprou 1 [R]Shodaime Boots por 72 Ryos.
+[10/03/2021 12:01:24] Zipp Kaguya [548]: Comprou 1 [R]Shodaime Boots por 72 Ryos.
+[10/03/2021 12:01:52] Light Deusa Coelho [513]: Comprou 1 [R]Shodaime Boots por 72 Ryos.
+[10/03/2021 12:01:59] Prikitoriu [560]: Comprou 1 [R]Shodaime Boots por 72 Ryos.
+[14/03/2021 12:01:07] Wiiss [593]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:01:12] Light Deusa Coelho [597]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:01:14] Zipp Kaguya [488]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:01:16] Prikitoriu [580]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:01:42] Hadesno [560]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:05:44] Tenyush [568]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:09:04] NeRd KaTchAu [580]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:10:27] To_ny Vapo [581]: Comprou 1 [R]Madara Boots por 95 Ryos.
+[14/03/2021 12:15:30] Bolsonade Te Trapa [488]: Comprou 1 [R]Madara Boots por 95 Ryos.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Mei" script="data/npc/scripts/default.lua" floorchange="0" speed="0">
+	<health now="100" max="100"/>
+	<look type="1866" head="57" body="59" legs="40" feet="76" corpse="2212"/>
+	<parameters>
+		<parameter key="module_shop" value="1"/>
+		<parameter key="message_greet" value="Hello, I/m selling soldier pills, if you/re interested in buying say {trade}."/>
+		<parameter key="shop_buyable" value="Distance Pill,16476,100000;Glover Pill,16474,100000;Sword Pill,16475,100000;Ninjutsu Pill,10712,150000;Taijutsu Pill,16473,180000;Shield Pill,16477,100000;" />
+	</parameters>
+</npc>

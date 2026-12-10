@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<monster name="Ootsutsuki Kaguya" nameDescription="a Ootsutsuki Kaguya[Boss]" race="blood" experience="128790" speed="1200" manacost="0">
+	<health now="42455510" max="42455510"/>
+	<look type="1947"/>
+	<targetchange interval="9000" chance="10"/>
+	<strategy attack="90" defense="20"/>
+	<flags>
+		<flag summonable="1"/>
+		<flag attackable="1"/>
+		<flag hostile="1"/>
+		<flag boss="1"/>
+		<flag illusionable="0"/>
+		<flag convinceable="1"/>
+		<flag pushable="0"/>
+		<flag canpushitems="1"/>
+		<flag canpushcreatures="1"/>
+		<flag targetdistance="1"/>
+		<flag staticattack="65"/>
+		<flag passive="0" /> 
+		<flag runonhealth="0"/>
+		<flag skull="5"/>
+	</flags>  
+  <script>
+    <event name="tpquests"/>
+  </script>
+	<attacks>
+		<attack name="melee" interval="1000" min="-7670" max="-9980"/>
+		<attack name="hagoromoarea" interval="11800" chance="100" radius="4" target="1" min="-81440" max="-89440">
+		</attack>
+		<attack name="Tomogoroshi Tsoushou" interval="3100" chance="100" radius="4" target="1" min="-31440" max="-42440">
+		</attack>
+		<attack name="Omotsu No Zetsu" interval="15700" chance="100" radius="4" target="1" min="-9890" max="-12310">
+		</attack>
+		<attack name="gelimdoboss" interval="1100" chance="100" radius="4" target="1" min="-61980" max="-67980">
+		</attack>
+	</attacks>
+		<defenses armor="80" defense="80">
+		<defense name="healing" interval="5000" chance="100" min="90000" max="140000">
+			<attribute key="areaEffect" value="blueshimmer"/>
+	</defense>
+		<defense name="speed" interval="4000" chance="100" speedchange="650" duration="3000">
+			<attribute key="areaEffect" value="redshimmer"/>
+		</defense>
+	</defenses>
+</monster>

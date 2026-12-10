@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="[Konoha]Cadastro" script="data/npc/scripts//cidade/ame.lua" walkinterval="0" speed="0" floorchange="0">
+<health now="100" max="100"/>
+<look type="1949"/>
+<parameters>
+<parameter key="message_greet" value="Ola Sr. veio para virar {cidadao} de AmeGakure?" />
+</parameters>
+</npc>

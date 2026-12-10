@@ -1,0 +1,2627 @@
+[30/11/2019 16:12:26] [ADMINISTRADOR] 2 [401] criou um [R]Orochimaru Legs.
+[30/11/2019 16:22:27] Hell King [206] criou um [R]Orochimaru Legs.
+[30/11/2019 17:14:36] Fake Kamui [301] criou um [R]Gaara Tunic.
+[30/11/2019 17:41:29] Fake Kamui [306] criou um [R]Gaara Legs.
+[21/11/2020 22:36:35] [Tutor] Floyd Mayweather [101] criou um [R]Uchiha Tunic.
+[21/11/2020 22:36:38] [ADMIN] Wonsr [501] criou um [R]Uchiha Tunic.
+[21/11/2020 22:38:20] [Tutor] Floyd Mayweather [101] criou um [E]Uchiha Tunic.
+[21/11/2020 22:38:56] [Tutor] Floyd Mayweather [101] criou um [L]Uchiha Tunic.
+[24/11/2020 00:44:05] Adm [561] criou um [R]Nidaime Armor.
+[01/12/2020 16:06:22] Adm [561] criou um [R]Uchiha Tunic.
+[01/12/2020 16:06:40] Adm [561] criou um [R]Uchiha Tunic.
+[16/12/2020 17:41:42] Kakuzu [400] criou um [R]Akatsuki Tunic.
+[16/12/2020 18:13:45] Deus [301] criou um [R]Anbu Armor.
+[16/12/2020 18:21:01] Megalulxd [250] criou um [R]Anbu Armor.
+[16/12/2020 18:39:29] Megalulxd [255] criou um [R]Anbu Armor.
+[16/12/2020 18:46:38] Deus [305] criou um [R]Orochimaru Tunic.
+[16/12/2020 19:05:37] Megalulxd [261] criou um [R]Anbu Armor.
+[16/12/2020 20:29:07] Deus [315] criou um [R]Orochimaru Tunic.
+[16/12/2020 20:29:23] Deus [315] criou um [R]Orochimaru Tunic.
+[16/12/2020 21:55:09] Megalulxd [266] criou um [R]Anbu Armor.
+[16/12/2020 21:55:21] Megalulxd [266] criou um [R]Anbu Armor.
+[16/12/2020 22:21:52] Slayer_maru [270] criou um [R]Anbu Armor.
+[16/12/2020 22:22:06] Slayer_maru [270] criou um [R]Anbu Armor.
+[16/12/2020 22:22:27] Slayer_maru [270] criou um [R]Anbu Armor.
+[16/12/2020 22:50:00] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:50:18] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:50:29] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:50:43] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:50:55] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:51:09] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:51:22] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:51:37] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:51:54] Deus [356] criou um [R]Orochimaru Tunic.
+[16/12/2020 22:52:39] Deus [356] criou um [E]Orochimaru Tunic.
+[17/12/2020 00:29:43] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:29:58] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:30:08] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:30:20] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:30:30] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:30:41] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:30:52] Megalulxd [304] criou um [R]Anbu Armor.
+[17/12/2020 00:32:22] Megalulxd [304] criou um [E]Anbu Armor.
+[17/12/2020 02:15:55] Ero Kaeru [301] criou um [R]Jiraya ForeHead.
+[17/12/2020 02:16:39] Ero Kaeru [301] criou um [R]Jiraya Shirt.
+[17/12/2020 02:16:58] Ero Kaeru [301] criou um [R]Jiraya Shirt.
+[17/12/2020 02:17:08] Ero Kaeru [301] criou um [R]Jiraya Shirt.
+[17/12/2020 03:03:50] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 03:03:59] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 03:04:10] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 03:04:21] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 03:04:30] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 03:04:41] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 03:04:52] Megalulxd [323] criou um [R]Anbu Armor.
+[17/12/2020 05:15:32] Sumidao Do Hokage [365] criou um [R]Puppet Hat.
+[17/12/2020 05:15:59] Sumidao Do Hokage [365] criou um [R]Puppet Hat.
+[17/12/2020 05:16:16] Sumidao Do Hokage [365] criou um [R]Puppet Hat.
+[17/12/2020 05:16:36] Sumidao Do Hokage [365] criou um [R]Puppet Hat.
+[17/12/2020 05:16:53] Sumidao Do Hokage [365] criou um [R]Puppet Hat.
+[17/12/2020 05:17:16] Sumidao Do Hokage [365] criou um [R]Puppet Hat.
+[17/12/2020 05:49:18] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:49:36] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:49:59] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:50:08] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:50:21] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:50:31] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:51:07] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:51:25] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 05:51:48] Deus [400] criou um [R]Orochimaru Tunic.
+[17/12/2020 06:07:05] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:07:38] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:08:00] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:08:16] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:08:40] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:08:59] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:09:15] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:09:33] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:09:42] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:10:02] Junin Lenda Sama [445] criou um [R]Anbu Armor.
+[17/12/2020 06:10:24] Junin Lenda Sama [445] criou um [E]Anbu Armor.
+[17/12/2020 08:14:23] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:14:34] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:15:05] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:15:21] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:15:33] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:15:55] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:16:06] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:16:25] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:16:36] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:16:53] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:17:03] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:17:20] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:17:34] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:17:58] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:18:10] Slayer_maru [341] criou um [R]Gaara Tunic.
+[17/12/2020 08:18:30] Slayer_maru [341] criou um [E]Gaara Tunic.
+[17/12/2020 12:18:08] Kakuzu Mvp [411] criou um [E]Hooligan Pants.
+[17/12/2020 13:23:22] Ero Kaeru [377] criou um [R]Jiraya Shirt.
+[17/12/2020 13:23:33] Ero Kaeru [377] criou um [R]Jiraya Shirt.
+[17/12/2020 13:23:53] Ero Kaeru [377] criou um [R]Jiraya Shirt.
+[17/12/2020 13:24:11] Ero Kaeru [377] criou um [R]Jiraya Shirt.
+[17/12/2020 13:25:28] Ero Kaeru [377] criou um [R]Jiraya Shirt.
+[17/12/2020 17:42:54] Ero Kaeru [400] criou um [R]Jiraya Shirt.
+[17/12/2020 17:44:26] Ero Kaeru [400] criou um [R]Jiraya Shirt.
+[17/12/2020 17:44:36] Ero Kaeru [400] criou um [R]Jiraya Shirt.
+[17/12/2020 17:44:48] Ero Kaeru [400] criou um [R]Jiraya Shirt.
+[17/12/2020 17:44:59] Ero Kaeru [400] criou um [R]Jiraya Shirt.
+[17/12/2020 17:58:34] Ero Kaeru [400] criou um [E]Jiraya Shirt.
+[17/12/2020 18:17:53] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:18:14] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:18:31] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:18:48] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:19:04] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:19:23] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:19:41] Sumidao Do Hokage [367] criou um [R]Puppet Hat.
+[17/12/2020 18:22:03] Sumidao Do Hokage [367] criou um [E]Puppet Hat.
+[17/12/2020 18:30:44] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:31:01] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:31:11] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:31:35] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:31:45] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:32:01] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:32:12] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:32:26] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:32:41] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:32:55] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:33:05] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:33:40] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:33:49] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:34:21] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:34:40] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:34:49] Slayer_maru [366] criou um [R]Gaara Tunic.
+[17/12/2020 18:35:31] Slayer_maru [366] criou um [E]Gaara Tunic.
+[17/12/2020 18:37:30] Slayer_maru [366] criou um [E]Gaara Tunic.
+[17/12/2020 19:09:01] Slayer_maru [367] criou um [R]Gaara Tunic.
+[17/12/2020 19:09:16] Slayer_maru [367] criou um [R]Gaara Tunic.
+[17/12/2020 19:09:36] Slayer_maru [367] criou um [R]Gaara Tunic.
+[17/12/2020 19:09:53] Slayer_maru [367] criou um [R]Gaara Tunic.
+[17/12/2020 19:15:33] Sumidao Do Hokage [371] criou um [R]Puppet Hat.
+[17/12/2020 19:16:06] Sumidao Do Hokage [371] criou um [R]Puppet Hat.
+[17/12/2020 19:16:28] Sumidao Do Hokage [371] criou um [R]Puppet Hat.
+[17/12/2020 19:20:29] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:20:43] Deus [452] criou um [R]Orochimaru Tunic.
+[17/12/2020 19:21:09] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:21:20] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:21:37] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:21:50] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:22:16] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:22:28] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:22:57] Deus [452] criou um [R]Anbu Armor.
+[17/12/2020 19:23:19] Deus [452] criou um [E]Orochimaru Tunic.
+[17/12/2020 19:24:39] Deus [452] criou um [R]Orochimaru Boots.
+[17/12/2020 19:46:28] Slayer_maru [367] criou um [R]Gaara Tunic.
+[17/12/2020 19:46:42] Slayer_maru [367] criou um [R]Gaara Tunic.
+[17/12/2020 20:08:27] Ero Kaeru [407] criou um [R]Jiraya Shirt.
+[17/12/2020 20:08:37] Ero Kaeru [407] criou um [R]Jiraya Shirt.
+[17/12/2020 20:09:02] Ero Kaeru [407] criou um [R]Jiraya Shirt.
+[17/12/2020 20:09:18] Ero Kaeru [407] criou um [R]Jiraya Shirt.
+[17/12/2020 20:09:31] Ero Kaeru [407] criou um [R]Jiraya Shirt.
+[17/12/2020 20:39:49] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:40:09] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:40:23] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:40:38] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:40:51] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:40:54] Ero Kaeru [407] criou um [R]Jiraya Shirt.
+[17/12/2020 20:41:06] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:41:19] Sumidao Do Hokage [374] criou um [R]Puppet Hat.
+[17/12/2020 20:44:00] New Tenten [432] criou um [R]Dressing Kunoichi.
+[17/12/2020 20:44:09] Sumidao Do Hokage [374] criou um [E]Puppet Hat.
+[17/12/2020 21:00:47] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:01:01] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:01:10] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:01:23] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:01:33] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:01:48] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:02:00] Slayer_maru [369] criou um [R]Gaara Tunic.
+[17/12/2020 21:02:26] Slayer_maru [369] criou um [E]Gaara Tunic.
+[17/12/2020 23:19:01] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:19:14] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:19:23] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:19:36] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:19:46] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:20:01] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:20:10] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:20:25] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:20:37] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:20:51] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:22:35] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:22:52] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:23:18] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:23:27] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:23:36] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:23:48] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:24:43] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:25:11] Slayer_maru [373] criou um [E]Gaara Tunic.
+[17/12/2020 23:27:19] Slayer_maru [373] criou um [R]Gaara Tunic.
+[17/12/2020 23:27:31] Slayer_maru [373] criou um [E]Gaara Tunic.
+[18/12/2020 00:31:06] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:31:17] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:31:26] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:31:38] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:31:49] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:32:01] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:32:12] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:32:23] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:32:34] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:32:45] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:32:56] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:33:08] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:33:19] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:33:30] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:33:41] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 00:34:11] Zfallenz [455] criou um [E]Puppet Hat.
+[18/12/2020 02:02:13] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:02:36] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:02:50] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:03:06] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:03:21] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:03:23] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:03:37] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:03:51] Sumidao Do Hokage [385] criou um [R]Puppet Hat.
+[18/12/2020 02:03:53] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:04:05] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:04:16] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:04:30] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:04:47] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:05:21] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:05:34] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:05:44] Zfallenz [455] criou um [R]Puppet Hat.
+[18/12/2020 02:07:40] Zfallenz [455] criou um [E]Puppet Hat.
+[18/12/2020 02:08:28] Sumidao Do Hokage [385] criou um [E]Puppet Hat.
+[18/12/2020 03:25:23] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:25:35] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:25:45] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:25:57] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:26:15] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:26:26] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:26:36] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:26:48] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:26:57] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:27:10] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:27:19] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:27:31] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:27:41] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:27:53] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:28:04] Ero Kaeru [432] criou um [R]Jiraya Shirt.
+[18/12/2020 03:28:21] Ero Kaeru [432] criou um [E]Jiraya Shirt.
+[18/12/2020 03:29:22] Ero Kaeru [432] criou um [E]Jiraya Shirt.
+[18/12/2020 04:21:03] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:21:22] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:21:37] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:21:55] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:22:08] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:32:15] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:32:30] Sumidao Do Hokage [386] criou um [R]Puppet Hat.
+[18/12/2020 04:44:49] Sumidao Do Hokage [386] criou um [E]Puppet Hat.
+[18/12/2020 08:16:15] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:16:26] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:16:38] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:16:50] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:17:03] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:17:21] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:17:32] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:17:52] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:18:00] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:18:11] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:18:19] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:18:33] Slayer_maru [388] criou um [E]Gaara Tunic.
+[18/12/2020 08:18:55] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:19:04] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:19:21] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:19:33] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:19:41] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 08:19:56] Slayer_maru [388] criou um [R]Gaara Tunic.
+[18/12/2020 09:30:04] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 09:30:40] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 09:31:06] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 09:31:42] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 09:32:23] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 09:33:21] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 09:33:40] Linked [356] criou um [R]Icy Pants.
+[18/12/2020 11:32:13] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:32:31] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:32:48] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:33:05] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:33:20] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:33:37] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:34:01] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:34:22] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:34:42] Sumidao Do Hokage [400] criou um [R]Puppet Hat.
+[18/12/2020 11:37:22] Sumidao Do Hokage [400] criou um [E]Puppet Hat.
+[18/12/2020 12:16:47] Agua Molhada [352] criou um [R]Orochimaru Boots.
+[18/12/2020 12:17:04] Agua Molhada [352] criou um [R]Orochimaru Tunic.
+[18/12/2020 12:17:21] Agua Molhada [352] criou um [R]Orochimaru LegRobe.
+[18/12/2020 12:17:47] Agua Molhada [352] criou um [R]Orochimaru LegRobe.
+[18/12/2020 16:51:44] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:51:54] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:52:03] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:52:15] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:52:28] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:52:39] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:52:49] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:53:01] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:53:12] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:53:24] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:53:34] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:53:46] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:53:57] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:54:09] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:54:21] Ero Kaeru [461] criou um [R]Jiraya Shirt.
+[18/12/2020 16:54:36] Ero Kaeru [461] criou um [E]Jiraya Shirt.
+[18/12/2020 18:36:27] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:36:37] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:36:46] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:37:07] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:37:17] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:37:37] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:37:45] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:37:58] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:38:13] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:38:34] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:38:44] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:38:55] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:39:08] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:39:17] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:39:24] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:39:35] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:39:47] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:39:56] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:40:09] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:40:40] Slayer_maru [403] criou um [E]Gaara Tunic.
+[18/12/2020 18:55:58] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:56:13] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:56:19] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:56:33] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:56:41] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:56:56] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:58:56] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:59:16] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:59:25] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:59:36] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:59:44] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 18:59:53] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:00:09] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:00:23] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:00:33] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:00:48] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:00:57] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:01:04] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:01:13] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:01:21] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:01:37] Slayer_maru [403] criou um [R]Gaara Tunic.
+[18/12/2020 19:02:10] Slayer_maru [403] criou um [E]Gaara Tunic.
+[18/12/2020 19:02:31] Slayer_maru [403] criou um [E]Gaara Tunic.
+[18/12/2020 19:02:41] Slayer_maru [403] criou um [L]Gaara Tunic.
+[18/12/2020 19:15:29] Slayer_maru [405] criou um [E]Gaara Tunic.
+[18/12/2020 21:07:17] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:07:34] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:07:47] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:08:04] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:08:16] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:08:33] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:08:46] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:09:03] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:09:19] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:09:37] Sumidao Do Hokage [440] criou um [R]Akatsuki Boots.
+[18/12/2020 21:10:03] Sumidao Do Hokage [440] criou um [E]Akatsuki Boots.
+[18/12/2020 23:17:57] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:18:06] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:18:15] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:18:34] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:18:42] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:19:08] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:19:15] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:19:26] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:08] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:19] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:25] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:32] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:38] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:46] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:20:54] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:21:04] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:21:11] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:21:43] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:21:50] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:22:02] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:22:10] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:22:50] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:22:58] Slayer_maru [414] criou um [R]Speed Boots.
+[18/12/2020 23:24:06] Slayer_maru [414] criou um [E]Speed Boots.
+[18/12/2020 23:24:21] Slayer_maru [414] criou um [E]Speed Boots.
+[19/12/2020 01:29:42] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:29:53] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:30:03] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:30:13] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:30:23] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:30:33] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:30:45] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:30:57] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:31:06] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:31:17] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:31:35] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:31:46] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:31:58] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:32:09] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:32:20] Ero Kaeru [473] criou um [R]Jiraya Shirt.
+[19/12/2020 01:32:35] Ero Kaeru [473] criou um [E]Jiraya Shirt.
+[19/12/2020 01:34:14] Ero Kaeru [473] criou um [E]Jiraya Shirt.
+[19/12/2020 03:00:09] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:00:26] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:00:41] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:00:53] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:01:04] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:01:14] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:01:29] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:01:43] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:01:58] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:02:10] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:02:20] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:02:36] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:02:51] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:03:03] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:03:13] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:03:24] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:03:36] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:03:47] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:04:01] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:04:13] Chupada Dimensional [359] criou um [R]Akatsuki Boots.
+[19/12/2020 03:05:11] Chupada Dimensional [359] criou um [E]Akatsuki Boots.
+[19/12/2020 03:05:31] Chupada Dimensional [359] criou um [E]Akatsuki Boots.
+[19/12/2020 08:11:28] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:12:03] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:12:36] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:12:45] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:12:52] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:02] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:09] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:19] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:26] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:34] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:41] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:52] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:13:59] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:14:13] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:14:22] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:14:37] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:14:45] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:14:56] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:15:03] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:15:14] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:15:20] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:15:36] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:15:44] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:15:56] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:16:03] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:16:12] Slayer_maru [437] criou um [R]Speed Boots.
+[19/12/2020 08:16:44] Slayer_maru [437] criou um [E]Speed Boots.
+[19/12/2020 08:16:54] Slayer_maru [437] criou um [E]Speed Boots.
+[19/12/2020 09:09:11] Linked [426] criou um [R]Icy Pants.
+[19/12/2020 09:09:45] Linked [426] criou um [R]Icy Pants.
+[19/12/2020 09:10:33] Linked [426] criou um [R]Icy Pants.
+[19/12/2020 09:10:53] Linked [426] criou um [R]Icy Pants.
+[19/12/2020 09:12:51] Linked [426] criou um [R]Icy Pants.
+[19/12/2020 09:13:21] Linked [426] criou um [R]Icy Pants.
+[19/12/2020 09:13:41] Linked [426] criou um [E]Icy Pants.
+[19/12/2020 13:16:31] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:16:45] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:16:57] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:17:11] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:17:26] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:17:45] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:18:00] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:18:14] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:18:27] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:18:40] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:18:53] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:19:05] Sumidao Do Hokage [463] criou um [R]Akatsuki Boots.
+[19/12/2020 13:19:45] Sumidao Do Hokage [463] criou um [E]Akatsuki Boots.
+[19/12/2020 14:25:16] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:25:36] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:25:42] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:25:51] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:25:58] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:07] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:13] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:23] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:29] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:37] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:43] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:26:54] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:00] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:10] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:18] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:27] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:34] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:43] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:27:49] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:28:02] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:28:09] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:28:27] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:28:35] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:28:42] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:28:58] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:29:06] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:29:14] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:29:22] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:30:01] Slayer_maru [453] criou um [E]Speed Boots.
+[19/12/2020 14:30:18] Slayer_maru [453] criou um [E]Speed Boots.
+[19/12/2020 14:41:07] Slayer_maru [453] criou um [E]Speed Boots.
+[19/12/2020 14:42:47] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:42:55] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:43:03] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:43:14] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:43:26] Slayer_maru [453] criou um [E]Speed Boots.
+[19/12/2020 14:43:48] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:44:00] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:44:06] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:44:15] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:45:34] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:45:48] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:45:55] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 14:46:07] Slayer_maru [453] criou um [R]Speed Boots.
+[19/12/2020 17:03:46] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:03:56] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:04:08] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:04:17] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:04:26] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:04:33] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:06:28] Slayer_maru [458] criou um [E]Speed Boots.
+[19/12/2020 17:07:03] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:07:11] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:07:41] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:07:52] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:08:07] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:08:14] Slayer_maru [458] criou um [R]Speed Boots.
+[19/12/2020 17:08:33] Slayer_maru [458] criou um [E]Speed Boots.
+[19/12/2020 17:08:42] Slayer_maru [458] criou um [L]Speed Boots.
+[19/12/2020 19:15:54] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:16:06] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:16:21] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:16:31] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:16:43] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:16:55] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:17:12] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:17:22] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:17:35] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:17:45] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:18:07] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:18:19] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:18:35] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:18:46] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:18:59] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:19:12] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:19:28] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:19:40] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:20:04] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:20:15] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:20:30] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:20:39] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:20:51] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:21:01] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:21:17] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:21:29] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:21:43] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:21:54] Ero Kaeru [498] criou um [R]Jiraya Shirt.
+[19/12/2020 19:22:12] Ero Kaeru [498] criou um [E]Jiraya Shirt.
+[19/12/2020 19:22:41] Ero Kaeru [498] criou um [E]Jiraya Shirt.
+[19/12/2020 19:24:37] Ero Kaeru [498] criou um [E]Jiraya Shirt.
+[20/12/2020 10:47:17] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:47:46] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:47:53] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:48:02] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:48:18] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:48:30] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:48:41] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:48:48] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:48:56] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:49:03] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:49:14] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:49:20] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:49:28] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:49:35] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:50:28] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:50:34] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:50:56] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:51:03] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:51:17] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:51:24] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:51:45] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:51:52] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:52:09] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:52:16] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:52:29] Slayer_maru [479] criou um [R]Akatsuki Boots.
+[20/12/2020 10:53:14] Slayer_maru [479] criou um [E]Akatsuki Boots.
+[20/12/2020 10:53:32] Slayer_maru [479] criou um [E]Akatsuki Boots.
+[20/12/2020 14:12:27] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:12:45] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:12:52] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:13:01] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:13:12] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:13:22] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:13:33] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:13:40] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:13:54] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:14:00] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:14:15] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:14:30] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:15:04] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:15:13] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:15:20] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:15:30] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:15:56] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:16:03] Slayer_maru [488] criou um [R]Akatsuki Boots.
+[20/12/2020 14:16:55] Slayer_maru [488] criou um [E]Akatsuki Boots.
+[20/12/2020 14:17:09] Slayer_maru [488] criou um [E]Akatsuki Boots.
+[20/12/2020 17:02:07] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:02:59] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:03:06] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:03:23] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:03:31] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:03:53] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:04:04] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:04:15] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:04:35] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:04:41] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:04:57] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:05:04] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:05:17] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:05:34] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:06:03] Slayer_maru [498] criou um [E]Akatsuki Boots.
+[20/12/2020 17:06:52] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:06:59] Slayer_maru [498] criou um [R]Akatsuki Boots.
+[20/12/2020 17:18:57] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:19:20] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:19:32] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:20:08] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:20:25] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:21:10] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:21:20] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:21:33] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:25:33] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:27:22] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:27:50] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:28:09] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:28:20] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:28:38] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:28:48] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:29:00] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:29:10] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:29:31] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:29:43] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:31:08] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:44:21] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:44:55] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:45:05] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:45:20] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:45:30] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:45:46] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:45:56] Ero Kaeru [504] criou um [R]Jiraya Shirt.
+[20/12/2020 17:46:54] Ero Kaeru [504] criou um [E]Jiraya Shirt.
+[20/12/2020 17:47:05] Ero Kaeru [504] criou um [E]Jiraya Shirt.
+[20/12/2020 17:49:10] Ero Kaeru [504] criou um [L]Jiraya Shirt.
+[20/12/2020 20:43:00] Slayer_maru [493] criou um [R]Akatsuki Boots.
+[20/12/2020 20:47:50] Slayer_maru [493] criou um [E]Akatsuki Boots.
+[21/12/2020 02:38:53] Orochimaru [453] criou um [R]Akatsuki Tunic.
+[21/12/2020 07:10:53] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:03] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:11] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:19] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:26] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:36] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:43] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:52] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:11:59] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:12:10] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:12:17] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:12:26] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:12:42] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:12:52] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:13:16] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:13:32] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:13:51] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:13:58] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:14:08] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:14:15] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:14:26] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:14:34] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:14:52] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:14:58] Slayer_maru [510] criou um [R]Akatsuki Boots.
+[21/12/2020 07:15:36] Slayer_maru [510] criou um [E]Akatsuki Boots.
+[21/12/2020 07:15:48] Slayer_maru [510] criou um [E]Akatsuki Boots.
+[21/12/2020 12:24:21] Hinata Sexy Girl [400] criou um [R]Anbu Armor.
+[21/12/2020 17:29:55] Slayer_maru [514] criou um [R]Akatsuki Boots.
+[21/12/2020 17:30:09] Slayer_maru [514] criou um [R]Akatsuki Boots.
+[21/12/2020 17:30:16] Slayer_maru [514] criou um [R]Akatsuki Boots.
+[21/12/2020 17:30:24] Slayer_maru [514] criou um [R]Akatsuki Boots.
+[21/12/2020 17:54:37] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:55:21] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:55:37] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:55:47] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:56:35] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:56:56] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:57:05] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 17:57:13] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:03:39] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:04:14] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:04:24] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:04:37] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:04:48] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:04:59] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:05:10] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:05:18] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:05:40] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:05:50] Slayer_maru [512] criou um [R]Akatsuki Boots.
+[21/12/2020 18:07:27] Slayer_maru [512] criou um [E]Akatsuki Boots.
+[21/12/2020 18:07:39] Slayer_maru [512] criou um [E]Akatsuki Boots.
+[21/12/2020 18:08:17] Slayer_maru [512] criou um [L]Akatsuki Boots.
+[21/12/2020 19:43:44] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:43:59] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:44:15] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:44:33] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:44:42] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:45:00] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:45:12] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:45:26] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:45:37] Chupada Dimensional [453] criou um [R]Akatsuki Boots.
+[21/12/2020 19:46:18] Chupada Dimensional [453] criou um [E]Akatsuki Boots.
+[21/12/2020 20:01:18] Chupada Dimensional [453] criou um [R]Puppet Hat.
+[22/12/2020 20:35:32] Lordebuia [566] criou um [R]Renegade Pants.
+[23/12/2020 00:30:03] Rei Da Revoada [417] criou um [R]Renegade Pants.
+[23/12/2020 15:18:03] Back Now [334] criou um [R]Orochimaru Tunic.
+[23/12/2020 15:18:53] Back Now [334] criou um [R]Orochimaru Tunic.
+[26/12/2020 20:14:12] Sai Mvp [355] criou um [R]Uchiha Tunic.
+[26/12/2020 21:19:39] Sai Mvp [355] criou um [R]Uchiha Pants.
+[28/12/2020 11:33:02] Hanna [581] criou um [R]Orochimaru Boots.
+[28/12/2020 11:33:39] Hanna [581] criou um [R]Orochimaru Boots.
+[28/12/2020 11:33:50] Hanna [581] criou um [R]Orochimaru Boots.
+[28/12/2020 11:34:15] Hanna [581] criou um [R]Orochimaru Boots.
+[28/12/2020 11:34:32] Hanna [581] criou um [R]Orochimaru Boots.
+[29/12/2020 14:56:55] Hatsu [591] criou um [R]Madara Armor.
+[01/01/2021 15:54:34] Coldfrio [302] criou um [R]Orochimaru Tunic.
+[01/01/2021 20:03:36] Itachi Mvp [601] criou um [E]Orochimaru Boots.
+[02/01/2021 18:15:27] Alma Assassina [254] criou um [R]Orochimaru Tunic.
+[02/01/2021 18:16:10] Alma Assassina [254] criou um [R]Orochimaru Tunic.
+[02/01/2021 19:51:14] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:51:41] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:56:09] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:56:23] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:56:34] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:56:49] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:57:40] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:57:50] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:57:59] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:58:09] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:58:29] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:58:37] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:58:47] Necromantys [400] criou um [R]Akatsuki Boots.
+[02/01/2021 19:59:18] Necromantys [400] criou um [E]Akatsuki Boots.
+[03/01/2021 18:02:09] Lynkz Haruno [251] criou um [R]Gaara Tunic.
+[04/01/2021 16:12:29] Lynkz Haruno [384] criou um [R]Jiraya Shirt.
+[05/01/2021 07:17:32] Balao [581] criou um [R]Madara Pants.
+[05/01/2021 07:49:24] Orochimaru Fodan [490] criou um [R]Gaara Pants.
+[05/01/2021 13:50:38] Balao [581] criou um [R]Madara Armor.
+[05/01/2021 14:55:28] Lynkz Haruno [439] criou um [R]Renegade Pants.
+[08/01/2021 21:07:59] Sasuke Uchiha [414] criou um [R]Gaara Tunic.
+[08/01/2021 21:09:46] Czz [537] criou um [R]Tobi Mask.
+[08/01/2021 22:06:12] Satanat [346] criou um [R]Akatsuki Hat.
+[08/01/2021 22:59:49] Czz [537] criou um [R]Tobi Mask.
+[09/01/2021 00:19:59] Czz [540] criou um [R]Madara Boots.
+[09/01/2021 20:13:52] Czz [564] criou um [R]Yondaime Tunic.
+[09/01/2021 20:14:09] Czz [564] criou um [R]Yondaime Pants.
+[09/01/2021 20:14:23] Czz [564] criou um [R]Madara Pants.
+[09/01/2021 20:14:40] Czz [564] criou um [R]Hokage Hat.
+[09/01/2021 20:14:51] Czz [564] criou um [R]Madara Armor.
+[09/01/2021 20:15:24] Czz [564] criou um [R]Shodaime Pants.
+[09/01/2021 20:15:36] Czz [564] criou um [R]Shodaime Armor.
+[10/01/2021 19:44:53] White Wather [530] criou um [R]Anbu Armor.
+[10/01/2021 21:18:10] Don Sasuke [453] criou um [E]Red Wind Pants.
+[10/01/2021 22:14:30] Biel Pro Gracz [448] criou um [R]Orochimaru LegRobe.
+[11/01/2021 14:55:15] New Secret [363] criou um [R]Gaara Pants.
+[11/01/2021 14:55:30] New Secret [363] criou um [R]Gaara Pants.
+[11/01/2021 14:55:59] New Secret [363] criou um [R]Gaara Pants.
+[11/01/2021 14:56:17] New Secret [363] criou um [R]Gaara Pants.
+[11/01/2021 14:56:48] New Secret [363] criou um [R]Gaara Pants.
+[11/01/2021 22:44:08] Dio [426] criou um [R]Madara Armor.
+[12/01/2021 18:24:01] Shurubigau [339] criou um [R]Akatsuki Tunic.
+[13/01/2021 07:16:33] Arthuruesslerr [520] criou um [R]Akatsuki Tunic.
+[13/01/2021 07:17:06] Arthuruesslerr [520] criou um [R]Akatsuki Hat.
+[13/01/2021 07:17:32] Arthuruesslerr [520] criou um [R]Akatsuki Hat.
+[13/01/2021 07:17:47] Arthuruesslerr [520] criou um [R]Akatsuki Hat.
+[13/01/2021 07:18:10] Arthuruesslerr [520] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:07:12] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:07:45] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:08:02] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:08:41] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:08:58] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:09:10] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:09:26] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:09:52] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:10:09] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:10:22] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:10:40] Arthuruesslerr [521] criou um [R]Akatsuki Hat.
+[13/01/2021 09:11:12] Arthuruesslerr [521] criou um [E]Akatsuki Hat.
+[13/01/2021 09:11:45] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:11:59] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:12:17] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:12:34] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:13:04] Arthuruesslerr [521] criou um [R]Akatsuki Tunic.
+[13/01/2021 09:13:54] Arthuruesslerr [521] criou um [E]Akatsuki Tunic.
+[13/01/2021 23:56:48] Vimpegarrank [70] criou um [R]Tobi Mask.
+[14/01/2021 01:07:52] Czz [585] criou um [R]Shodaime Boots.
+[14/01/2021 01:08:05] Czz [585] criou um [R]Yondaime Boots.
+[14/01/2021 01:17:27] Czz [585] criou um [R]Nidaime Pants.
+[14/01/2021 16:44:14] Czz [585] criou um [R]Nidaime Armor.
+[16/01/2021 01:10:45] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:11:14] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:11:32] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:11:49] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:12:21] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:12:57] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:13:50] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:14:28] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:15:14] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:15:32] Orochimaru Male [512] criou um [R]Orochimaru Tunic.
+[16/01/2021 01:15:54] Orochimaru Male [512] criou um [E]Orochimaru Tunic.
+[16/01/2021 09:13:00] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 09:13:26] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 09:13:52] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 09:14:12] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 09:14:32] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 09:15:01] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 09:33:06] Back Now [471] criou um [R]Orochimaru LegRobe.
+[16/01/2021 09:33:23] Back Now [471] criou um [R]Orochimaru LegRobe.
+[16/01/2021 09:33:43] Back Now [471] criou um [R]Orochimaru LegRobe.
+[16/01/2021 09:34:06] Back Now [471] criou um [R]Orochimaru LegRobe.
+[16/01/2021 09:35:34] Back Now [471] criou um [R]Orochimaru LegRobe.
+[16/01/2021 09:35:57] Back Now [471] criou um [R]Orochimaru LegRobe.
+[16/01/2021 09:36:20] Back Now [471] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:01:37] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:01:53] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:02:17] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:02:35] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:02:57] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:03:14] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:03:38] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:03:58] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:04:41] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:04:56] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:05:18] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:05:33] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:06:32] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:06:47] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:07:13] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:07:31] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:07:46] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:08:02] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:08:22] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:08:39] Kakashii Male [540] criou um [R]Orochimaru Tunic.
+[16/01/2021 11:09:30] Kakashii Male [540] criou um [E]Orochimaru Tunic.
+[16/01/2021 12:03:33] Kakashii Male [539] criou um [R]Akatsuki Hat.
+[16/01/2021 12:04:08] Kakashii Male [539] criou um [R]Akatsuki Tunic.
+[16/01/2021 12:04:36] Kakashii Male [539] criou um [R]Akatsuki Boots.
+[17/01/2021 12:25:33] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:25:50] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:26:09] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:26:25] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:26:51] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:27:13] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:27:29] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:27:49] Orochimaru Male [511] criou um [R]Orochimaru Tunic.
+[17/01/2021 12:32:27] Orochimaru Male [511] criou um [E]Orochimaru Tunic.
+[17/01/2021 18:02:45] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:03:04] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:03:24] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:03:48] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:04:06] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:04:45] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:05:09] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:05:26] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:06:49] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:07:08] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:07:40] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:07:56] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:08:18] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:08:39] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:09:09] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:09:26] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:10:25] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:10:41] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:11:02] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:11:18] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:11:42] Orochimaru Male [513] criou um [E]Orochimaru Tunic.
+[17/01/2021 18:11:58] Orochimaru Male [513] criou um [E]Orochimaru Tunic.
+[17/01/2021 18:13:00] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:13:16] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:13:38] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:13:53] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:14:20] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:14:35] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:15:01] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:15:14] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:15:41] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:15:56] Kakashii Male [538] criou um [R]Orochimaru Tunic.
+[17/01/2021 18:16:37] Kakashii Male [538] criou um [E]Orochimaru Tunic.
+[17/01/2021 19:11:05] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 19:11:21] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 19:11:38] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 19:12:05] Orochimaru Male [513] criou um [R]Orochimaru Tunic.
+[17/01/2021 19:12:48] Orochimaru Male [513] criou um [E]Orochimaru Tunic.
+[18/01/2021 00:59:34] Beengoludo [186] criou um [E]Hooligan Pants.
+[18/01/2021 00:59:54] Beengoludo [186] criou um [E]Hooligan Pants.
+[18/01/2021 01:00:10] Beengoludo [186] criou um [E]Hooligan Pants.
+[18/01/2021 01:00:26] Beengoludo [186] criou um [E]Hooligan Pants.
+[18/01/2021 01:00:41] Beengoludo [186] criou um [E]Hooligan Pants.
+[18/01/2021 01:00:53] Beengoludo [186] criou um [E]Hooligan Pants.
+[18/01/2021 04:16:26] Good Nie [557] criou um [R]Tobi Mask.
+[18/01/2021 04:16:45] Good Nie [557] criou um [R]Yondaime Pants.
+[18/01/2021 04:17:00] Good Nie [557] criou um [R]Yondaime Tunic.
+[18/01/2021 04:17:14] Good Nie [557] criou um [R]Yondaime Boots.
+[18/01/2021 04:19:12] Good Nie [557] criou um [R]Shodaime Armor.
+[18/01/2021 04:19:30] Good Nie [557] criou um [R]Hokage Hat.
+[18/01/2021 04:19:45] Good Nie [557] criou um [R]Shodaime Pants.
+[18/01/2021 04:20:03] Good Nie [557] criou um [R]Shodaime Boots.
+[18/01/2021 04:21:14] Good Nie [557] criou um [R]Nidaime ForeHead.
+[18/01/2021 04:21:29] Good Nie [557] criou um [R]Nidaime Boots.
+[18/01/2021 22:57:01] Emi Nem [519] criou um [R]Orochimaru LegRobe.
+[18/01/2021 22:58:00] Emi Nem [519] criou um [R]Orochimaru LegRobe.
+[18/01/2021 22:58:27] Emi Nem [519] criou um [R]Orochimaru LegRobe.
+[19/01/2021 17:30:27] Morty [485] criou um [R]Shodaime Armor.
+[20/01/2021 04:29:17] Eyeofdeath [503] criou um [R]Madara Armor.
+[20/01/2021 04:29:34] Eyeofdeath [503] criou um [R]Madara Boots.
+[20/01/2021 04:29:51] Eyeofdeath [503] criou um [R]Madara Pants.
+[21/01/2021 21:06:38] Beengoludo [239] criou um [R]Orochimaru Tunic.
+[22/01/2021 02:00:09] Severus [474] criou um [R]Shodaime Armor.
+[22/01/2021 12:11:35] Yato [559] criou um [R]Madara Armor.
+[22/01/2021 21:15:25] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:15:42] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:16:00] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:16:14] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:16:34] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:16:49] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:17:09] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:17:25] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:17:41] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:18:06] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:18:19] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:18:38] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:18:56] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:19:20] Orochimaru Male [514] criou um [E]Orochimaru Tunic.
+[22/01/2021 21:20:01] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[22/01/2021 21:20:14] Orochimaru Male [514] criou um [R]Orochimaru Tunic.
+[23/01/2021 02:18:09] Kibutsuji Muzan [477] criou um [R]Tobi Mask.
+[23/01/2021 02:18:25] Kibutsuji Muzan [477] criou um [R]Yondaime Pants.
+[23/01/2021 03:05:59] Dorytos [505] criou um [R]Yondaime Tunic.
+[23/01/2021 03:20:45] Haku Rxd [464] criou um [R]Madara Pants.
+[23/01/2021 03:49:59] Katabudo [556] criou um [R]Madara Boots.
+[23/01/2021 03:50:33] Katabudo [556] criou um [R]Madara Armor.
+[23/01/2021 03:52:05] Haku Rxd [464] criou um [R]Shodaime Boots.
+[23/01/2021 03:53:39] Luizinha Amarela [583] criou um [R]Madara Pants.
+[23/01/2021 09:17:26] Fake Death [147] criou um [R]Puppet Hat.
+[23/01/2021 12:00:19] Dorytos [504] criou um [R]Yondaime Pants.
+[23/01/2021 21:57:09] Wiser [523] criou um [R]Akatsuki Boots.
+[24/01/2021 02:27:49] Hisoka [35] criou um [R]Shodaime Armor.
+[24/01/2021 04:20:48] Czz [584] criou um [R]Yondaime Pants.
+[24/01/2021 04:21:14] Czz [584] criou um [R]Tobi Mask.
+[24/01/2021 04:21:34] Czz [584] criou um [R]Yondaime Boots.
+[24/01/2021 04:21:56] Czz [584] criou um [R]Yondaime Tunic.
+[24/01/2021 10:55:31] Torment [579] criou um [R]Shodaime Armor.
+[24/01/2021 10:57:24] Torment [579] criou um [R]Shodaime Pants.
+[24/01/2021 13:34:11] Snakedown [401] criou um [R]Jiraya ForeHead.
+[24/01/2021 19:49:27] Do Corre [413] criou um [R]Icy Pants.
+[24/01/2021 23:40:12] Amicus Curiae [525] criou um [R]Tobi Mask.
+[25/01/2021 11:34:44] Do Corre [438] criou um [R]Icy Pants.
+[25/01/2021 13:32:58] Do Corre [448] criou um [R]Jiraya ForeHead.
+[25/01/2021 13:33:24] Do Corre [448] criou um [R]Jiraya Shirt.
+[25/01/2021 13:34:06] Do Corre [448] criou um [R]Jiraya ForeHead.
+[25/01/2021 14:39:01] Amicus Curiae [554] criou um [R]Madara Armor.
+[25/01/2021 14:39:18] Amicus Curiae [554] criou um [R]Madara Pants.
+[25/01/2021 14:52:40] Do Corre [453] criou um [R]Jiraya ForeHead.
+[25/01/2021 14:53:26] Do Corre [453] criou um [R]Jiraya ForeHead.
+[25/01/2021 14:53:59] Do Corre [453] criou um [R]Jiraya ForeHead.
+[25/01/2021 14:55:26] Do Corre [453] criou um [R]Jiraya ForeHead.
+[25/01/2021 14:58:40] Do Corre [453] criou um [R]Jiraya Shirt.
+[25/01/2021 14:59:27] Do Corre [453] criou um [R]Jiraya Shirt.
+[25/01/2021 16:04:36] Beppler [560] criou um [R]Tobi Mask.
+[25/01/2021 16:05:58] Petista Do Deserto [557] criou um [R]Madara Armor.
+[25/01/2021 21:11:04] Atura Ou Surta [513] criou um [E]Red Wind Pants.
+[25/01/2021 21:35:40] Petista Do Deserto [557] criou um [R]Shodaime Armor.
+[25/01/2021 23:33:13] Saudades VIda [578] criou um [R]Hokage Hat.
+[26/01/2021 03:13:29] Lord Azuno [258] criou um [R]Anbu Armor.
+[26/01/2021 08:58:37] Will [430] criou um [R]Anbu Armor.
+[26/01/2021 09:10:26] Tilapia [502] criou um [R]Madara Boots.
+[26/01/2021 09:11:43] Tanjiro [468] criou um [R]Madara Pants.
+[26/01/2021 09:52:02] Drum Dead [516] criou um [R]Madara Pants.
+[26/01/2021 10:42:36] Do Corre [452] criou um [R]Jiraya Shirt.
+[26/01/2021 11:21:42] Yondaime Hokage [602] criou um [R]Tobi Mask.
+[26/01/2021 11:23:17] Big Tits Porn [531] criou um [R]Shodaime Boots.
+[26/01/2021 11:23:59] Big Tits Porn [531] criou um [R]Shodaime Pants.
+[26/01/2021 13:45:48] Tilapia [501] criou um [R]Madara Armor.
+[26/01/2021 14:14:13] AIN ChuvaVoDerrete [271] criou um [R]Icy Pants.
+[26/01/2021 14:14:22] AIN ChuvaVoDerrete [271] criou um [R]Icy Pants.
+[26/01/2021 14:14:32] AIN ChuvaVoDerrete [271] criou um [R]Icy Pants.
+[26/01/2021 14:14:46] AIN ChuvaVoDerrete [271] criou um [R]Icy Pants.
+[26/01/2021 14:14:56] AIN ChuvaVoDerrete [271] criou um [R]Icy Pants.
+[26/01/2021 14:15:09] AIN ChuvaVoDerrete [271] criou um [R]Icy Pants.
+[26/01/2021 14:27:07] Do Corre [453] criou um [R]Jiraya ForeHead.
+[26/01/2021 14:27:27] Do Corre [453] criou um [R]Jiraya ForeHead.
+[26/01/2021 16:51:48] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:51:59] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:52:09] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:52:33] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:52:56] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:53:14] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:53:25] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:53:36] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:53:57] AIN ChuvaVoDerrete [331] criou um [R]Icy Pants.
+[26/01/2021 16:54:32] Explosao Sanguinaria [279] criou um [R]Icy Pants.
+[26/01/2021 16:55:47] AIN ChuvaVoDerrete [331] criou um [E]Icy Pants.
+[26/01/2021 18:26:00] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:27:30] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:30:59] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:31:23] Nagato Sexy [454] criou um [R]Yondaime Tunic.
+[26/01/2021 18:31:56] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:32:58] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:33:44] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:34:07] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:34:36] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:34:58] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:35:17] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:35:29] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:35:46] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:35:57] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:36:39] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:36:50] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:37:05] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:37:17] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:37:34] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:37:45] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:38:01] Do Corre [459] criou um [R]Icy Pants.
+[26/01/2021 18:38:37] Do Corre [459] criou um [E]Icy Pants.
+[26/01/2021 18:39:40] Do Corre [459] criou um [E]Icy Pants.
+[26/01/2021 18:53:31] Sem Hearths [400] criou um [R]Akatsuki Boots.
+[26/01/2021 19:07:13] Libra [180] criou um [R]Akatsuki Boots.
+[26/01/2021 19:11:43] Linked [524] criou um [R]Tobi Mask.
+[26/01/2021 19:21:42] Kevin [263] criou um [R]Akatsuki Boots.
+[26/01/2021 19:24:21] Ossudo [553] criou um [R]Orochimaru Tunic.
+[26/01/2021 20:31:50] Dj Pedro [594] criou um [R]Tobi Mask.
+[26/01/2021 20:53:23] Jaca [471] criou um [R]Akatsuki Hat.
+[26/01/2021 20:53:55] Jaca [471] criou um [R]Akatsuki Hat.
+[26/01/2021 20:55:35] Jaca [471] criou um [R]Akatsuki Hat.
+[26/01/2021 20:56:42] Jaca [471] criou um [R]Akatsuki Boots.
+[26/01/2021 20:57:20] Jaca [471] criou um [R]Akatsuki Boots.
+[26/01/2021 20:57:50] Jaca [471] criou um [R]Akatsuki Tunic.
+[26/01/2021 20:58:04] Jaca [471] criou um [R]Akatsuki Tunic.
+[26/01/2021 20:58:48] Jaca [471] criou um [R]Akatsuki Tunic.
+[26/01/2021 20:59:16] Jaca [471] criou um [R]Akatsuki Tunic.
+[26/01/2021 21:00:17] Jaca [471] criou um [R]Akatsuki Hat.
+[26/01/2021 21:00:38] Jaca [471] criou um [R]Akatsuki Boots.
+[26/01/2021 22:06:38] Jaca [473] criou um [R]Akatsuki Boots.
+[26/01/2021 22:06:57] Jaca [473] criou um [R]Akatsuki Boots.
+[26/01/2021 22:07:20] Jaca [473] criou um [R]Akatsuki Boots.
+[26/01/2021 22:07:37] Jaca [473] criou um [R]Akatsuki Boots.
+[26/01/2021 22:08:14] Jaca [473] criou um [R]Akatsuki Hat.
+[26/01/2021 22:08:36] Jaca [473] criou um [R]Akatsuki Hat.
+[26/01/2021 22:09:00] Jaca [473] criou um [R]Akatsuki Hat.
+[26/01/2021 22:09:21] Jaca [473] criou um [R]Akatsuki Hat.
+[26/01/2021 22:09:49] Jaca [473] criou um [R]Akatsuki Tunic.
+[26/01/2021 22:10:11] Jaca [473] criou um [R]Akatsuki Tunic.
+[26/01/2021 22:10:27] Jaca [473] criou um [R]Akatsuki Tunic.
+[26/01/2021 22:23:55] Noah [547] criou um [R]Yondaime Tunic.
+[26/01/2021 22:37:20] Gaku [564] criou um [R]Shodaime Armor.
+[26/01/2021 22:38:28] Gaku [564] criou um [R]Madara Armor.
+[26/01/2021 23:23:05] Noah [547] criou um [R]Tobi Mask.
+[26/01/2021 23:42:14] Emerss Ty [572] criou um [R]Yondaime Boots.
+[26/01/2021 23:43:14] Emerss Ty [572] criou um [R]Yondaime Tunic.
+[26/01/2021 23:43:30] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:43:42] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:43:47] Emerss Ty [572] criou um [R]Yondaime Pants.
+[26/01/2021 23:43:55] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:44:09] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:44:22] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:44:35] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:44:47] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:45:02] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:45:16] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:45:34] Uorochi [520] criou um [R]Anbu Armor.
+[26/01/2021 23:45:50] Uorochi [520] criou um [E]Anbu Armor.
+[27/01/2021 03:38:51] Hurricaane [428] criou um [R]Jiraya Shirt.
+[27/01/2021 03:39:49] Hurricaane [428] criou um [R]Jiraya Shirt.
+[27/01/2021 08:21:00] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:21:12] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:21:40] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:22:00] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:22:13] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:22:23] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:22:35] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:22:45] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:22:56] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:24:22] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:24:33] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:24:44] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:24:54] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:25:15] Uorochi [543] criou um [R]Anbu Armor.
+[27/01/2021 08:35:12] Uorochi [543] criou um [E]Anbu Armor.
+[27/01/2021 10:23:39] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:23:49] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:23:59] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:06] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:13] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:20] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:27] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:35] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:44] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:50] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:24:59] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:10] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:17] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:25] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:32] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:39] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:46] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:25:53] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:26:03] Gerubeba Revoltz [539] criou um [R]Anbu Armor.
+[27/01/2021 10:27:08] Gerubeba Revoltz [539] criou um [E]Anbu Armor.
+[27/01/2021 10:28:43] Gerubeba Revoltz [539] criou um [E]Anbu Armor.
+[27/01/2021 10:47:08] Jaca [473] criou um [R]Akatsuki Boots.
+[27/01/2021 10:47:27] Jaca [473] criou um [R]Akatsuki Boots.
+[27/01/2021 10:48:07] Jaca [473] criou um [R]Akatsuki Hat.
+[27/01/2021 10:49:13] Jaca [473] criou um [R]Akatsuki Tunic.
+[27/01/2021 10:49:34] Jaca [473] criou um [R]Akatsuki Tunic.
+[27/01/2021 10:50:01] Jaca [473] criou um [E]Akatsuki Boots.
+[27/01/2021 12:21:26] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:21:37] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:21:44] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:21:57] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:22:03] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:22:11] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:22:41] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:04] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:19] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:27] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:33] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:40] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:47] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:23:54] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:24:01] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:24:43] Gerubeba Revoltz [543] criou um [R]Anbu Armor.
+[27/01/2021 12:25:51] Gerubeba Revoltz [543] criou um [E]Anbu Armor.
+[27/01/2021 14:26:36] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:26:50] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:27:21] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:27:30] Gerubeba Revoltz [549] criou um [E]Anbu Armor.
+[27/01/2021 14:27:42] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:27:54] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:28:10] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:28:21] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:28:33] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:28:44] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:29:00] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:29:12] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:29:26] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:29:37] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:29:48] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:30:03] Gerubeba Revoltz [549] criou um [E]Anbu Armor.
+[27/01/2021 14:30:14] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 14:30:31] Gerubeba Revoltz [549] criou um [R]Anbu Armor.
+[27/01/2021 18:57:40] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:57:57] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:58:08] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:58:17] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:58:25] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:58:45] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:58:53] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:59:02] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:59:09] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:59:18] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 18:59:56] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:00:11] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:00:18] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:00:41] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:00:54] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:01:04] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:01:13] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:01:21] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:01:33] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:01:44] Gerubeba Revoltz [553] criou um [R]Anbu Armor.
+[27/01/2021 19:02:08] Gerubeba Revoltz [553] criou um [E]Anbu Armor.
+[27/01/2021 19:02:21] Gerubeba Revoltz [553] criou um [E]Anbu Armor.
+[27/01/2021 19:22:32] Hayabusa [545] criou um [R]Yondaime Tunic.
+[27/01/2021 19:22:51] Hayabusa [545] criou um [R]Yondaime Pants.
+[27/01/2021 19:23:07] Hayabusa [545] criou um [R]Yondaime Boots.
+[27/01/2021 19:23:27] Hayabusa [545] criou um [R]Tobi Mask.
+[27/01/2021 19:23:49] Hayabusa [545] criou um [R]Madara Armor.
+[27/01/2021 19:24:07] Hayabusa [545] criou um [R]Madara Pants.
+[27/01/2021 19:24:25] Hayabusa [545] criou um [R]Madara Boots.
+[27/01/2021 20:09:32] Otagan [386] criou um [R]Akatsuki Boots.
+[27/01/2021 22:47:23] StalarK [567] criou um [R]Shodaime Armor.
+[27/01/2021 22:48:05] StalarK [567] criou um [R]Madara Armor.
+[27/01/2021 22:48:42] StalarK [567] criou um [R]Madara Boots.
+[27/01/2021 22:49:36] StalarK [567] criou um [R]Shodaime Pants.
+[28/01/2021 02:29:36] Gerubeba Revoltz [559] criou um [R]Anbu Armor.
+[28/01/2021 02:29:44] Gerubeba Revoltz [559] criou um [R]Anbu Armor.
+[28/01/2021 02:29:56] Gerubeba Revoltz [559] criou um [R]Anbu Armor.
+[28/01/2021 02:30:13] Gerubeba Revoltz [559] criou um [R]Anbu Armor.
+[28/01/2021 02:31:56] Gerubeba Revoltz [559] criou um [R]Anbu Armor.
+[28/01/2021 02:32:08] Gerubeba Revoltz [559] criou um [E]Anbu Armor.
+[28/01/2021 02:33:16] Gerubeba Revoltz [559] criou um [L]Anbu Armor.
+[28/01/2021 06:24:37] StalarK [567] criou um [R]Tobi Mask.
+[28/01/2021 06:25:42] StalarK [567] criou um [R]Madara Pants.
+[28/01/2021 06:26:56] StalarK [567] criou um [R]Yondaime Tunic.
+[28/01/2021 06:28:12] StalarK [567] criou um [R]Yondaime Boots.
+[28/01/2021 06:29:44] StalarK [567] criou um [R]Yondaime Pants.
+[28/01/2021 06:30:27] StalarK [567] criou um [R]Nidaime Armor.
+[28/01/2021 06:32:02] StalarK [567] criou um [R]Nidaime Pants.
+[28/01/2021 06:32:45] StalarK [567] criou um [R]Nidaime ForeHead.
+[28/01/2021 06:33:08] StalarK [567] criou um [R]Nidaime Boots.
+[28/01/2021 06:45:05] StalarK [567] criou um [R]Shodaime Boots.
+[28/01/2021 06:50:40] StalarK [567] criou um [R]Hokage Hat.
+[28/01/2021 11:02:19] Harley [457] criou um [R]Dragon ForeHead.
+[28/01/2021 11:02:39] Harley [457] criou um [R]Dragon Pants.
+[28/01/2021 11:02:56] Harley [457] criou um [R]Dragon Boots.
+[28/01/2021 11:03:07] Harley [457] criou um [R]Dragon Armor.
+[28/01/2021 13:57:26] Bloocke [466] criou um [R]Shodaime Armor.
+[28/01/2021 14:10:51] Minhoca [587] criou um [R]Yondaime Pants.
+[28/01/2021 14:14:47] Choro Do Ciclope [511] criou um [R]Madara Pants.
+[28/01/2021 15:28:51] StalarK [571] criou um [R]Madara Armor.
+[28/01/2021 15:29:51] StalarK [571] criou um [R]Madara Pants.
+[28/01/2021 19:40:39] Nogabilided [547] criou um [R]Jiraya ForeHead.
+[28/01/2021 19:42:20] Nogabilided [547] criou um [R]Jiraya Shirt.
+[29/01/2021 11:58:03] Hadesno De Nagato [450] criou um [R]Akatsuki Boots.
+[29/01/2021 12:44:48] Churumelinha [230] criou um [R]Orochimaru Tunic.
+[29/01/2021 13:31:15] Psy Strong [579] criou um [R]Madara Armor.
+[29/01/2021 14:01:08] Bloocke [466] criou um [R]Shodaime Pants.
+[29/01/2021 14:13:40] Plug [28] criou um [R]Akatsuki Boots.
+[29/01/2021 14:29:33] Lee Das Ervas [463] criou um [R]Shodaime Boots.
+[29/01/2021 15:07:34] Ossudo [556] criou um [R]Hokage Hat.
+[29/01/2021 16:04:43] Yondaime Hokage [599] criou um [R]Yondaime Tunic.
+[29/01/2021 16:04:57] Yondaime Hokage [599] criou um [R]Yondaime Boots.
+[29/01/2021 16:41:11] Yunk Drugs [45] criou um [R]Akatsuki Tunic.
+[29/01/2021 19:29:57] Yunk Drugs [130] criou um [E]Hooligan Pants.
+[29/01/2021 20:41:46] Espancando Tudo [494] criou um [R]Yondaime Pants.
+[29/01/2021 23:05:47] Queiroz De Magebot [532] criou um [R]Tobi Mask.
+[30/01/2021 09:18:57] Kamarada [382] criou um [R]Renegade Pants.
+[30/01/2021 09:19:28] Kamarada [382] criou um [R]Renegade Pants.
+[30/01/2021 09:19:50] Kamarada [382] criou um [R]Renegade Pants.
+[30/01/2021 09:20:04] Kamarada [382] criou um [R]Renegade Pants.
+[30/01/2021 13:22:53] Sakurama [522] criou um [R]Jiraya Shirt.
+[30/01/2021 13:23:10] Sakurama [522] criou um [R]Jiraya Shirt.
+[30/01/2021 13:23:22] Sakurama [522] criou um [R]Jiraya Shirt.
+[30/01/2021 13:23:43] Sakurama [522] criou um [R]Jiraya Shirt.
+[30/01/2021 13:23:57] Sakurama [522] criou um [R]Jiraya Shirt.
+[30/01/2021 14:56:01] Minhoca [587] criou um [R]Madara Boots.
+[30/01/2021 20:01:05] Sakurama [527] criou um [R]Jiraya Shirt.
+[30/01/2021 20:01:33] Sakurama [527] criou um [R]Jiraya Shirt.
+[30/01/2021 20:01:55] Sakurama [527] criou um [R]Jiraya Shirt.
+[30/01/2021 20:02:14] Sakurama [527] criou um [R]Jiraya Shirt.
+[30/01/2021 20:02:34] Sakurama [527] criou um [R]Jiraya Shirt.
+[30/01/2021 20:03:38] Sakurama [527] criou um [E]Jiraya Shirt.
+[30/01/2021 21:21:12] Otagan [481] criou um [R]Uchiha Pants.
+[31/01/2021 01:12:44] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:13:02] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:13:24] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:13:41] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:13:58] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:14:12] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:14:31] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:14:54] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 01:15:09] Sakurama [535] criou um [R]Jiraya Shirt.
+[31/01/2021 11:13:04] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:13:25] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:13:39] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:13:51] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:14:07] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:14:29] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:14:51] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:15:11] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:15:34] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:15:52] Sakurama [545] criou um [R]Jiraya Shirt.
+[31/01/2021 11:26:05] Favelado [498] criou um [R]Madara Boots.
+[31/01/2021 12:55:25] Tristeza Eterna [301] criou um [E]Hooligan Pants.
+[31/01/2021 16:18:16] Sakurama [550] criou um [E]Jiraya Shirt.
+[31/01/2021 16:18:49] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:19:14] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:19:28] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:19:42] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:19:59] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:20:15] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:20:29] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:20:44] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:21:00] Sakurama [550] criou um [R]Jiraya Shirt.
+[31/01/2021 16:21:15] Sakurama [550] criou um [E]Jiraya Shirt.
+[31/01/2021 20:15:02] Queiroz De Magebot [558] criou um [R]Hokage Hat.
+[01/02/2021 00:34:20] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:34:40] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:35:00] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:35:19] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:35:37] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:36:00] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:36:23] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:36:42] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:37:05] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:37:20] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:44:22] Sakurama [555] criou um [R]Jiraya Shirt.
+[01/02/2021 00:44:46] Sakurama [555] criou um [E]Jiraya Shirt.
+[01/02/2021 05:53:32] Taliban [480] criou um [R]Madara Armor.
+[01/02/2021 14:41:18] Queiroz [526] criou um [R]Madara Pants.
+[01/02/2021 14:43:51] Sakurama [557] criou um [R]Jiraya Shirt.
+[01/02/2021 14:44:02] Sakurama [557] criou um [E]Jiraya Shirt.
+[01/02/2021 14:44:22] Sakurama [557] criou um [R]Jiraya Shirt.
+[01/02/2021 14:44:45] Sakurama [557] criou um [R]Jiraya Shirt.
+[01/02/2021 14:45:00] Sakurama [557] criou um [R]Jiraya Shirt.
+[01/02/2021 14:45:19] Sakurama [557] criou um [R]Jiraya Shirt.
+[01/02/2021 21:34:37] Shinobi Lendario [509] criou um [R]Tobi Mask.
+[01/02/2021 21:34:54] Shinobi Lendario [509] criou um [R]Madara Armor.
+[01/02/2021 21:35:08] Shinobi Lendario [509] criou um [R]Madara Pants.
+[01/02/2021 21:35:23] Shinobi Lendario [509] criou um [R]Madara Boots.
+[01/02/2021 21:35:41] Shinobi Lendario [509] criou um [R]Yondaime Tunic.
+[01/02/2021 21:35:53] Shinobi Lendario [509] criou um [R]Yondaime Pants.
+[01/02/2021 21:36:08] Shinobi Lendario [509] criou um [R]Yondaime Boots.
+[02/02/2021 17:35:17] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:37:37] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:38:02] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:38:30] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:38:56] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:39:24] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:39:45] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:40:11] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:40:32] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:41:01] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:41:36] Bolsonade Te Trava [364] criou um [E]Speed Boots.
+[02/02/2021 17:42:11] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:42:46] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:43:19] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:43:48] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:44:31] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:47:01] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:47:21] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:47:54] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:48:18] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:48:38] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:48:52] Bolsonade Te Trava [364] criou um [R]Speed Boots.
+[02/02/2021 17:51:01] Bolsonade Te Trava [364] criou um [E]Speed Boots.
+[02/02/2021 19:41:40] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:42:26] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:43:02] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:43:15] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:43:28] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:44:04] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:44:17] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:44:44] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:45:19] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:45:30] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:46:38] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:46:50] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:47:21] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:47:41] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:47:53] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:48:05] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:48:21] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:48:31] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:48:47] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:48:58] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:49:12] Bolsonade Te Trava [373] criou um [R]Speed Boots.
+[02/02/2021 19:50:44] Bolsonade Te Trava [373] criou um [E]Speed Boots.
+[02/02/2021 19:51:22] Bolsonade Te Trava [373] criou um [E]Speed Boots.
+[02/02/2021 20:53:57] Thanos [516] criou um [R]Tobi Mask.
+[02/02/2021 20:59:50] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:00:05] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:00:18] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:00:29] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:00:53] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:01:33] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:32:32] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:32:42] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:32:55] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:33:08] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:33:27] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:33:43] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:33:47] Shushui [533] criou um [R]Yondaime Pants.
+[02/02/2021 21:33:58] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 21:37:38] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:39:03] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:39:34] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:40:12] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:40:28] Voldemort [523] criou um [R]Speed Boots.
+[02/02/2021 21:40:48] Voldemort [523] criou um [E]Speed Boots.
+[02/02/2021 21:47:41] Light Deusa Coelho [574] criou um [R]Shodaime Boots.
+[02/02/2021 21:47:53] Light Deusa Coelho [574] criou um [R]Shodaime Pants.
+[02/02/2021 21:48:21] Light Deusa Coelho [574] criou um [R]Hokage Hat.
+[02/02/2021 22:04:00] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 22:04:18] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 22:04:38] Seu Sacana [539] criou um [R]Speed Boots.
+[02/02/2021 22:04:56] Seu Sacana [539] criou um [E]Speed Boots.
+[02/02/2021 22:09:24] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:09:45] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:10:11] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:10:21] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:10:34] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:10:59] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:11:13] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:11:24] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:11:38] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:11:48] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:12:30] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:13:41] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:13:58] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:14:17] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:14:28] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:14:44] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:14:56] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:15:11] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:15:22] Bolsonade Te Trava [381] criou um [R]Speed Boots.
+[02/02/2021 22:17:38] Bolsonade Te Trava [381] criou um [E]Speed Boots.
+[02/02/2021 22:18:06] Bolsonade Te Trava [381] criou um [E]Speed Boots.
+[02/02/2021 22:46:47] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 22:46:59] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 22:47:11] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 22:47:24] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 22:47:35] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:04:20] Uramakihs [450] criou um [R]Jiraya ForeHead.
+[02/02/2021 23:04:47] Uramakihs [450] criou um [R]Jiraya ForeHead.
+[02/02/2021 23:05:18] Uramakihs [450] criou um [R]Icy Pants.
+[02/02/2021 23:05:33] Uramakihs [450] criou um [R]Icy Pants.
+[02/02/2021 23:06:31] Uramakihs [450] criou um [R]Icy Pants.
+[02/02/2021 23:06:49] Uramakihs [450] criou um [R]Icy Pants.
+[02/02/2021 23:07:07] Uramakihs [450] criou um [R]Icy Pants.
+[02/02/2021 23:07:21] Uramakihs [450] criou um [R]Icy Pants.
+[02/02/2021 23:08:05] Uramakihs [450] criou um [R]Jiraya Shirt.
+[02/02/2021 23:42:38] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:42:50] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:44:12] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:44:24] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:44:37] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:44:49] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:45:15] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:45:25] Seu Sacana [540] criou um [E]Speed Boots.
+[02/02/2021 23:45:40] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:46:03] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:46:13] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:46:33] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:46:46] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:47:10] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:47:25] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:47:35] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:47:51] Seu Sacana [540] criou um [E]Speed Boots.
+[02/02/2021 23:49:59] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:50:14] Seu Sacana [540] criou um [R]Speed Boots.
+[02/02/2021 23:50:27] Seu Sacana [540] criou um [R]Speed Boots.
+[03/02/2021 00:53:13] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:53:32] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:53:43] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:53:57] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:54:13] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:54:25] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:54:44] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:54:56] Seu Sacana [541] criou um [E]Speed Boots.
+[03/02/2021 00:55:11] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:55:30] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:55:42] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:55:59] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:56:13] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 00:56:32] Seu Sacana [541] criou um [R]Speed Boots.
+[03/02/2021 01:45:50] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:46:10] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:46:26] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:46:51] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:48:22] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:48:36] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:49:03] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:49:25] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:49:45] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:50:03] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:50:15] Kaguya [583] criou um [E]Speed Boots.
+[03/02/2021 01:50:50] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:51:02] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:51:47] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:52:00] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:52:21] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:52:37] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:52:52] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 01:53:06] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 02:07:32] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 02:07:47] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 02:08:07] Kaguya [583] criou um [E]Speed Boots.
+[03/02/2021 02:08:21] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 02:08:39] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 02:08:53] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 02:10:12] Kaguya [583] criou um [R]Speed Boots.
+[03/02/2021 03:00:34] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:00:57] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:01:12] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:01:38] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:01:54] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:02:16] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:02:32] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:03:09] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:03:42] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:03:55] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:04:45] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:05:06] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:05:39] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:05:55] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:06:21] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:06:58] Cyrus [500] criou um [E]Speed Boots.
+[03/02/2021 03:07:24] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:07:51] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:08:07] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:08:52] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:09:10] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:09:45] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:10:05] Cyrus [500] criou um [E]Speed Boots.
+[03/02/2021 03:11:01] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:11:31] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 03:12:16] Cyrus [500] criou um [R]Speed Boots.
+[03/02/2021 06:07:09] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:07:31] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:08:02] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:08:20] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:09:22] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:09:43] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:10:08] Cyrus [501] criou um [E]Speed Boots.
+[03/02/2021 06:10:26] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:10:40] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:11:02] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:11:13] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:11:45] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:11:55] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:12:26] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:12:48] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:13:35] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:13:48] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:14:09] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:14:34] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:15:02] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:15:15] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:15:29] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:15:45] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:16:06] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:16:51] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:17:02] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:17:23] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:17:33] Cyrus [501] criou um [R]Speed Boots.
+[03/02/2021 06:18:35] Cyrus [501] criou um [E]Speed Boots.
+[03/02/2021 06:18:47] Cyrus [501] criou um [E]Speed Boots.
+[03/02/2021 06:28:40] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:29:07] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:29:36] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:29:57] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:30:09] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:30:23] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:30:38] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:30:55] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:31:06] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:31:22] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:31:35] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:31:52] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:32:16] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:32:38] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:32:51] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:33:13] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:33:25] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:33:44] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:33:56] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:35:07] Bolsonade Te Trava [409] criou um [E]Speed Boots.
+[03/02/2021 06:35:42] Bolsonade Te Trava [409] criou um [E]Speed Boots.
+[03/02/2021 06:36:40] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 06:59:38] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 06:59:52] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:00:10] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:00:20] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:00:46] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:01:02] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:01:19] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:01:31] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:01:51] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:02:04] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:02:22] Seu Sacana [542] criou um [E]Speed Boots.
+[03/02/2021 07:02:42] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:02:53] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:03:12] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:03:23] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:03:37] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:03:48] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:04:04] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:04:13] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:04:31] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:04:48] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:05:01] Seu Sacana [542] criou um [E]Speed Boots.
+[03/02/2021 07:05:27] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:05:39] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:05:58] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:06:08] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:06:23] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:06:34] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:06:50] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:07:18] Seu Sacana [542] criou um [E]Speed Boots.
+[03/02/2021 07:07:58] Seu Sacana [542] criou um [R]Speed Boots.
+[03/02/2021 07:11:32] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:11:44] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:12:01] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:12:15] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:12:32] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:12:43] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:13:00] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:13:12] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:13:26] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:13:37] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:14:02] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:14:13] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:14:30] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:14:44] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:15:01] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:15:13] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:15:27] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:15:55] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:16:07] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:16:21] Bolsonade Te Trava [409] criou um [R]Speed Boots.
+[03/02/2021 07:17:22] Bolsonade Te Trava [409] criou um [E]Speed Boots.
+[03/02/2021 07:17:56] Bolsonade Te Trava [409] criou um [E]Speed Boots.
+[03/02/2021 07:18:32] Bolsonade Te Trava [409] criou um [L]Speed Boots.
+[03/02/2021 08:10:57] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:11:16] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:11:26] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:11:39] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:11:53] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:12:06] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:12:17] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:13:26] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:13:43] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:14:02] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:14:12] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:14:27] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:14:37] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:15:10] Bolsonade Te Trava [411] criou um [E]Speed Boots.
+[03/02/2021 08:15:33] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:15:51] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:16:01] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:16:18] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:16:29] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:16:43] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:16:53] Bolsonade Te Trava [411] criou um [R]Speed Boots.
+[03/02/2021 08:17:45] Bolsonade Te Trava [411] criou um [E]Speed Boots.
+[03/02/2021 08:24:38] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:24:57] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:25:18] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:25:32] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:25:48] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:25:58] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:26:11] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:26:22] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:26:56] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:27:06] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:27:16] Seu Sacana [543] criou um [E]Speed Boots.
+[03/02/2021 08:27:31] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:27:44] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:27:58] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:28:32] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:33:13] Seu Sacana [543] criou um [R]Speed Boots.
+[03/02/2021 08:33:25] Seu Sacana [543] criou um [E]Speed Boots.
+[03/02/2021 08:33:40] Seu Sacana [543] criou um [L]Speed Boots.
+[03/02/2021 12:08:51] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:09:13] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:09:32] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:09:41] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:09:57] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:10:08] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:10:26] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:10:36] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:10:51] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:11:02] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:11:23] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:11:34] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:11:53] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:12:05] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:12:26] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:12:37] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:13:02] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:13:15] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:13:33] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:13:44] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:13:55] Cyrus [504] criou um [E]Speed Boots.
+[03/02/2021 12:14:06] Cyrus [504] criou um [E]Speed Boots.
+[03/02/2021 12:14:25] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:14:36] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:15:01] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:15:29] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:15:45] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:15:56] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:18:14] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:18:26] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 12:50:34] Queiroz [528] criou um [R]Madara Boots.
+[03/02/2021 12:50:44] Queiroz [528] criou um [R]Madara Armor.
+[03/02/2021 13:04:49] Queiroz Monstrao [551] criou um [R]Yondaime Boots.
+[03/02/2021 13:32:09] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 13:32:19] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 13:32:35] Cyrus [504] criou um [R]Speed Boots.
+[03/02/2021 13:33:49] Cyrus [504] criou um [E]Speed Boots.
+[03/02/2021 21:31:21] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:31:39] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:31:51] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:32:03] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:32:12] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:32:24] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:32:33] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:32:49] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:32:59] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:33:38] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:33:48] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:33:59] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:34:10] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:34:23] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:34:35] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:35:14] Bolsonade Te Trava [419] criou um [E]Speed Boots.
+[03/02/2021 21:37:02] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:50:18] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:50:28] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:50:38] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:50:48] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:51:06] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:51:41] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:52:15] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:52:32] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:52:47] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:53:06] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:53:16] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:53:34] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:53:44] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:53:56] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:54:07] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:54:23] Bolsonade Te Trava [419] criou um [R]Speed Boots.
+[03/02/2021 21:56:33] Bolsonade Te Trava [419] criou um [E]Speed Boots.
+[03/02/2021 21:56:44] Bolsonade Te Trava [419] criou um [E]Speed Boots.
+[03/02/2021 22:21:01] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:21:15] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:21:29] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:31:22] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:34:47] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:36:27] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:36:37] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:37:33] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:37:44] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:38:03] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:38:14] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:38:29] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:38:39] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:39:03] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[03/02/2021 22:41:46] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:41:58] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:42:12] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 22:42:39] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[03/02/2021 23:35:02] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:35:31] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:36:00] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:36:54] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:38:44] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:38:54] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:39:06] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:39:17] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:39:29] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:39:50] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:40:04] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:40:18] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:40:28] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:40:43] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:40:53] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:41:14] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:41:23] Bolsonade Te Trava [422] criou um [R]Speed Boots.
+[03/02/2021 23:42:13] Bolsonade Te Trava [422] criou um [E]Speed Boots.
+[03/02/2021 23:42:25] Bolsonade Te Trava [422] criou um [E]Speed Boots.
+[04/02/2021 01:06:46] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:07:02] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:07:11] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:07:22] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:07:31] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:07:51] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:08:16] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:08:34] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:08:51] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:09:31] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:09:44] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:10:43] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:11:06] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:11:17] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:11:31] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:11:42] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:11:55] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:12:08] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:12:18] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:12:41] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:12:55] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:13:23] Eyeofdeath [485] criou um [R]Speed Boots.
+[04/02/2021 01:14:27] Eyeofdeath [485] criou um [E]Speed Boots.
+[04/02/2021 01:14:37] Eyeofdeath [485] criou um [E]Speed Boots.
+[04/02/2021 04:32:43] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:32:54] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:33:11] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:33:26] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:33:38] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:33:55] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:34:04] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:34:15] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:34:23] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:34:41] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:34:50] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:35:02] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:35:11] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:35:25] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:35:34] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:35:47] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:35:56] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:36:11] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:36:26] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:36:47] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:36:56] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:37:06] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:37:14] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:37:29] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:37:39] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:38:08] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:38:16] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:38:29] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:38:37] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 04:39:53] Eyeofdeath [488] criou um [E]Speed Boots.
+[04/02/2021 04:40:05] Eyeofdeath [488] criou um [E]Speed Boots.
+[04/02/2021 04:41:37] Eyeofdeath [488] criou um [E]Speed Boots.
+[04/02/2021 07:27:34] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:27:46] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:28:17] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:28:32] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:28:42] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:28:55] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:29:05] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:29:14] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:29:25] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:29:36] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:29:47] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:30:03] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:30:15] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:30:27] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:30:38] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:30:50] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:31:02] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:31:13] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:31:26] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:31:36] Bolsonade Te Trava [440] criou um [R]Speed Boots.
+[04/02/2021 07:32:08] Bolsonade Te Trava [440] criou um [E]Speed Boots.
+[04/02/2021 07:32:36] Bolsonade Te Trava [440] criou um [E]Speed Boots.
+[04/02/2021 08:14:28] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:14:38] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:14:52] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:15:03] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:15:11] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:15:24] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:15:34] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:15:45] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:15:53] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:16:03] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:16:12] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:16:27] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:16:35] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:16:46] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:16:54] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:17:07] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:17:16] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:17:30] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:17:37] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:18:07] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:18:14] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:18:33] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:18:41] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:18:55] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:19:02] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:19:21] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:19:28] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:19:40] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:19:51] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:20:14] Eyeofdeath [488] criou um [R]Speed Boots.
+[04/02/2021 08:20:53] Eyeofdeath [488] criou um [E]Speed Boots.
+[04/02/2021 08:21:05] Eyeofdeath [488] criou um [E]Speed Boots.
+[04/02/2021 08:21:14] Eyeofdeath [488] criou um [E]Speed Boots.
+[04/02/2021 09:01:24] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:01:35] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:02:15] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:02:27] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:02:41] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:02:51] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:03:06] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:03:17] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:03:31] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:03:47] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 09:03:59] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:04:18] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:04:28] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:04:43] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:04:55] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:05:10] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:05:21] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:05:43] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 09:31:04] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:31:13] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:32:38] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:32:47] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:33:04] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:33:13] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:33:24] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:33:35] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:33:46] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:33:54] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:34:06] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:34:17] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:34:31] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:34:39] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:34:50] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:35:01] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:35:41] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 09:39:14] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:39:34] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:39:42] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:40:07] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:40:15] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:40:26] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:40:36] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:40:58] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 09:41:21] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:41:29] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:41:44] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:41:53] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:42:08] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:42:22] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:42:40] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:42:51] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 09:43:01] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 10:00:23] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:01:57] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:02:04] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:02:16] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:02:24] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:02:46] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:02:56] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:03:08] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:03:23] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:03:47] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:03:57] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:03:59] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:04:06] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:04:13] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:04:20] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:04:23] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:04:28] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:04:42] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:04:43] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:04:51] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:04:51] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:05:07] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 10:05:17] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:05:28] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:05:41] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:05:49] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:05:53] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:06:16] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:06:20] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:06:28] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:06:45] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:06:54] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:06:57] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:07:12] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:07:22] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 10:07:44] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:07:59] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:08:18] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:08:31] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:08:45] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:08:50] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:08:59] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:09:02] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:09:10] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:09:28] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:09:41] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:09:52] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:10:00] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:10:07] Bolsonade Te Trava [443] criou um [E]Speed Boots.
+[04/02/2021 10:10:21] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:10:28] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:10:42] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:10:54] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:11:11] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:11:19] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:11:31] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:11:39] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:11:54] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:12:24] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:12:35] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:12:43] MR BOOMBASTIC [513] criou um [R]Speed Boots.
+[04/02/2021 10:13:14] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 10:13:28] MR BOOMBASTIC [513] criou um [E]Speed Boots.
+[04/02/2021 10:13:57] MR BOOMBASTIC [513] criou um [L]Speed Boots.
+[04/02/2021 10:16:28] Bolsonade Te Trava [443] criou um [R]Speed Boots.
+[04/02/2021 10:17:04] Bolsonade Te Trava [443] criou um [E]Speed Boots.
+[04/02/2021 10:17:57] Bolsonade Te Trava [443] criou um [L]Speed Boots.
+[04/02/2021 12:05:24] Uramakihs [503] criou um [R]Orochimaru LegRobe.
+[04/02/2021 12:05:46] Uramakihs [503] criou um [R]Orochimaru LegRobe.
+[04/02/2021 12:06:08] Uramakihs [503] criou um [R]Orochimaru LegRobe.
+[04/02/2021 12:06:30] Uramakihs [503] criou um [R]Orochimaru LegRobe.
+[04/02/2021 12:06:54] Uramakihs [503] criou um [R]Orochimaru LegRobe.
+[04/02/2021 12:07:16] Uramakihs [503] criou um [R]Orochimaru LegRobe.
+[04/02/2021 12:14:39] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:15:01] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:15:13] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:15:24] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:15:34] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:15:46] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:15:58] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:16:13] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:16:24] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:16:37] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:16:46] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:17:02] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:17:28] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:17:43] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:17:55] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:18:20] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:18:35] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:19:00] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:19:20] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:21:58] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:22:11] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:22:22] Bolsonade Te Trava [447] criou um [R]Speed Boots.
+[04/02/2021 12:23:02] Bolsonade Te Trava [447] criou um [E]Speed Boots.
+[04/02/2021 12:23:28] Bolsonade Te Trava [447] criou um [E]Speed Boots.
+[04/02/2021 17:42:39] Hadesno [498] criou um [R]Madara Pants.
+[04/02/2021 18:39:22] Kamian [534] criou um [R]Madara Armor.
+[04/02/2021 18:53:57] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:54:40] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:55:07] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:55:27] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:55:30] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:55:37] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:55:45] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:55:46] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:55:53] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:56:03] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:56:10] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:56:11] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:56:31] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:56:38] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:56:44] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:56:59] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:57:06] Eyeofdeath [490] criou um [R]Speed Boots.
+[04/02/2021 18:57:07] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:57:41] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:58:02] Eyeofdeath [490] criou um [E]Speed Boots.
+[04/02/2021 18:58:03] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:58:23] Nerd Protagonista [346] criou um [E]Speed Boots.
+[04/02/2021 18:58:51] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:59:19] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 18:59:42] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 19:00:05] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 19:00:51] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 19:01:13] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 19:01:34] Nerd Protagonista [346] criou um [R]Speed Boots.
+[04/02/2021 19:58:04] Wiiss [502] criou um [R]Yondaime Pants.
+[04/02/2021 21:18:26] Fearless The Hope [441] criou um [R]Anbu Armor.
+[04/02/2021 23:09:11] Wiiss [502] criou um [R]Yondaime Tunic.
+[05/02/2021 00:33:07] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:33:26] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:33:45] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:34:03] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:34:22] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:34:39] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:34:59] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:35:14] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:35:32] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:35:43] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:35:59] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:36:17] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:37:00] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:37:16] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:37:42] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:37:59] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:38:30] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 00:38:44] Nerd Protagonista [381] criou um [R]Speed Boots.
+[05/02/2021 04:16:50] Morty Come Agua [500] criou um [R]Madara Armor.
+[05/02/2021 17:49:53] Nerd Protagonista [479] criou um [E]Speed Boots.
+[05/02/2021 17:50:26] Nerd Protagonista [479] criou um [R]Speed Boots.
+[05/02/2021 17:50:48] Nerd Protagonista [479] criou um [R]Speed Boots.
+[05/02/2021 17:51:01] Nerd Protagonista [479] criou um [R]Speed Boots.
+[05/02/2021 17:51:42] Nerd Protagonista [479] criou um [R]Speed Boots.
+[05/02/2021 17:52:48] Nerd Protagonista [479] criou um [R]Speed Boots.
+[05/02/2021 17:53:03] Nerd Protagonista [479] criou um [R]Speed Boots.
+[05/02/2021 18:36:04] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:36:32] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:36:47] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:37:07] Nerd Protagonista [478] criou um [E]Speed Boots.
+[05/02/2021 18:37:43] Nerd Protagonista [478] criou um [E]Speed Boots.
+[05/02/2021 18:38:22] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:38:41] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:38:55] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:39:11] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:39:23] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:39:40] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:39:51] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:40:05] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:40:47] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:41:00] Nerd Protagonista [478] criou um [R]Speed Boots.
+[05/02/2021 18:42:37] Nerd Protagonista [478] criou um [E]Speed Boots.
+[05/02/2021 19:47:06] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 19:47:23] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 19:47:37] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 19:47:56] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 19:48:13] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 19:48:40] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 19:48:54] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 20:59:28] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 20:59:48] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:00:13] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:00:28] Cyrus [567] criou um [E]Speed Boots.
+[05/02/2021 21:00:48] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:01:12] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:01:39] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:01:54] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:02:12] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:02:26] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:02:45] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:02:59] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:03:19] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:04:24] Cyrus [567] criou um [R]Speed Boots.
+[05/02/2021 21:04:37] Cyrus [567] criou um [E]Speed Boots.
+[05/02/2021 21:05:09] Cyrus [567] criou um [L]Speed Boots.
+[05/02/2021 21:06:02] Safadahkk [453] criou um [R]Yondaime Pants.
+[06/02/2021 00:25:27] Tesouro Do Ceu [488] criou um [R]Tobi Mask.
+[06/02/2021 03:59:06] Arthur Kakashi [550] criou um [R]Madara Armor.
+[06/02/2021 11:05:56] Draak Bola Um [484] criou um [R]Shodaime Boots.
+[06/02/2021 11:06:14] Draak Bola Um [484] criou um [R]Tobi Mask.
+[06/02/2021 20:23:45] Mandragorah [560] criou um [R]Madara Boots.
+[07/02/2021 01:33:37] Morty Come Agua [510] criou um [R]Tobi Mask.
+[07/02/2021 12:09:07] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:09:29] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:09:54] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:10:15] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:10:32] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:10:57] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:11:24] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:11:39] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:12:01] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:12:19] Winged Disgrace [467] criou um [R]Orochimaru Tunic.
+[07/02/2021 12:12:34] Winged Disgrace [467] criou um [E]Orochimaru Tunic.
+[08/02/2021 21:52:46] Winged Disgrace [508] criou um [R]Orochimaru Tunic.
+[08/02/2021 21:53:22] Winged Disgrace [508] criou um [R]Orochimaru Tunic.
+[08/02/2021 21:53:43] Winged Disgrace [508] criou um [R]Orochimaru Tunic.
+[08/02/2021 21:53:58] Winged Disgrace [508] criou um [R]Orochimaru Tunic.
+[09/02/2021 02:33:05] Morty Come Agua [519] criou um [R]Madara Pants.
+[09/02/2021 02:34:54] Morty Come Agua [519] criou um [R]Shodaime Pants.
+[09/02/2021 03:04:34] Morty Come Agua [519] criou um [R]Shodaime Armor.
+[09/02/2021 03:27:05] Morty Come Agua [519] criou um [R]Yondaime Tunic.
+[09/02/2021 03:28:28] Morty Come Agua [519] criou um [R]Madara Boots.
+[09/02/2021 03:29:07] Morty Come Agua [519] criou um [R]Hokage Hat.
+[10/02/2021 13:00:35] Cravo [526] criou um [R]Shodaime Pants.
+[10/02/2021 15:23:36] Cravo [525] criou um [R]Hokage Hat.
+[10/02/2021 16:52:27] Cabeleireira Leila [567] criou um [R]Shodaime Boots.
+[10/02/2021 16:52:52] Cabeleireira Leila [567] criou um [R]Shodaime Armor.
+[10/02/2021 16:56:08] Cabeleireira Leila [567] criou um [R]Shodaime Pants.
+[10/02/2021 18:17:38] Ying Instinct [520] criou um [R]Yondaime Tunic.
+[10/02/2021 22:30:41] Nico [174] criou um [R]Puppet Hat.
+[10/02/2021 22:55:39] Cabeleireira Leila [567] criou um [R]Tobi Mask.
+[10/02/2021 22:56:19] Cabeleireira Leila [567] criou um [R]Hokage Hat.
+[11/02/2021 01:02:49] Raineken [545] criou um [R]Shodaime Boots.
+[11/02/2021 16:43:10] Ragnar Lothbrok [516] criou um [R]Uchiha Tunic.
+[11/02/2021 16:43:31] Ragnar Lothbrok [516] criou um [R]Uchiha Pants.
+[11/02/2021 16:43:49] Ragnar Lothbrok [516] criou um [R]Uchiha ForeHead.
+[11/02/2021 16:59:57] Rei Tipo Gangstar [544] criou um [R]Dragon ForeHead.
+[11/02/2021 17:00:14] Rei Tipo Gangstar [544] criou um [R]Dragon Pants.
+[11/02/2021 17:57:56] Earainha Nevida [542] criou um [R]Uchiha Boots.
+[12/02/2021 01:20:33] Cara De Oculos [445] criou um [R]Anbu Armor.
+[12/02/2021 21:08:29] Yakuzo [401] criou um [R]Anbu Armor.
+[13/02/2021 12:39:33] BaiANoModOhArD [501] criou um [R]Shodaime Pants.
+[13/02/2021 15:01:43] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:01:59] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:02:22] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:02:39] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:04:42] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:04:56] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:05:19] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:05:35] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:07:47] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:08:06] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:08:29] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:08:44] King Player [462] criou um [R]Akatsuki Boots.
+[13/02/2021 15:09:14] King Player [462] criou um [E]Akatsuki Boots.
+[13/02/2021 15:14:17] BaiANoModOhArD [500] criou um [R]Hokage Hat.
+[14/02/2021 01:55:51] Luizinha Amarela [604] criou um [R]Yondaime Boots.
+[14/02/2021 02:12:39] Biboca Diagonal [599] criou um [R]Madara Boots.
+[14/02/2021 02:32:56] The First Hokage [531] criou um [R]Shodaime Pants.
+[14/02/2021 03:21:59] ITaChITheReaLCroW [465] criou um [R]Yondaime Tunic.
+[14/02/2021 04:01:43] ITaChITheReaLCroW [465] criou um [R]Shodaime Armor.
+[14/02/2021 04:01:58] ITaChITheReaLCroW [465] criou um [R]Madara Armor.
+[14/02/2021 04:02:15] ITaChITheReaLCroW [465] criou um [R]Madara Pants.
+[14/02/2021 04:02:48] ITaChITheReaLCroW [465] criou um [R]Tobi Mask.
+[14/02/2021 22:04:12] Queiroz De Magebot [543] criou um [R]Yondaime Pants.
+[14/02/2021 23:25:29] Trembala [532] criou um [R]Shodaime Boots.
+[14/02/2021 23:56:16] Tio Orochimaro [583] criou um [R]Icy Pants.
+[15/02/2021 00:04:18] Emi Nem [539] criou um [R]Madara Boots.
+[16/02/2021 10:01:44] Fumus Boni Iuris [579] criou um [R]Nidaime ForeHead.
+[16/02/2021 10:02:03] Fumus Boni Iuris [579] criou um [R]Nidaime Pants.
+[16/02/2021 10:03:38] Fumus Boni Iuris [579] criou um [R]Nidaime Boots.
+[16/02/2021 10:03:57] Fumus Boni Iuris [579] criou um [R]Nidaime Armor.
+[16/02/2021 10:45:57] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:46:12] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:46:27] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:47:00] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:47:19] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:48:32] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:49:05] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:49:20] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:49:36] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:49:51] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:50:06] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:50:17] Winged Disgrace [581] criou um [E]Orochimaru Tunic.
+[16/02/2021 10:50:39] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:50:56] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:51:14] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:51:44] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:51:56] Winged Disgrace [581] criou um [R]Orochimaru Tunic.
+[16/02/2021 10:54:59] Winged Disgrace [581] criou um [E]Orochimaru Tunic.
+[18/02/2021 12:43:51] Emi Nem [595] criou um [R]Madara Armor.
+[19/02/2021 19:07:17] Vitinhoflash [593] criou um [R]Hokage Hat.
+[19/02/2021 19:10:51] Vitinhoflash [593] criou um [R]Madara Armor.
+[19/02/2021 19:13:39] Vitinhoflash [593] criou um [R]Shodaime Armor.
+[20/02/2021 19:23:13] Sora Yamanaka [310] criou um [R]Chakra Boots.
+[20/02/2021 19:23:52] Sora Yamanaka [310] criou um [R]Chakra Boots.
+[20/02/2021 19:24:16] Sora Yamanaka [310] criou um [R]Chakra Boots.
+[20/02/2021 19:27:27] Sora Yamanaka [310] criou um [R]Chakra Boots.
+[20/02/2021 22:10:38] Sora Yamanaka [317] criou um [R]Chakra Boots.
+[20/02/2021 22:10:57] Sora Yamanaka [317] criou um [R]Chakra Boots.
+[20/02/2021 22:11:18] Sora Yamanaka [317] criou um [R]Chakra Boots.
+[20/02/2021 22:11:29] Sora Yamanaka [317] criou um [R]Chakra Boots.
+[20/02/2021 22:42:14] Emi Nem [598] criou um [R]Nidaime Pants.
+[21/02/2021 03:46:51] Sora Yamanaka [333] criou um [R]Chakra Boots.
+[21/02/2021 03:47:09] Sora Yamanaka [333] criou um [R]Chakra Boots.
+[21/02/2021 03:47:34] Sora Yamanaka [333] criou um [R]Chakra Boots.
+[21/02/2021 03:47:57] Sora Yamanaka [333] criou um [R]Chakra Boots.
+[21/02/2021 03:48:07] Sora Yamanaka [333] criou um [R]Chakra Boots.
+[21/02/2021 03:48:23] Sora Yamanaka [333] criou um [R]Chakra Boots.
+[21/02/2021 03:48:55] Sora Yamanaka [333] criou um [E]Chakra Boots.
+[21/02/2021 14:38:21] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:38:47] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:38:57] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:39:12] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:39:22] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:39:40] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:39:49] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:40:02] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:40:12] Sora Yamanaka [357] criou um [R]Chakra Boots.
+[21/02/2021 14:40:44] Sora Yamanaka [357] criou um [E]Chakra Boots.
+[21/02/2021 16:11:00] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:11:15] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:11:28] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:11:39] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:12:47] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:12:56] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:13:08] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:13:32] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:13:52] Sora Yamanaka [359] criou um [R]Chakra Boots.
+[21/02/2021 16:14:19] Sora Yamanaka [359] criou um [E]Chakra Boots.
+[21/02/2021 19:52:35] Crystal Celestial [524] criou um [R]Shodaime Boots.
+[21/02/2021 22:08:04] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[21/02/2021 22:08:35] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[21/02/2021 22:08:47] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[21/02/2021 22:09:03] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[21/02/2021 22:09:31] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[21/02/2021 22:09:55] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[21/02/2021 22:10:07] Sora Yamanaka [366] criou um [R]Chakra Boots.
+[22/02/2021 11:07:15] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:07:26] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:07:49] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:07:58] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:08:34] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:08:48] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:09:16] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:09:40] Sora Yamanaka [372] criou um [R]Chakra Boots.
+[22/02/2021 11:10:11] Sora Yamanaka [372] criou um [E]Chakra Boots.
+[22/02/2021 13:58:15] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 13:58:39] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 13:59:07] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 13:59:33] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 13:59:55] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 14:00:44] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 14:00:57] Sora Yamanaka [376] criou um [R]Chakra Boots.
+[22/02/2021 14:01:22] Sora Yamanaka [376] criou um [E]Chakra Boots.
+[22/02/2021 18:12:20] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:12:29] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:12:41] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:12:50] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:13:05] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:13:22] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:13:41] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:13:55] Sora Yamanaka [384] criou um [R]Chakra Boots.
+[22/02/2021 18:14:28] Sora Yamanaka [384] criou um [E]Chakra Boots.
+[22/02/2021 22:35:46] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:36:08] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:36:23] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:36:35] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:36:53] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:37:52] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:38:07] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:38:19] Sora Yamanaka [391] criou um [R]Chakra Boots.
+[22/02/2021 22:39:51] Sora Yamanaka [391] criou um [E]Chakra Boots.
+[23/02/2021 09:19:52] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:20:16] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:20:31] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:20:40] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:20:53] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:21:26] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:21:38] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:21:49] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 09:22:02] Sora Yamanaka [398] criou um [R]Chakra Boots.
+[23/02/2021 21:54:34] Santana Dashadao [599] criou um [R]Madara Armor.
+[23/02/2021 21:56:18] Kazord [482] criou um [R]Speed Boots.
+[25/02/2021 16:08:58] Naruhan [564] criou um [R]Tobi Mask.
+[26/02/2021 14:43:55] Naruhan [564] criou um [R]Yondaime Tunic.
+[26/02/2021 15:49:47] Naruhan [564] criou um [R]Shodaime Boots.
+[27/02/2021 16:47:14] MoToSSeRRa [551] criou um [R]Madara Armor.
+[27/02/2021 16:47:53] MoToSSeRRa [551] criou um [R]Madara Pants.
+[27/02/2021 16:48:20] MoToSSeRRa [551] criou um [R]Madara Boots.
+[28/02/2021 23:41:47] Coyote Samurai [502] criou um [R]Tobi Mask.
+[01/03/2021 21:16:06] Dyhzinha Saliente [570] criou um [E]Red Wind Pants.
+[01/03/2021 23:15:59] Bolsonade Te Sola [470] criou um [R]Madara Armor.
+[01/03/2021 23:33:40] Bolsonade Te Sola [470] criou um [R]Madara Boots.
+[01/03/2021 23:37:58] Bolsonade Farma [483] criou um [R]Tobi Mask.
+[01/03/2021 23:41:07] Bolsonade Farma [483] criou um [R]Yondaime Boots.
+[02/03/2021 00:28:01] Bolsonade Limpacave [520] criou um [R]Yondaime Pants.
+[02/03/2021 08:12:54] Light Deusa Coelho [566] criou um [R]Shodaime Armor.
+[02/03/2021 08:13:15] Light Deusa Coelho [566] criou um [R]Hokage Hat.
+[02/03/2021 08:13:38] Light Deusa Coelho [566] criou um [R]Madara Armor.
+[02/03/2021 08:13:49] Light Deusa Coelho [566] criou um [R]Madara Pants.
+[02/03/2021 08:14:04] Light Deusa Coelho [566] criou um [R]Madara Boots.
+[02/03/2021 08:25:04] Light Deusa Coelho [566] criou um [R]Tobi Mask.
+[02/03/2021 23:38:49] Gin [453] criou um [R]Shodaime Armor.
+[03/03/2021 05:34:19] Rei Tipo Gangstar [582] criou um [R]Shodaime Armor.
+[03/03/2021 05:39:20] Rei Tipo Gangstar [582] criou um [R]Yondaime Tunic.
+[03/03/2021 05:42:51] Rei Tipo Gangstar [582] criou um [R]Madara Armor.
+[03/03/2021 12:57:44] Earainha Nevida [583] criou um [R]Dragon Boots.
+[08/03/2021 01:04:48] Earainha Nevida [563] criou um [R]Madara Boots.
+[08/03/2021 01:05:04] Earainha Nevida [563] criou um [R]Madara Pants.
+[08/03/2021 01:05:22] Earainha Nevida [563] criou um [R]Shodaime Boots.
+[08/03/2021 01:05:36] Earainha Nevida [563] criou um [R]Yondaime Pants.
+[08/03/2021 01:55:53] Eorei Nevida [485] criou um [R]Yondaime Boots.
+[08/03/2021 07:26:16] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:26:47] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:27:10] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:27:22] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:27:34] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:27:44] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:27:54] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:28:04] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:28:14] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:28:23] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:28:34] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:28:42] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:28:51] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:29:00] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:29:08] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:29:51] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:30:03] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:30:13] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:30:25] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:30:37] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:30:48] Bolsonade Te Sola [499] criou um [R]Speed Boots.
+[08/03/2021 07:33:12] Bolsonade Te Sola [499] criou um [E]Speed Boots.
+[08/03/2021 07:33:28] Bolsonade Te Sola [499] criou um [E]Speed Boots.
+[08/03/2021 08:51:48] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:52:03] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:52:12] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:52:22] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:52:31] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:52:56] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:53:14] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:53:23] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:53:34] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:53:43] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:53:53] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:54:01] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:54:12] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:54:31] Bolsonade Te Sola [501] criou um [E]Speed Boots.
+[08/03/2021 08:54:47] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:54:56] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:55:05] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:55:14] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:55:22] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:55:32] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:55:41] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 08:56:10] Bolsonade Te Sola [501] criou um [E]Speed Boots.
+[08/03/2021 10:21:55] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:22:09] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:22:20] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:22:30] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:22:38] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:22:46] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:22:55] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:23:04] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:23:14] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:23:21] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:23:33] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:23:46] Bolsonade Te Sola [501] criou um [E]Speed Boots.
+[08/03/2021 10:24:02] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:24:11] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:24:19] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:24:28] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:24:36] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:24:46] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:25:03] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:25:14] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:25:30] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 10:25:48] Bolsonade Te Sola [501] criou um [E]Speed Boots.
+[08/03/2021 10:26:02] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 11:34:21] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:34:37] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:34:45] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:34:56] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:35:04] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:35:14] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:35:24] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:35:33] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:35:53] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:36:02] Bolsonade Te Sola [502] criou um [E]Speed Boots.
+[08/03/2021 11:36:19] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:36:27] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:36:36] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:36:47] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:36:55] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 11:37:03] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 12:48:27] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:48:37] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:48:45] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:48:58] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:49:14] Bolsonade Te Sola [503] criou um [E]Speed Boots.
+[08/03/2021 12:49:29] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:49:38] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:49:46] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:49:55] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:03] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:12] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:20] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:29] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:39] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:47] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:50:58] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:51:07] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 12:51:35] Bolsonade Te Sola [503] criou um [E]Speed Boots.
+[08/03/2021 12:55:28] Bolsonade Te Sola [503] criou um [L]Speed Boots.
+[08/03/2021 13:13:58] Dyhzinha Saliente [567] criou um [E]Red Wind Pants.
+[08/03/2021 14:27:37] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:27:50] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:27:58] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:28:07] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:28:15] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:28:23] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:28:34] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:28:44] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:28:58] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:29:09] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:29:18] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:29:33] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:29:40] Bolsonade Te Sola [501] criou um [E]Speed Boots.
+[08/03/2021 14:30:04] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:30:12] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:30:21] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:30:32] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:30:43] Bolsonade Te Sola [501] criou um [R]Speed Boots.
+[08/03/2021 14:31:09] Bolsonade Te Sola [501] criou um [E]Speed Boots.
+[08/03/2021 15:39:54] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:40:34] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:40:47] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:41:02] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:41:12] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:41:27] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:41:38] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:41:59] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:42:06] Bolsonade Te Sola [502] criou um [E]Speed Boots.
+[08/03/2021 15:42:28] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:42:41] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:42:54] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:43:10] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:43:24] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:43:34] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:43:55] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:44:05] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:44:19] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:44:30] Bolsonade Te Sola [502] criou um [R]Speed Boots.
+[08/03/2021 15:44:59] Bolsonade Te Sola [502] criou um [E]Speed Boots.
+[08/03/2021 17:29:28] Nerd Protagonista [536] criou um [R]Speed Boots.
+[08/03/2021 17:29:40] Nerd Protagonista [536] criou um [R]Speed Boots.
+[08/03/2021 17:31:22] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:31:49] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:32:06] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:32:32] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:32:49] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:33:10] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:34:23] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:34:45] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:35:11] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:35:42] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:36:00] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:36:23] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:36:38] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:37:03] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:37:21] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:37:43] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:37:59] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:38:43] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:38:59] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:40:33] Nerd Chupa Xoxota [556] criou um [E]Speed Boots.
+[08/03/2021 17:42:18] Nerd Chupa Xoxota [556] criou um [E]Speed Boots.
+[08/03/2021 17:45:31] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 17:45:56] Nerd Chupa Xoxota [556] criou um [R]Speed Boots.
+[08/03/2021 19:45:59] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:46:07] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:46:17] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:46:26] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:46:34] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:46:45] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:46:54] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:47:09] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:51:21] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:58:00] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:58:13] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:58:22] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:58:33] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 19:58:48] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:00:46] Bolsonade Te Sola [503] criou um [E]Speed Boots.
+[08/03/2021 20:02:53] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:03:12] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:03:32] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:03:43] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:03:53] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:04:04] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 20:04:32] Bolsonade Te Sola [503] criou um [E]Speed Boots.
+[08/03/2021 20:41:48] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:42:05] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:42:25] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:42:45] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:42:57] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:43:11] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:43:22] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:43:35] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:43:50] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:44:09] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:44:19] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:44:31] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:44:42] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:45:00] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:45:09] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:45:22] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:45:35] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:45:51] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:46:16] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:46:36] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:46:48] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:47:03] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:47:13] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:47:32] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:47:40] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:48:22] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:48:59] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:49:14] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:49:24] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:51:04] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:51:16] Nerd Chupa Xoxota [557] criou um [R]Speed Boots.
+[08/03/2021 20:51:51] Nerd Chupa Xoxota [557] criou um [E]Speed Boots.
+[08/03/2021 20:52:10] Nerd Chupa Xoxota [557] criou um [E]Speed Boots.
+[08/03/2021 20:52:43] Nerd Chupa Xoxota [557] criou um [E]Speed Boots.
+[08/03/2021 20:54:22] Nerd Protagonista [536] criou um [L]Speed Boots.
+[08/03/2021 22:45:37] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:45:45] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:45:55] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:46:03] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:46:14] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:46:22] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:46:30] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:46:39] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:46:52] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:47:05] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:47:16] Bolsonade Te Sola [503] criou um [E]Speed Boots.
+[08/03/2021 22:47:30] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:47:39] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:47:49] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:47:58] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:48:05] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:48:14] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:48:23] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:48:38] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:48:46] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:48:58] Bolsonade Te Sola [503] criou um [R]Speed Boots.
+[08/03/2021 22:49:32] Bolsonade Te Sola [503] criou um [E]Speed Boots.
+[08/03/2021 22:50:03] Bolsonade Te Sola [503] criou um [L]Speed Boots.
+[09/03/2021 10:45:32] Till Death [597] criou um [R]Shodaime Pants.
+[09/03/2021 10:45:49] Till Death [597] criou um [R]Shodaime Armor.
+[09/03/2021 10:49:20] Till Death [597] criou um [R]Hokage Hat.
+[09/03/2021 10:49:33] Till Death [597] criou um [R]Shodaime Boots.
+[09/03/2021 10:57:47] Till Death [597] criou um [R]Tobi Mask.
+[09/03/2021 10:58:00] Till Death [597] criou um [R]Madara Armor.
+[09/03/2021 10:58:14] Till Death [597] criou um [R]Yondaime Boots.
+[09/03/2021 10:58:35] Till Death [597] criou um [R]Yondaime Tunic.
+[09/03/2021 10:58:46] Till Death [597] criou um [R]Yondaime Pants.
+[09/03/2021 11:05:05] Till Death [597] criou um [R]Madara Boots.
+[10/03/2021 19:10:54] Bolsonade Te Cura [589] criou um [R]Madara Pants.
+[10/03/2021 21:38:29] Bolsonade Te Cura [585] criou um [R]Shodaime Pants.
+[10/03/2021 21:42:39] Bolsonade Te Cura [585] criou um [R]Shodaime Boots.
+[10/03/2021 21:45:53] Bolsonade Te Cura [585] criou um [R]Hokage Hat.
+[11/03/2021 00:27:53] Queiroz De Magebot [582] criou um [R]Yondaime Tunic.
+[11/03/2021 00:28:05] Queiroz De Magebot [582] criou um [R]Shodaime Armor.
+[11/03/2021 00:28:18] Queiroz De Magebot [582] criou um [R]Shodaime Boots.
+[11/03/2021 00:49:27] Bolsonade Stack [587] criou um [R]Shodaime Armor.
+[11/03/2021 14:53:56] Wiiss [543] criou um [R]Yondaime Boots.
+[12/03/2021 21:13:34] Dyhzinha Tipo Bomba [522] criou um [E]Red Wind Pants.
+[14/03/2021 14:40:05] Earainha Nevida [571] criou um [R]Tobi Mask.
+[14/03/2021 18:41:27] Jhin [583] criou um [R]Madara Armor.
+[14/03/2021 18:41:42] Jhin [583] criou um [R]Madara Pants.
+[14/03/2021 21:08:27] Dyhzinha Tipo Bomba [536] criou um [R]Uchiha Tunic.
+[14/03/2021 21:08:42] Dyhzinha Tipo Bomba [536] criou um [R]Uchiha Pants.
+[15/03/2021 10:54:47] KcheTe MioRaL [580] criou um [R]Shodaime Pants.
+[15/03/2021 10:55:05] KcheTe MioRaL [580] criou um [R]Shodaime Boots.
+[15/03/2021 10:55:26] KcheTe MioRaL [580] criou um [R]Shodaime Armor.
+[15/03/2021 13:45:28] Dyhzinha Saliente [595] criou um [R]Nidaime Boots.
+[15/03/2021 16:36:30] Eight [538] criou um [R]Shodaime Pants.
+[15/03/2021 16:36:53] Eight [538] criou um [R]Shodaime Boots.
+[15/03/2021 16:37:17] Eight [538] criou um [R]Madara Pants.
+[15/03/2021 16:50:57] Till Death [591] criou um [R]Madara Boots.

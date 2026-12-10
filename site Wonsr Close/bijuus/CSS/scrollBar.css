@@ -1,0 +1,22 @@
+.container {
+    height:100%;
+    overflow: auto;
+    width: 100%;
+    border-bottom: 0px solid #D4D4D4;
+}
+
+.container::-webkit-scrollbar-track {
+    background-color: #7D4704;
+}
+.container::-webkit-scrollbar {
+    width: 6px;
+    background: #F4F4F4;
+}
+.container::-webkit-scrollbar-thumb {
+    background: #563307;
+}
+
+.boldtableitens, .boldtableitens TD, .boldtableitens TH { 
+	color:#9F9456; 
+	border: 1px solid #200f07;
+}

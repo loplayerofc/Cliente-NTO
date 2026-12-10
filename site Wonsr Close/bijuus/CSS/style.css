@@ -1,0 +1,271 @@
+#slider_frame {
+	z-index: 999;
+}
+
+a.interruptor {
+	font-size:14px;
+	color:#fff;
+	background:#98bbbd;
+	text-align:center;
+}
+
+a.apaga-acende {
+	background:#ccc;
+	color:#333;
+}
+
+#character-info {
+    background:url(/bijuus/CSS/div.png) no-repeat;
+    width: 550px;
+    height: 49px;
+    margin: 0px auto;
+    padding-top: 3px;
+	right: 25px;
+    z-index: 9;
+    position: relative;
+}
+
+#character-info .name {
+    position:relative;
+    right:-20%;
+	top:25%;
+	color:#FFF;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#Success-Menssage{
+	width:518px;
+	min-height:40px;
+	cursor:default;
+	
+	border:1px solid #33cd0a;
+	background:#f4fef3;
+	
+	color:#33cd0a;
+	font-size:13px;
+	font-weight:bold;
+	font-family:monospace;
+	text-align:center;
+	outline:none;
+	
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+}
+
+#Error-Menssage{
+	width:518px;
+	min-height:40px;
+	cursor:default;
+	
+	border:1px solid #cd0a0a;
+	background:#fdf5f1;
+	
+	color:#cd0a0a;
+	font-size:13px;
+	font-weight:bold;
+	font-family:monospace;
+	text-align:center;
+	outline:none;
+	
+	-webkit-border-radius: 2x;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+}
+
+#File{
+	color:#494949;
+	font-family:monospace;
+	font-size:13px;
+	font-weight:bold;
+	
+	cursor:default;
+}
+
+#Button{
+	font-family:monospace;
+	color:#fff;
+	outline:none;
+	font-size:15px;
+	
+	height:30px;
+	width:300px;
+	
+	background-color:#494949;
+	border:2px solid #494949;
+	cursor:pointer;
+	
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+}
+
+#Button:hover{
+	font-size:15px;
+	background-color:#000;
+	border:2px solid #000;
+}
+
+#Delete{
+	height:30px;
+	width:30px;
+	background:url(/bijuus/CSS/Delete.png) center no-repeat;
+	background-color:#477353;
+	cursor:pointer;
+	-webkit-border-radius: 100%;
+	-moz-border-radius: 100%;
+	border-radius: 100%
+}
+
+#Delete:hover{
+	background-color:#5e0f00;
+}
+
+#Close{
+	position:relative;
+	top:5px;
+	left:335px;
+	height:30px;
+	width:30px;
+	background:url(/bijuus/CSS/CloseX.png) center no-repeat;
+	background-color:#73580B;
+	cursor:pointer;
+	border:1px solid #000;
+	-webkit-border-radius: 100%;
+	-moz-border-radius: 100%;
+	border-radius: 100%
+}
+
+#Close:hover{
+	background-color:#5e0f00;
+}
+
+#rolls{
+	position:absolute;
+	width:100%;
+	z-index:999;
+	top:50px;
+	left:-50%;
+	margin-left:50%;
+	display:none;
+}
+
+#rolltop{
+	height:40px;
+	width:750px;
+	background:url(RollTop.png);
+}
+
+#rolltext{
+	width:692px;
+	background:url(RollTextRoll.png) center repeat-y;
+	display:none;
+}
+
+#rollbot{
+	height:40px;
+	width:750px;
+	background:url(RollTop.png);
+	-webkit-transform: rotate(180deg);
+	-o-transform: rotate(180deg);
+	-moz-transform: rotate(180deg);
+	filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=2);
+}
+
+#blackback{
+	position:relative;
+	background:#000;
+	height:100%;
+	width:100%;
+	position:fixed;
+	top:0;
+	left:0;
+	opacity:0.9;
+	opacity:0.9;
+	-moz-opacity: 0.9;
+	filter: alpha(opacity=90);
+	display:none;
+}
+
+#rsign{
+	height:60px;
+	width:60px;
+	cursor:pointer;
+	background:url(seta.png) no-repeat center;
+	position:absolute;
+	right:0;
+	top:250px;
+}
+
+#lsign{
+	height:60px;
+	width:60px;
+	cursor:pointer;
+	background:url(seta.png) no-repeat center;
+	position:absolute;
+	left:0;
+	top:250px;
+	-webkit-transform: rotate(180deg);
+	-o-transform: rotate(180deg);
+	-moz-transform: rotate(180deg);
+	filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=2);
+}
+
+.Text{
+	color:#000;
+	font-family:monospace;
+	font-size:13px;
+	font-weight:bold;
+	
+	cursor:default;
+}
+
+.buttom{
+	font-family:monospace !important;
+	font-weight:bold !important;
+	color:#fff !important;
+	
+	cursor:pointer !important;
+	
+	background-color:#008334 !important;
+	border:2px solid #008334 !important;
+	outline:none !important;
+	
+	height:30px !important;
+	width:100px !important;
+	
+	-webkit-border-radius: 2px !important;
+	-moz-border-radius: 2px !important;
+	border-radius: 2px !important;
+}
+
+.buttom:hover{
+	background-color:#005c25 !important;
+	border:2px solid #005c25 !important;
+}
+
+.no{
+	background-color:#830000 !important;
+	border:2px solid #830000 !important;
+	
+}
+
+.no:hover{
+	background-color:#5c0000 !important;
+	border:2px solid #5c0000 !important;
+}
+
+.Space-Menssage{
+	height:12px;
+}
+
+.img-shadow {
+	opacity: 0.5;
+    filter: alpha(opacity=40);
+}
+
+.img-shadow:hover {
+	opacity: 1.0;
+    filter: alpha(opacity=100);
+}

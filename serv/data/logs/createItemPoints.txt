@@ -1,0 +1,1254 @@
+[26/12/2020 14:01:24] [ADMIN] Wonsr(1931) Criou um item(ID: 1) de troca no valor de 10 Premium Points.
+[26/12/2020 14:02:10] [ADMIN] Wonsr(1931) Criou um item(ID: 2) de troca no valor de 40 Premium Points.
+[26/12/2020 14:05:39] [ADMIN] Wonsr(1931) Criou um item(ID: 3) de troca no valor de 40 Premium Points.
+[26/12/2020 14:07:50] [ADMIN] Wonsr(1931) Criou um item(ID: 4) de troca no valor de 1 Premium Points.
+[26/12/2020 14:08:34] [ADMIN] Wonsr(1931) Criou um item(ID: 5) de troca no valor de 6 Premium Points.
+[26/12/2020 14:10:26] [ADMIN] Wonsr(1931) Criou um item(ID: 6) de troca no valor de 0 Premium Points.
+[26/12/2020 14:10:27] [ADMIN] Wonsr(1931) Criou um item(ID: 7) de troca no valor de 0 Premium Points.
+[26/12/2020 14:12:25] [ADMIN] Wonsr(1931) Criou um item(ID: 8) de troca no valor de 1 Premium Points.
+[26/12/2020 14:12:33] [ADMIN] Wonsr(1931) Criou um item(ID: 9) de troca no valor de 1 Premium Points.
+[26/12/2020 14:12:33] [ADMIN] Wonsr(1931) Criou um item(ID: 10) de troca no valor de 1 Premium Points.
+[26/12/2020 14:32:20] [ADMIN] Wonsr(1931) Criou um item(ID: 11) de troca no valor de 30 Premium Points.
+[26/12/2020 14:46:50] [ADMIN] Wonsr(1931) Criou um item(ID: 12) de troca no valor de 30 Premium Points.
+[26/12/2020 14:52:35] [ADMIN] Wonsr(1931) Criou um item(ID: 13) de troca no valor de 30 Premium Points.
+[26/12/2020 14:52:37] [ADMIN] Wonsr(1931) Criou um item(ID: 14) de troca no valor de 30 Premium Points.
+[26/12/2020 14:54:33] [ADMIN] Wonsr(1931) Criou um item(ID: 15) de troca no valor de 30 Premium Points.
+[26/12/2020 14:54:36] [ADMIN] Wonsr(1931) Criou um item(ID: 16) de troca no valor de 30 Premium Points.
+[26/12/2020 14:54:38] [ADMIN] Wonsr(1931) Criou um item(ID: 17) de troca no valor de 3 Premium Points.
+[26/12/2020 14:54:40] [ADMIN] Wonsr(1931) Criou um item(ID: 18) de troca no valor de 3 Premium Points.
+[26/12/2020 14:54:41] [ADMIN] Wonsr(1931) Criou um item(ID: 19) de troca no valor de 3 Premium Points.
+[26/12/2020 14:54:59] [ADM] Killua(1930) Criou um item(ID: 20) de troca no valor de 5000 Premium Points.
+[26/12/2020 14:55:06] [ADMIN] Wonsr(1931) Criou um item(ID: 21) de troca no valor de 35 Premium Points.
+[26/12/2020 14:55:07] [ADMIN] Wonsr(1931) Criou um item(ID: 22) de troca no valor de 35 Premium Points.
+[26/12/2020 14:57:35] [ADM] Killua(1930) Criou um item(ID: 23) de troca no valor de 1000 Premium Points.
+[26/12/2020 16:23:10] Four Hearts(2146) Criou um item(ID: 24) de troca no valor de 70 Premium Points.
+[27/12/2020 21:26:57] Politys(2841) Criou um item(ID: 25) de troca no valor de 30 Premium Points.
+[28/12/2020 10:11:25] Asmodeus(2717) Criou um item(ID: 26) de troca no valor de 20 Premium Points.
+[28/12/2020 10:16:01] Asmodeus(2717) Criou um item(ID: 27) de troca no valor de 81 Premium Points.
+[28/12/2020 10:39:28] Asmodeus(2717) Criou um item(ID: 28) de troca no valor de 10 Premium Points.
+[28/12/2020 10:59:43] Asmodeus(2717) Criou um item(ID: 29) de troca no valor de 20 Premium Points.
+[28/12/2020 13:27:34] Dracule(2169) Criou um item(ID: 30) de troca no valor de 5 Premium Points.
+[28/12/2020 14:57:07] Imperador(2777) Criou um item(ID: 31) de troca no valor de 40 Premium Points.
+[28/12/2020 14:57:17] Imperador(2777) Criou um item(ID: 32) de troca no valor de 30 Premium Points.
+[28/12/2020 14:59:45] Imperador(2777) Criou um item(ID: 33) de troca no valor de 10 Premium Points.
+[28/12/2020 14:59:46] Imperador(2777) Criou um item(ID: 34) de troca no valor de 10 Premium Points.
+[28/12/2020 14:59:47] Imperador(2777) Criou um item(ID: 35) de troca no valor de 10 Premium Points.
+[28/12/2020 21:48:33] Carrodemao Dashadao(2408) Criou um item(ID: 36) de troca no valor de 70 Premium Points.
+[29/12/2020 21:16:43] Sauron(3193) Criou um item(ID: 37) de troca no valor de 30 Premium Points.
+[29/12/2020 21:17:03] Sauron(3193) Criou um item(ID: 38) de troca no valor de 30 Premium Points.
+[30/12/2020 11:42:41] Vitinnn(3175) Criou um item(ID: 39) de troca no valor de 70 Premium Points.
+[30/12/2020 12:40:38] Madarao(2220) Criou um item(ID: 40) de troca no valor de 30 Premium Points.
+[30/12/2020 23:14:37] Hinata Sexy Girl(2225) Criou um item(ID: 41) de troca no valor de 10 Premium Points.
+[30/12/2020 23:38:39] Hinata Sexy Girl(2225) Criou um item(ID: 42) de troca no valor de 10 Premium Points.
+[30/12/2020 23:39:19] Hinata Sexy Girl(2225) Criou um item(ID: 43) de troca no valor de 30 Premium Points.
+[30/12/2020 23:39:20] Hinata Sexy Girl(2225) Criou um item(ID: 44) de troca no valor de 30 Premium Points.
+[30/12/2020 23:41:33] Hinata Sexy Girl(2225) Criou um item(ID: 45) de troca no valor de 30 Premium Points.
+[31/12/2020 12:27:28] Four Hearts(2146) Criou um item(ID: 46) de troca no valor de 85 Premium Points.
+[31/12/2020 12:29:16] Four Hearts(2146) Criou um item(ID: 47) de troca no valor de 40 Premium Points.
+[31/12/2020 12:29:18] Four Hearts(2146) Criou um item(ID: 48) de troca no valor de 45 Premium Points.
+[31/12/2020 13:26:58] Deus Dashadao(2074) Criou um item(ID: 49) de troca no valor de 70 Premium Points.
+[31/12/2020 13:30:25] Deus Dashadao(2074) Criou um item(ID: 50) de troca no valor de 20 Premium Points.
+[31/12/2020 13:32:56] Sauron(3193) Criou um item(ID: 51) de troca no valor de 50 Premium Points.
+[01/01/2021 11:55:01] Xzn Obito(2593) Criou um item(ID: 52) de troca no valor de 15 Premium Points.
+[01/01/2021 22:43:29] Deus Vult(3646) Criou um item(ID: 53) de troca no valor de 15 Premium Points.
+[02/01/2021 15:21:10] Dumal(3453) Criou um item(ID: 54) de troca no valor de 6 Premium Points.
+[02/01/2021 15:45:09] Vilao(2302) Criou um item(ID: 55) de troca no valor de 40 Premium Points.
+[04/01/2021 11:14:49] Petista Do Deserto(4046) Criou um item(ID: 56) de troca no valor de 30 Premium Points.
+[04/01/2021 14:36:35] Petista Do Deserto(4046) Criou um item(ID: 57) de troca no valor de 35 Premium Points.
+[04/01/2021 19:34:00] Teste Do Teste(4320) Criou um item(ID: 58) de troca no valor de 20 Premium Points.
+[04/01/2021 21:41:46] Vingador(2397) Criou um item(ID: 59) de troca no valor de 30 Premium Points.
+[04/01/2021 23:28:34] Tem Tem(4331) Criou um item(ID: 60) de troca no valor de 30 Premium Points.
+[04/01/2021 23:33:49] Vitinhopnz(2516) Criou um item(ID: 61) de troca no valor de 30 Premium Points.
+[05/01/2021 00:12:57] Suispiro(2820) Criou um item(ID: 62) de troca no valor de 35 Premium Points.
+[05/01/2021 00:18:28] Severus Snape(3093) Criou um item(ID: 63) de troca no valor de 5 Premium Points.
+[05/01/2021 00:21:27] Suispiro(2820) Criou um item(ID: 64) de troca no valor de 30 Premium Points.
+[05/01/2021 01:05:33] Teste(2245) Criou um item(ID: 65) de troca no valor de 20 Premium Points.
+[05/01/2021 01:06:03] Teste(2245) Criou um item(ID: 66) de troca no valor de 20 Premium Points.
+[05/01/2021 13:50:37] Imperador(2777) Criou um item(ID: 67) de troca no valor de 35 Premium Points.
+[05/01/2021 21:42:41] Adilson(4528) Criou um item(ID: 68) de troca no valor de 30 Premium Points.
+[05/01/2021 22:42:21] Vitinnn(3175) Criou um item(ID: 69) de troca no valor de 15 Premium Points.
+[05/01/2021 22:46:06] Red Many(2629) Criou um item(ID: 70) de troca no valor de 55 Premium Points.
+[05/01/2021 22:47:46] Tem Tem(4331) Criou um item(ID: 71) de troca no valor de 10 Premium Points.
+[05/01/2021 22:48:12] Teste(2245) Criou um item(ID: 72) de troca no valor de 30 Premium Points.
+[05/01/2021 22:52:08] Tem Tem(4331) Criou um item(ID: 73) de troca no valor de 10 Premium Points.
+[05/01/2021 23:18:26] Red Many(2629) Criou um item(ID: 74) de troca no valor de 40 Premium Points.
+[06/01/2021 11:03:28] Psy Strong(4466) Criou um item(ID: 75) de troca no valor de 30 Premium Points.
+[06/01/2021 11:03:43] Psy Strong(4466) Criou um item(ID: 76) de troca no valor de 30 Premium Points.
+[06/01/2021 13:55:50] So Madeirada(4433) Criou um item(ID: 77) de troca no valor de 15 Premium Points.
+[06/01/2021 13:56:17] Psy Strong(4466) Criou um item(ID: 78) de troca no valor de 100 Premium Points.
+[06/01/2021 13:58:48] Uchiha Obito(2069) Criou um item(ID: 79) de troca no valor de 40 Premium Points.
+[06/01/2021 14:46:37] Ta Iludido(4367) Criou um item(ID: 80) de troca no valor de 1 Premium Points.
+[06/01/2021 15:16:52] Kageyoshi(3900) Criou um item(ID: 81) de troca no valor de 80 Premium Points.
+[06/01/2021 15:23:08] Kageyoshi(3900) Criou um item(ID: 82) de troca no valor de 80 Premium Points.
+[06/01/2021 15:47:00] Psy Strong(4466) Criou um item(ID: 83) de troca no valor de 30 Premium Points.
+[06/01/2021 15:48:21] Ossudo(4471) Criou um item(ID: 84) de troca no valor de 30 Premium Points.
+[06/01/2021 15:56:18] Ta Iludido(4367) Criou um item(ID: 85) de troca no valor de 10 Premium Points.
+[06/01/2021 17:31:27] Kaguya Sama(4209) Criou um item(ID: 86) de troca no valor de 30 Premium Points.
+[06/01/2021 17:40:36] Kaguya Sama(4209) Criou um item(ID: 87) de troca no valor de 10 Premium Points.
+[06/01/2021 19:10:41] So bicuda(2048) Criou um item(ID: 88) de troca no valor de 15 Premium Points.
+[06/01/2021 19:46:49] So bicuda(2048) Criou um item(ID: 89) de troca no valor de 15 Premium Points.
+[06/01/2021 20:46:02] Kaguya Sama(4209) Criou um item(ID: 90) de troca no valor de 90 Premium Points.
+[06/01/2021 21:53:48] Kaguya Sama(4209) Criou um item(ID: 91) de troca no valor de 90 Premium Points.
+[06/01/2021 21:59:24] Kaguya Sama(4209) Criou um item(ID: 92) de troca no valor de 70 Premium Points.
+[06/01/2021 22:12:08] Kaguya Sama(4209) Criou um item(ID: 93) de troca no valor de 70 Premium Points.
+[06/01/2021 22:23:29] Kaguya Sama(4209) Criou um item(ID: 94) de troca no valor de 20 Premium Points.
+[06/01/2021 22:53:54] Petista Do Deserto(4046) Criou um item(ID: 95) de troca no valor de 70 Premium Points.
+[06/01/2021 22:54:24] New Tenten(1919) Criou um item(ID: 96) de troca no valor de 9 Premium Points.
+[06/01/2021 23:57:40] New Tenten(1919) Criou um item(ID: 97) de troca no valor de 9 Premium Points.
+[07/01/2021 00:00:48] New Tenten(1919) Criou um item(ID: 98) de troca no valor de 9 Premium Points.
+[07/01/2021 00:22:24] Sem Pai(2210) Criou um item(ID: 99) de troca no valor de 20 Premium Points.
+[07/01/2021 12:44:18] Shuplamen(2393) Criou um item(ID: 100) de troca no valor de 35 Premium Points.
+[07/01/2021 12:58:21] Charislove(4194) Criou um item(ID: 101) de troca no valor de 50 Premium Points.
+[07/01/2021 14:02:17] Spartacus(3737) Criou um item(ID: 102) de troca no valor de 35 Premium Points.
+[07/01/2021 14:02:31] Spartacus(3737) Criou um item(ID: 103) de troca no valor de 35 Premium Points.
+[07/01/2021 14:04:51] Spartacus(3737) Criou um item(ID: 104) de troca no valor de 15 Premium Points.
+[07/01/2021 14:07:35] Spartacus(3737) Criou um item(ID: 105) de troca no valor de 15 Premium Points.
+[07/01/2021 14:07:40] Spartacus(3737) Criou um item(ID: 106) de troca no valor de 15 Premium Points.
+[07/01/2021 14:07:46] Spartacus(3737) Criou um item(ID: 107) de troca no valor de 15 Premium Points.
+[07/01/2021 14:50:24] Augusto Tanka Tudo(1990) Criou um item(ID: 108) de troca no valor de 30 Premium Points.
+[07/01/2021 15:40:06] Matyas Masked(4715) Criou um item(ID: 109) de troca no valor de 10 Premium Points.
+[07/01/2021 17:39:15] Pedregulho(4375) Criou um item(ID: 110) de troca no valor de 30 Premium Points.
+[07/01/2021 19:08:18] Jason(4827) Criou um item(ID: 111) de troca no valor de 10 Premium Points.
+[07/01/2021 19:49:46] Frozen(4903) Criou um item(ID: 112) de troca no valor de 10 Premium Points.
+[07/01/2021 20:10:06] Sem Pai(2210) Criou um item(ID: 113) de troca no valor de 90 Premium Points.
+[07/01/2021 20:15:57] Sem Pai(2210) Criou um item(ID: 114) de troca no valor de 95 Premium Points.
+[08/01/2021 21:05:06] So Madeirada(4433) Criou um item(ID: 142) de troca no valor de 1 Premium Points.
+[08/01/2021 20:15:35] Virus(2574) Criou um item(ID: 143) de troca no valor de 2 Premium Points.
+[08/01/2021 20:42:42] Sem Pai(2210) Criou um item(ID: 144) de troca no valor de 20 Premium Points.
+[08/01/2021 20:47:41] Sem Pai(2210) Criou um item(ID: 145) de troca no valor de 30 Premium Points.
+[08/01/2021 23:06:04] Hakael(2633) Criou um item(ID: 143) de troca no valor de 10 Premium Points.
+[08/01/2021 23:06:58] Meu Cufroxo(3363) Criou um item(ID: 144) de troca no valor de 10 Premium Points.
+[09/01/2021 00:11:44] Matyas Masked(4715) Criou um item(ID: 145) de troca no valor de 30 Premium Points.
+[09/01/2021 00:29:25] Meu Cufroxo(3363) Criou um item(ID: 146) de troca no valor de 85 Premium Points.
+[09/01/2021 00:48:20] Matyas Masked(4715) Criou um item(ID: 147) de troca no valor de 30 Premium Points.
+[09/01/2021 00:49:16] Meu Cufroxo(3363) Criou um item(ID: 148) de troca no valor de 20 Premium Points.
+[09/01/2021 00:56:36] Meu Cufroxo(3363) Criou um item(ID: 149) de troca no valor de 40 Premium Points.
+[09/01/2021 01:02:10] Polits(3794) Criou um item(ID: 150) de troca no valor de 70 Premium Points.
+[09/01/2021 01:04:17] Espanca Miliante(4376) Criou um item(ID: 151) de troca no valor de 70 Premium Points.
+[09/01/2021 01:18:53] Santana Dashadao(2598) Criou um item(ID: 152) de troca no valor de 10 Premium Points.
+[09/01/2021 01:28:39] Vitinhopnz(2516) Criou um item(ID: 153) de troca no valor de 70 Premium Points.
+[09/01/2021 01:46:18] Meu Cufroxo(3363) Criou um item(ID: 154) de troca no valor de 15 Premium Points.
+[09/01/2021 02:23:18] Meu Cufroxo(3363) Criou um item(ID: 155) de troca no valor de 35 Premium Points.
+[09/01/2021 02:35:15] Meu Cufroxo(3363) Criou um item(ID: 156) de troca no valor de 20 Premium Points.
+[09/01/2021 11:02:06] Full Skil(4793) Criou um item(ID: 157) de troca no valor de 30 Premium Points.
+[09/01/2021 11:07:37] Circuit Breakers(4558) Criou um item(ID: 158) de troca no valor de 20 Premium Points.
+[09/01/2021 11:10:09] Circuit Breakers(4558) Criou um item(ID: 159) de troca no valor de 25 Premium Points.
+[09/01/2021 11:10:28] Circuit Breakers(4558) Criou um item(ID: 160) de troca no valor de 30 Premium Points.
+[09/01/2021 11:40:58] Uchiha Dashadao(3352) Criou um item(ID: 161) de troca no valor de 11 Premium Points.
+[09/01/2021 11:43:24] Matyas Masked(4715) Criou um item(ID: 162) de troca no valor de 30 Premium Points.
+[09/01/2021 12:45:47] Virus(2574) Criou um item(ID: 163) de troca no valor de 50 Premium Points.
+[09/01/2021 12:57:12] Matyas Masked(4715) Criou um item(ID: 164) de troca no valor de 30 Premium Points.
+[09/01/2021 13:53:44] Meu Cufroxo(3363) Criou um item(ID: 165) de troca no valor de 30 Premium Points.
+[09/01/2021 14:45:52] Matyas Masked(4715) Criou um item(ID: 166) de troca no valor de 30 Premium Points.
+[09/01/2021 15:16:19] Matyas Masked(4715) Criou um item(ID: 167) de troca no valor de 30 Premium Points.
+[09/01/2021 16:07:20] Matyas Masked(4715) Criou um item(ID: 168) de troca no valor de 30 Premium Points.
+[09/01/2021 16:23:39] Jason(4827) Criou um item(ID: 169) de troca no valor de 10 Premium Points.
+[09/01/2021 17:19:30] Hakai(4641) Criou um item(ID: 170) de troca no valor de 70 Premium Points.
+[09/01/2021 17:42:44] Healando Cugeral(2036) Criou um item(ID: 171) de troca no valor de 10 Premium Points.
+[09/01/2021 17:42:44] Sasuke Rosa(4680) Criou um item(ID: 172) de troca no valor de 40 Premium Points.
+[09/01/2021 17:45:22] Hakai(4641) Criou um item(ID: 173) de troca no valor de 90 Premium Points.
+[09/01/2021 17:49:02] Draak Chapado(2107) Criou um item(ID: 174) de troca no valor de 1 Premium Points.
+[09/01/2021 18:05:08] Matyas Masked(4715) Criou um item(ID: 175) de troca no valor de 30 Premium Points.
+[09/01/2021 18:25:27] Matyas Masked(4715) Criou um item(ID: 176) de troca no valor de 30 Premium Points.
+[09/01/2021 19:06:36] Surreal Diabluz(3147) Criou um item(ID: 177) de troca no valor de 39 Premium Points.
+[09/01/2021 19:07:52] Matyas Masked(4715) Criou um item(ID: 178) de troca no valor de 30 Premium Points.
+[09/01/2021 19:07:53] Matyas Piton(3084) Criou um item(ID: 179) de troca no valor de 30 Premium Points.
+[09/01/2021 19:08:19] Matyas Piton(3084) Criou um item(ID: 180) de troca no valor de 80 Premium Points.
+[09/01/2021 19:08:42] Matyas Masked(4715) Criou um item(ID: 181) de troca no valor de 50 Premium Points.
+[09/01/2021 19:08:43] Matyas Masked(4715) Criou um item(ID: 182) de troca no valor de 50 Premium Points.
+[09/01/2021 20:03:53] Draak Chapado(2107) Criou um item(ID: 183) de troca no valor de 70 Premium Points.
+[09/01/2021 20:18:57] Kakuzu Do Arroizal(3696) Criou um item(ID: 184) de troca no valor de 1 Premium Points.
+[09/01/2021 20:25:06] Linked(1953) Criou um item(ID: 185) de troca no valor de 20 Premium Points.
+[09/01/2021 20:25:54] Monster Green(5197) Criou um item(ID: 186) de troca no valor de 15 Premium Points.
+[09/01/2021 20:35:57] Monster Green(5197) Criou um item(ID: 187) de troca no valor de 20 Premium Points.
+[09/01/2021 20:38:48] Monster Green(5197) Criou um item(ID: 188) de troca no valor de 20 Premium Points.
+[09/01/2021 20:42:37] Eyeofdeath(5219) Criou um item(ID: 189) de troca no valor de 60 Premium Points.
+[09/01/2021 20:46:09] Monster Green(5197) Criou um item(ID: 190) de troca no valor de 25 Premium Points.
+[09/01/2021 20:50:26] Parasita(3267) Criou um item(ID: 191) de troca no valor de 40 Premium Points.
+[09/01/2021 20:52:17] Monster Green(5197) Criou um item(ID: 192) de troca no valor de 30 Premium Points.
+[09/01/2021 20:56:09] Jason(4827) Criou um item(ID: 193) de troca no valor de 20 Premium Points.
+[09/01/2021 20:58:32] Monster Green(5197) Criou um item(ID: 194) de troca no valor de 50 Premium Points.
+[09/01/2021 21:57:42] Sasuke Rosa(4680) Criou um item(ID: 195) de troca no valor de 10 Premium Points.
+[09/01/2021 22:11:13] Drum Dead(2502) Criou um item(ID: 196) de troca no valor de 20 Premium Points.
+[09/01/2021 22:51:49] Vingador(2397) Criou um item(ID: 197) de troca no valor de 10 Premium Points.
+[09/01/2021 22:52:01] Vingador(2397) Criou um item(ID: 198) de troca no valor de 10 Premium Points.
+[09/01/2021 22:53:41] Healando Cugeral(2036) Criou um item(ID: 199) de troca no valor de 30 Premium Points.
+[09/01/2021 23:10:56] Vitinhoflash(2954) Criou um item(ID: 200) de troca no valor de 10 Premium Points.
+[09/01/2021 23:20:01] Matyas Piton(3084) Criou um item(ID: 201) de troca no valor de 30 Premium Points.
+[09/01/2021 23:22:26] Matyas Masked(4715) Criou um item(ID: 202) de troca no valor de 30 Premium Points.
+[09/01/2021 23:55:57] Usuario De Nike(4957) Criou um item(ID: 203) de troca no valor de 30 Premium Points.
+[09/01/2021 23:59:35] Jackal(3111) Criou um item(ID: 204) de troca no valor de 60 Premium Points.
+[10/01/2021 00:31:02] Vitinnn(3175) Criou um item(ID: 205) de troca no valor de 30 Premium Points.
+[10/01/2021 01:06:26] Matyas Trap Star(4092) Criou um item(ID: 206) de troca no valor de 70 Premium Points.
+[10/01/2021 07:24:09] Imperador(2777) Criou um item(ID: 207) de troca no valor de 10 Premium Points.
+[10/01/2021 10:05:30] Vitinnn(3175) Criou um item(ID: 208) de troca no valor de 30 Premium Points.
+[10/01/2021 12:24:56] New Ma(3830) Criou um item(ID: 209) de troca no valor de 25 Premium Points.
+[10/01/2021 12:27:27] New Ma(3830) Criou um item(ID: 210) de troca no valor de 5 Premium Points.
+[10/01/2021 13:04:54] Fulltrap(5323) Criou um item(ID: 211) de troca no valor de 30 Premium Points.
+[10/01/2021 14:07:35] Monster Green(5197) Criou um item(ID: 212) de troca no valor de 20 Premium Points.
+[10/01/2021 14:07:40] Matyas Masked(4715) Criou um item(ID: 213) de troca no valor de 30 Premium Points.
+[10/01/2021 14:07:49] Matyas Masked(4715) Criou um item(ID: 214) de troca no valor de 30 Premium Points.
+[10/01/2021 14:13:45] Jason(4827) Criou um item(ID: 215) de troca no valor de 10 Premium Points.
+[10/01/2021 14:23:52] Shazona(2035) Criou um item(ID: 216) de troca no valor de 70 Premium Points.
+[10/01/2021 14:39:26] Vilao(2302) Criou um item(ID: 217) de troca no valor de 20 Premium Points.
+[10/01/2021 15:31:35] Vilao(2302) Criou um item(ID: 218) de troca no valor de 10 Premium Points.
+[10/01/2021 15:50:46] Maconha(3461) Criou um item(ID: 219) de troca no valor de 20 Premium Points.
+[10/01/2021 15:51:31] Jackal(3111) Criou um item(ID: 220) de troca no valor de 70 Premium Points.
+[10/01/2021 15:52:34] Jackal(3111) Criou um item(ID: 221) de troca no valor de 30 Premium Points.
+[10/01/2021 15:54:24] New Ma(3830) Criou um item(ID: 222) de troca no valor de 20 Premium Points.
+[10/01/2021 15:54:52] New Ma(3830) Criou um item(ID: 223) de troca no valor de 2 Premium Points.
+[10/01/2021 15:55:06] New Ma(3830) Criou um item(ID: 224) de troca no valor de 1 Premium Points.
+[10/01/2021 15:55:18] New Ma(3830) Criou um item(ID: 225) de troca no valor de 20 Premium Points.
+[10/01/2021 15:59:07] New Ma(3830) Criou um item(ID: 226) de troca no valor de 1 Premium Points.
+[10/01/2021 15:59:12] New Ma(3830) Criou um item(ID: 227) de troca no valor de 2 Premium Points.
+[10/01/2021 15:59:40] Maconha(3461) Criou um item(ID: 228) de troca no valor de 40 Premium Points.
+[10/01/2021 16:01:49] Sabrina Na(5345) Criou um item(ID: 229) de troca no valor de 2 Premium Points.
+[10/01/2021 16:02:03] New Ma(3830) Criou um item(ID: 230) de troca no valor de 18 Premium Points.
+[10/01/2021 16:23:09] Maconha(3461) Criou um item(ID: 231) de troca no valor de 10 Premium Points.
+[10/01/2021 16:35:40] Maconha(3461) Criou um item(ID: 232) de troca no valor de 10 Premium Points.
+[10/01/2021 16:47:57] Ta Ligado(4915) Criou um item(ID: 233) de troca no valor de 30 Premium Points.
+[10/01/2021 16:49:27] Dracarys(5238) Criou um item(ID: 234) de troca no valor de 25 Premium Points.
+[10/01/2021 17:21:09] Jackal(3111) Criou um item(ID: 235) de troca no valor de 35 Premium Points.
+[10/01/2021 17:47:11] Draak Chapado(2107) Criou um item(ID: 236) de troca no valor de 10 Premium Points.
+[10/01/2021 18:47:49] Dracarys(5238) Criou um item(ID: 237) de troca no valor de 10 Premium Points.
+[10/01/2021 19:53:36] Jason(4827) Criou um item(ID: 238) de troca no valor de 10 Premium Points.
+[10/01/2021 20:32:58] Matyas Masked(4715) Criou um item(ID: 239) de troca no valor de 30 Premium Points.
+[10/01/2021 20:58:42] Matyas Masked(4715) Criou um item(ID: 240) de troca no valor de 30 Premium Points.
+[10/01/2021 21:38:17] Matyas Masked(4715) Criou um item(ID: 241) de troca no valor de 30 Premium Points.
+[10/01/2021 21:55:54] Mimir(4390) Criou um item(ID: 242) de troca no valor de 1 Premium Points.
+[10/01/2021 22:18:09] Vitinhoflash(2954) Criou um item(ID: 243) de troca no valor de 10 Premium Points.
+[10/01/2021 22:29:38] Daiske(3736) Criou um item(ID: 244) de troca no valor de 10 Premium Points.
+[10/01/2021 22:37:52] Daiske(3736) Criou um item(ID: 245) de troca no valor de 10 Premium Points.
+[10/01/2021 23:29:08] Daiske(3736) Criou um item(ID: 246) de troca no valor de 3 Premium Points.
+[10/01/2021 23:29:38] Daiske(3736) Criou um item(ID: 247) de troca no valor de 3 Premium Points.
+[11/01/2021 00:04:47] Daiske(3736) Criou um item(ID: 248) de troca no valor de 3 Premium Points.
+[11/01/2021 00:10:03] Daiske(3736) Criou um item(ID: 249) de troca no valor de 4 Premium Points.
+[11/01/2021 00:18:03] Matyas Masked(4715) Criou um item(ID: 250) de troca no valor de 30 Premium Points.
+[11/01/2021 01:10:05] Paraiso(5264) Criou um item(ID: 251) de troca no valor de 50 Premium Points.
+[11/01/2021 02:01:32] Matheuszoly(2871) Criou um item(ID: 252) de troca no valor de 5 Premium Points.
+[11/01/2021 02:25:01] Safadinho(3152) Criou um item(ID: 253) de troca no valor de 20 Premium Points.
+[11/01/2021 09:03:15] Pro_feminista(4792) Criou um item(ID: 254) de troca no valor de 30 Premium Points.
+[11/01/2021 12:05:10] Circuit Breakers(4558) Criou um item(ID: 255) de troca no valor de 30 Premium Points.
+[11/01/2021 12:25:27] Circuit Breakers(4558) Criou um item(ID: 256) de troca no valor de 10 Premium Points.
+[11/01/2021 12:43:57] Dracarys(5238) Criou um item(ID: 257) de troca no valor de 10 Premium Points.
+[11/01/2021 13:30:04] Yamikaze(3523) Criou um item(ID: 258) de troca no valor de 10 Premium Points.
+[11/01/2021 14:08:59] Obito Sexy(4720) Criou um item(ID: 259) de troca no valor de 60 Premium Points.
+[11/01/2021 16:49:11] Terror Dos Modinha(1975) Criou um item(ID: 260) de troca no valor de 50 Premium Points.
+[11/01/2021 16:52:40] Vitinhoflash(2954) Criou um item(ID: 261) de troca no valor de 30 Premium Points.
+[11/01/2021 17:30:43] Petista(4152) Criou um item(ID: 262) de troca no valor de 50 Premium Points.
+[11/01/2021 18:58:06] Shazona(2035) Criou um item(ID: 263) de troca no valor de 70 Premium Points.
+[11/01/2021 19:28:27] Draak Chapado(2107) Criou um item(ID: 264) de troca no valor de 50 Premium Points.
+[11/01/2021 20:35:33] Draak Chapado(2107) Criou um item(ID: 265) de troca no valor de 50 Premium Points.
+[11/01/2021 20:40:53] Terror Dos Modinha(1975) Criou um item(ID: 266) de troca no valor de 20 Premium Points.
+[11/01/2021 21:14:37] Chora Mais(2178) Criou um item(ID: 267) de troca no valor de 50 Premium Points.
+[11/01/2021 21:28:54] Vilao(2302) Criou um item(ID: 268) de troca no valor de 16 Premium Points.
+[11/01/2021 21:44:18] Matheuszoly(2871) Criou um item(ID: 269) de troca no valor de 90 Premium Points.
+[11/01/2021 21:46:06] Toino Masnaovolto(2693) Criou um item(ID: 270) de troca no valor de 90 Premium Points.
+[11/01/2021 21:58:00] Matheuszoly(2871) Criou um item(ID: 271) de troca no valor de 90 Premium Points.
+[11/01/2021 22:09:20] Safadinho(3152) Criou um item(ID: 272) de troca no valor de 90 Premium Points.
+[11/01/2021 22:18:31] Matheuszoly(2871) Criou um item(ID: 273) de troca no valor de 15 Premium Points.
+[11/01/2021 23:25:35] Dragster(3442) Criou um item(ID: 274) de troca no valor de 40 Premium Points.
+[11/01/2021 23:37:17] Caralho Eomapa(5541) Criou um item(ID: 275) de troca no valor de 1 Premium Points.
+[11/01/2021 23:39:34] Caralho Eomapa(5541) Criou um item(ID: 276) de troca no valor de 100 Premium Points.
+[11/01/2021 23:44:50] Caralho Eomapa(5541) Criou um item(ID: 277) de troca no valor de 35 Premium Points.
+[12/01/2021 00:52:31] Matyas Masked(4715) Criou um item(ID: 278) de troca no valor de 30 Premium Points.
+[12/01/2021 01:05:28] Matyas Masked(4715) Criou um item(ID: 279) de troca no valor de 30 Premium Points.
+[12/01/2021 08:19:09] Feminazi Opressora(4413) Criou um item(ID: 280) de troca no valor de 35 Premium Points.
+[12/01/2021 08:28:23] Feminazi Opressora(4413) Criou um item(ID: 281) de troca no valor de 80 Premium Points.
+[12/01/2021 08:31:51] Obito Sexy(4720) Criou um item(ID: 282) de troca no valor de 20 Premium Points.
+[12/01/2021 08:36:33] Feminazi Opressora(4413) Criou um item(ID: 283) de troca no valor de 5 Premium Points.
+[12/01/2021 09:51:29] Vitinhoflash(2954) Criou um item(ID: 284) de troca no valor de 20 Premium Points.
+[12/01/2021 09:55:34] Vitinhoflash(2954) Criou um item(ID: 285) de troca no valor de 30 Premium Points.
+[12/01/2021 11:22:55] Feminazi Opressora(4413) Criou um item(ID: 286) de troca no valor de 20 Premium Points.
+[12/01/2021 11:49:24] Obito Sexy(4720) Criou um item(ID: 287) de troca no valor de 45 Premium Points.
+[12/01/2021 12:44:34] Circuit Breakers(4558) Criou um item(ID: 288) de troca no valor de 20 Premium Points.
+[12/01/2021 12:44:36] Circuit Breakers(4558) Criou um item(ID: 289) de troca no valor de 20 Premium Points.
+[12/01/2021 14:52:28] Circuit Breakers(4558) Criou um item(ID: 290) de troca no valor de 10 Premium Points.
+[12/01/2021 17:17:44] Shushui(2508) Criou um item(ID: 291) de troca no valor de 30 Premium Points.
+[12/01/2021 18:47:49] Shushui(2508) Criou um item(ID: 292) de troca no valor de 15 Premium Points.
+[12/01/2021 18:50:56] Matyas Masked(4715) Criou um item(ID: 293) de troca no valor de 30 Premium Points.
+[12/01/2021 18:51:05] Matyas Masked(4715) Criou um item(ID: 294) de troca no valor de 30 Premium Points.
+[12/01/2021 19:44:58] Raridade(3338) Criou um item(ID: 295) de troca no valor de 15 Premium Points.
+[12/01/2021 19:45:18] Raridade(3338) Criou um item(ID: 296) de troca no valor de 15 Premium Points.
+[12/01/2021 20:13:46] Eyeofdeath(5219) Criou um item(ID: 297) de troca no valor de 10 Premium Points.
+[12/01/2021 22:23:26] Eyeofdeath(5219) Criou um item(ID: 298) de troca no valor de 10 Premium Points.
+[12/01/2021 22:37:01] Draak Estupra Noob(2638) Criou um item(ID: 299) de troca no valor de 50 Premium Points.
+[12/01/2021 22:53:13] Ino(1927) Criou um item(ID: 300) de troca no valor de 30 Premium Points.
+[12/01/2021 22:57:38] Eyeofdeath(5219) Criou um item(ID: 301) de troca no valor de 40 Premium Points.
+[12/01/2021 23:24:54] Eyeofdeath(5219) Criou um item(ID: 302) de troca no valor de 45 Premium Points.
+[13/01/2021 00:15:01] Santana Dashadao(2598) Criou um item(ID: 303) de troca no valor de 10 Premium Points.
+[13/01/2021 08:42:32] Eyeofdeath(5219) Criou um item(ID: 304) de troca no valor de 15 Premium Points.
+[13/01/2021 08:46:27] Eyeofdeath(5219) Criou um item(ID: 305) de troca no valor de 50 Premium Points.
+[13/01/2021 09:30:41] Obito Sexy(4720) Criou um item(ID: 306) de troca no valor de 140 Premium Points.
+[13/01/2021 12:22:12] Virus(2574) Criou um item(ID: 307) de troca no valor de 10 Premium Points.
+[13/01/2021 13:31:53] Ekuz(5686) Criou um item(ID: 308) de troca no valor de 10 Premium Points.
+[13/01/2021 13:42:52] Lannister(5646) Criou um item(ID: 309) de troca no valor de 40 Premium Points.
+[13/01/2021 13:49:15] Lannister(5646) Criou um item(ID: 310) de troca no valor de 15 Premium Points.
+[13/01/2021 14:01:38] Ekuz(5686) Criou um item(ID: 311) de troca no valor de 5 Premium Points.
+[13/01/2021 14:32:40] Druid(5626) Criou um item(ID: 312) de troca no valor de 10 Premium Points.
+[13/01/2021 14:35:31] Druid(5626) Criou um item(ID: 313) de troca no valor de 15 Premium Points.
+[13/01/2021 14:57:54] Vimpegarrank(5630) Criou um item(ID: 314) de troca no valor de 50 Premium Points.
+[13/01/2021 15:17:15] Matyas Piton(3084) Criou um item(ID: 315) de troca no valor de 30 Premium Points.
+[13/01/2021 15:37:25] Ekuz(5686) Criou um item(ID: 316) de troca no valor de 15 Premium Points.
+[13/01/2021 15:53:40] Vimpegarrank(5630) Criou um item(ID: 317) de troca no valor de 30 Premium Points.
+[13/01/2021 16:14:46] Vimpegarrank(5630) Criou um item(ID: 318) de troca no valor de 30 Premium Points.
+[13/01/2021 16:23:33] Shazona(2035) Criou um item(ID: 319) de troca no valor de 50 Premium Points.
+[13/01/2021 17:54:59] Czjir(2892) Criou um item(ID: 320) de troca no valor de 70 Premium Points.
+[13/01/2021 20:07:05] Clown(3118) Criou um item(ID: 321) de troca no valor de 10 Premium Points.
+[13/01/2021 20:30:47] Ghost Africa(5464) Criou um item(ID: 322) de troca no valor de 10 Premium Points.
+[13/01/2021 21:40:23] Druid(5626) Criou um item(ID: 323) de troca no valor de 120 Premium Points.
+[13/01/2021 21:42:36] Druid(5626) Criou um item(ID: 324) de troca no valor de 15 Premium Points.
+[13/01/2021 21:43:41] Olhos Vermelhos(5313) Criou um item(ID: 325) de troca no valor de 10 Premium Points.
+[13/01/2021 21:46:05] Druid(5626) Criou um item(ID: 326) de troca no valor de 20 Premium Points.
+[13/01/2021 21:47:36] Ghost Africa(5464) Criou um item(ID: 327) de troca no valor de 50 Premium Points.
+[13/01/2021 21:54:10] Lee Sexy(5787) Criou um item(ID: 328) de troca no valor de 10 Premium Points.
+[13/01/2021 21:55:33] Zeca Pau Gordinho(5762) Criou um item(ID: 329) de troca no valor de 2 Premium Points.
+[13/01/2021 21:55:58] Jason(4827) Criou um item(ID: 330) de troca no valor de 20 Premium Points.
+[13/01/2021 21:57:00] Diabluz(5824) Criou um item(ID: 331) de troca no valor de 1 Premium Points.
+[13/01/2021 21:57:05] Zeca Pau Gordinho(5762) Criou um item(ID: 332) de troca no valor de 1 Premium Points.
+[13/01/2021 21:58:24] Zeca Pau Gordinho(5762) Criou um item(ID: 333) de troca no valor de 1.5 Premium Points.
+[13/01/2021 21:58:48] Diabluz(5824) Criou um item(ID: 334) de troca no valor de 1 Premium Points.
+[13/01/2021 22:01:41] Zeca Pau Gordinho(5762) Criou um item(ID: 335) de troca no valor de 1 Premium Points.
+[13/01/2021 22:01:44] Zeca Pau Gordinho(5762) Criou um item(ID: 336) de troca no valor de 1 Premium Points.
+[13/01/2021 22:01:48] Diabluz(5824) Criou um item(ID: 337) de troca no valor de 1 Premium Points.
+[13/01/2021 22:02:11] Diabluz(5824) Criou um item(ID: 338) de troca no valor de 1 Premium Points.
+[13/01/2021 22:03:29] Zeca Pau Gordinho(5762) Criou um item(ID: 339) de troca no valor de 1 Premium Points.
+[13/01/2021 22:03:54] Zeca Pau Gordinho(5762) Criou um item(ID: 340) de troca no valor de 1 Premium Points.
+[13/01/2021 22:12:26] [ADM] Killua(1930) Criou um item(ID: 341) de troca no valor de 1 Premium Points.
+[13/01/2021 22:38:26] Titanoboa(2044) Criou um item(ID: 342) de troca no valor de 40 Premium Points.
+[13/01/2021 22:38:29] Yondaime Hokage(4153) Criou um item(ID: 343) de troca no valor de 15 Premium Points.
+[13/01/2021 22:39:13] Kadett Dashadao(3286) Criou um item(ID: 344) de troca no valor de 15 Premium Points.
+[13/01/2021 22:46:32] Inovensivo(4975) Criou um item(ID: 345) de troca no valor de 80 Premium Points.
+[13/01/2021 22:50:45] New Naruto(1934) Criou um item(ID: 346) de troca no valor de 100 Premium Points.
+[13/01/2021 23:09:45] Zenitsu(5811) Criou um item(ID: 347) de troca no valor de 15 Premium Points.
+[13/01/2021 23:30:03] Faixa Joga Dashadao(2703) Criou um item(ID: 348) de troca no valor de 10 Premium Points.
+[13/01/2021 23:58:48] Matyas Piton(3084) Criou um item(ID: 349) de troca no valor de 30 Premium Points.
+[13/01/2021 23:59:51] Matyas Piton(3084) Criou um item(ID: 350) de troca no valor de 30 Premium Points.
+[14/01/2021 00:00:19] Matyas Piton(3084) Criou um item(ID: 351) de troca no valor de 30 Premium Points.
+[14/01/2021 00:00:30] Matyas Piton(3084) Criou um item(ID: 352) de troca no valor de 30 Premium Points.
+[14/01/2021 00:10:20] Yondaime Hokage(4153) Criou um item(ID: 353) de troca no valor de 50 Premium Points.
+[14/01/2021 00:12:09] Adaboros(2364) Criou um item(ID: 354) de troca no valor de 50 Premium Points.
+[14/01/2021 08:17:13] Eyeofdeath(5219) Criou um item(ID: 355) de troca no valor de 40 Premium Points.
+[14/01/2021 08:21:55] Eyeofdeath(5219) Criou um item(ID: 356) de troca no valor de 15 Premium Points.
+[14/01/2021 08:23:33] Eyeofdeath(5219) Criou um item(ID: 357) de troca no valor de 30 Premium Points.
+[14/01/2021 09:52:12] Orochi Schulz(3820) Criou um item(ID: 358) de troca no valor de 100 Premium Points.
+[14/01/2021 10:07:12] Sa Kura(5194) Criou um item(ID: 359) de troca no valor de 80 Premium Points.
+[14/01/2021 10:25:12] Zeca Pau Gordinho(5762) Criou um item(ID: 360) de troca no valor de 1 Premium Points.
+[14/01/2021 10:25:16] Zeca Pau Gordinho(5762) Criou um item(ID: 361) de troca no valor de 1 Premium Points.
+[14/01/2021 10:25:20] Zeca Pau Gordinho(5762) Criou um item(ID: 362) de troca no valor de 1 Premium Points.
+[14/01/2021 10:25:21] Zeca Pau Gordinho(5762) Criou um item(ID: 363) de troca no valor de 1 Premium Points.
+[14/01/2021 10:31:10] Zeca Pau Gordinho(5762) Criou um item(ID: 364) de troca no valor de 1 Premium Points.
+[14/01/2021 10:31:12] Zeca Pau Gordinho(5762) Criou um item(ID: 365) de troca no valor de 1 Premium Points.
+[14/01/2021 10:37:55] Hokage Imortal(5656) Criou um item(ID: 366) de troca no valor de 20 Premium Points.
+[14/01/2021 10:48:36] Orochi Schulz(3820) Criou um item(ID: 367) de troca no valor de 30 Premium Points.
+[14/01/2021 11:00:33] Hokage Imortal(5656) Criou um item(ID: 368) de troca no valor de 20 Premium Points.
+[14/01/2021 11:47:14] Caralho Eomapa(5541) Criou um item(ID: 369) de troca no valor de 1.5 Premium Points.
+[14/01/2021 12:49:13] Lee Sexy(5787) Criou um item(ID: 370) de troca no valor de 45 Premium Points.
+[14/01/2021 15:10:10] Hokage Imortal(5656) Criou um item(ID: 371) de troca no valor de 20 Premium Points.
+[14/01/2021 17:20:19] Vimpegarrank(5630) Criou um item(ID: 372) de troca no valor de 55 Premium Points.
+[14/01/2021 20:31:43] Matyas Piton(3084) Criou um item(ID: 373) de troca no valor de 15 Premium Points.
+[14/01/2021 20:42:46] Matyas Piton(3084) Criou um item(ID: 374) de troca no valor de 15 Premium Points.
+[14/01/2021 20:46:56] Matyas Piton(3084) Criou um item(ID: 375) de troca no valor de 10 Premium Points.
+[14/01/2021 21:44:07] Matyas Masked(4715) Criou um item(ID: 376) de troca no valor de 20 Premium Points.
+[14/01/2021 22:04:34] Hokage Imortal(5656) Criou um item(ID: 377) de troca no valor de 20 Premium Points.
+[14/01/2021 22:20:39] Black Naja(5848) Criou um item(ID: 378) de troca no valor de 50 Premium Points.
+[14/01/2021 22:23:39] Black Naja(5848) Criou um item(ID: 379) de troca no valor de 30 Premium Points.
+[14/01/2021 22:24:56] Adaboros(2364) Criou um item(ID: 380) de troca no valor de 100 Premium Points.
+[14/01/2021 22:26:10] Black Naja(5848) Criou um item(ID: 381) de troca no valor de 50 Premium Points.
+[14/01/2021 22:32:15] Vimpegarrank(5630) Criou um item(ID: 382) de troca no valor de 20 Premium Points.
+[14/01/2021 22:39:03] Haku Rxd(5372) Criou um item(ID: 383) de troca no valor de 70 Premium Points.
+[14/01/2021 23:19:06] Black Naja(5848) Criou um item(ID: 384) de troca no valor de 80 Premium Points.
+[14/01/2021 23:44:41] Dashadao Cv(4421) Criou um item(ID: 385) de troca no valor de 50 Premium Points.
+[15/01/2021 00:06:36] Matyas Piton(3084) Criou um item(ID: 386) de troca no valor de 15 Premium Points.
+[15/01/2021 09:26:33] Big Tits Porn(5879) Criou um item(ID: 387) de troca no valor de 10 Premium Points.
+[15/01/2021 11:39:55] Olhos Vermelhos(5313) Criou um item(ID: 388) de troca no valor de 20 Premium Points.
+[15/01/2021 11:41:32] Matyas Masked(4715) Criou um item(ID: 389) de troca no valor de 20 Premium Points.
+[15/01/2021 19:09:33] Belattrix(4176) Criou um item(ID: 390) de troca no valor de 10 Premium Points.
+[15/01/2021 20:04:20] Vimpegarrank(5630) Criou um item(ID: 391) de troca no valor de 10 Premium Points.
+[15/01/2021 20:48:03] [ADM] Killua(1930) Criou um item(ID: 392) de troca no valor de 1 Premium Points.
+[15/01/2021 21:00:23] [ADM] Killua(1930) Criou um item(ID: 393) de troca no valor de 1 Premium Points.
+[15/01/2021 21:00:33] [ADM] Killua(1930) Criou um item(ID: 394) de troca no valor de 1 Premium Points.
+[15/01/2021 21:00:43] [ADM] Killua(1930) Criou um item(ID: 395) de troca no valor de 4 Premium Points.
+[15/01/2021 21:01:09] [ADM] Killua(1930) Criou um item(ID: 396) de troca no valor de 1 Premium Points.
+[15/01/2021 21:42:19] Zeca Pau Gordinho(5762) Criou um item(ID: 397) de troca no valor de 2 Premium Points.
+[15/01/2021 21:43:20] Zeca Pau Gordinho(5762) Criou um item(ID: 398) de troca no valor de 2 Premium Points.
+[15/01/2021 21:43:44] Zeca Pau Gordinho(5762) Criou um item(ID: 399) de troca no valor de 2 Premium Points.
+[15/01/2021 22:30:59] Falamt Lek Kkjk(2241) Criou um item(ID: 400) de troca no valor de 80 Premium Points.
+[15/01/2021 23:33:03] Sos Trapstar(4506) Criou um item(ID: 401) de troca no valor de 240 Premium Points.
+[15/01/2021 23:59:02] Sumidao(2210) Criou um item(ID: 402) de troca no valor de 40 Premium Points.
+[16/01/2021 00:06:47] Vitinnn(3175) Criou um item(ID: 403) de troca no valor de 45 Premium Points.
+[16/01/2021 07:26:51] Healando Cugeral(2036) Criou um item(ID: 404) de troca no valor de 20 Premium Points.
+[16/01/2021 07:27:26] Divine Gaara(4649) Criou um item(ID: 405) de troca no valor de 60 Premium Points.
+[16/01/2021 08:54:24] Ta Iludido(4367) Criou um item(ID: 406) de troca no valor de 14 Premium Points.
+[16/01/2021 08:55:10] Uchiha Tst(3483) Criou um item(ID: 407) de troca no valor de 35 Premium Points.
+[16/01/2021 09:11:01] Elizabeth Liones(6115) Criou um item(ID: 408) de troca no valor de 10 Premium Points.
+[16/01/2021 10:50:51] Balao(1949) Criou um item(ID: 409) de troca no valor de 70 Premium Points.
+[16/01/2021 10:52:44] Vitinnn(3175) Criou um item(ID: 410) de troca no valor de 15 Premium Points.
+[16/01/2021 10:52:56] Vitinnn(3175) Criou um item(ID: 411) de troca no valor de 15 Premium Points.
+[16/01/2021 11:15:58] Flash(4725) Criou um item(ID: 412) de troca no valor de 15 Premium Points.
+[16/01/2021 12:44:14] Weak(5950) Criou um item(ID: 413) de troca no valor de 15 Premium Points.
+[16/01/2021 13:30:17] Lad Forcendany(6178) Criou um item(ID: 414) de troca no valor de 10 Premium Points.
+[16/01/2021 13:32:46] Vitinnn(3175) Criou um item(ID: 415) de troca no valor de 50 Premium Points.
+[16/01/2021 13:33:06] Minato Sexy(5630) Criou um item(ID: 416) de troca no valor de 115 Premium Points.
+[16/01/2021 13:41:04] Minato Sexy(5630) Criou um item(ID: 417) de troca no valor de 115 Premium Points.
+[16/01/2021 13:56:48] Sumidao(2210) Criou um item(ID: 418) de troca no valor de 30 Premium Points.
+[16/01/2021 13:59:13] Dragster(3442) Criou um item(ID: 419) de troca no valor de 30 Premium Points.
+[16/01/2021 14:13:44] Sol Invicto(4638) Criou um item(ID: 420) de troca no valor de 85 Premium Points.
+[16/01/2021 15:01:54] Sumidao(2210) Criou um item(ID: 421) de troca no valor de 30 Premium Points.
+[16/01/2021 15:05:20] Vitinnn(3175) Criou um item(ID: 422) de troca no valor de 25 Premium Points.
+[16/01/2021 15:38:23] Ygritte(5789) Criou um item(ID: 423) de troca no valor de 15 Premium Points.
+[16/01/2021 15:44:05] Vitinhoflash(2954) Criou um item(ID: 424) de troca no valor de 25 Premium Points.
+[16/01/2021 16:14:40] Sad Player(4246) Criou um item(ID: 425) de troca no valor de 30 Premium Points.
+[16/01/2021 16:21:04] Shazona(2035) Criou um item(ID: 426) de troca no valor de 15 Premium Points.
+[16/01/2021 16:23:29] Sad Player(4246) Criou um item(ID: 427) de troca no valor de 30 Premium Points.
+[16/01/2021 16:32:26] Temaki(2698) Criou um item(ID: 428) de troca no valor de 10 Premium Points.
+[16/01/2021 17:00:42] Everlast(3916) Criou um item(ID: 429) de troca no valor de 15 Premium Points.
+[16/01/2021 17:14:44] StalarK(2044) Criou um item(ID: 430) de troca no valor de 50 Premium Points.
+[16/01/2021 17:23:02] Kush_(3391) Criou um item(ID: 431) de troca no valor de 10 Premium Points.
+[16/01/2021 17:40:04] StalarK(2044) Criou um item(ID: 432) de troca no valor de 15 Premium Points.
+[16/01/2021 17:53:00] Katinhoos(5653) Criou um item(ID: 433) de troca no valor de 230 Premium Points.
+[16/01/2021 18:13:01] Linked(1953) Criou um item(ID: 434) de troca no valor de 15 Premium Points.
+[16/01/2021 19:10:36] New Ma Hard(4199) Criou um item(ID: 435) de troca no valor de 15 Premium Points.
+[16/01/2021 20:30:24] Dragster(3442) Criou um item(ID: 436) de troca no valor de 10 Premium Points.
+[16/01/2021 20:36:12] Polity Suporte(2865) Criou um item(ID: 437) de troca no valor de 20 Premium Points.
+[16/01/2021 20:55:37] Polity Suporte(2865) Criou um item(ID: 438) de troca no valor de 15 Premium Points.
+[16/01/2021 21:24:35] Gaara Of War(5496) Criou um item(ID: 439) de troca no valor de 20 Premium Points.
+[16/01/2021 21:25:46] Gaara Of War(5496) Criou um item(ID: 440) de troca no valor de 10 Premium Points.
+[16/01/2021 22:00:18] Dragster(3442) Criou um item(ID: 441) de troca no valor de 20 Premium Points.
+[16/01/2021 22:28:54] Senjuu Hashirama(5291) Criou um item(ID: 442) de troca no valor de 60 Premium Points.
+[16/01/2021 22:30:06] Dragster(3442) Criou um item(ID: 443) de troca no valor de 20 Premium Points.
+[16/01/2021 22:43:04] Dragster(3442) Criou um item(ID: 444) de troca no valor de 35 Premium Points.
+[16/01/2021 22:54:06] Ygritte(5789) Criou um item(ID: 445) de troca no valor de 65 Premium Points.
+[17/01/2021 02:42:37] Sad Player(4246) Criou um item(ID: 446) de troca no valor de 70 Premium Points.
+[17/01/2021 02:48:06] Ztk Zeros(5696) Criou um item(ID: 447) de troca no valor de 70 Premium Points.
+[17/01/2021 08:17:24] Wiser(3250) Criou um item(ID: 448) de troca no valor de 10 Premium Points.
+[17/01/2021 08:51:41] Gaara Of War(5496) Criou um item(ID: 449) de troca no valor de 50 Premium Points.
+[17/01/2021 08:55:53] Maconha(3461) Criou um item(ID: 450) de troca no valor de 10 Premium Points.
+[17/01/2021 09:33:24] Alekyo(5248) Criou um item(ID: 451) de troca no valor de 6 Premium Points.
+[17/01/2021 09:34:44] Belattrix(4176) Criou um item(ID: 452) de troca no valor de 10 Premium Points.
+[17/01/2021 10:27:24] Dragster(3442) Criou um item(ID: 453) de troca no valor de 50 Premium Points.
+[17/01/2021 10:31:22] New Shisui(2465) Criou um item(ID: 454) de troca no valor de 10 Premium Points.
+[17/01/2021 11:01:19] Sumidao(2210) Criou um item(ID: 455) de troca no valor de 15 Premium Points.
+[17/01/2021 11:07:15] Naruto Uzocrack(3015) Criou um item(ID: 456) de troca no valor de 50 Premium Points.
+[17/01/2021 11:11:06] Naruto Uzocrack(3015) Criou um item(ID: 457) de troca no valor de 50 Premium Points.
+[17/01/2021 11:29:04] Tanjiro(2930) Criou um item(ID: 458) de troca no valor de 10 Premium Points.
+[17/01/2021 12:27:04] Meu Cufroxo(3363) Criou um item(ID: 459) de troca no valor de 15 Premium Points.
+[17/01/2021 12:30:01] Sad Player(4246) Criou um item(ID: 460) de troca no valor de 30 Premium Points.
+[17/01/2021 12:35:33] Tankando Tudo(4388) Criou um item(ID: 461) de troca no valor de 3 Premium Points.
+[17/01/2021 12:35:39] Tankando Tudo(4388) Criou um item(ID: 462) de troca no valor de 3 Premium Points.
+[17/01/2021 12:40:12] Tankando Tudo(4388) Criou um item(ID: 463) de troca no valor de 5 Premium Points.
+[17/01/2021 12:44:34] Tankando Tudo(4388) Criou um item(ID: 464) de troca no valor de 4 Premium Points.
+[17/01/2021 12:50:00] Tankando Tudo(4388) Criou um item(ID: 465) de troca no valor de 3 Premium Points.
+[17/01/2021 12:53:02] Meu Cufroxo(3363) Criou um item(ID: 466) de troca no valor de 15 Premium Points.
+[17/01/2021 12:58:00] Gaara Of War(5496) Criou um item(ID: 467) de troca no valor de 70 Premium Points.
+[17/01/2021 13:56:10] Minato Namikaze(2071) Criou um item(ID: 468) de troca no valor de 10 Premium Points.
+[17/01/2021 14:21:32] Themapa(5588) Criou um item(ID: 469) de troca no valor de 1 Premium Points.
+[17/01/2021 14:25:18] Themapa(5588) Criou um item(ID: 470) de troca no valor de 1 Premium Points.
+[17/01/2021 15:14:38] Disney(3750) Criou um item(ID: 471) de troca no valor de 150 Premium Points.
+[17/01/2021 15:48:18] Tankando Tudo(4388) Criou um item(ID: 472) de troca no valor de 6 Premium Points.
+[17/01/2021 15:50:07] Tankando Tudo(4388) Criou um item(ID: 473) de troca no valor de 1 Premium Points.
+[17/01/2021 15:50:31] Tankando Tudo(4388) Criou um item(ID: 474) de troca no valor de 7 Premium Points.
+[17/01/2021 16:14:10] Ztk Zeros(5696) Criou um item(ID: 475) de troca no valor de 70 Premium Points.
+[17/01/2021 20:27:35] Tankando Tudo(4388) Criou um item(ID: 476) de troca no valor de 2 Premium Points.
+[17/01/2021 20:28:40] Tankando Tudo(4388) Criou um item(ID: 477) de troca no valor de 1 Premium Points.
+[17/01/2021 20:38:45] Tio Das Cobras(4205) Criou um item(ID: 478) de troca no valor de 115 Premium Points.
+[17/01/2021 21:31:49] Sad Player(4246) Criou um item(ID: 479) de troca no valor de 10 Premium Points.
+[17/01/2021 21:32:00] Sad Player(4246) Criou um item(ID: 480) de troca no valor de 10 Premium Points.
+[17/01/2021 21:35:25] New Ma Hard(4199) Criou um item(ID: 481) de troca no valor de 2 Premium Points.
+[17/01/2021 21:46:57] Sabrina Na(5345) Criou um item(ID: 482) de troca no valor de 2 Premium Points.
+[17/01/2021 21:47:01] Sabrina Na(5345) Criou um item(ID: 483) de troca no valor de 2 Premium Points.
+[17/01/2021 21:47:04] Sabrina Na(5345) Criou um item(ID: 484) de troca no valor de 2 Premium Points.
+[17/01/2021 21:47:05] Sabrina Na(5345) Criou um item(ID: 485) de troca no valor de 2 Premium Points.
+[17/01/2021 21:47:05] Sabrina Na(5345) Criou um item(ID: 486) de troca no valor de 2 Premium Points.
+[17/01/2021 21:47:33] Sabrina Na(5345) Criou um item(ID: 487) de troca no valor de 2 Premium Points.
+[17/01/2021 21:54:26] Sabrina Na(5345) Criou um item(ID: 488) de troca no valor de 2 Premium Points.
+[17/01/2021 21:54:49] Drum Dead(2502) Criou um item(ID: 489) de troca no valor de 55 Premium Points.
+[17/01/2021 21:55:00] Drum Dead(2502) Criou um item(ID: 490) de troca no valor de 50 Premium Points.
+[17/01/2021 22:13:40] Sabrina Na(5345) Criou um item(ID: 491) de troca no valor de 2 Premium Points.
+[17/01/2021 22:14:55] Sabrina Na(5345) Criou um item(ID: 492) de troca no valor de 2 Premium Points.
+[17/01/2021 22:36:10] Tankando Tudo(4388) Criou um item(ID: 493) de troca no valor de 22 Premium Points.
+[17/01/2021 22:36:47] Sad Player(4246) Criou um item(ID: 494) de troca no valor de 50 Premium Points.
+[17/01/2021 22:36:49] Sad Player(4246) Criou um item(ID: 495) de troca no valor de 5 Premium Points.
+[17/01/2021 22:52:51] Elizabeth Liones(6115) Criou um item(ID: 496) de troca no valor de 45 Premium Points.
+[17/01/2021 23:03:15] Elizabeth Liones(6115) Criou um item(ID: 497) de troca no valor de 5 Premium Points.
+[17/01/2021 23:17:56] Ban(2710) Criou um item(ID: 498) de troca no valor de 20 Premium Points.
+[17/01/2021 23:18:28] Ban(2710) Criou um item(ID: 499) de troca no valor de 10 Premium Points.
+[17/01/2021 23:18:46] Ban(2710) Criou um item(ID: 500) de troca no valor de 10 Premium Points.
+[17/01/2021 23:38:55] Ban(2710) Criou um item(ID: 501) de troca no valor de 25 Premium Points.
+[17/01/2021 23:39:06] Ban(2710) Criou um item(ID: 502) de troca no valor de 10 Premium Points.
+[17/01/2021 23:39:26] Ban(2710) Criou um item(ID: 503) de troca no valor de 10 Premium Points.
+[17/01/2021 23:41:35] Ban(2710) Criou um item(ID: 504) de troca no valor de 10 Premium Points.
+[17/01/2021 23:41:44] Ban(2710) Criou um item(ID: 505) de troca no valor de 15 Premium Points.
+[18/01/2021 00:13:24] Ban(2710) Criou um item(ID: 506) de troca no valor de 10 Premium Points.
+[18/01/2021 00:52:43] [ADMIN] Wonsr(1931) Criou um item(ID: 507) de troca no valor de 20 Premium Points.
+[18/01/2021 01:06:14] [ADMIN] Wonsr(1931) Criou um item(ID: 508) de troca no valor de 2 Premium Points.
+[18/01/2021 01:06:16] [ADMIN] Wonsr(1931) Criou um item(ID: 509) de troca no valor de 3 Premium Points.
+[18/01/2021 01:07:39] [ADMIN] Wonsr(1931) Criou um item(ID: 510) de troca no valor de 7 Premium Points.
+[18/01/2021 09:37:26] Sukunaa(5773) Criou um item(ID: 511) de troca no valor de 3 Premium Points.
+[18/01/2021 09:37:42] Sukunaa(5773) Criou um item(ID: 512) de troca no valor de 47 Premium Points.
+[18/01/2021 10:52:37] Vicknx(6226) Criou um item(ID: 513) de troca no valor de 70 Premium Points.
+[18/01/2021 10:57:39] Vicknx(6226) Criou um item(ID: 514) de troca no valor de 70 Premium Points.
+[18/01/2021 11:03:42] StalarK(2044) Criou um item(ID: 515) de troca no valor de 10 Premium Points.
+[18/01/2021 13:12:35] Barao Renegado(3704) Criou um item(ID: 516) de troca no valor de 40 Premium Points.
+[18/01/2021 14:10:11] Clegane(5827) Criou um item(ID: 517) de troca no valor de 15 Premium Points.
+[18/01/2021 14:12:53] Clegane(5827) Criou um item(ID: 518) de troca no valor de 15 Premium Points.
+[18/01/2021 15:14:00] TLS Tv(6245) Criou um item(ID: 519) de troca no valor de 25 Premium Points.
+[18/01/2021 15:14:30] [TUTOR] Pedin(2580) Criou um item(ID: 520) de troca no valor de 25 Premium Points.
+[18/01/2021 15:20:39] Shushui(2508) Criou um item(ID: 521) de troca no valor de 30 Premium Points.
+[18/01/2021 15:52:28] Hokage Imortal(5656) Criou um item(ID: 522) de troca no valor de 155 Premium Points.
+[18/01/2021 16:16:31] Jason(4827) Criou um item(ID: 523) de troca no valor de 3 Premium Points.
+[18/01/2021 16:17:02] Hokage Imortal(5656) Criou um item(ID: 524) de troca no valor de 20 Premium Points.
+[18/01/2021 16:32:21] Dinizzz(6243) Criou um item(ID: 525) de troca no valor de 30 Premium Points.
+[18/01/2021 17:43:25] Vtr(6195) Criou um item(ID: 526) de troca no valor de 125 Premium Points.
+[18/01/2021 17:43:44] Vtr(6195) Criou um item(ID: 527) de troca no valor de 50 Premium Points.
+[18/01/2021 18:17:11] Vtr(6195) Criou um item(ID: 528) de troca no valor de 60 Premium Points.
+[18/01/2021 18:18:40] Vtr(6195) Criou um item(ID: 529) de troca no valor de 70 Premium Points.
+[18/01/2021 18:19:39] Vtr(6195) Criou um item(ID: 530) de troca no valor de 45 Premium Points.
+[18/01/2021 21:25:18] Sai Corno(5820) Criou um item(ID: 542) de troca no valor de 10 Premium Points.
+[18/01/2021 22:06:16] Faixa Joga Dashadao(2703) Criou um item(ID: 543) de troca no valor de 50 Premium Points.
+[18/01/2021 23:05:39] Meu Cufroxo(3363) Criou um item(ID: 544) de troca no valor de 15 Premium Points.
+[18/01/2021 23:06:00] Meu Cufroxo(3363) Criou um item(ID: 545) de troca no valor de 10 Premium Points.
+[19/01/2021 01:20:29] Barao Renegado(3704) Criou um item(ID: 546) de troca no valor de 60 Premium Points.
+[19/01/2021 01:49:30] Vitinhoflash(2954) Criou um item(ID: 547) de troca no valor de 15 Premium Points.
+[19/01/2021 02:25:34] Wiz Khalifa(3434) Criou um item(ID: 548) de troca no valor de 10 Premium Points.
+[19/01/2021 02:26:13] Sa Kura(5194) Criou um item(ID: 549) de troca no valor de 10 Premium Points.
+[19/01/2021 02:33:36] Jarvas(2853) Criou um item(ID: 550) de troca no valor de 10 Premium Points.
+[19/01/2021 02:55:57] Drum Dead(2502) Criou um item(ID: 551) de troca no valor de 20 Premium Points.
+[19/01/2021 02:58:36] Drum Dead(2502) Criou um item(ID: 552) de troca no valor de 15 Premium Points.
+[19/01/2021 04:57:52] Drum Dead(2502) Criou um item(ID: 553) de troca no valor de 45 Premium Points.
+[19/01/2021 04:58:33] Drum Dead(2502) Criou um item(ID: 554) de troca no valor de 50 Premium Points.
+[19/01/2021 05:10:33] BOI BEN(3299) Criou um item(ID: 555) de troca no valor de 145 Premium Points.
+[19/01/2021 09:21:18] Carrodapoly Dashadao(2589) Criou um item(ID: 556) de troca no valor de 10 Premium Points.
+[19/01/2021 09:27:30] Hashiramadastrevas(3952) Criou um item(ID: 557) de troca no valor de 30 Premium Points.
+[19/01/2021 10:03:41] BOI OTIS(2710) Criou um item(ID: 558) de troca no valor de 170 Premium Points.
+[19/01/2021 10:07:28] Morty(5842) Criou um item(ID: 559) de troca no valor de 10 Premium Points.
+[19/01/2021 10:32:33] Dio(5360) Criou um item(ID: 560) de troca no valor de 70 Premium Points.
+[19/01/2021 11:24:37] Cura Piranha(2076) Criou um item(ID: 561) de troca no valor de 30 Premium Points.
+[19/01/2021 11:52:45] Hashiramadastrevas(3952) Criou um item(ID: 562) de troca no valor de 15 Premium Points.
+[19/01/2021 11:54:32] Dinizzz(6243) Criou um item(ID: 563) de troca no valor de 7 Premium Points.
+[19/01/2021 11:57:50] T_Challa(3183) Criou um item(ID: 564) de troca no valor de 10 Premium Points.
+[19/01/2021 12:00:15] Hashiramadastrevas(3952) Criou um item(ID: 565) de troca no valor de 15 Premium Points.
+[19/01/2021 12:29:03] Inovensivo(4975) Criou um item(ID: 566) de troca no valor de 40 Premium Points.
+[19/01/2021 12:37:52] GlOcKaDa(5496) Criou um item(ID: 567) de troca no valor de 10 Premium Points.
+[19/01/2021 13:38:43] Suispiro(2820) Criou um item(ID: 568) de troca no valor de 15 Premium Points.
+[19/01/2021 13:40:46] Deidaraa(6167) Criou um item(ID: 569) de troca no valor de 70 Premium Points.
+[19/01/2021 13:44:51] Minato Sexy(5630) Criou um item(ID: 570) de troca no valor de 60 Premium Points.
+[19/01/2021 13:58:48] Sasque(5398) Criou um item(ID: 571) de troca no valor de 50 Premium Points.
+[19/01/2021 14:00:41] Deidaraa(6167) Criou um item(ID: 572) de troca no valor de 50 Premium Points.
+[19/01/2021 14:06:23] New Ma Hard(4199) Criou um item(ID: 573) de troca no valor de 5 Premium Points.
+[19/01/2021 14:20:10] New Ma Hard(4199) Criou um item(ID: 574) de troca no valor de 4 Premium Points.
+[19/01/2021 15:54:14] T_Challa(3183) Criou um item(ID: 575) de troca no valor de 30 Premium Points.
+[19/01/2021 15:55:13] T_Challa(3183) Criou um item(ID: 576) de troca no valor de 30 Premium Points.
+[19/01/2021 16:39:50] Amicus Curiae(5898) Criou um item(ID: 577) de troca no valor de 30 Premium Points.
+[19/01/2021 16:39:55] Amicus Curiae(5898) Criou um item(ID: 578) de troca no valor de 10 Premium Points.
+[19/01/2021 16:41:04] Amicus Curiae(5898) Criou um item(ID: 579) de troca no valor de 10 Premium Points.
+[19/01/2021 16:41:09] Gaara Zka(5952) Criou um item(ID: 580) de troca no valor de 10 Premium Points.
+[19/01/2021 16:48:28] Mais Odiado(4387) Criou um item(ID: 581) de troca no valor de 10 Premium Points.
+[19/01/2021 17:11:28] Vitinnn(3175) Criou um item(ID: 582) de troca no valor de 25 Premium Points.
+[19/01/2021 17:58:24] T_Challa(3183) Criou um item(ID: 583) de troca no valor de 20 Premium Points.
+[19/01/2021 17:58:33] T_Challa(3183) Criou um item(ID: 584) de troca no valor de 10 Premium Points.
+[19/01/2021 17:58:36] Linked(1953) Criou um item(ID: 585) de troca no valor de 60 Premium Points.
+[19/01/2021 18:30:27] Maconheiro(6037) Criou um item(ID: 586) de troca no valor de 20 Premium Points.
+[19/01/2021 18:47:15] Lad Forcendany(6178) Criou um item(ID: 587) de troca no valor de 10 Premium Points.
+[19/01/2021 19:25:32] Voldemort(2976) Criou um item(ID: 588) de troca no valor de 10 Premium Points.
+[19/01/2021 19:30:46] Voldemort(2976) Criou um item(ID: 589) de troca no valor de 5 Premium Points.
+[19/01/2021 19:45:45] New Shisui(2465) Criou um item(ID: 590) de troca no valor de 70 Premium Points.
+[19/01/2021 20:23:01] GlOcKaDa(5496) Criou um item(ID: 591) de troca no valor de 105 Premium Points.
+[19/01/2021 20:27:58] Warface(6097) Criou um item(ID: 592) de troca no valor de 50 Premium Points.
+[19/01/2021 20:47:40] GlOcKaDa(5496) Criou um item(ID: 593) de troca no valor de 70 Premium Points.
+[19/01/2021 20:47:57] GlOcKaDa(5496) Criou um item(ID: 594) de troca no valor de 75 Premium Points.
+[19/01/2021 20:52:34] Voldemort(2976) Criou um item(ID: 595) de troca no valor de 20 Premium Points.
+[19/01/2021 21:42:29] GlOcKaDa(5496) Criou um item(ID: 596) de troca no valor de 60 Premium Points.
+[19/01/2021 22:17:53] Voldemort(2976) Criou um item(ID: 597) de troca no valor de 45 Premium Points.
+[19/01/2021 22:23:31] GlOcKaDa(5496) Criou um item(ID: 598) de troca no valor de 20 Premium Points.
+[19/01/2021 22:28:40] GlOcKaDa(5496) Criou um item(ID: 599) de troca no valor de 135 Premium Points.
+[19/01/2021 22:44:25] Voldemort(2976) Criou um item(ID: 600) de troca no valor de 20 Premium Points.
+[19/01/2021 23:23:46] Maconheiro(6037) Criou um item(ID: 601) de troca no valor de 5 Premium Points.
+[20/01/2021 01:08:32] Cool Zone(5355) Criou um item(ID: 602) de troca no valor de 20 Premium Points.
+[20/01/2021 03:43:49] Oru Maito(6287) Criou um item(ID: 603) de troca no valor de 80 Premium Points.
+[20/01/2021 04:06:17] Capirotado(3940) Criou um item(ID: 604) de troca no valor de 15 Premium Points.
+[20/01/2021 04:21:47] Uchiha Madara(6454) Criou um item(ID: 605) de troca no valor de 10 Premium Points.
+[20/01/2021 04:24:47] Uchiha Madara(6454) Criou um item(ID: 606) de troca no valor de 50 Premium Points.
+[20/01/2021 04:25:20] Uchiha Madara(6454) Criou um item(ID: 607) de troca no valor de 25 Premium Points.
+[20/01/2021 04:33:10] Uchiha Madara(6454) Criou um item(ID: 608) de troca no valor de 55 Premium Points.
+[20/01/2021 04:34:48] Capirotado(3940) Criou um item(ID: 609) de troca no valor de 15 Premium Points.
+[20/01/2021 04:35:06] Ryxz(2115) Criou um item(ID: 610) de troca no valor de 15 Premium Points.
+[20/01/2021 04:36:01] Ovo(2303) Criou um item(ID: 611) de troca no valor de 4 Premium Points.
+[20/01/2021 04:36:05] Ovo(2303) Criou um item(ID: 612) de troca no valor de 1 Premium Points.
+[20/01/2021 04:36:08] Ovo(2303) Criou um item(ID: 613) de troca no valor de 2 Premium Points.
+[20/01/2021 04:36:16] Ovo(2303) Criou um item(ID: 614) de troca no valor de 7 Premium Points.
+[20/01/2021 04:37:18] Ovo(2303) Criou um item(ID: 615) de troca no valor de 15 Premium Points.
+[20/01/2021 04:37:21] Ovo(2303) Criou um item(ID: 616) de troca no valor de 22 Premium Points.
+[20/01/2021 04:37:26] Ovo(2303) Criou um item(ID: 617) de troca no valor de 22 Premium Points.
+[20/01/2021 04:39:46] The Kakashi(2103) Criou um item(ID: 618) de troca no valor de 10 Premium Points.
+[20/01/2021 04:39:52] Capirotado(3940) Criou um item(ID: 619) de troca no valor de 20 Premium Points.
+[20/01/2021 04:40:07] Ovo(2303) Criou um item(ID: 620) de troca no valor de 32 Premium Points.
+[20/01/2021 04:48:50] Ovo(2303) Criou um item(ID: 621) de troca no valor de 52 Premium Points.
+[20/01/2021 07:07:56] GlOcKaDa(5496) Criou um item(ID: 622) de troca no valor de 60 Premium Points.
+[20/01/2021 07:10:57] GlOcKaDa(5496) Criou um item(ID: 623) de troca no valor de 70 Premium Points.
+[20/01/2021 10:18:16] Jurubeba Revoltz(3564) Criou um item(ID: 624) de troca no valor de 80 Premium Points.
+[20/01/2021 12:21:00] Lhe Falta Ml(5262) Criou um item(ID: 625) de troca no valor de 30 Premium Points.
+[20/01/2021 12:26:57] Minato Sexy(5630) Criou um item(ID: 626) de troca no valor de 130 Premium Points.
+[20/01/2021 12:37:03] Oru Maito(6287) Criou um item(ID: 627) de troca no valor de 20 Premium Points.
+[20/01/2021 12:42:52] Minato Sexy(5630) Criou um item(ID: 628) de troca no valor de 25 Premium Points.
+[20/01/2021 13:35:39] Tenten Sexy(4616) Criou um item(ID: 629) de troca no valor de 10 Premium Points.
+[20/01/2021 15:44:58] Weak(5950) Criou um item(ID: 630) de troca no valor de 15 Premium Points.
+[20/01/2021 15:50:40] Weak(5950) Criou um item(ID: 631) de troca no valor de 50 Premium Points.
+[20/01/2021 15:52:27] Weak(5950) Criou um item(ID: 632) de troca no valor de 65 Premium Points.
+[20/01/2021 16:33:09] Raridade(3338) Criou um item(ID: 633) de troca no valor de 20 Premium Points.
+[20/01/2021 16:57:26] Menino Sharingam(4353) Criou um item(ID: 634) de troca no valor de 176 Premium Points.
+[20/01/2021 17:23:49] Capirotado(3940) Criou um item(ID: 635) de troca no valor de 10 Premium Points.
+[20/01/2021 18:06:21] Gordex The Legend(5544) Criou um item(ID: 636) de troca no valor de 10 Premium Points.
+[20/01/2021 19:29:14] Raikage Mvp(2322) Criou um item(ID: 637) de troca no valor de 15 Premium Points.
+[20/01/2021 20:28:10] Raikage Mvp(2322) Criou um item(ID: 638) de troca no valor de 35 Premium Points.
+[20/01/2021 21:04:58] Raikage Mvp(2322) Criou um item(ID: 639) de troca no valor de 10 Premium Points.
+[20/01/2021 21:13:30] Obitodastrevas(3966) Criou um item(ID: 640) de troca no valor de 25 Premium Points.
+[20/01/2021 21:17:38] Zenitsu(5811) Criou um item(ID: 641) de troca no valor de 15 Premium Points.
+[20/01/2021 22:00:07] Gordex The Legend(5544) Criou um item(ID: 642) de troca no valor de 10 Premium Points.
+[20/01/2021 22:13:24] Gordex The Legend(5544) Criou um item(ID: 643) de troca no valor de 30 Premium Points.
+[20/01/2021 22:20:59] Pandolfo(4389) Criou um item(ID: 644) de troca no valor de 10 Premium Points.
+[20/01/2021 22:26:48] Pandolfo(4389) Criou um item(ID: 645) de troca no valor de 10 Premium Points.
+[20/01/2021 22:44:05] Vitinho(2814) Criou um item(ID: 646) de troca no valor de 130 Premium Points.
+[20/01/2021 22:47:08] Ovo(2303) Criou um item(ID: 647) de troca no valor de 10 Premium Points.
+[20/01/2021 22:51:16] Jackal(3111) Criou um item(ID: 648) de troca no valor de 20 Premium Points.
+[20/01/2021 22:54:17] Ovo(2303) Criou um item(ID: 649) de troca no valor de 62 Premium Points.
+[20/01/2021 23:07:53] Voldemort(2976) Criou um item(ID: 650) de troca no valor de 15 Premium Points.
+[20/01/2021 23:19:24] Baiano Rush(5853) Criou um item(ID: 651) de troca no valor de 15 Premium Points.
+[20/01/2021 23:37:06] Grelinho de Diamante(3936) Criou um item(ID: 652) de troca no valor de 20 Premium Points.
+[20/01/2021 23:38:54] Grelinho de Diamante(3936) Criou um item(ID: 653) de troca no valor de 25 Premium Points.
+[20/01/2021 23:43:12] Ovo(2303) Criou um item(ID: 654) de troca no valor de 87 Premium Points.
+[21/01/2021 01:54:07] Katinhoos(5653) Criou um item(ID: 655) de troca no valor de 335 Premium Points.
+[21/01/2021 02:33:17] Radamanthys(6586) Criou um item(ID: 656) de troca no valor de 15 Premium Points.
+[21/01/2021 10:43:39] Boneco Cabeludo(4303) Criou um item(ID: 657) de troca no valor de 70 Premium Points.
+[21/01/2021 12:40:01] Minato Sexy(5630) Criou um item(ID: 658) de troca no valor de 10 Premium Points.
+[21/01/2021 12:54:01] Weak(5950) Criou um item(ID: 659) de troca no valor de 10 Premium Points.
+[21/01/2021 12:55:15] Weak(5950) Criou um item(ID: 660) de troca no valor de 10 Premium Points.
+[21/01/2021 12:56:23] Weak(5950) Criou um item(ID: 661) de troca no valor de 10 Premium Points.
+[21/01/2021 12:58:35] Ovo(2303) Criou um item(ID: 662) de troca no valor de 20 Premium Points.
+[21/01/2021 13:12:51] GlOcKaDa(5496) Criou um item(ID: 663) de troca no valor de 70 Premium Points.
+[21/01/2021 13:30:40] Oru Maito(6287) Criou um item(ID: 664) de troca no valor de 55 Premium Points.
+[21/01/2021 13:53:35] Dadad(6875) Criou um item(ID: 665) de troca no valor de 10 Premium Points.
+[21/01/2021 14:20:36] Pula Laje(5589) Criou um item(ID: 666) de troca no valor de 10 Premium Points.
+[21/01/2021 16:21:23] Cortez(5728) Criou um item(ID: 667) de troca no valor de 20 Premium Points.
+[21/01/2021 17:46:21] Meriva Dashadao(3107) Criou um item(ID: 668) de troca no valor de 10 Premium Points.
+[21/01/2021 17:47:20] Belattrix(4176) Criou um item(ID: 669) de troca no valor de 10 Premium Points.
+[21/01/2021 18:37:55] Radamanthys(6586) Criou um item(ID: 670) de troca no valor de 15 Premium Points.
+[21/01/2021 19:31:10] Voldemort(2976) Criou um item(ID: 671) de troca no valor de 15 Premium Points.
+[21/01/2021 19:37:24] Katinho Namikaze(6902) Criou um item(ID: 672) de troca no valor de 15 Premium Points.
+[21/01/2021 19:37:34] Katinho Namikaze(6902) Criou um item(ID: 673) de troca no valor de 15 Premium Points.
+[21/01/2021 19:48:45] Grelinho de Diamante(3936) Criou um item(ID: 674) de troca no valor de 5 Premium Points.
+[21/01/2021 19:49:19] Ovo(2303) Criou um item(ID: 675) de troca no valor de 100 Premium Points.
+[21/01/2021 19:49:27] Ovo(2303) Criou um item(ID: 676) de troca no valor de 102 Premium Points.
+[21/01/2021 19:50:41] Vtr(6195) Criou um item(ID: 677) de troca no valor de 10 Premium Points.
+[21/01/2021 20:13:53] Sabrina Na(5345) Criou um item(ID: 678) de troca no valor de 2 Premium Points.
+[21/01/2021 20:14:11] Sabrina Na(5345) Criou um item(ID: 679) de troca no valor de 6 Premium Points.
+[21/01/2021 20:44:45] Vitinnn(3175) Criou um item(ID: 680) de troca no valor de 55 Premium Points.
+[21/01/2021 23:40:31] Carrodapoly Dashadao(2589) Criou um item(ID: 681) de troca no valor de 20 Premium Points.
+[22/01/2021 00:00:37] Jackal(3111) Criou um item(ID: 682) de troca no valor de 30 Premium Points.
+[22/01/2021 00:02:28] Carrodapoly Dashadao(2589) Criou um item(ID: 683) de troca no valor de 70 Premium Points.
+[22/01/2021 00:02:36] Carrodapoly Dashadao(2589) Criou um item(ID: 684) de troca no valor de 80 Premium Points.
+[22/01/2021 01:56:55] Lmtz Tramontina(6966) Criou um item(ID: 685) de troca no valor de 35 Premium Points.
+[22/01/2021 02:10:24] Shark Boy(6448) Criou um item(ID: 686) de troca no valor de 15 Premium Points.
+[22/01/2021 02:18:03] Shark Boy(6448) Criou um item(ID: 687) de troca no valor de 15 Premium Points.
+[22/01/2021 10:30:09] Shimenesa(2090) Criou um item(ID: 688) de troca no valor de 1 Premium Points.
+[22/01/2021 10:38:47] Temaki(2698) Criou um item(ID: 689) de troca no valor de 15 Premium Points.
+[22/01/2021 11:15:31] Santana Dashadao(2598) Criou um item(ID: 690) de troca no valor de 90 Premium Points.
+[22/01/2021 11:23:42] Menino Sharingam(4353) Criou um item(ID: 691) de troca no valor de 176 Premium Points.
+[22/01/2021 11:25:06] Saudades VIda(4149) Criou um item(ID: 692) de troca no valor de 70 Premium Points.
+[22/01/2021 11:40:12] Saudades VIda(4149) Criou um item(ID: 693) de troca no valor de 70 Premium Points.
+[22/01/2021 11:53:08] Saudades VIda(4149) Criou um item(ID: 694) de troca no valor de 30 Premium Points.
+[22/01/2021 12:36:05] Katinho Namikaze(6902) Criou um item(ID: 695) de troca no valor de 10 Premium Points.
+[22/01/2021 12:38:23] Katinho Namikaze(6902) Criou um item(ID: 696) de troca no valor de 10 Premium Points.
+[22/01/2021 12:58:42] Sem Rinnegan(7002) Criou um item(ID: 697) de troca no valor de 70 Premium Points.
+[22/01/2021 14:22:04] Novato(5005) Criou um item(ID: 698) de troca no valor de 100 Premium Points.
+[22/01/2021 14:22:14] Novato(5005) Criou um item(ID: 699) de troca no valor de 130 Premium Points.
+[22/01/2021 15:16:45] Full Counter(4918) Criou um item(ID: 700) de troca no valor de 20 Premium Points.
+[22/01/2021 15:19:27] Come Pao(6724) Criou um item(ID: 701) de troca no valor de 90 Premium Points.
+[22/01/2021 17:57:17] Drum Dead(2502) Criou um item(ID: 702) de troca no valor de 40 Premium Points.
+[22/01/2021 18:58:47] New Ino Hard(5459) Criou um item(ID: 703) de troca no valor de 6 Premium Points.
+[22/01/2021 20:25:31] Gordex The Legend(5544) Criou um item(ID: 704) de troca no valor de 15 Premium Points.
+[22/01/2021 20:47:21] Bmw Dashadao(3048) Criou um item(ID: 705) de troca no valor de 30 Premium Points.
+[22/01/2021 21:18:18] Sagacity(6991) Criou um item(ID: 706) de troca no valor de 70 Premium Points.
+[22/01/2021 21:29:03] GlOcKaDa(5496) Criou um item(ID: 707) de troca no valor de 35 Premium Points.
+[23/01/2021 13:17:27] No Pain Nogain(6583) Criou um item(ID: 708) de troca no valor de 10 Premium Points.
+[23/01/2021 16:13:21] Linked(1953) Criou um item(ID: 709) de troca no valor de 60 Premium Points.
+[23/01/2021 16:45:49] No Pain Nogain(6583) Criou um item(ID: 710) de troca no valor de 10 Premium Points.
+[23/01/2021 16:55:35] No Pain Nogain(6583) Criou um item(ID: 711) de troca no valor de 10 Premium Points.
+[23/01/2021 16:55:39] No Pain Nogain(6583) Criou um item(ID: 712) de troca no valor de 10 Premium Points.
+[23/01/2021 16:58:00] Acnet(7041) Criou um item(ID: 713) de troca no valor de 50 Premium Points.
+[23/01/2021 17:38:04] Vilao Kaguya(3107) Criou um item(ID: 714) de troca no valor de 30 Premium Points.
+[23/01/2021 17:54:06] No Pain Nogain(6583) Criou um item(ID: 715) de troca no valor de 5 Premium Points.
+[23/01/2021 18:00:04] Pandolfo(4389) Criou um item(ID: 716) de troca no valor de 100 Premium Points.
+[23/01/2021 18:20:15] Monster Green(5197) Criou um item(ID: 717) de troca no valor de 20 Premium Points.
+[23/01/2021 18:29:28] Vimpegar Ospoints(7141) Criou um item(ID: 718) de troca no valor de 15 Premium Points.
+[23/01/2021 18:37:28] Minato Namikaze(2071) Criou um item(ID: 719) de troca no valor de 60 Premium Points.
+[23/01/2021 18:54:33] Polits(3794) Criou um item(ID: 720) de troca no valor de 30 Premium Points.
+[23/01/2021 19:38:52] Acnet(7041) Criou um item(ID: 721) de troca no valor de 10 Premium Points.
+[23/01/2021 19:39:07] Acnet(7041) Criou um item(ID: 722) de troca no valor de 350 Premium Points.
+[23/01/2021 19:42:06] Acnet(7041) Criou um item(ID: 723) de troca no valor de 10 Premium Points.
+[23/01/2021 20:17:14] Chrollo Lucifer(3496) Criou um item(ID: 724) de troca no valor de 10 Premium Points.
+[23/01/2021 20:24:09] Chrollo Lucifer(3496) Criou um item(ID: 725) de troca no valor de 10 Premium Points.
+[23/01/2021 20:38:28] Hinata Sexy Girl(2225) Criou um item(ID: 726) de troca no valor de 100 Premium Points.
+[23/01/2021 21:40:50] Ingrata(3967) Criou um item(ID: 727) de troca no valor de 10 Premium Points.
+[23/01/2021 21:58:25] Wiser(3250) Criou um item(ID: 728) de troca no valor de 15 Premium Points.
+[23/01/2021 22:23:18] Zeros(3139) Criou um item(ID: 729) de troca no valor de 30 Premium Points.
+[23/01/2021 22:50:43] Jack Chan(2770) Criou um item(ID: 730) de troca no valor de 70 Premium Points.
+[23/01/2021 23:20:23] Drum Dead(2502) Criou um item(ID: 731) de troca no valor de 10 Premium Points.
+[23/01/2021 23:37:44] Seu Sacana(6011) Criou um item(ID: 732) de troca no valor de 1 Premium Points.
+[24/01/2021 01:42:51] Ancient(3009) Criou um item(ID: 733) de troca no valor de 40 Premium Points.
+[24/01/2021 01:43:44] Stoned(6521) Criou um item(ID: 734) de troca no valor de 30 Premium Points.
+[24/01/2021 02:41:06] Hisoka(6702) Criou um item(ID: 735) de troca no valor de 5 Premium Points.
+[24/01/2021 04:59:03] Good Nie(2955) Criou um item(ID: 736) de troca no valor de 70 Premium Points.
+[24/01/2021 09:24:04] Santana Dashadao(2598) Criou um item(ID: 737) de troca no valor de 50 Premium Points.
+[24/01/2021 11:56:47] Shot(2596) Criou um item(ID: 738) de troca no valor de 60 Premium Points.
+[24/01/2021 12:20:46] Santana Dashadao(2598) Criou um item(ID: 739) de troca no valor de 10 Premium Points.
+[24/01/2021 12:37:06] Santana Dashadao(2598) Criou um item(ID: 740) de troca no valor de 10 Premium Points.
+[24/01/2021 12:41:17] Flash(4725) Criou um item(ID: 741) de troca no valor de 7 Premium Points.
+[24/01/2021 13:12:48] Elizabeth Liones(6115) Criou um item(ID: 742) de troca no valor de 65 Premium Points.
+[24/01/2021 14:23:21] Nana(2743) Criou um item(ID: 743) de troca no valor de 30 Premium Points.
+[24/01/2021 14:38:01] Belattrix(4176) Criou um item(ID: 744) de troca no valor de 10 Premium Points.
+[24/01/2021 15:09:40] Invicto(2713) Criou um item(ID: 745) de troca no valor de 15 Premium Points.
+[24/01/2021 15:22:06] No Pain Nogain(6583) Criou um item(ID: 746) de troca no valor de 3 Premium Points.
+[24/01/2021 15:37:53] Vimpegar Ospoints(7141) Criou um item(ID: 747) de troca no valor de 20 Premium Points.
+[24/01/2021 16:32:25] Acnet(7041) Criou um item(ID: 748) de troca no valor de 25 Premium Points.
+[24/01/2021 17:40:40] Uchiha Seu Apelao(6843) Criou um item(ID: 749) de troca no valor de 10 Premium Points.
+[24/01/2021 17:42:47] Uchiha Seu Apelao(6843) Criou um item(ID: 750) de troca no valor de 30 Premium Points.
+[24/01/2021 17:52:03] Lupus(3233) Criou um item(ID: 751) de troca no valor de 80 Premium Points.
+[24/01/2021 17:52:30] Sobrenatural(4110) Criou um item(ID: 752) de troca no valor de 15 Premium Points.
+[24/01/2021 18:23:20] Cravo(6779) Criou um item(ID: 753) de troca no valor de 10 Premium Points.
+[24/01/2021 18:45:27] Baiano Rush(5853) Criou um item(ID: 754) de troca no valor de 10 Premium Points.
+[24/01/2021 18:48:01] Sobrenatural(4110) Criou um item(ID: 755) de troca no valor de 15 Premium Points.
+[24/01/2021 18:48:06] Baiano Rush(5853) Criou um item(ID: 756) de troca no valor de 15 Premium Points.
+[24/01/2021 18:55:07] Baiano Rush(5853) Criou um item(ID: 757) de troca no valor de 15 Premium Points.
+[24/01/2021 19:20:13] Dracarys(5238) Criou um item(ID: 758) de troca no valor de 15 Premium Points.
+[24/01/2021 19:54:34] Dracarys(5238) Criou um item(ID: 759) de troca no valor de 50 Premium Points.
+[24/01/2021 19:56:13] Siid The King(4370) Criou um item(ID: 760) de troca no valor de 70 Premium Points.
+[24/01/2021 21:26:36] Matyas Trap Star(4092) Criou um item(ID: 761) de troca no valor de 50 Premium Points.
+[24/01/2021 21:50:09] Baiano Rush(5853) Criou um item(ID: 762) de troca no valor de 70 Premium Points.
+[24/01/2021 21:54:38] Nana(2743) Criou um item(ID: 763) de troca no valor de 80 Premium Points.
+[24/01/2021 21:58:46] Lordbuia(2092) Criou um item(ID: 764) de troca no valor de 100 Premium Points.
+[24/01/2021 22:09:32] Nana(2743) Criou um item(ID: 765) de troca no valor de 80 Premium Points.
+[24/01/2021 22:10:58] Nana(2743) Criou um item(ID: 766) de troca no valor de 90 Premium Points.
+[24/01/2021 22:25:05] Radamanthys(6586) Criou um item(ID: 767) de troca no valor de 10 Premium Points.
+[24/01/2021 22:46:44] Uchiha Tst(3483) Criou um item(ID: 768) de troca no valor de 15 Premium Points.
+[24/01/2021 22:57:10] Grelinho de Diamante(3936) Criou um item(ID: 769) de troca no valor de 25 Premium Points.
+[24/01/2021 22:57:15] Ta Iludido(4367) Criou um item(ID: 770) de troca no valor de 39 Premium Points.
+[24/01/2021 23:02:45] Nana(2743) Criou um item(ID: 771) de troca no valor de 70 Premium Points.
+[24/01/2021 23:03:07] Nana(2743) Criou um item(ID: 772) de troca no valor de 60 Premium Points.
+[24/01/2021 23:20:09] Random(2385) Criou um item(ID: 773) de troca no valor de 70 Premium Points.
+[24/01/2021 23:21:51] Grelinho de Diamante(3936) Criou um item(ID: 774) de troca no valor de 15 Premium Points.
+[24/01/2021 23:26:09] Relampago Wiser(6932) Criou um item(ID: 775) de troca no valor de 15 Premium Points.
+[24/01/2021 23:37:19] Relampago Wiser(6932) Criou um item(ID: 776) de troca no valor de 1 Premium Points.
+[24/01/2021 23:37:22] Relampago Wiser(6932) Criou um item(ID: 777) de troca no valor de 14 Premium Points.
+[24/01/2021 23:51:44] Ryansp(4163) Criou um item(ID: 778) de troca no valor de 20 Premium Points.
+[25/01/2021 00:49:35] Boneco De Papel(6406) Criou um item(ID: 779) de troca no valor de 15 Premium Points.
+[25/01/2021 01:22:24] Ovo(2303) Criou um item(ID: 780) de troca no valor de 30 Premium Points.
+[25/01/2021 01:22:26] Ovo(2303) Criou um item(ID: 781) de troca no valor de 2 Premium Points.
+[25/01/2021 01:22:35] Ovo(2303) Criou um item(ID: 782) de troca no valor de 32 Premium Points.
+[25/01/2021 09:56:14] Surreal Diabluz(3147) Criou um item(ID: 783) de troca no valor de 50 Premium Points.
+[25/01/2021 11:41:59] Besta Assassina(7321) Criou um item(ID: 784) de troca no valor de 15 Premium Points.
+[25/01/2021 12:08:15] Besta Assassina(7321) Criou um item(ID: 785) de troca no valor de 10 Premium Points.
+[25/01/2021 12:10:26] Besta Assassina(7321) Criou um item(ID: 786) de troca no valor de 15 Premium Points.
+[25/01/2021 13:55:45] Vitinho(2814) Criou um item(ID: 787) de troca no valor de 50 Premium Points.
+[25/01/2021 14:24:43] Uchiha(1937) Criou um item(ID: 788) de troca no valor de 15 Premium Points.
+[25/01/2021 16:17:58] Mt Do Dashadao(3213) Criou um item(ID: 789) de troca no valor de 1 Premium Points.
+[25/01/2021 16:25:03] Haku Flexzone(4395) Criou um item(ID: 790) de troca no valor de 35 Premium Points.
+[25/01/2021 16:41:54] Minato Sexy(5630) Criou um item(ID: 791) de troca no valor de 70 Premium Points.
+[25/01/2021 17:36:50] Annatar(3593) Criou um item(ID: 792) de troca no valor de 50 Premium Points.
+[25/01/2021 17:52:36] Mitsashi Boladao(4585) Criou um item(ID: 793) de troca no valor de 10 Premium Points.
+[25/01/2021 17:57:42] Gordex The Mandrak(7221) Criou um item(ID: 794) de troca no valor de 10 Premium Points.
+[25/01/2021 18:21:50] Nogabilided(4698) Criou um item(ID: 795) de troca no valor de 10 Premium Points.
+[25/01/2021 19:16:59] Darkness boy(5590) Criou um item(ID: 796) de troca no valor de 60 Premium Points.
+[25/01/2021 19:18:32] Karl Fritz(7106) Criou um item(ID: 797) de troca no valor de 10 Premium Points.
+[25/01/2021 19:24:32] Nogabilided(4698) Criou um item(ID: 798) de troca no valor de 10 Premium Points.
+[25/01/2021 19:54:12] Nogabilided(4698) Criou um item(ID: 799) de troca no valor de 10 Premium Points.
+[25/01/2021 23:30:17] Cobra Grande(7156) Criou um item(ID: 800) de troca no valor de 60 Premium Points.
+[26/01/2021 00:43:24] Topteam(3065) Criou um item(ID: 801) de troca no valor de 10 Premium Points.
+[26/01/2021 01:08:46] Nagatonito(6624) Criou um item(ID: 802) de troca no valor de 10 Premium Points.
+[26/01/2021 01:09:08] Minato Sexy(5630) Criou um item(ID: 803) de troca no valor de 80 Premium Points.
+[26/01/2021 01:09:46] Nagatonito(6624) Criou um item(ID: 804) de troca no valor de 10 Premium Points.
+[26/01/2021 02:08:01] Dragster(3442) Criou um item(ID: 805) de troca no valor de 50 Premium Points.
+[26/01/2021 02:17:44] The Kakashi(2103) Criou um item(ID: 806) de troca no valor de 30 Premium Points.
+[26/01/2021 02:21:42] Tenten Sexy(4616) Criou um item(ID: 807) de troca no valor de 10 Premium Points.
+[26/01/2021 06:10:37] Favelado(6572) Criou um item(ID: 808) de troca no valor de 10 Premium Points.
+[26/01/2021 07:55:25] Surreal Diabluz(3147) Criou um item(ID: 809) de troca no valor de 50 Premium Points.
+[26/01/2021 09:32:01] Feminazi Opressora(4413) Criou um item(ID: 810) de troca no valor de 70 Premium Points.
+[26/01/2021 10:26:26] Hivdrel(6543) Criou um item(ID: 811) de troca no valor de 15 Premium Points.
+[26/01/2021 13:22:45] Muuh Temtrapnasperna(5003) Criou um item(ID: 812) de troca no valor de 30 Premium Points.
+[26/01/2021 18:31:00] Tenyush(6725) Criou um item(ID: 813) de troca no valor de 20 Premium Points.
+[26/01/2021 18:53:15] Espancando Tudo(7287) Criou um item(ID: 814) de troca no valor de 40 Premium Points.
+[26/01/2021 20:08:27] Vitinhoflash(2954) Criou um item(ID: 815) de troca no valor de 10 Premium Points.
+[26/01/2021 20:43:38] Sasuke Ameba(3047) Criou um item(ID: 816) de troca no valor de 5 Premium Points.
+[26/01/2021 20:54:51] Linked(1953) Criou um item(ID: 817) de troca no valor de 80 Premium Points.
+[26/01/2021 20:56:38] Linked(1953) Criou um item(ID: 818) de troca no valor de 80 Premium Points.
+[26/01/2021 21:15:10] Linked(1953) Criou um item(ID: 819) de troca no valor de 80 Premium Points.
+[26/01/2021 21:16:25] Linked(1953) Criou um item(ID: 820) de troca no valor de 80 Premium Points.
+[26/01/2021 22:08:18] Tenyush(6725) Criou um item(ID: 821) de troca no valor de 5 Premium Points.
+[27/01/2021 00:59:29] Divine Killer(5481) Criou um item(ID: 822) de troca no valor de 135 Premium Points.
+[27/01/2021 01:02:15] Divine Killer(5481) Criou um item(ID: 823) de troca no valor de 140 Premium Points.
+[27/01/2021 01:04:13] Novato(5005) Criou um item(ID: 824) de troca no valor de 60 Premium Points.
+[27/01/2021 03:16:01] Kkkkkkkk(7542) Criou um item(ID: 825) de troca no valor de 30 Premium Points.
+[27/01/2021 03:16:37] The Kakashi(2103) Criou um item(ID: 826) de troca no valor de 60 Premium Points.
+[27/01/2021 09:51:58] Amicus Curiae(5898) Criou um item(ID: 827) de troca no valor de 30 Premium Points.
+[27/01/2021 09:52:27] Besta Assassina(7321) Criou um item(ID: 828) de troca no valor de 40 Premium Points.
+[27/01/2021 12:21:31] Espancando Tudo(7287) Criou um item(ID: 829) de troca no valor de 60 Premium Points.
+[27/01/2021 13:32:37] T_Challa(3183) Criou um item(ID: 830) de troca no valor de 40 Premium Points.
+[27/01/2021 13:36:15] Ja To Indo(5271) Criou um item(ID: 831) de troca no valor de 40 Premium Points.
+[27/01/2021 14:25:19] Eo Cattchup Loko(6010) Criou um item(ID: 832) de troca no valor de 105 Premium Points.
+[27/01/2021 14:26:02] Espancando Tudo(7287) Criou um item(ID: 833) de troca no valor de 165 Premium Points.
+[27/01/2021 14:31:06] Espancando Tudo(7287) Criou um item(ID: 834) de troca no valor de 95 Premium Points.
+[27/01/2021 14:31:37] Hadesno De Nagato(6599) Criou um item(ID: 835) de troca no valor de 15 Premium Points.
+[27/01/2021 14:32:11] Loiro Assassino(7553) Criou um item(ID: 836) de troca no valor de 5 Premium Points.
+[27/01/2021 15:37:42] Eo Cattchup Loko(6010) Criou um item(ID: 837) de troca no valor de 10 Premium Points.
+[27/01/2021 16:07:12] Espancando Tudo(7287) Criou um item(ID: 838) de troca no valor de 95 Premium Points.
+[27/01/2021 16:12:02] Hakael(2633) Criou um item(ID: 839) de troca no valor de 15 Premium Points.
+[27/01/2021 16:24:56] Relampago Wiser(6932) Criou um item(ID: 840) de troca no valor de 20 Premium Points.
+[27/01/2021 16:59:11] Hadesno(6553) Criou um item(ID: 841) de troca no valor de 10 Premium Points.
+[27/01/2021 17:27:30] Nash The Flash(6230) Criou um item(ID: 842) de troca no valor de 10 Premium Points.
+[27/01/2021 17:36:19] Full Counter(4918) Criou um item(ID: 843) de troca no valor de 40 Premium Points.
+[27/01/2021 17:44:15] Hadesno(6553) Criou um item(ID: 844) de troca no valor de 10 Premium Points.
+[27/01/2021 19:11:01] Tiosam(3406) Criou um item(ID: 845) de troca no valor de 10 Premium Points.
+[27/01/2021 19:11:21] Muuh Kakashi Robado(4998) Criou um item(ID: 846) de troca no valor de 90 Premium Points.
+[27/01/2021 19:11:34] Muuh Kakashi Robado(4998) Criou um item(ID: 847) de troca no valor de 95 Premium Points.
+[27/01/2021 19:17:59] Matheuszoly(2871) Criou um item(ID: 848) de troca no valor de 15 Premium Points.
+[27/01/2021 19:19:43] The Kame King(4737) Criou um item(ID: 849) de troca no valor de 10 Premium Points.
+[27/01/2021 19:20:10] Gordex The Legend(5544) Criou um item(ID: 850) de troca no valor de 10 Premium Points.
+[27/01/2021 19:21:11] Gordex The Legend(5544) Criou um item(ID: 851) de troca no valor de 10 Premium Points.
+[27/01/2021 19:27:02] Sand Man(2811) Criou um item(ID: 852) de troca no valor de 15 Premium Points.
+[27/01/2021 20:43:00] Black Naja(5848) Criou um item(ID: 853) de troca no valor de 47 Premium Points.
+[27/01/2021 20:43:34] Black Naja(5848) Criou um item(ID: 854) de troca no valor de 50 Premium Points.
+[27/01/2021 21:21:17] Divine Killer(5481) Criou um item(ID: 855) de troca no valor de 15 Premium Points.
+[27/01/2021 22:04:10] T_Challa(3183) Criou um item(ID: 856) de troca no valor de 5 Premium Points.
+[27/01/2021 22:15:39] Lyra Dropa Mansao(7580) Criou um item(ID: 857) de troca no valor de 5 Premium Points.
+[27/01/2021 22:16:52] T_Challa(3183) Criou um item(ID: 858) de troca no valor de 10 Premium Points.
+[27/01/2021 22:18:45] T_Challa(3183) Criou um item(ID: 859) de troca no valor de 10 Premium Points.
+[27/01/2021 22:23:16] Pilantra(7423) Criou um item(ID: 860) de troca no valor de 10 Premium Points.
+[27/01/2021 23:12:30] Uchiha Tst(3483) Criou um item(ID: 861) de troca no valor de 15 Premium Points.
+[28/01/2021 00:15:14] Voldemort(2976) Criou um item(ID: 862) de troca no valor de 15 Premium Points.
+[28/01/2021 00:43:44] Voldemort(2976) Criou um item(ID: 863) de troca no valor de 15 Premium Points.
+[28/01/2021 01:14:14] Voldemort(2976) Criou um item(ID: 864) de troca no valor de 15 Premium Points.
+[28/01/2021 10:10:43] Amicus Curiae(5898) Criou um item(ID: 865) de troca no valor de 15 Premium Points.
+[28/01/2021 10:34:20] Nanadaime(6523) Criou um item(ID: 866) de troca no valor de 60 Premium Points.
+[28/01/2021 10:41:36] Nanadaime(6523) Criou um item(ID: 867) de troca no valor de 5 Premium Points.
+[28/01/2021 10:42:44] Nanadaime(6523) Criou um item(ID: 868) de troca no valor de 5 Premium Points.
+[28/01/2021 10:46:28] Nanadaime(6523) Criou um item(ID: 869) de troca no valor de 25 Premium Points.
+[28/01/2021 12:04:39] Orochimaru Cretino(7469) Criou um item(ID: 870) de troca no valor de 20 Premium Points.
+[28/01/2021 13:55:03] Shushui(2508) Criou um item(ID: 871) de troca no valor de 25 Premium Points.
+[28/01/2021 14:07:00] Amicus Curiae(5898) Criou um item(ID: 872) de troca no valor de 10 Premium Points.
+[28/01/2021 14:22:54] Rush Jiraya(5823) Criou um item(ID: 873) de troca no valor de 10 Premium Points.
+[28/01/2021 14:23:10] Rush Jiraya(5823) Criou um item(ID: 874) de troca no valor de 8 Premium Points.
+[28/01/2021 15:08:17] StalarK(2044) Criou um item(ID: 875) de troca no valor de 20 Premium Points.
+[28/01/2021 15:25:45] Favelado(6572) Criou um item(ID: 876) de troca no valor de 20 Premium Points.
+[28/01/2021 16:27:31] Tipo Tobirama(5919) Criou um item(ID: 877) de troca no valor de 80 Premium Points.
+[28/01/2021 18:09:29] Voldemort(2976) Criou um item(ID: 878) de troca no valor de 60 Premium Points.
+[28/01/2021 19:10:38] Dominante(7631) Criou um item(ID: 879) de troca no valor de 8 Premium Points.
+[28/01/2021 19:35:36] Ovo(2303) Criou um item(ID: 880) de troca no valor de 30 Premium Points.
+[29/01/2021 00:41:23] Mc Tatizaqui(7694) Criou um item(ID: 881) de troca no valor de 30 Premium Points.
+[29/01/2021 13:11:29] Baiano Rush(5853) Criou um item(ID: 882) de troca no valor de 30 Premium Points.
+[29/01/2021 13:42:20] Ryomen Sukuna(3354) Criou um item(ID: 883) de troca no valor de 45 Premium Points.
+[29/01/2021 14:03:49] Dio(5360) Criou um item(ID: 884) de troca no valor de 40 Premium Points.
+[29/01/2021 14:10:18] Nogabilided(4698) Criou um item(ID: 885) de troca no valor de 10 Premium Points.
+[29/01/2021 16:10:15] Abakashi Ereitagert(7645) Criou um item(ID: 886) de troca no valor de 20 Premium Points.
+[29/01/2021 16:44:47] Malevous Zoldyck(4926) Criou um item(ID: 887) de troca no valor de 20 Premium Points.
+[29/01/2021 18:22:27] Rush Jiraya(5823) Criou um item(ID: 888) de troca no valor de 8 Premium Points.
+[29/01/2021 18:29:58] Raikage Mvp(2322) Criou um item(ID: 889) de troca no valor de 10 Premium Points.
+[29/01/2021 19:34:38] Kajizawa(7669) Criou um item(ID: 890) de troca no valor de 10 Premium Points.
+[29/01/2021 20:44:38] Abakashi Ereitagert(7645) Criou um item(ID: 891) de troca no valor de 30 Premium Points.
+[29/01/2021 20:53:06] Tiao(4782) Criou um item(ID: 892) de troca no valor de 1 Premium Points.
+[29/01/2021 20:54:40] Tiao(4782) Criou um item(ID: 893) de troca no valor de 1 Premium Points.
+[29/01/2021 20:57:55] Tiao(4782) Criou um item(ID: 894) de troca no valor de 9 Premium Points.
+[29/01/2021 21:15:54] Malevous Zoldyck(4926) Criou um item(ID: 895) de troca no valor de 15 Premium Points.
+[29/01/2021 21:33:51] Divine Killer(5481) Criou um item(ID: 896) de troca no valor de 125 Premium Points.
+[29/01/2021 23:33:09] Minhoca(4550) Criou um item(ID: 897) de troca no valor de 25 Premium Points.
+[29/01/2021 23:36:28] Linked(1953) Criou um item(ID: 898) de troca no valor de 10 Premium Points.
+[30/01/2021 02:28:00] Dog Marley(4734) Criou um item(ID: 899) de troca no valor de 1 Premium Points.
+[30/01/2021 02:28:02] Dog Marley(4734) Criou um item(ID: 900) de troca no valor de 10 Premium Points.
+[30/01/2021 02:28:52] Tiao(4782) Criou um item(ID: 901) de troca no valor de 10 Premium Points.
+[30/01/2021 02:42:52] Dog Jiraya(4799) Criou um item(ID: 902) de troca no valor de 10 Premium Points.
+[30/01/2021 05:04:05] Nogabilided(4698) Criou um item(ID: 903) de troca no valor de 30 Premium Points.
+[30/01/2021 05:08:22] Nogabilided(4698) Criou um item(ID: 904) de troca no valor de 30 Premium Points.
+[30/01/2021 05:13:14] Nogabilided(4698) Criou um item(ID: 905) de troca no valor de 5 Premium Points.
+[30/01/2021 13:02:00] Domin Akat(6108) Criou um item(ID: 906) de troca no valor de 20 Premium Points.
+[30/01/2021 13:36:23] Domin Akat(6108) Criou um item(ID: 907) de troca no valor de 15 Premium Points.
+[30/01/2021 13:36:40] Domin Akat(6108) Criou um item(ID: 908) de troca no valor de 20 Premium Points.
+[30/01/2021 13:38:06] Domin Akat(6108) Criou um item(ID: 909) de troca no valor de 20 Premium Points.
+[30/01/2021 13:38:59] Domin Akat(6108) Criou um item(ID: 910) de troca no valor de 15 Premium Points.
+[30/01/2021 13:43:54] Domin Akat(6108) Criou um item(ID: 911) de troca no valor de 20 Premium Points.
+[30/01/2021 13:50:18] Domin Akat(6108) Criou um item(ID: 912) de troca no valor de 45 Premium Points.
+[30/01/2021 13:50:47] Domin Akat(6108) Criou um item(ID: 913) de troca no valor de 50 Premium Points.
+[30/01/2021 14:36:27] Katinhoos(5653) Criou um item(ID: 914) de troca no valor de 850 Premium Points.
+[30/01/2021 14:50:30] Ovo(2303) Criou um item(ID: 915) de troca no valor de 30 Premium Points.
+[30/01/2021 15:15:09] Tinhao Ilusionista(7412) Criou um item(ID: 916) de troca no valor de 90 Premium Points.
+[30/01/2021 15:33:30] Charleszard(5943) Criou um item(ID: 917) de troca no valor de 45 Premium Points.
+[30/01/2021 16:15:44] Charleszard(5943) Criou um item(ID: 918) de troca no valor de 10 Premium Points.
+[30/01/2021 18:03:49] Natsu(6604) Criou um item(ID: 919) de troca no valor de 20 Premium Points.
+[30/01/2021 18:12:59] Ouo(7597) Criou um item(ID: 920) de troca no valor de 30 Premium Points.
+[30/01/2021 18:55:12] Voldemort(2976) Criou um item(ID: 921) de troca no valor de 10 Premium Points.
+[30/01/2021 18:58:50] Biig(2428) Criou um item(ID: 922) de troca no valor de 2 Premium Points.
+[30/01/2021 18:59:13] Biig(2428) Criou um item(ID: 923) de troca no valor de 2 Premium Points.
+[30/01/2021 19:00:03] Biig(2428) Criou um item(ID: 924) de troca no valor de 2 Premium Points.
+[30/01/2021 19:00:18] Biig(2428) Criou um item(ID: 925) de troca no valor de 2 Premium Points.
+[30/01/2021 19:00:39] Biig(2428) Criou um item(ID: 926) de troca no valor de 2 Premium Points.
+[30/01/2021 19:00:52] Biig(2428) Criou um item(ID: 927) de troca no valor de 2 Premium Points.
+[30/01/2021 19:01:23] Biig(2428) Criou um item(ID: 928) de troca no valor de 2 Premium Points.
+[30/01/2021 19:01:32] Biig(2428) Criou um item(ID: 929) de troca no valor de 2 Premium Points.
+[30/01/2021 19:02:04] Biig(2428) Criou um item(ID: 930) de troca no valor de 2 Premium Points.
+[30/01/2021 19:02:49] Biig(2428) Criou um item(ID: 931) de troca no valor de 2 Premium Points.
+[30/01/2021 19:02:58] Biig(2428) Criou um item(ID: 932) de troca no valor de 2 Premium Points.
+[30/01/2021 19:06:49] Biig(2428) Criou um item(ID: 933) de troca no valor de 30 Premium Points.
+[30/01/2021 19:24:28] Biig(2428) Criou um item(ID: 934) de troca no valor de 16 Premium Points.
+[30/01/2021 19:24:48] Biig(2428) Criou um item(ID: 935) de troca no valor de 16 Premium Points.
+[30/01/2021 21:10:32] Mais Odiado(4387) Criou um item(ID: 936) de troca no valor de 25 Premium Points.
+[30/01/2021 22:12:13] Draak Dimensional(4715) Criou um item(ID: 937) de troca no valor de 110 Premium Points.
+[30/01/2021 22:37:42] Voldemort(2976) Criou um item(ID: 938) de troca no valor de 25 Premium Points.
+[30/01/2021 22:53:43] Voldemort(2976) Criou um item(ID: 939) de troca no valor de 30 Premium Points.
+[30/01/2021 22:53:58] Voldemort(2976) Criou um item(ID: 940) de troca no valor de 15 Premium Points.
+[30/01/2021 22:54:42] Voldemort(2976) Criou um item(ID: 941) de troca no valor de 15 Premium Points.
+[30/01/2021 22:58:06] Voldemort(2976) Criou um item(ID: 942) de troca no valor de 5 Premium Points.
+[30/01/2021 23:00:53] Voldemort(2976) Criou um item(ID: 943) de troca no valor de 2 Premium Points.
+[30/01/2021 23:07:05] Voldemort(2976) Criou um item(ID: 944) de troca no valor de 10 Premium Points.
+[30/01/2021 23:09:31] Flexzone(4757) Criou um item(ID: 945) de troca no valor de 35 Premium Points.
+[30/01/2021 23:14:57] Voldemort(2976) Criou um item(ID: 946) de troca no valor de 50 Premium Points.
+[30/01/2021 23:15:12] Draak Dimensional(4715) Criou um item(ID: 947) de troca no valor de 50 Premium Points.
+[30/01/2021 23:33:40] Voldemort(2976) Criou um item(ID: 948) de troca no valor de 15 Premium Points.
+[30/01/2021 23:38:37] Voldemort(2976) Criou um item(ID: 949) de troca no valor de 10 Premium Points.
+[30/01/2021 23:54:28] Voldemort(2976) Criou um item(ID: 950) de troca no valor de 15 Premium Points.
+[31/01/2021 00:24:00] Controlado Por Femea(6051) Criou um item(ID: 951) de troca no valor de 120 Premium Points.
+[31/01/2021 00:43:58] Voldemort(2976) Criou um item(ID: 952) de troca no valor de 15 Premium Points.
+[31/01/2021 03:24:03] Ze Piqueno(2234) Criou um item(ID: 953) de troca no valor de 80 Premium Points.
+[31/01/2021 05:55:23] Paraiso(5264) Criou um item(ID: 954) de troca no valor de 20 Premium Points.
+[31/01/2021 15:04:25] Voldemort(2976) Criou um item(ID: 955) de troca no valor de 15 Premium Points.
+[31/01/2021 17:26:33] Aqua(7036) Criou um item(ID: 956) de troca no valor de 10 Premium Points.
+[31/01/2021 17:32:45] Otagan(7306) Criou um item(ID: 957) de troca no valor de 10 Premium Points.
+[31/01/2021 17:40:11] Paraiso(5264) Criou um item(ID: 958) de troca no valor de 10 Premium Points.
+[31/01/2021 18:57:48] BOI OTIS(2710) Criou um item(ID: 959) de troca no valor de 1 Premium Points.
+[31/01/2021 19:02:10] Nerd Protagonista(5685) Criou um item(ID: 960) de troca no valor de 20 Premium Points.
+[31/01/2021 19:03:40] Vicknx(6226) Criou um item(ID: 961) de troca no valor de 20 Premium Points.
+[31/01/2021 19:03:51] Light Copy Kakashi(6362) Criou um item(ID: 962) de troca no valor de 1 Premium Points.
+[31/01/2021 19:04:04] Light Copy Kakashi(6362) Criou um item(ID: 963) de troca no valor de 1 Premium Points.
+[31/01/2021 19:04:49] Light Copy Kakashi(6362) Criou um item(ID: 964) de troca no valor de 20 Premium Points.
+[31/01/2021 20:38:46] Dragster On Ice(5470) Criou um item(ID: 965) de troca no valor de 24 Premium Points.
+[31/01/2021 20:38:55] Uchiha Tst(3483) Criou um item(ID: 966) de troca no valor de 30 Premium Points.
+[31/01/2021 20:49:48] Voldemort(2976) Criou um item(ID: 967) de troca no valor de 15 Premium Points.
+[31/01/2021 23:23:32] Shieldlokao(5994) Criou um item(ID: 968) de troca no valor de 20 Premium Points.
+[31/01/2021 23:31:26] Secretoo(6098) Criou um item(ID: 969) de troca no valor de 10 Premium Points.
+[31/01/2021 23:59:08] Obitozard(6909) Criou um item(ID: 970) de troca no valor de 15 Premium Points.
+[01/02/2021 00:27:59] Dio(5360) Criou um item(ID: 971) de troca no valor de 200 Premium Points.
+[01/02/2021 00:44:24] Dio(5360) Criou um item(ID: 972) de troca no valor de 100 Premium Points.
+[01/02/2021 01:00:56] Dio(5360) Criou um item(ID: 973) de troca no valor de 100 Premium Points.
+[01/02/2021 01:19:44] Minato Namikaze(2071) Criou um item(ID: 974) de troca no valor de 20 Premium Points.
+[01/02/2021 01:27:59] Katinho(6264) Criou um item(ID: 975) de troca no valor de 25 Premium Points.
+[01/02/2021 11:40:13] Frozekjk(3375) Criou um item(ID: 976) de troca no valor de 5 Premium Points.
+[01/02/2021 12:15:05] Belattrix(4176) Criou um item(ID: 977) de troca no valor de 160 Premium Points.
+[01/02/2021 12:20:45] Sukunaa(5773) Criou um item(ID: 978) de troca no valor de 10 Premium Points.
+[01/02/2021 17:56:04] Secretoo(6098) Criou um item(ID: 979) de troca no valor de 25 Premium Points.
+[01/02/2021 19:44:22] Draak Dimensional(4715) Criou um item(ID: 980) de troca no valor de 15 Premium Points.
+[01/02/2021 19:45:04] Voldemort(2976) Criou um item(ID: 981) de troca no valor de 10 Premium Points.
+[01/02/2021 20:05:09] Malevous Zoldyck(4926) Criou um item(ID: 982) de troca no valor de 12 Premium Points.
+[01/02/2021 21:11:43] Minato Namikaze(2071) Criou um item(ID: 983) de troca no valor de 110 Premium Points.
+[01/02/2021 21:25:22] Bolsonade Do Poison(3842) Criou um item(ID: 984) de troca no valor de 15 Premium Points.
+[01/02/2021 21:57:19] Ztk(7197) Criou um item(ID: 985) de troca no valor de 10 Premium Points.
+[01/02/2021 22:03:48] Katinho(6264) Criou um item(ID: 986) de troca no valor de 65 Premium Points.
+[01/02/2021 22:04:05] Uzumaki Wiser(6800) Criou um item(ID: 987) de troca no valor de 10 Premium Points.
+[01/02/2021 22:18:17] Kattinho(8002) Criou um item(ID: 988) de troca no valor de 80 Premium Points.
+[02/02/2021 01:15:44] Suiton agressivo(6701) Criou um item(ID: 989) de troca no valor de 25 Premium Points.
+[02/02/2021 10:36:42] Saudades VIda(4149) Criou um item(ID: 990) de troca no valor de 7 Premium Points.
+[02/02/2021 11:28:14] Tinhao Ilusionista(7412) Criou um item(ID: 991) de troca no valor de 25 Premium Points.
+[02/02/2021 11:36:29] Parasita(3267) Criou um item(ID: 992) de troca no valor de 70 Premium Points.
+[02/02/2021 15:40:01] Kattinho(8002) Criou um item(ID: 993) de troca no valor de 60 Premium Points.
+[02/02/2021 15:41:15] Kattinho(8002) Criou um item(ID: 994) de troca no valor de 20 Premium Points.
+[02/02/2021 15:59:47] Relampago Wiser(6932) Criou um item(ID: 995) de troca no valor de 20 Premium Points.
+[02/02/2021 15:59:56] Kattinho(8002) Criou um item(ID: 996) de troca no valor de 20 Premium Points.
+[02/02/2021 16:00:39] Nana(2743) Criou um item(ID: 997) de troca no valor de 90 Premium Points.
+[02/02/2021 17:06:42] Copylokao(6117) Criou um item(ID: 998) de troca no valor de 10 Premium Points.
+[02/02/2021 17:23:11] Tenesa(3141) Criou um item(ID: 999) de troca no valor de 5 Premium Points.
+[02/02/2021 17:35:59] Coelholok(6908) Criou um item(ID: 1000) de troca no valor de 15 Premium Points.
+[02/02/2021 17:37:56] Tenesa(3141) Criou um item(ID: 1001) de troca no valor de 5 Premium Points.
+[02/02/2021 17:45:23] Jackal(3111) Criou um item(ID: 1002) de troca no valor de 10 Premium Points.
+[02/02/2021 17:50:40] Betin Drogado(2013) Criou um item(ID: 1003) de troca no valor de 10 Premium Points.
+[02/02/2021 18:05:57] Barao Vigarista(3763) Criou um item(ID: 1004) de troca no valor de 10 Premium Points.
+[02/02/2021 19:43:23] Natsu(6604) Criou um item(ID: 1005) de troca no valor de 10 Premium Points.
+[02/02/2021 19:45:37] Belattrix(4176) Criou um item(ID: 1006) de troca no valor de 70 Premium Points.
+[02/02/2021 20:52:28] Nogabilided(4698) Criou um item(ID: 1007) de troca no valor de 75 Premium Points.
+[02/02/2021 21:13:11] Alkapone(4580) Criou um item(ID: 1008) de troca no valor de 15 Premium Points.
+[02/02/2021 21:26:12] Shushui(2508) Criou um item(ID: 1009) de troca no valor de 318 Premium Points.
+[02/02/2021 21:35:09] Alkapone(4580) Criou um item(ID: 1010) de troca no valor de 20 Premium Points.
+[02/02/2021 21:38:37] Alkapone(4580) Criou um item(ID: 1011) de troca no valor de 20 Premium Points.
+[02/02/2021 22:48:41] Domin Copier(7883) Criou um item(ID: 1012) de troca no valor de 5 Premium Points.
+[02/02/2021 23:42:36] Linked Jr(7495) Criou um item(ID: 1013) de troca no valor de 10 Premium Points.
+[02/02/2021 23:43:15] Seu Sacana(6011) Criou um item(ID: 1014) de troca no valor de 20 Premium Points.
+[03/02/2021 09:15:23] Tem Tem(4331) Criou um item(ID: 1015) de troca no valor de 30 Premium Points.
+[03/02/2021 10:18:13] Vitinho(2814) Criou um item(ID: 1016) de troca no valor de 35 Premium Points.
+[03/02/2021 11:08:42] Mitchao(4300) Criou um item(ID: 1017) de troca no valor de 60 Premium Points.
+[03/02/2021 12:05:25] NeRd KaTchAu(6932) Criou um item(ID: 1018) de troca no valor de 50 Premium Points.
+[03/02/2021 12:31:50] Akashi(2768) Criou um item(ID: 1019) de troca no valor de 10 Premium Points.
+[03/02/2021 12:40:49] Lad Forcendany(6178) Criou um item(ID: 1020) de troca no valor de 10 Premium Points.
+[03/02/2021 14:31:36] Yamaha Cientoquince(5546) Criou um item(ID: 1021) de troca no valor de 105 Premium Points.
+[03/02/2021 14:33:39] Yamaha Cientoquince(5546) Criou um item(ID: 1022) de troca no valor de 105 Premium Points.
+[03/02/2021 14:39:25] Yamaha Cientoquince(5546) Criou um item(ID: 1023) de troca no valor de 105 Premium Points.
+[03/02/2021 14:42:05] Yamaha Cientoquince(5546) Criou um item(ID: 1024) de troca no valor de 52 Premium Points.
+[03/02/2021 14:47:50] Yamaha Cientoquince(5546) Criou um item(ID: 1025) de troca no valor de 53 Premium Points.
+[03/02/2021 15:34:52] Yato(3966) Criou um item(ID: 1026) de troca no valor de 100 Premium Points.
+[03/02/2021 16:47:22] Sukunaa(5773) Criou um item(ID: 1027) de troca no valor de 10 Premium Points.
+[03/02/2021 18:53:45] Nohabillided(7714) Criou um item(ID: 1028) de troca no valor de 90 Premium Points.
+[03/02/2021 18:59:25] Nohabillided(7714) Criou um item(ID: 1029) de troca no valor de 25 Premium Points.
+[03/02/2021 19:14:55] Coelholok(6908) Criou um item(ID: 1030) de troca no valor de 15 Premium Points.
+[03/02/2021 20:33:09] Mario Orochi(7762) Criou um item(ID: 1031) de troca no valor de 25 Premium Points.
+[03/02/2021 21:03:05] Linked Jr(7495) Criou um item(ID: 1032) de troca no valor de 9 Premium Points.
+[03/02/2021 21:28:54] Linked Jr(7495) Criou um item(ID: 1033) de troca no valor de 9 Premium Points.
+[03/02/2021 23:14:17] Shazam(2024) Criou um item(ID: 1034) de troca no valor de 80 Premium Points.
+[03/02/2021 23:27:06] Kura(4895) Criou um item(ID: 1035) de troca no valor de 80 Premium Points.
+[03/02/2021 23:28:21] Kura(4895) Criou um item(ID: 1036) de troca no valor de 80 Premium Points.
+[03/02/2021 23:34:21] Domin Copier(7883) Criou um item(ID: 1037) de troca no valor de 50 Premium Points.
+[04/02/2021 14:45:09] Akashi(2768) Criou um item(ID: 1038) de troca no valor de 10 Premium Points.
+[04/02/2021 15:32:31] Dadad(6875) Criou um item(ID: 1039) de troca no valor de 10 Premium Points.
+[04/02/2021 18:20:07] Yondaime Hokage(4153) Criou um item(ID: 1040) de troca no valor de 45 Premium Points.
+[04/02/2021 18:20:32] Yondaime Hokage(4153) Criou um item(ID: 1041) de troca no valor de 50 Premium Points.
+[04/02/2021 18:31:11] Yondaime Hokage(4153) Criou um item(ID: 1042) de troca no valor de 40 Premium Points.
+[04/02/2021 19:09:49] Akashi(2768) Criou um item(ID: 1043) de troca no valor de 70 Premium Points.
+[04/02/2021 21:11:11] Mais Odiado(4387) Criou um item(ID: 1044) de troca no valor de 70 Premium Points.
+[04/02/2021 21:22:03] Pedregulho(4375) Criou um item(ID: 1045) de troca no valor de 45 Premium Points.
+[04/02/2021 21:32:21] Pedregulho(4375) Criou um item(ID: 1046) de troca no valor de 12 Premium Points.
+[04/02/2021 22:32:31] Madroga Madrogado(8200) Criou um item(ID: 1047) de troca no valor de 3 Premium Points.
+[04/02/2021 23:09:14] Disney(3750) Criou um item(ID: 1048) de troca no valor de 15 Premium Points.
+[04/02/2021 23:09:32] Maryonety(8086) Criou um item(ID: 1049) de troca no valor de 80 Premium Points.
+[04/02/2021 23:10:31] Disney(3750) Criou um item(ID: 1050) de troca no valor de 5 Premium Points.
+[04/02/2021 23:11:28] Light Ghost Madara(2465) Criou um item(ID: 1051) de troca no valor de 30 Premium Points.
+[05/02/2021 17:54:42] Nerd Protagonista(5685) Criou um item(ID: 1052) de troca no valor de 40 Premium Points.
+[05/02/2021 18:47:53] Nerd Protagonista(5685) Criou um item(ID: 1053) de troca no valor de 3 Premium Points.
+[05/02/2021 20:22:15] Charlover(6014) Criou um item(ID: 1054) de troca no valor de 70 Premium Points.
+[06/02/2021 10:50:26] Maryonety(8086) Criou um item(ID: 1055) de troca no valor de 15 Premium Points.
+[06/02/2021 11:46:31] Peace And War(8245) Criou um item(ID: 1056) de troca no valor de 45 Premium Points.
+[06/02/2021 14:44:16] Maryonety(8086) Criou um item(ID: 1057) de troca no valor de 10 Premium Points.
+[06/02/2021 16:15:01] Shushui(2508) Criou um item(ID: 1058) de troca no valor de 132 Premium Points.
+[06/02/2021 16:26:16] Maryonety(8086) Criou um item(ID: 1059) de troca no valor de 10 Premium Points.
+[06/02/2021 16:46:06] PIP FLASH(4580) Criou um item(ID: 1060) de troca no valor de 6 Premium Points.
+[06/02/2021 16:56:53] Rinne(2830) Criou um item(ID: 1061) de troca no valor de 20 Premium Points.
+[06/02/2021 17:09:31] Rinne(2830) Criou um item(ID: 1062) de troca no valor de 15 Premium Points.
+[06/02/2021 23:23:33] Nerd Protagonista(5685) Criou um item(ID: 1063) de troca no valor de 15 Premium Points.
+[07/02/2021 00:40:53] Light Ghost Madara(2465) Criou um item(ID: 1064) de troca no valor de 20 Premium Points.
+[07/02/2021 08:49:07] Yondaime Hokage(4153) Criou um item(ID: 1065) de troca no valor de 30 Premium Points.
+[07/02/2021 15:56:41] Baiano Rush(5853) Criou um item(ID: 1066) de troca no valor de 3 Premium Points.
+[07/02/2021 23:02:51] Crystal Celestial(8030) Criou um item(ID: 1067) de troca no valor de 10 Premium Points.
+[07/02/2021 23:40:30] Manin Das Linhas(7785) Criou um item(ID: 1068) de troca no valor de 10 Premium Points.
+[08/02/2021 01:48:16] Tiao(4782) Criou um item(ID: 1069) de troca no valor de 10 Premium Points.
+[08/02/2021 02:39:03] Madroga Madrogado(8200) Criou um item(ID: 1070) de troca no valor de 10 Premium Points.
+[08/02/2021 13:03:05] Sr Orochimaru(7297) Criou um item(ID: 1071) de troca no valor de 10 Premium Points.
+[08/02/2021 15:57:06] Kamian(2469) Criou um item(ID: 1072) de troca no valor de 10 Premium Points.
+[08/02/2021 15:59:42] Kamian(2469) Criou um item(ID: 1073) de troca no valor de 10 Premium Points.
+[08/02/2021 16:03:28] Kamian(2469) Criou um item(ID: 1074) de troca no valor de 5 Premium Points.
+[08/02/2021 19:42:03] Hinata Sexy Girl(2225) Criou um item(ID: 1075) de troca no valor de 50 Premium Points.
+[08/02/2021 19:42:04] Hinata Sexy Girl(2225) Criou um item(ID: 1076) de troca no valor de 50 Premium Points.
+[08/02/2021 19:42:12] Hinata Sexy Girl(2225) Criou um item(ID: 1077) de troca no valor de 50 Premium Points.
+[08/02/2021 20:13:08] Linked(1953) Criou um item(ID: 1078) de troca no valor de 1 Premium Points.
+[08/02/2021 20:13:16] Hinata Sexy Girl(2225) Criou um item(ID: 1079) de troca no valor de 1 Premium Points.
+[08/02/2021 20:13:18] Hinata Sexy Girl(2225) Criou um item(ID: 1080) de troca no valor de 1 Premium Points.
+[08/02/2021 20:13:18] Hinata Sexy Girl(2225) Criou um item(ID: 1081) de troca no valor de 1 Premium Points.
+[08/02/2021 20:13:19] Hinata Sexy Girl(2225) Criou um item(ID: 1082) de troca no valor de 1 Premium Points.
+[08/02/2021 20:14:04] Hinata Sexy Girl(2225) Criou um item(ID: 1083) de troca no valor de 1 Premium Points.
+[08/02/2021 20:14:04] Hinata Sexy Girl(2225) Criou um item(ID: 1084) de troca no valor de 1 Premium Points.
+[08/02/2021 20:14:05] Hinata Sexy Girl(2225) Criou um item(ID: 1085) de troca no valor de 1 Premium Points.
+[08/02/2021 20:14:05] Hinata Sexy Girl(2225) Criou um item(ID: 1086) de troca no valor de 1 Premium Points.
+[08/02/2021 20:14:06] Hinata Sexy Girl(2225) Criou um item(ID: 1087) de troca no valor de 1 Premium Points.
+[08/02/2021 20:14:07] Hinata Sexy Girl(2225) Criou um item(ID: 1088) de troca no valor de 1 Premium Points.
+[08/02/2021 20:15:16] Kadett Dashadao(3286) Criou um item(ID: 1089) de troca no valor de 1 Premium Points.
+[08/02/2021 20:15:21] Hinata Sexy Girl(2225) Criou um item(ID: 1090) de troca no valor de 1 Premium Points.
+[08/02/2021 23:42:26] Tobirama Detona(8330) Criou um item(ID: 1091) de troca no valor de 5 Premium Points.
+[08/02/2021 23:42:29] Kalinston(6197) Criou um item(ID: 1092) de troca no valor de 3 Premium Points.
+[08/02/2021 23:43:52] Tobirama Detona(8330) Criou um item(ID: 1093) de troca no valor de 8 Premium Points.
+[09/02/2021 02:24:53] Nagato Sexy(6582) Criou um item(ID: 1094) de troca no valor de 50 Premium Points.
+[09/02/2021 02:26:25] Naruto Rxd(5416) Criou um item(ID: 1095) de troca no valor de 70 Premium Points.
+[09/02/2021 15:08:27] Nana(2743) Criou um item(ID: 1096) de troca no valor de 50 Premium Points.
+[09/02/2021 17:44:42] Sieghart(8444) Criou um item(ID: 1097) de troca no valor de 50 Premium Points.
+[09/02/2021 19:07:00] Bota Ni Mim(2160) Criou um item(ID: 1098) de troca no valor de 50 Premium Points.
+[09/02/2021 19:21:52] Favelado(6572) Criou um item(ID: 1099) de troca no valor de 40 Premium Points.
+[10/02/2021 00:41:15] Tudo Espancando(7617) Criou um item(ID: 1100) de troca no valor de 10 Premium Points.
+[10/02/2021 19:05:03] Yato(3966) Criou um item(ID: 1101) de troca no valor de 40 Premium Points.
+[10/02/2021 22:36:48] Ovo(2303) Criou um item(ID: 1102) de troca no valor de 5 Premium Points.
+[11/02/2021 17:23:29] Divine Akira(4479) Criou um item(ID: 1103) de troca no valor de 3 Premium Points.
+[11/02/2021 17:23:38] Divine Akira(4479) Criou um item(ID: 1104) de troca no valor de 3 Premium Points.
+[11/02/2021 17:23:44] Divine Akira(4479) Criou um item(ID: 1105) de troca no valor de 10 Premium Points.
+[12/02/2021 13:10:01] Maryonety(8086) Criou um item(ID: 1106) de troca no valor de 3 Premium Points.
+[12/02/2021 13:20:30] Boneco Josias(6353) Criou um item(ID: 1107) de troca no valor de 30 Premium Points.
+[12/02/2021 13:27:19] Xorodaquit(5938) Criou um item(ID: 1108) de troca no valor de 30 Premium Points.
+[12/02/2021 13:38:40] Vulgo Hades(5894) Criou um item(ID: 1109) de troca no valor de 3 Premium Points.
+[12/02/2021 18:41:09] Abakashi Ereitagert(7645) Criou um item(ID: 1110) de troca no valor de 5 Premium Points.
+[12/02/2021 18:45:07] Natsu(6604) Criou um item(ID: 1111) de troca no valor de 10 Premium Points.
+[12/02/2021 18:45:43] Nerd Protagonista(5685) Criou um item(ID: 1112) de troca no valor de 55 Premium Points.
+[12/02/2021 20:41:55] He Is Gay(6192) Criou um item(ID: 1113) de troca no valor de 15 Premium Points.
+[14/02/2021 10:57:31] Jumanji(3312) Criou um item(ID: 1114) de troca no valor de 80 Premium Points.
+[14/02/2021 13:18:37] Dio(5360) Criou um item(ID: 1115) de troca no valor de 90 Premium Points.
+[14/02/2021 15:27:35] Dio(5360) Criou um item(ID: 1116) de troca no valor de 90 Premium Points.
+[14/02/2021 15:27:54] Dio(5360) Criou um item(ID: 1117) de troca no valor de 20 Premium Points.
+[14/02/2021 16:40:18] Metanfetamina(5904) Criou um item(ID: 1118) de troca no valor de 70 Premium Points.
+[14/02/2021 18:04:41] Da Balinha(8374) Criou um item(ID: 1119) de troca no valor de 10 Premium Points.
+[14/02/2021 18:45:49] Boneco Josias(6353) Criou um item(ID: 1120) de troca no valor de 30 Premium Points.
+[14/02/2021 18:47:57] Hadesno De Nagato(6599) Criou um item(ID: 1121) de troca no valor de 30 Premium Points.
+[14/02/2021 19:15:59] Da Balinha(8374) Criou um item(ID: 1122) de troca no valor de 20 Premium Points.
+[14/02/2021 22:17:59] Francesco Virgolini(7150) Criou um item(ID: 1123) de troca no valor de 10 Premium Points.
+[14/02/2021 22:23:11] Francesco Virgolini(7150) Criou um item(ID: 1124) de troca no valor de 30 Premium Points.
+[15/02/2021 00:12:23] Otirra Apelaum(5976) Criou um item(ID: 1125) de troca no valor de 40 Premium Points.
+[15/02/2021 00:54:50] Otirra Apelaum(5976) Criou um item(ID: 1126) de troca no valor de 15 Premium Points.
+[15/02/2021 02:00:20] Otirra Apelaum(5976) Criou um item(ID: 1127) de troca no valor de 5 Premium Points.
+[15/02/2021 11:57:12] Crackudo Do Kralho(8319) Criou um item(ID: 1128) de troca no valor de 100 Premium Points.
+[15/02/2021 12:01:15] Lacatika(5734) Criou um item(ID: 1129) de troca no valor de 100 Premium Points.
+[15/02/2021 12:04:41] Lacatika(5734) Criou um item(ID: 1130) de troca no valor de 100 Premium Points.
+[15/02/2021 12:05:54] Lacatika(5734) Criou um item(ID: 1131) de troca no valor de 100 Premium Points.
+[15/02/2021 13:41:41] Madroga Madrogado(8200) Criou um item(ID: 1132) de troca no valor de 60 Premium Points.
+[15/02/2021 18:06:30] Big Tits Porn(5879) Criou um item(ID: 1133) de troca no valor de 5 Premium Points.
+[15/02/2021 18:28:15] Uchiha(1937) Criou um item(ID: 1134) de troca no valor de 30 Premium Points.
+[15/02/2021 18:28:20] Uchiha(1937) Criou um item(ID: 1135) de troca no valor de 15 Premium Points.
+[16/02/2021 11:20:46] Vulgo Rayleigh(3874) Criou um item(ID: 1136) de troca no valor de 45 Premium Points.
+[16/02/2021 12:31:01] Vulgo Rayleigh(3874) Criou um item(ID: 1137) de troca no valor de 30 Premium Points.
+[16/02/2021 13:30:39] Kankuro Kurotsuchi(3897) Criou um item(ID: 1138) de troca no valor de 150 Premium Points.
+[16/02/2021 14:34:57] Francesco Virgolini(7150) Criou um item(ID: 1139) de troca no valor de 80 Premium Points.
+[16/02/2021 14:35:18] Francesco Virgolini(7150) Criou um item(ID: 1140) de troca no valor de 5 Premium Points.
+[16/02/2021 18:25:04] Nohabillided(7714) Criou um item(ID: 1141) de troca no valor de 10 Premium Points.
+[16/02/2021 18:36:26] Nohabillided(7714) Criou um item(ID: 1142) de troca no valor de 30 Premium Points.
+[16/02/2021 18:54:08] Nohabillided(7714) Criou um item(ID: 1143) de troca no valor de 10 Premium Points.
+[16/02/2021 18:54:25] Fumus Boni Iuris(8329) Criou um item(ID: 1144) de troca no valor de 40 Premium Points.
+[16/02/2021 23:17:11] Francesco Virgolini(7150) Criou um item(ID: 1145) de troca no valor de 10 Premium Points.
+[16/02/2021 23:24:04] Vulgo Hades(5894) Criou um item(ID: 1146) de troca no valor de 15 Premium Points.
+[16/02/2021 23:24:12] Vulgo Hades(5894) Criou um item(ID: 1147) de troca no valor de 15 Premium Points.
+[16/02/2021 23:29:01] Francesco Virgolini(7150) Criou um item(ID: 1148) de troca no valor de 10 Premium Points.
+[16/02/2021 23:29:21] Francesco Virgolini(7150) Criou um item(ID: 1149) de troca no valor de 15 Premium Points.
+[17/02/2021 00:30:03] Vitin Motoboy(8024) Criou um item(ID: 1150) de troca no valor de 10 Premium Points.
+[17/02/2021 00:32:06] Nash The Flash(6230) Criou um item(ID: 1151) de troca no valor de 10 Premium Points.
+[17/02/2021 00:40:31] Nash The Flash(6230) Criou um item(ID: 1152) de troca no valor de 10 Premium Points.
+[17/02/2021 00:54:35] Koby Di Stc(5207) Criou um item(ID: 1153) de troca no valor de 10 Premium Points.
+[17/02/2021 12:51:09] Linked(1953) Criou um item(ID: 1154) de troca no valor de 80 Premium Points.
+[17/02/2021 13:11:47] Sasuke Importado(5774) Criou um item(ID: 1155) de troca no valor de 50 Premium Points.
+[17/02/2021 14:51:23] Sasuke Importado(5774) Criou um item(ID: 1156) de troca no valor de 1 Premium Points.
+[17/02/2021 14:51:42] Sasuke Importado(5774) Criou um item(ID: 1157) de troca no valor de 49 Premium Points.
+[17/02/2021 15:08:04] Linked(1953) Criou um item(ID: 1158) de troca no valor de 50 Premium Points.
+[17/02/2021 15:34:25] Linked(1953) Criou um item(ID: 1159) de troca no valor de 40 Premium Points.
+[17/02/2021 15:35:28] Sasuke Importado(5774) Criou um item(ID: 1160) de troca no valor de 50 Premium Points.
+[17/02/2021 16:15:42] Francesco Virgolini(7150) Criou um item(ID: 1161) de troca no valor de 20 Premium Points.
+[17/02/2021 18:38:46] Kaleb Matador(7749) Criou um item(ID: 1162) de troca no valor de 20 Premium Points.
+[17/02/2021 18:39:24] Kaleb Matador(7749) Criou um item(ID: 1163) de troca no valor de 40 Premium Points.
+[17/02/2021 21:31:30] Venorian(8781) Criou um item(ID: 1164) de troca no valor de 30 Premium Points.
+[18/02/2021 12:19:07] Linked(1953) Criou um item(ID: 1165) de troca no valor de 50 Premium Points.
+[18/02/2021 12:27:14] Linked(1953) Criou um item(ID: 1166) de troca no valor de 5 Premium Points.
+[18/02/2021 12:46:34] Francesco Virgolini(7150) Criou um item(ID: 1167) de troca no valor de 20 Premium Points.
+[18/02/2021 20:56:51] Xorodaquit(5938) Criou um item(ID: 1168) de troca no valor de 5 Premium Points.
+[18/02/2021 21:00:13] Hick Lovexp(3837) Criou um item(ID: 1169) de troca no valor de 6 Premium Points.
+[18/02/2021 21:09:27] Xorodaquit(5938) Criou um item(ID: 1170) de troca no valor de 5 Premium Points.
+[18/02/2021 23:25:57] Gabriela(7724) Criou um item(ID: 1171) de troca no valor de 20 Premium Points.
+[18/02/2021 23:26:19] Gabriela(7724) Criou um item(ID: 1172) de troca no valor de 30 Premium Points.
+[18/02/2021 23:51:52] Mestre Da Marionete(4206) Criou um item(ID: 1173) de troca no valor de 40 Premium Points.
+[19/02/2021 09:43:42] Kankuro Kurotsuchi(3897) Criou um item(ID: 1174) de troca no valor de 150 Premium Points.
+[19/02/2021 09:59:15] Till Death(5769) Criou um item(ID: 1175) de troca no valor de 35 Premium Points.
+[19/02/2021 10:46:27] Venorian(8781) Criou um item(ID: 1176) de troca no valor de 45 Premium Points.
+[19/02/2021 11:01:21] Venorian(8781) Criou um item(ID: 1177) de troca no valor de 12 Premium Points.
+[19/02/2021 11:11:08] Francesco Virgolini(7150) Criou um item(ID: 1178) de troca no valor de 15 Premium Points.
+[19/02/2021 12:26:11] Francesco Virgolini(7150) Criou um item(ID: 1179) de troca no valor de 5 Premium Points.
+[19/02/2021 12:28:16] Vitin Motoboy(8024) Criou um item(ID: 1180) de troca no valor de 15 Premium Points.
+[19/02/2021 12:28:55] Vulgo Hades(5894) Criou um item(ID: 1181) de troca no valor de 50 Premium Points.
+[19/02/2021 13:40:12] Peace And War(8245) Criou um item(ID: 1182) de troca no valor de 3 Premium Points.
+[20/02/2021 16:25:07] Till Death(5769) Criou um item(ID: 1183) de troca no valor de 40 Premium Points.
+[20/02/2021 17:53:19] Dio(5360) Criou um item(ID: 1184) de troca no valor de 70 Premium Points.
+[20/02/2021 18:55:49] Wiiss(5599) Criou um item(ID: 1185) de troca no valor de 10 Premium Points.
+[20/02/2021 19:11:33] Riddick(8913) Criou um item(ID: 1186) de troca no valor de 10 Premium Points.
+[20/02/2021 19:12:03] Riddick(8913) Criou um item(ID: 1187) de troca no valor de 20 Premium Points.
+[20/02/2021 19:22:39] Dio(5360) Criou um item(ID: 1188) de troca no valor de 90 Premium Points.
+[20/02/2021 21:55:03] Spanca Toba(8569) Criou um item(ID: 1189) de troca no valor de 10 Premium Points.
+[20/02/2021 22:09:59] Koby Di Stc(5207) Criou um item(ID: 1190) de troca no valor de 10 Premium Points.
+[20/02/2021 22:16:04] Hyuga Hinata(8662) Criou um item(ID: 1191) de troca no valor de 10 Premium Points.
+[20/02/2021 23:13:39] [TUTOR] Diniz(7753) Criou um item(ID: 1192) de troca no valor de 70 Premium Points.
+[21/02/2021 21:47:31] Drakath(5159) Criou um item(ID: 1193) de troca no valor de 10 Premium Points.
+[21/02/2021 21:47:44] Drakath(5159) Criou um item(ID: 1194) de troca no valor de 30 Premium Points.
+[21/02/2021 23:38:39] Nana(2743) Criou um item(ID: 1195) de troca no valor de 10 Premium Points.
+[22/02/2021 09:53:09] Nana(2743) Criou um item(ID: 1196) de troca no valor de 70 Premium Points.
+[22/02/2021 14:38:59] Darius(4421) Criou um item(ID: 1197) de troca no valor de 70 Premium Points.
+[22/02/2021 15:00:14] Lotus(8563) Criou um item(ID: 1198) de troca no valor de 5 Premium Points.
+[22/02/2021 19:59:01] Weak(5950) Criou um item(ID: 1199) de troca no valor de 75 Premium Points.
+[22/02/2021 19:59:07] Weak(5950) Criou um item(ID: 1200) de troca no valor de 75 Premium Points.
+[22/02/2021 19:59:37] Weak(5950) Criou um item(ID: 1201) de troca no valor de 10 Premium Points.
+[22/02/2021 20:04:40] Weak(5950) Criou um item(ID: 1202) de troca no valor de 10 Premium Points.
+[22/02/2021 20:06:29] Weak(5950) Criou um item(ID: 1203) de troca no valor de 5 Premium Points.
+[22/02/2021 20:11:24] Weak(5950) Criou um item(ID: 1204) de troca no valor de 50 Premium Points.
+[22/02/2021 20:15:21] Weak(5950) Criou um item(ID: 1205) de troca no valor de 15 Premium Points.
+[22/02/2021 21:22:48] Terror Dos Modinha(1975) Criou um item(ID: 1206) de troca no valor de 100 Premium Points.
+[22/02/2021 21:23:10] Terror Dos Modinha(1975) Criou um item(ID: 1207) de troca no valor de 106 Premium Points.
+[23/02/2021 07:17:28] Terror Dos Modinha(1975) Criou um item(ID: 1208) de troca no valor de 106 Premium Points.
+[23/02/2021 11:23:08] Madara Sexy Men(2808) Criou um item(ID: 1209) de troca no valor de 40 Premium Points.
+[23/02/2021 16:39:51] VeM Pro CHURRAS(2753) Criou um item(ID: 1210) de troca no valor de 60 Premium Points.
+[23/02/2021 16:44:24] VeM Pro CHURRAS(2753) Criou um item(ID: 1211) de troca no valor de 55 Premium Points.
+[23/02/2021 19:09:41] Vulgo Hades(5894) Criou um item(ID: 1212) de troca no valor de 10 Premium Points.
+[23/02/2021 20:10:15] Mt Do Dashadao(3213) Criou um item(ID: 1213) de troca no valor de 10 Premium Points.
+[23/02/2021 20:14:57] Lampiao(3058) Criou um item(ID: 1214) de troca no valor de 10 Premium Points.
+[23/02/2021 22:09:17] Uchiha Tst(3483) Criou um item(ID: 1215) de troca no valor de 50 Premium Points.
+[23/02/2021 22:09:42] Uchiha Tst(3483) Criou um item(ID: 1216) de troca no valor de 100 Premium Points.
+[23/02/2021 23:15:21] Uchiha Tst(3483) Criou um item(ID: 1217) de troca no valor de 60 Premium Points.
+[24/02/2021 12:09:21] Till Death(5769) Criou um item(ID: 1218) de troca no valor de 20 Premium Points.
+[24/02/2021 13:07:54] Tequila(9070) Criou um item(ID: 1219) de troca no valor de 10 Premium Points.
+[24/02/2021 13:57:56] Dasddsad(9266) Criou um item(ID: 1220) de troca no valor de 40 Premium Points.
+[24/02/2021 14:00:29] Dasddsad(9266) Criou um item(ID: 1221) de troca no valor de 40 Premium Points.
+[24/02/2021 15:30:55] Queiroz Monstrao(5022) Criou um item(ID: 1222) de troca no valor de 10 Premium Points.
+[24/02/2021 15:33:08] Queiroz Monstrao(5022) Criou um item(ID: 1223) de troca no valor de 50 Premium Points.
+[24/02/2021 20:17:21] Maby(8328) Criou um item(ID: 1224) de troca no valor de 10 Premium Points.
+[24/02/2021 21:04:12] Sapucaiu(9075) Criou um item(ID: 1225) de troca no valor de 15 Premium Points.
+[25/02/2021 12:21:04] Kankuro Kurotsuchi(3897) Criou um item(ID: 1226) de troca no valor de 120 Premium Points.
+[25/02/2021 20:01:23] MaDeRaDaZaaraBia(8846) Criou um item(ID: 1227) de troca no valor de 4 Premium Points.
+[25/02/2021 21:01:29] Kankuro Kurotsuchi(3897) Criou um item(ID: 1228) de troca no valor de 120 Premium Points.
+[25/02/2021 23:42:50] Till Death(5769) Criou um item(ID: 1229) de troca no valor de 30 Premium Points.
+[26/02/2021 17:14:16] Riddick(8913) Criou um item(ID: 1230) de troca no valor de 50 Premium Points.
+[26/02/2021 21:38:28] Till Death(5769) Criou um item(ID: 1231) de troca no valor de 40 Premium Points.
+[26/02/2021 22:45:05] KcheTe MioRaL(2885) Criou um item(ID: 1232) de troca no valor de 20 Premium Points.
+[27/02/2021 16:43:28] MoToSSeRRa(2405) Criou um item(ID: 1233) de troca no valor de 30 Premium Points.
+[27/02/2021 22:40:05] SemPAI(4246) Criou um item(ID: 1234) de troca no valor de 30 Premium Points.
+[01/03/2021 13:24:17] Till Death(5769) Criou um item(ID: 1235) de troca no valor de 50 Premium Points.
+[01/03/2021 13:28:09] Till Death(5769) Criou um item(ID: 1236) de troca no valor de 50 Premium Points.
+[01/03/2021 18:46:53] Suiton agressivo(6701) Criou um item(ID: 1237) de troca no valor de 2 Premium Points.
+[01/03/2021 19:01:18] Suiton agressivo(6701) Criou um item(ID: 1238) de troca no valor de 2 Premium Points.
+[01/03/2021 19:54:49] Nana(2743) Criou um item(ID: 1239) de troca no valor de 100 Premium Points.
+[01/03/2021 21:01:36] The First Hokage(4570) Criou um item(ID: 1240) de troca no valor de 10 Premium Points.
+[01/03/2021 22:53:46] Itachi Uchiha(5934) Criou um item(ID: 1241) de troca no valor de 10 Premium Points.
+[01/03/2021 23:41:31] Somatrofina(8441) Criou um item(ID: 1242) de troca no valor de 30 Premium Points.
+[02/03/2021 14:53:10] Suporte Aleatorio(7384) Criou um item(ID: 1243) de troca no valor de 50 Premium Points.
+[06/03/2021 21:26:44] Nana(2743) Criou um item(ID: 1244) de troca no valor de 100 Premium Points.
+[06/03/2021 21:52:16] Wiiss(5599) Criou um item(ID: 1245) de troca no valor de 80 Premium Points.
+[07/03/2021 21:48:03] Dragster(3442) Criou um item(ID: 1246) de troca no valor de 10 Premium Points.
+[07/03/2021 21:48:26] Dragster(3442) Criou um item(ID: 1247) de troca no valor de 4 Premium Points.
+[08/03/2021 19:45:53] Itachi Uchiha(5934) Criou um item(ID: 1248) de troca no valor de 5 Premium Points.
+[08/03/2021 19:46:05] Itachi Uchiha(5934) Criou um item(ID: 1249) de troca no valor de 5 Premium Points.
+[08/03/2021 19:46:53] Itachi Uchiha(5934) Criou um item(ID: 1250) de troca no valor de 5 Premium Points.
+[11/03/2021 16:48:24] Madara Sexy Men(2808) Criou um item(ID: 1251) de troca no valor de 40 Premium Points.
+[11/03/2021 16:49:15] Madara Sexy Men(2808) Criou um item(ID: 1252) de troca no valor de 30 Premium Points.
+[11/03/2021 19:45:37] Ze Das Quenga(9553) Criou um item(ID: 1253) de troca no valor de 40 Premium Points.
+[12/03/2021 06:21:29] RoLA MuRcHA(2587) Criou um item(ID: 1254) de troca no valor de 120 Premium Points.
+[12/03/2021 06:24:15] RoLA MuRcHA(2587) Criou um item(ID: 1255) de troca no valor de 120 Premium Points.
+[12/03/2021 06:27:27] RoLA MuRcHA(2587) Criou um item(ID: 1256) de troca no valor de 90 Premium Points.
+[12/03/2021 11:25:59] Eight(9430) Criou um item(ID: 1257) de troca no valor de 50 Premium Points.
+[12/03/2021 14:51:31] Escort  Dashadao(3284) Criou um item(ID: 1258) de troca no valor de 7 Premium Points.
+[12/03/2021 17:29:27] Sasuke Totoso(8679) Criou um item(ID: 1259) de troca no valor de 10 Premium Points.
+[12/03/2021 17:48:19] [ADM] Killua(1930) Criou um item(ID: 1260) de troca no valor de 10 Premium Points.
+[12/03/2021 18:17:07] Riddick(8913) Criou um item(ID: 1261) de troca no valor de 30 Premium Points.
+[12/03/2021 18:42:05] Luizinha Amarela(3896) Criou um item(ID: 1262) de troca no valor de 10 Premium Points.
+[12/03/2021 21:43:07] Yellow Namikaze(3896) Criou um item(ID: 1263) de troca no valor de 10 Premium Points.
+[12/03/2021 21:48:03] Sasuke Totoso(8679) Criou um item(ID: 1264) de troca no valor de 5 Premium Points.
+[13/03/2021 00:30:13] Vilao Kaguya(3107) Criou um item(ID: 1265) de troca no valor de 22 Premium Points.
+[13/03/2021 11:57:09] Chupabuceta(5490) Criou um item(ID: 1266) de troca no valor de 10 Premium Points.
+[13/03/2021 15:33:13] Chupabuceta(5490) Criou um item(ID: 1267) de troca no valor de 30 Premium Points.
+[13/03/2021 16:06:56] Cravo Da India(8785) Criou um item(ID: 1268) de troca no valor de 45 Premium Points.
+[13/03/2021 16:18:14] Madara Sexy Men(2808) Criou um item(ID: 1269) de troca no valor de 160 Premium Points.
+[13/03/2021 16:24:14] Madara Sexy Men(2808) Criou um item(ID: 1270) de troca no valor de 170 Premium Points.
+[13/03/2021 16:41:45] Nana(2743) Criou um item(ID: 1271) de troca no valor de 310 Premium Points.
+[13/03/2021 17:29:59] Nana(2743) Criou um item(ID: 1272) de troca no valor de 30 Premium Points.
+[13/03/2021 20:03:33] Kamui In(8914) Criou um item(ID: 1273) de troca no valor de 115 Premium Points.
+[13/03/2021 21:12:40] Akame(3142) Criou um item(ID: 1274) de troca no valor de 7 Premium Points.
+[13/03/2021 21:17:01] Sasuke Totoso(8679) Criou um item(ID: 1275) de troca no valor de 5 Premium Points.
+[13/03/2021 23:45:37] Deusa Do Papel(6391) Criou um item(ID: 1276) de troca no valor de 86 Premium Points.
+[13/03/2021 23:48:14] Deusa Do Papel(6391) Criou um item(ID: 1277) de troca no valor de 86 Premium Points.
+[13/03/2021 23:49:45] Deusa Do Papel(6391) Criou um item(ID: 1278) de troca no valor de 86 Premium Points.
+[13/03/2021 23:51:27] Deusa Do Papel(6391) Criou um item(ID: 1279) de troca no valor de 86 Premium Points.
+[14/03/2021 12:04:20] Wiiss(5599) Criou um item(ID: 1280) de troca no valor de 5 Premium Points.
+[14/03/2021 15:27:32] SNOVER(2871) Criou um item(ID: 1281) de troca no valor de 10 Premium Points.
+[14/03/2021 16:44:00] Sasuke Totoso(8679) Criou um item(ID: 1282) de troca no valor de 7 Premium Points.
+[14/03/2021 19:17:21] Tenyush(6725) Criou um item(ID: 1283) de troca no valor de 5 Premium Points.
+[14/03/2021 21:24:12] Draak Chapado(2107) Criou um item(ID: 1284) de troca no valor de 80 Premium Points.
+[14/03/2021 21:42:17] Hadesno Tenten Odio(3417) Criou um item(ID: 1285) de troca no valor de 80 Premium Points.
+[14/03/2021 22:25:42] Unico(4870) Criou um item(ID: 1286) de troca no valor de 70 Premium Points.
+[15/03/2021 10:27:12] Nana(2743) Criou um item(ID: 1287) de troca no valor de 10 Premium Points.
+[15/03/2021 20:09:08] Jack Frost(9770) Criou um item(ID: 1288) de troca no valor de 50 Premium Points.
+[15/03/2021 20:11:58] Terror Dos Modinha(1975) Criou um item(ID: 1289) de troca no valor de 50 Premium Points.
