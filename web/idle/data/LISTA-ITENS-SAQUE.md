@@ -61,7 +61,7 @@ Etapa mínima (`etapaMin`) em cada linha. Revise as equivalências e me diga o q
 | raro | Shuriken Gigante | 1 | 10490 | Densetsu No Kaze | alias |
 | raro | Shuriken Giratoria | 1 | 7427 | Kage Raiton Shuriken | alias |
 | epico | Shuriken de Placa Pesada | 10 | 7430 | Kage Fire Shuriken | alias |
-| epico | Fuma de Aco Negro | 12 | 7426 | Doton Shuriken | alias |
+| epico | Fuma de Aco Negro | 12 | 12292 | Shuriken Shield | revisao |
 | lendario | Hiraishin no Kunai | 21 | 10510 | Hiraishin Kunai | alias |
 
 ## arma
@@ -143,7 +143,7 @@ Etapa mínima (`etapaMin`) em cada linha. Revise as equivalências e me diga o q
 
 | Raridade | Nome na tabela | Etapa mín. | ID | Nome no items.xml | Casamento |
 |---|---|---|---|---|---|
-| raro | Emblema Konoha | 21 | 2480 | [-]Konoha ForeHead | alias |
+| raro | Emblema Konoha | 21 | 2341 | ForeHead adornment | revisao |
 | raro | Distintivo de Jonin | 21 | 5785 | medal of honour | alias |
 | epico | Mascara ANBU | 21 | 12333 | [-]Anbu Mask | alias |
 | epico | Selo Kage | 23 | 11180 | Juubi Selead | alias |

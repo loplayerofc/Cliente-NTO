@@ -151,6 +151,8 @@ OVERRIDES = {
     "Kiba": 5467,                               # Canine Fang (Kiba = presa)
     "Estilete": 8309,                           # nail (lâmina pequena)
     "Elixir do Sapo Sennin": 9141,              # blood crystal (sem poção livre com ícone)
+    "Fuma de Aco Negro": 12292,                 # Shuriken Shield (saía de Doton Shuriken duplicado; encaixe fraco)
+    "Emblema Konoha": 2341,                     # ForeHead adornment (saía de Konoha ForeHead duplicado; encaixe fraco)
 }
 
 def norm(s):

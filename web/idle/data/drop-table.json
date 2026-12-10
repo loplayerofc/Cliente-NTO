@@ -457,7 +457,7 @@
     },
     {
       "name": "Fuma de Aco Negro",
-      "itemId": 7426,
+      "itemId": 12292,
       "group": "ferramenta",
       "rarity": "epico",
       "etapaMin": 12
@@ -856,7 +856,7 @@
     },
     {
       "name": "Emblema Konoha",
-      "itemId": 2480,
+      "itemId": 2341,
       "group": "tesouro",
       "rarity": "raro",
       "etapaMin": 21

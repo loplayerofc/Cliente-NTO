@@ -4,7 +4,7 @@ Base: `REVISAO-EQUIVALENCIAS.md` (24 sugestões). O `swap-sugestoes.csv` citado 
 
 **Regra aplicada:** só entra no pool um item que tenha ícone no catálogo (`items-catalog.json`). Sem ícone, o item aparece na mochila sem imagem.
 
-**Resultado:** 13 entradas trocadas (4 diretas da revisão + 9 alternativas com ícone). 2 pares de duplicatas restam. Os 106 itens continuam com `itemId` e ícone.
+**Resultado:** 13 entradas trocadas (4 diretas da revisão + 9 alternativas com ícone), mais 2 trocas para eliminar as duplicatas. Os 106 itens têm `itemId` distinto e ícone. Nenhum ID repetido.
 
 ## Trocas aplicadas
 
@@ -33,8 +33,8 @@ Base: `REVISAO-EQUIVALENCIAS.md` (24 sugestões). O `swap-sugestoes.csv` citado 
 
 | Entrada | Sugestão | Motivo | Mantido |
 |---|---|---|---|
-| Fuma Shuriken | War Shuriken #11080 | sem ícone | Doton Shuriken #7426 (**duplicata restante**) |
-| Emblema Konoha | emblem #1820 | sem ícone | [-]Konoha ForeHead #2480 (**duplicata restante**) |
+| Fuma Shuriken | War Shuriken #11080 | sem ícone | Doton Shuriken #7426 (mantido) |
+| Emblema Konoha | emblem #1820 | sem ícone | [-]Konoha ForeHead #2480 (mantido) |
 | Pergaminho: Chidori | thunderstorm rune #2315 | sem ícone | witches' grimoire #8702 |
 | Pergaminho: Rasengan | Blue Orb #10201 | sem ícone | poem scroll #5952 |
 | Espada Kusanagi | Kusanagi #10524 | sem ícone | Chidori Katana #10493 |
@@ -49,6 +49,6 @@ Base: `REVISAO-EQUIVALENCIAS.md` (24 sugestões). O `swap-sugestoes.csv` citado 
 ## Pendências
 
 1. **Ícones dos 20 IDs sugeridos.** Os ícones não estão no repositório nem no histórico. Dá para extrair do `Tibia.spr` no PC (pipeline de sprites, ainda pendente) ou gerar provisórios por IA. Com os ícones, as trocas recusadas podem ser aplicadas.
-2. **Duplicatas restantes:** Fuma Shuriken / Fuma de Aço Negro (#7426) e Bandana Konoha / Emblema Konoha (#2480). Visual apenas, não afetam o sorteio.
+2. **Duplicatas resolvidas:** Fuma de Aço Negro passou a Shuriken Shield #12292 e Emblema Konoha passou a ForeHead adornment #2341 (ambos com ícone). **Encaixes fracos, revisar:** o nome do Shuriken Shield é de escudo, não de shuriken; o ForeHead adornment é um enfeite de testa, não um emblema de vila.
 3. **Jaqueta Uzumaki:** renomear a entrada para "Armadura Yonbi" ou manter o nome.
 4. **Elixir do Sapo Sennin → blood crystal:** é um substituto fraco. Trocar quando houver poção com ícone.

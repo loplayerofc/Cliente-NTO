@@ -1,4 +1,8 @@
-# Sprites reais do Tibia — pendente
+# Sprites reais do Tibia — CANCELADO
+
+> **Status: cancelado** (decisão do usuário). Não usaremos as spritesheets do Tibia
+> (`Tibia.spr`, atlas do `.spr`, ícones do site) como fonte de arte do jogo. A arte
+> será nova; ver `web/SPRITES-NOVAS.md`. O conteúdo abaixo fica só como histórico.
 
 Este documento registra o estado da integração de sprites reais no cliente web
 e o que falta para concluí-la. A versão anterior deste trabalho não foi salva no
