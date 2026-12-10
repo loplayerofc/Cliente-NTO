@@ -1,0 +1,6313 @@
+{
+ "generated_by": "web/tools/build-asset-manifest.py",
+ "source": {
+  "tibia": "OtClient 1.7/data/images e data/fonts (reaproveitado)",
+  "items": "site Wonsr Close/layout/img/items (reaproveitado)"
+ },
+ "counts": {
+  "tibia/game": 142,
+  "tibia/ui": 48,
+  "tibia/topbuttons": 29,
+  "items": 862
+ },
+ "categories": {
+  "tibia/game": [
+   {
+    "file": "tibia/game/actionbarslot.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/dangerous.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skull_socket.png",
+    "width": 13,
+    "height": 13
+   },
+   {
+    "file": "tibia/game/battle/battle_monsters.png",
+    "width": 20,
+    "height": 80
+   },
+   {
+    "file": "tibia/game/battle/battle_npcs.png",
+    "width": 20,
+    "height": 80
+   },
+   {
+    "file": "tibia/game/battle/battle_party.png",
+    "width": 20,
+    "height": 80
+   },
+   {
+    "file": "tibia/game/battle/battle_players.png",
+    "width": 20,
+    "height": 80
+   },
+   {
+    "file": "tibia/game/battle/battle_skulls.png",
+    "width": 20,
+    "height": 80
+   },
+   {
+    "file": "tibia/game/circle/left_empty.png",
+    "width": 63,
+    "height": 208
+   },
+   {
+    "file": "tibia/game/circle/left_full.png",
+    "width": 63,
+    "height": 208
+   },
+   {
+    "file": "tibia/game/circle/right_empty.png",
+    "width": 63,
+    "height": 208
+   },
+   {
+    "file": "tibia/game/circle/right_full.png",
+    "width": 63,
+    "height": 208
+   },
+   {
+    "file": "tibia/game/combatmodes/chasemode.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/fightbalanced.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/fightdefensive.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/fightoffensive.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/mount.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/pvp.png",
+    "width": 42,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/redfistmode.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/safefight.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/whitedovemode.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/whitehandmode.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/combatmodes/yellowhandmode.png",
+    "width": 20,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/console/channels.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/clearchannel.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/closechannel.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/ignore.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/leftarrow.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/rightarrow.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/say.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/whisper.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/console/yell.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/creaturetype/summon_other.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/creaturetype/summon_own.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/emblems/emblem_blue.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/emblems/emblem_green.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/emblems/emblem_member.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/emblems/emblem_other.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/emblems/emblem_red.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/imbuing/100percent.png",
+    "width": 132,
+    "height": 66
+   },
+   {
+    "file": "tibia/game/imbuing/clear.png",
+    "width": 128,
+    "height": 132
+   },
+   {
+    "file": "tibia/game/imbuing/imbue_empty.png",
+    "width": 128,
+    "height": 66
+   },
+   {
+    "file": "tibia/game/imbuing/imbue_green.png",
+    "width": 128,
+    "height": 132
+   },
+   {
+    "file": "tibia/game/imbuing/slot.png",
+    "width": 66,
+    "height": 66
+   },
+   {
+    "file": "tibia/game/imbuing/slot_disabled.png",
+    "width": 66,
+    "height": 66
+   },
+   {
+    "file": "tibia/game/imbuing/slot_inactive.png",
+    "width": 66,
+    "height": 66
+   },
+   {
+    "file": "tibia/game/minimap/cross.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/minimap/flag0.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag1.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag10.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag11.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag12.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag13.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag14.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag15.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag16.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag17.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag18.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag19.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag2.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag3.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag4.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag5.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag6.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag7.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag8.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flag9.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/minimap/flagcheckbox.png",
+    "width": 104,
+    "height": 26
+   },
+   {
+    "file": "tibia/game/minimap/floor_down.png",
+    "width": 16,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/minimap/floor_up.png",
+    "width": 16,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/minimap/zoom_in.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/minimap/zoom_out.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/game/mobile/attack.png",
+    "width": 48,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/mobile/chat.png",
+    "width": 48,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/mobile/follow.png",
+    "width": 48,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/mobile/keypad.png",
+    "width": 150,
+    "height": 150
+   },
+   {
+    "file": "tibia/game/mobile/keypad_pointer.png",
+    "width": 49,
+    "height": 49
+   },
+   {
+    "file": "tibia/game/mobile/look.png",
+    "width": 48,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/mobile/use.png",
+    "width": 48,
+    "height": 48
+   },
+   {
+    "file": "tibia/game/npcicons/icon_chat.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/npcicons/icon_quest.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/npcicons/icon_trade.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/npcicons/icon_tradequest.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/shields/shield_blue.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_blue_not_shared.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_blue_shared.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_blue_white.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_gray.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_yellow.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_yellow_not_shared.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_yellow_shared.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/shields/shield_yellow_white.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skulls/skull_black.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skulls/skull_green.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skulls/skull_orange.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skulls/skull_red.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skulls/skull_white.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/skulls/skull_yellow.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/game/slots/ammo-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/ammo.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/back-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/back.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/body-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/body.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/coins.png",
+    "width": 30,
+    "height": 30
+   },
+   {
+    "file": "tibia/game/slots/feet-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/feet.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/finger-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/finger.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/head-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/head.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/left-hand-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/left-hand.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/legs-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/legs.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/neck-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/neck.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/purse.png",
+    "width": 34,
+    "height": 24
+   },
+   {
+    "file": "tibia/game/slots/right-hand-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/right-hand.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/game/slots/soulcap.png",
+    "width": 34,
+    "height": 20
+   },
+   {
+    "file": "tibia/game/spells/cooldowns.png",
+    "width": 80,
+    "height": 40
+   },
+   {
+    "file": "tibia/game/spells/defaultspells.png",
+    "width": 384,
+    "height": 352
+   },
+   {
+    "file": "tibia/game/states/bleeding.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/burning.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/cursed.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/dazzled.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/drowning.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/drunk.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/electrified.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/freezing.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/haste.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/hungry.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/logout_block.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/magic_shield.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/poisoned.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/protection_zone.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/protection_zone_block.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/slowed.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/states/strengthened.png",
+    "width": 18,
+    "height": 18
+   },
+   {
+    "file": "tibia/game/viplist/icons.png",
+    "width": 132,
+    "height": 12
+   },
+   {
+    "file": "tibia/game/viplist/vipcheckbox.png",
+    "width": 104,
+    "height": 26
+   }
+  ],
+  "tibia/ui": [
+   {
+    "file": "tibia/ui/android.png",
+    "width": 300,
+    "height": 89
+   },
+   {
+    "file": "tibia/ui/arrow_horizontal.png",
+    "width": 24,
+    "height": 63
+   },
+   {
+    "file": "tibia/ui/arrow_horizontal_red.png",
+    "width": 24,
+    "height": 63
+   },
+   {
+    "file": "tibia/ui/arrow_vertical.png",
+    "width": 42,
+    "height": 36
+   },
+   {
+    "file": "tibia/ui/button.png",
+    "width": 22,
+    "height": 69
+   },
+   {
+    "file": "tibia/ui/button_popupmenu.png",
+    "width": 22,
+    "height": 69
+   },
+   {
+    "file": "tibia/ui/button_rounded.png",
+    "width": 22,
+    "height": 69
+   },
+   {
+    "file": "tibia/ui/button_square.png",
+    "width": 22,
+    "height": 69
+   },
+   {
+    "file": "tibia/ui/button_top.png",
+    "width": 78,
+    "height": 26
+   },
+   {
+    "file": "tibia/ui/button_top_blink.png",
+    "width": 78,
+    "height": 26
+   },
+   {
+    "file": "tibia/ui/button_topgame.png",
+    "width": 78,
+    "height": 26
+   },
+   {
+    "file": "tibia/ui/checkbox.png",
+    "width": 15,
+    "height": 60
+   },
+   {
+    "file": "tibia/ui/colorbox.png",
+    "width": 32,
+    "height": 16
+   },
+   {
+    "file": "tibia/ui/combobox.png",
+    "width": 91,
+    "height": 92
+   },
+   {
+    "file": "tibia/ui/combobox_rounded.png",
+    "width": 91,
+    "height": 92
+   },
+   {
+    "file": "tibia/ui/combobox_square.png",
+    "width": 91,
+    "height": 92
+   },
+   {
+    "file": "tibia/ui/discord.png",
+    "width": 31,
+    "height": 30
+   },
+   {
+    "file": "tibia/ui/icon_add.png",
+    "width": 300,
+    "height": 300
+   },
+   {
+    "file": "tibia/ui/ios.png",
+    "width": 300,
+    "height": 89
+   },
+   {
+    "file": "tibia/ui/item-blessed.png",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "tibia/ui/item.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "tibia/ui/menubox.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "tibia/ui/miniwindow.png",
+    "width": 264,
+    "height": 283
+   },
+   {
+    "file": "tibia/ui/miniwindow_buttons.png",
+    "width": 140,
+    "height": 42
+   },
+   {
+    "file": "tibia/ui/panel_bottom.png",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "file": "tibia/ui/panel_container.png",
+    "width": 256,
+    "height": 256
+   },
+   {
+    "file": "tibia/ui/panel_content.png",
+    "width": 258,
+    "height": 258
+   },
+   {
+    "file": "tibia/ui/panel_flat.png",
+    "width": 192,
+    "height": 211
+   },
+   {
+    "file": "tibia/ui/panel_lightflat.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "tibia/ui/panel_map.png",
+    "width": 213,
+    "height": 403
+   },
+   {
+    "file": "tibia/ui/panel_side.png",
+    "width": 197,
+    "height": 1080
+   },
+   {
+    "file": "tibia/ui/panel_top.png",
+    "width": 256,
+    "height": 50
+   },
+   {
+    "file": "tibia/ui/panel_top1.png",
+    "width": 256,
+    "height": 36
+   },
+   {
+    "file": "tibia/ui/panel_top2.png",
+    "width": 1366,
+    "height": 36
+   },
+   {
+    "file": "tibia/ui/progressbar.png",
+    "width": 80,
+    "height": 16
+   },
+   {
+    "file": "tibia/ui/qauth.png",
+    "width": 66,
+    "height": 40
+   },
+   {
+    "file": "tibia/ui/scrollbar.png",
+    "width": 52,
+    "height": 78
+   },
+   {
+    "file": "tibia/ui/separator_horizontal.png",
+    "width": 32,
+    "height": 2
+   },
+   {
+    "file": "tibia/ui/separator_vertical.png",
+    "width": 2,
+    "height": 32
+   },
+   {
+    "file": "tibia/ui/skillprogress.png",
+    "width": 78,
+    "height": 5
+   },
+   {
+    "file": "tibia/ui/spinbox.png",
+    "width": 20,
+    "height": 30
+   },
+   {
+    "file": "tibia/ui/spinbox_down.png",
+    "width": 10,
+    "height": 30
+   },
+   {
+    "file": "tibia/ui/spinbox_up.png",
+    "width": 10,
+    "height": 30
+   },
+   {
+    "file": "tibia/ui/tabbutton_rounded.png",
+    "width": 22,
+    "height": 69
+   },
+   {
+    "file": "tibia/ui/tabbutton_square.png",
+    "width": 20,
+    "height": 63
+   },
+   {
+    "file": "tibia/ui/textedit.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "tibia/ui/window.png",
+    "width": 264,
+    "height": 281
+   },
+   {
+    "file": "tibia/ui/window_headless.png",
+    "width": 256,
+    "height": 239
+   }
+  ],
+  "tibia/topbuttons": [
+   {
+    "file": "tibia/topbuttons/audio.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/audio_mute.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/battle.png",
+    "width": 22,
+    "height": 22
+   },
+   {
+    "file": "tibia/topbuttons/bot.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/buttons.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/combatcontrols.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/cooldowns.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/debug.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/healthinfo.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/hotkeys.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/inventory.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/keypad.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/login.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/logout.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/minimap.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/modulemanager.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/motd.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/options.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/particles.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/prey.png",
+    "width": 24,
+    "height": 21
+   },
+   {
+    "file": "tibia/topbuttons/questlog.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/shop.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/skills.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/spelllist.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/terminal.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/unjustifiedpoints.png",
+    "width": 11,
+    "height": 11
+   },
+   {
+    "file": "tibia/topbuttons/viplist.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/zoomin.png",
+    "width": 16,
+    "height": 16
+   },
+   {
+    "file": "tibia/topbuttons/zoomout.png",
+    "width": 16,
+    "height": 16
+   }
+  ],
+  "items": [
+   {
+    "file": "items/0.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/1.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/10.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/10064.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10077.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10078.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10079.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10080.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1010.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10140.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10291.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10298.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10337.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10364.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10365.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10378.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10380.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10381.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10392.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10402.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10411.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10412.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10414.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10415.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10423.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10428.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10430.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10443.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10448.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10449.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10490.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10493.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10494.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10495.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10496.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10510.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10512.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10518.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10519.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10520.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10521.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10522.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10540.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10541.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10558.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10697.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10698.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10699.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10700.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10701.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10702.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10703.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10704.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10705.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10706.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10708.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/10712.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11041.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11057.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11059.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11073.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11088.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11115.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11133.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/11145.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11149.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/11150.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/11151.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/11155.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11162.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11171.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11172.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11173.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11174.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11175.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11176.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11177.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11178.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11179.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11180.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11189.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11190.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11191.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11198.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11199.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11202.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11205.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/11208.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11211.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11235.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11236.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11237.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11238.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11241.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11257.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11364.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11452.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11463.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11666.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11669.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11673.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11677.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11678.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11679.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11682.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/11684.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/12028.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12254.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12256.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12257.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12258.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12266.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12267.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12268.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12283.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12284.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12288.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12289.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12292.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12294.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12295.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12296.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12298.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12300.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12301.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12302.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12303.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12308.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12313.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12314.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12315.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12316.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12317.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12325.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12326.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12327.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12328.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12329.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12330.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12331.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12332.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12333.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12380.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12381.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12382.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12383.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12384.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12385.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12386.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12387.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12392.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12441.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12442.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12443.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12445.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12446.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12635.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12636.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12666.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12715.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/129.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/12900.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1294.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13514.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13515.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13516.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13517.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13518.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13519.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13520.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13521.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13522.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13523.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13524.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13525.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13526.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13527.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13528.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13529.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13530.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13531.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13532.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13533.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13534.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13535.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13536.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13537.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13538.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13539.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13540.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13541.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13542.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13543.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13544.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13545.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13546.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13547.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13548.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13549.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13550.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13551.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13552.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13553.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13554.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13555.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13556.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13557.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13558.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13562.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13563.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13564.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13565.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13566.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13567.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13568.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13569.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13570.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13571.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13572.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13573.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13574.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13575.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13576.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13577.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13578.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13579.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13580.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13581.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13582.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13583.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13584.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13585.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13586.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13587.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13588.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13592.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13593.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13595.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13596.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13597.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13601.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13602.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13603.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13604.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13605.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13606.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13607.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13608.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13609.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13610.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13611.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13612.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13613.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13614.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13615.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13616.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13617.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13618.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13619.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13620.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13621.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13622.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13623.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13624.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13625.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13626.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13627.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13628.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13629.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13630.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13634.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13635.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13636.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13637.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13638.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13639.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13640.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13641.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13642.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13643.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13644.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13645.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13646.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13647.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13648.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13649.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13650.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13651.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13652.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13653.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13654.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13655.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13656.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13657.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13658.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13659.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13660.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13661.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13662.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13663.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13664.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13665.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13666.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13667.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13668.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13669.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13670.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13671.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13672.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13673.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13674.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13675.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13676.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13677.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13678.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13923.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13925.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13926.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/13927.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14258.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14259.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14284.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14285.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14286.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14287.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14288.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14289.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14290.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14291.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14292.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14293.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14294.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14295.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14297.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14298.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14299.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14300.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/14301.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/14302.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/14310.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14326.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14327.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14328.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14341.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14342.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14343.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14344.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14351.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14356.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14381.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14382.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/14383.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15478.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15479.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15480.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15481.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15485.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15486.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15487.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15488.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15489.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15490.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15749.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15750.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15751.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15752.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15753.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15754.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15755.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15756.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15757.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15758.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15759.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15760.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15761.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15762.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15763.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15770.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15771.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15773.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15774.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15776.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15781.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15782.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15784.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15790.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15791.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/15792.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16101.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16123.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16125.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16126.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16127.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16128.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16129.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16324.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16367.png",
+    "width": 124,
+    "height": 129
+   },
+   {
+    "file": "items/16369.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16472.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16473.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16474.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16475.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16476.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/16477.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1679.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1680.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1685.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1686.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1689.GIF",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1691.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1693.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17200.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17201.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17202.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17203.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17204.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17205.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17206.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17207.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17208.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17209.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17210.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17211.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17212.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17213.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17214.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17215.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1738.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1740.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1741.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17425.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17426.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17428.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17429.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17435.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17436.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17437.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17438.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17457.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17497.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17498.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17499.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17500.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17501.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17502.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17503.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17504.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17505.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17615.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17616.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17621.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17626.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17627.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17628.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17629.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17630.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17631.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17634.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17635.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17636.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17637.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17638.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17639.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17642.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17643.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17644.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17645.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17646.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17647.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17650.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17651.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17652.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17653.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17654.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17655.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17659.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17660.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17661.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17662.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17666.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17667.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17668.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17669.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17670.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17671.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17675.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17676.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17677.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17678.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17679.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17680.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17684.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17685.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17686.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17687.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17688.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17689.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17690.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17691.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17692.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17693.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17694.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17695.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17696.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17697.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17698.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17699.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17700.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1772.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17810.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17811.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17812.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/17813.gif",
+    "width": 104,
+    "height": 108
+   },
+   {
+    "file": "items/1947.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1973.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1976.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1982.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1987.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1988.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1990.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1991.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1992.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1993.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1994.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1995.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1996.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1997.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1998.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/1999.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/2000.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2001.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2002.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2003.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2004.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2006.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2007.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2024.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2032.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2033.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2036.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2071.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2079.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2087.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2088.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2089.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2090.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2091.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2092.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2093.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2096.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2100.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2101.gif",
+    "width": 42,
+    "height": 42
+   },
+   {
+    "file": "items/2103.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2104.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2111.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2112.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2114.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2120.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2138.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2148.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2152.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2154.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2155.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2156.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2157.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2158.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2159.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2160.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2161.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2164.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2175.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2330.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2331.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2335.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2337.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2338.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2339.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2340.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2341.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2342.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2343.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2345.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2346.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2347.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2365.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2383.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2384.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2388.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2389.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2391.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2411.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2417.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2428.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2430.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2452.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2462.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2474.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2477.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2479.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2480.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2481.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2483.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2485.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2486.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2487.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2495.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2543.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2545.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2553.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2554.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2595.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2596.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2597.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2598.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2599.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2654.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2658.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2659.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2666.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2667.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2668.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2669.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2670.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2671.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2672.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2673.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2674.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2675.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2676.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2677.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2678.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2679.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2680.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2681.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2682.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2683.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2684.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2685.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2686.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2687.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2688.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2689.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2690.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2691.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2693.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2695.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2696.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2744.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2745.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2746.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2747.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2754.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2759.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2760.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2770.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2787.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2788.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2789.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2790.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2791.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2792.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2795.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2796.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2798.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2800.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2801.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2802.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2803.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2804.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/2805.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/3.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/3000.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/3939.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/3960.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/3968.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/3972.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/3983.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/4.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/5.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/5091.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5097.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5461.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5467.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5468.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5527.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5710.gif",
+    "width": 32,
+    "height": 31
+   },
+   {
+    "file": "items/5785.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5791.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5805.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5806.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5807.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5808.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5879.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5892.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5904.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5905.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5906.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5909.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5910.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5911.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5912.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5913.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5914.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5921.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5925.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5926.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5927.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5943.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5949.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5950.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5951.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5952.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/5956.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/6087.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6118.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6120.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6278.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6279.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6280.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6394.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6489.gif",
+    "width": 41,
+    "height": 41
+   },
+   {
+    "file": "items/6497.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6500.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6512.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6527.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6531.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6537.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6541.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6542.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6543.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6544.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6545.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6546.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6558.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6561.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6567.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6569.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6573.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6574.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6575.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6576.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6577.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/6578.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/7140.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7158.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7159.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7242.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7247.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7289.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7290.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7342.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7343.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7372.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7381.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7402.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7423.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7426.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7427.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7428.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7430.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7441.gif",
+    "width": 32,
+    "height": 33
+   },
+   {
+    "file": "items/7463.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7587.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7588.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7589.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7590.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7591.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7618.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7620.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7634.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7635.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7636.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7670.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7697.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7731.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7733.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7737.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7738.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7739.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7869.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7898.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7900.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7909.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7910.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7939.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7957.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/7958.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/8109.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8110.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8111.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8112.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8187.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8204.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8205.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8262.gif",
+    "width": 14,
+    "height": 14
+   },
+   {
+    "file": "items/8263.gif",
+    "width": 10,
+    "height": 13
+   },
+   {
+    "file": "items/8264.gif",
+    "width": 16,
+    "height": 9
+   },
+   {
+    "file": "items/8265.gif",
+    "width": 17,
+    "height": 8
+   },
+   {
+    "file": "items/8266.gif",
+    "width": 22,
+    "height": 18
+   },
+   {
+    "file": "items/8298.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8299.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8300.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8301.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8302.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8303.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8304.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8305.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8306.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8309.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8310.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8370.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8472.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8474.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8692.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8702.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8710.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8761.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8838.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8839.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8840.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8841.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8842.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8843.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8844.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8845.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8846.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8847.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8848.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8852.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8854.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8905.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8906.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8907.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8908.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8909.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8981.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8982.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/8985.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/9.gif",
+    "width": 34,
+    "height": 34
+   },
+   {
+    "file": "items/9141.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/9662.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/9774.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/9775.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/9971.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/9980.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/bg.gif",
+    "width": 64,
+    "height": 32
+   },
+   {
+    "file": "items/blank.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/epic.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/item_11092.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/legendary.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/n3ormal.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/no.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/normal.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/rare.png",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/sprit1212e_15757.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/sprit23e_16826.gif",
+    "width": 32,
+    "height": 32
+   },
+   {
+    "file": "items/sprite_15565758.gif",
+    "width": 32,
+    "height": 32
+   }
+  ]
+ },
+ "items": {
+  "0": "items/0.gif",
+  "1": "items/1.gif",
+  "2": "items/2.gif",
+  "3": "items/3.gif",
+  "4": "items/4.gif",
+  "5": "items/5.gif",
+  "6": "items/6.gif",
+  "7": "items/7.gif",
+  "8": "items/8.gif",
+  "9": "items/9.gif",
+  "10": "items/10.gif",
+  "11": "items/11.gif",
+  "129": "items/129.png",
+  "1010": "items/1010.gif",
+  "1294": "items/1294.gif",
+  "1679": "items/1679.gif",
+  "1680": "items/1680.gif",
+  "1685": "items/1685.gif",
+  "1686": "items/1686.gif",
+  "1689": "items/1689.GIF",
+  "1691": "items/1691.gif",
+  "1693": "items/1693.gif",
+  "1738": "items/1738.gif",
+  "1740": "items/1740.gif",
+  "1741": "items/1741.gif",
+  "1772": "items/1772.gif",
+  "1947": "items/1947.gif",
+  "1973": "items/1973.gif",
+  "1976": "items/1976.gif",
+  "1982": "items/1982.gif",
+  "1987": "items/1987.gif",
+  "1988": "items/1988.gif",
+  "1990": "items/1990.gif",
+  "1991": "items/1991.gif",
+  "1992": "items/1992.gif",
+  "1993": "items/1993.gif",
+  "1994": "items/1994.gif",
+  "1995": "items/1995.gif",
+  "1996": "items/1996.gif",
+  "1997": "items/1997.gif",
+  "1998": "items/1998.gif",
+  "1999": "items/1999.gif",
+  "2000": "items/2000.gif",
+  "2001": "items/2001.gif",
+  "2002": "items/2002.gif",
+  "2003": "items/2003.gif",
+  "2004": "items/2004.gif",
+  "2006": "items/2006.gif",
+  "2007": "items/2007.gif",
+  "2024": "items/2024.gif",
+  "2032": "items/2032.gif",
+  "2033": "items/2033.gif",
+  "2036": "items/2036.gif",
+  "2071": "items/2071.gif",
+  "2079": "items/2079.gif",
+  "2087": "items/2087.gif",
+  "2088": "items/2088.gif",
+  "2089": "items/2089.gif",
+  "2090": "items/2090.gif",
+  "2091": "items/2091.gif",
+  "2092": "items/2092.gif",
+  "2093": "items/2093.gif",
+  "2096": "items/2096.gif",
+  "2100": "items/2100.gif",
+  "2101": "items/2101.gif",
+  "2103": "items/2103.gif",
+  "2104": "items/2104.gif",
+  "2111": "items/2111.gif",
+  "2112": "items/2112.gif",
+  "2114": "items/2114.gif",
+  "2120": "items/2120.gif",
+  "2138": "items/2138.gif",
+  "2148": "items/2148.gif",
+  "2152": "items/2152.gif",
+  "2154": "items/2154.gif",
+  "2155": "items/2155.gif",
+  "2156": "items/2156.gif",
+  "2157": "items/2157.gif",
+  "2158": "items/2158.gif",
+  "2159": "items/2159.gif",
+  "2160": "items/2160.gif",
+  "2161": "items/2161.gif",
+  "2164": "items/2164.gif",
+  "2175": "items/2175.gif",
+  "2330": "items/2330.gif",
+  "2331": "items/2331.gif",
+  "2335": "items/2335.gif",
+  "2337": "items/2337.gif",
+  "2338": "items/2338.gif",
+  "2339": "items/2339.gif",
+  "2340": "items/2340.gif",
+  "2341": "items/2341.gif",
+  "2342": "items/2342.gif",
+  "2343": "items/2343.gif",
+  "2345": "items/2345.gif",
+  "2346": "items/2346.gif",
+  "2347": "items/2347.gif",
+  "2365": "items/2365.gif",
+  "2383": "items/2383.gif",
+  "2384": "items/2384.gif",
+  "2388": "items/2388.gif",
+  "2389": "items/2389.gif",
+  "2391": "items/2391.gif",
+  "2411": "items/2411.gif",
+  "2417": "items/2417.gif",
+  "2428": "items/2428.gif",
+  "2430": "items/2430.gif",
+  "2452": "items/2452.gif",
+  "2462": "items/2462.gif",
+  "2474": "items/2474.gif",
+  "2477": "items/2477.gif",
+  "2479": "items/2479.gif",
+  "2480": "items/2480.gif",
+  "2481": "items/2481.gif",
+  "2483": "items/2483.gif",
+  "2485": "items/2485.gif",
+  "2486": "items/2486.gif",
+  "2487": "items/2487.gif",
+  "2495": "items/2495.gif",
+  "2543": "items/2543.gif",
+  "2545": "items/2545.gif",
+  "2553": "items/2553.gif",
+  "2554": "items/2554.gif",
+  "2595": "items/2595.gif",
+  "2596": "items/2596.gif",
+  "2597": "items/2597.gif",
+  "2598": "items/2598.gif",
+  "2599": "items/2599.gif",
+  "2654": "items/2654.gif",
+  "2658": "items/2658.gif",
+  "2659": "items/2659.gif",
+  "2666": "items/2666.gif",
+  "2667": "items/2667.gif",
+  "2668": "items/2668.gif",
+  "2669": "items/2669.gif",
+  "2670": "items/2670.gif",
+  "2671": "items/2671.gif",
+  "2672": "items/2672.gif",
+  "2673": "items/2673.gif",
+  "2674": "items/2674.gif",
+  "2675": "items/2675.gif",
+  "2676": "items/2676.gif",
+  "2677": "items/2677.gif",
+  "2678": "items/2678.gif",
+  "2679": "items/2679.gif",
+  "2680": "items/2680.gif",
+  "2681": "items/2681.gif",
+  "2682": "items/2682.gif",
+  "2683": "items/2683.gif",
+  "2684": "items/2684.gif",
+  "2685": "items/2685.gif",
+  "2686": "items/2686.gif",
+  "2687": "items/2687.gif",
+  "2688": "items/2688.gif",
+  "2689": "items/2689.gif",
+  "2690": "items/2690.gif",
+  "2691": "items/2691.gif",
+  "2693": "items/2693.gif",
+  "2695": "items/2695.gif",
+  "2696": "items/2696.gif",
+  "2744": "items/2744.gif",
+  "2745": "items/2745.gif",
+  "2746": "items/2746.gif",
+  "2747": "items/2747.gif",
+  "2754": "items/2754.gif",
+  "2759": "items/2759.gif",
+  "2760": "items/2760.gif",
+  "2770": "items/2770.gif",
+  "2787": "items/2787.gif",
+  "2788": "items/2788.gif",
+  "2789": "items/2789.gif",
+  "2790": "items/2790.gif",
+  "2791": "items/2791.gif",
+  "2792": "items/2792.gif",
+  "2795": "items/2795.gif",
+  "2796": "items/2796.gif",
+  "2798": "items/2798.gif",
+  "2800": "items/2800.gif",
+  "2801": "items/2801.gif",
+  "2802": "items/2802.gif",
+  "2803": "items/2803.gif",
+  "2804": "items/2804.gif",
+  "2805": "items/2805.gif",
+  "3000": "items/3000.gif",
+  "3939": "items/3939.gif",
+  "3960": "items/3960.gif",
+  "3968": "items/3968.gif",
+  "3972": "items/3972.gif",
+  "3983": "items/3983.gif",
+  "5091": "items/5091.gif",
+  "5097": "items/5097.gif",
+  "5461": "items/5461.gif",
+  "5467": "items/5467.gif",
+  "5468": "items/5468.gif",
+  "5527": "items/5527.gif",
+  "5710": "items/5710.gif",
+  "5785": "items/5785.gif",
+  "5791": "items/5791.gif",
+  "5805": "items/5805.gif",
+  "5806": "items/5806.gif",
+  "5807": "items/5807.gif",
+  "5808": "items/5808.gif",
+  "5879": "items/5879.gif",
+  "5892": "items/5892.gif",
+  "5904": "items/5904.gif",
+  "5905": "items/5905.gif",
+  "5906": "items/5906.gif",
+  "5909": "items/5909.gif",
+  "5910": "items/5910.gif",
+  "5911": "items/5911.gif",
+  "5912": "items/5912.gif",
+  "5913": "items/5913.gif",
+  "5914": "items/5914.gif",
+  "5921": "items/5921.gif",
+  "5925": "items/5925.gif",
+  "5926": "items/5926.gif",
+  "5927": "items/5927.gif",
+  "5943": "items/5943.gif",
+  "5949": "items/5949.gif",
+  "5950": "items/5950.gif",
+  "5951": "items/5951.gif",
+  "5952": "items/5952.gif",
+  "5956": "items/5956.gif",
+  "6087": "items/6087.gif",
+  "6118": "items/6118.gif",
+  "6120": "items/6120.gif",
+  "6278": "items/6278.gif",
+  "6279": "items/6279.gif",
+  "6280": "items/6280.gif",
+  "6394": "items/6394.gif",
+  "6489": "items/6489.gif",
+  "6497": "items/6497.gif",
+  "6500": "items/6500.gif",
+  "6512": "items/6512.gif",
+  "6527": "items/6527.gif",
+  "6531": "items/6531.gif",
+  "6537": "items/6537.gif",
+  "6541": "items/6541.gif",
+  "6542": "items/6542.gif",
+  "6543": "items/6543.gif",
+  "6544": "items/6544.gif",
+  "6545": "items/6545.gif",
+  "6546": "items/6546.gif",
+  "6558": "items/6558.gif",
+  "6561": "items/6561.gif",
+  "6567": "items/6567.gif",
+  "6569": "items/6569.gif",
+  "6573": "items/6573.gif",
+  "6574": "items/6574.gif",
+  "6575": "items/6575.gif",
+  "6576": "items/6576.gif",
+  "6577": "items/6577.gif",
+  "6578": "items/6578.gif",
+  "7140": "items/7140.gif",
+  "7158": "items/7158.gif",
+  "7159": "items/7159.gif",
+  "7242": "items/7242.gif",
+  "7247": "items/7247.gif",
+  "7289": "items/7289.gif",
+  "7290": "items/7290.gif",
+  "7342": "items/7342.gif",
+  "7343": "items/7343.gif",
+  "7372": "items/7372.gif",
+  "7381": "items/7381.gif",
+  "7402": "items/7402.gif",
+  "7423": "items/7423.gif",
+  "7426": "items/7426.gif",
+  "7427": "items/7427.gif",
+  "7428": "items/7428.gif",
+  "7430": "items/7430.gif",
+  "7441": "items/7441.gif",
+  "7463": "items/7463.gif",
+  "7587": "items/7587.gif",
+  "7588": "items/7588.gif",
+  "7589": "items/7589.gif",
+  "7590": "items/7590.gif",
+  "7591": "items/7591.gif",
+  "7618": "items/7618.gif",
+  "7620": "items/7620.gif",
+  "7634": "items/7634.gif",
+  "7635": "items/7635.gif",
+  "7636": "items/7636.gif",
+  "7670": "items/7670.gif",
+  "7697": "items/7697.gif",
+  "7731": "items/7731.gif",
+  "7733": "items/7733.gif",
+  "7737": "items/7737.gif",
+  "7738": "items/7738.gif",
+  "7739": "items/7739.gif",
+  "7869": "items/7869.gif",
+  "7898": "items/7898.gif",
+  "7900": "items/7900.gif",
+  "7909": "items/7909.gif",
+  "7910": "items/7910.gif",
+  "7939": "items/7939.gif",
+  "7957": "items/7957.gif",
+  "7958": "items/7958.gif",
+  "8109": "items/8109.gif",
+  "8110": "items/8110.gif",
+  "8111": "items/8111.gif",
+  "8112": "items/8112.gif",
+  "8187": "items/8187.gif",
+  "8204": "items/8204.gif",
+  "8205": "items/8205.gif",
+  "8262": "items/8262.gif",
+  "8263": "items/8263.gif",
+  "8264": "items/8264.gif",
+  "8265": "items/8265.gif",
+  "8266": "items/8266.gif",
+  "8298": "items/8298.gif",
+  "8299": "items/8299.gif",
+  "8300": "items/8300.gif",
+  "8301": "items/8301.gif",
+  "8302": "items/8302.gif",
+  "8303": "items/8303.gif",
+  "8304": "items/8304.gif",
+  "8305": "items/8305.gif",
+  "8306": "items/8306.gif",
+  "8309": "items/8309.gif",
+  "8310": "items/8310.gif",
+  "8370": "items/8370.gif",
+  "8472": "items/8472.gif",
+  "8474": "items/8474.gif",
+  "8692": "items/8692.gif",
+  "8702": "items/8702.gif",
+  "8710": "items/8710.gif",
+  "8761": "items/8761.gif",
+  "8838": "items/8838.gif",
+  "8839": "items/8839.gif",
+  "8840": "items/8840.gif",
+  "8841": "items/8841.gif",
+  "8842": "items/8842.gif",
+  "8843": "items/8843.gif",
+  "8844": "items/8844.gif",
+  "8845": "items/8845.gif",
+  "8846": "items/8846.gif",
+  "8847": "items/8847.gif",
+  "8848": "items/8848.gif",
+  "8852": "items/8852.gif",
+  "8854": "items/8854.gif",
+  "8905": "items/8905.gif",
+  "8906": "items/8906.gif",
+  "8907": "items/8907.gif",
+  "8908": "items/8908.gif",
+  "8909": "items/8909.gif",
+  "8981": "items/8981.gif",
+  "8982": "items/8982.gif",
+  "8985": "items/8985.gif",
+  "9141": "items/9141.gif",
+  "9662": "items/9662.gif",
+  "9774": "items/9774.gif",
+  "9775": "items/9775.gif",
+  "9971": "items/9971.gif",
+  "9980": "items/9980.gif",
+  "10064": "items/10064.gif",
+  "10077": "items/10077.gif",
+  "10078": "items/10078.gif",
+  "10079": "items/10079.gif",
+  "10080": "items/10080.gif",
+  "10140": "items/10140.gif",
+  "10291": "items/10291.gif",
+  "10298": "items/10298.gif",
+  "10337": "items/10337.gif",
+  "10364": "items/10364.gif",
+  "10365": "items/10365.gif",
+  "10378": "items/10378.gif",
+  "10380": "items/10380.gif",
+  "10381": "items/10381.gif",
+  "10392": "items/10392.gif",
+  "10402": "items/10402.gif",
+  "10411": "items/10411.gif",
+  "10412": "items/10412.gif",
+  "10414": "items/10414.gif",
+  "10415": "items/10415.gif",
+  "10423": "items/10423.gif",
+  "10428": "items/10428.gif",
+  "10430": "items/10430.gif",
+  "10443": "items/10443.gif",
+  "10448": "items/10448.gif",
+  "10449": "items/10449.gif",
+  "10490": "items/10490.gif",
+  "10493": "items/10493.gif",
+  "10494": "items/10494.gif",
+  "10495": "items/10495.gif",
+  "10496": "items/10496.gif",
+  "10510": "items/10510.gif",
+  "10512": "items/10512.gif",
+  "10518": "items/10518.gif",
+  "10519": "items/10519.gif",
+  "10520": "items/10520.gif",
+  "10521": "items/10521.gif",
+  "10522": "items/10522.gif",
+  "10540": "items/10540.gif",
+  "10541": "items/10541.gif",
+  "10558": "items/10558.gif",
+  "10697": "items/10697.gif",
+  "10698": "items/10698.gif",
+  "10699": "items/10699.gif",
+  "10700": "items/10700.gif",
+  "10701": "items/10701.gif",
+  "10702": "items/10702.gif",
+  "10703": "items/10703.gif",
+  "10704": "items/10704.gif",
+  "10705": "items/10705.gif",
+  "10706": "items/10706.gif",
+  "10708": "items/10708.gif",
+  "10712": "items/10712.gif",
+  "11041": "items/11041.gif",
+  "11057": "items/11057.gif",
+  "11059": "items/11059.gif",
+  "11073": "items/11073.gif",
+  "11088": "items/11088.gif",
+  "11115": "items/11115.gif",
+  "11133": "items/11133.gif",
+  "11145": "items/11145.gif",
+  "11149": "items/11149.gif",
+  "11150": "items/11150.gif",
+  "11151": "items/11151.gif",
+  "11155": "items/11155.gif",
+  "11162": "items/11162.gif",
+  "11171": "items/11171.gif",
+  "11172": "items/11172.gif",
+  "11173": "items/11173.gif",
+  "11174": "items/11174.gif",
+  "11175": "items/11175.gif",
+  "11176": "items/11176.gif",
+  "11177": "items/11177.gif",
+  "11178": "items/11178.gif",
+  "11179": "items/11179.gif",
+  "11180": "items/11180.gif",
+  "11189": "items/11189.gif",
+  "11190": "items/11190.gif",
+  "11191": "items/11191.gif",
+  "11198": "items/11198.gif",
+  "11199": "items/11199.gif",
+  "11202": "items/11202.gif",
+  "11205": "items/11205.gif",
+  "11208": "items/11208.gif",
+  "11211": "items/11211.gif",
+  "11235": "items/11235.gif",
+  "11236": "items/11236.gif",
+  "11237": "items/11237.gif",
+  "11238": "items/11238.gif",
+  "11241": "items/11241.gif",
+  "11257": "items/11257.gif",
+  "11364": "items/11364.gif",
+  "11452": "items/11452.gif",
+  "11463": "items/11463.gif",
+  "11666": "items/11666.gif",
+  "11669": "items/11669.gif",
+  "11673": "items/11673.gif",
+  "11677": "items/11677.gif",
+  "11678": "items/11678.gif",
+  "11679": "items/11679.gif",
+  "11682": "items/11682.gif",
+  "11684": "items/11684.gif",
+  "12028": "items/12028.gif",
+  "12254": "items/12254.gif",
+  "12256": "items/12256.gif",
+  "12257": "items/12257.gif",
+  "12258": "items/12258.gif",
+  "12266": "items/12266.gif",
+  "12267": "items/12267.gif",
+  "12268": "items/12268.gif",
+  "12283": "items/12283.gif",
+  "12284": "items/12284.gif",
+  "12288": "items/12288.gif",
+  "12289": "items/12289.gif",
+  "12292": "items/12292.gif",
+  "12294": "items/12294.gif",
+  "12295": "items/12295.gif",
+  "12296": "items/12296.gif",
+  "12298": "items/12298.gif",
+  "12300": "items/12300.gif",
+  "12301": "items/12301.gif",
+  "12302": "items/12302.gif",
+  "12303": "items/12303.gif",
+  "12308": "items/12308.gif",
+  "12313": "items/12313.gif",
+  "12314": "items/12314.gif",
+  "12315": "items/12315.gif",
+  "12316": "items/12316.gif",
+  "12317": "items/12317.gif",
+  "12325": "items/12325.gif",
+  "12326": "items/12326.gif",
+  "12327": "items/12327.gif",
+  "12328": "items/12328.gif",
+  "12329": "items/12329.gif",
+  "12330": "items/12330.gif",
+  "12331": "items/12331.gif",
+  "12332": "items/12332.gif",
+  "12333": "items/12333.gif",
+  "12380": "items/12380.gif",
+  "12381": "items/12381.gif",
+  "12382": "items/12382.gif",
+  "12383": "items/12383.gif",
+  "12384": "items/12384.gif",
+  "12385": "items/12385.gif",
+  "12386": "items/12386.gif",
+  "12387": "items/12387.gif",
+  "12392": "items/12392.gif",
+  "12441": "items/12441.gif",
+  "12442": "items/12442.gif",
+  "12443": "items/12443.gif",
+  "12445": "items/12445.gif",
+  "12446": "items/12446.gif",
+  "12635": "items/12635.gif",
+  "12636": "items/12636.gif",
+  "12666": "items/12666.gif",
+  "12715": "items/12715.gif",
+  "12900": "items/12900.gif",
+  "13514": "items/13514.gif",
+  "13515": "items/13515.gif",
+  "13516": "items/13516.gif",
+  "13517": "items/13517.gif",
+  "13518": "items/13518.gif",
+  "13519": "items/13519.gif",
+  "13520": "items/13520.gif",
+  "13521": "items/13521.gif",
+  "13522": "items/13522.gif",
+  "13523": "items/13523.gif",
+  "13524": "items/13524.gif",
+  "13525": "items/13525.gif",
+  "13526": "items/13526.gif",
+  "13527": "items/13527.gif",
+  "13528": "items/13528.gif",
+  "13529": "items/13529.gif",
+  "13530": "items/13530.gif",
+  "13531": "items/13531.gif",
+  "13532": "items/13532.gif",
+  "13533": "items/13533.gif",
+  "13534": "items/13534.gif",
+  "13535": "items/13535.gif",
+  "13536": "items/13536.gif",
+  "13537": "items/13537.gif",
+  "13538": "items/13538.gif",
+  "13539": "items/13539.gif",
+  "13540": "items/13540.gif",
+  "13541": "items/13541.gif",
+  "13542": "items/13542.gif",
+  "13543": "items/13543.gif",
+  "13544": "items/13544.gif",
+  "13545": "items/13545.gif",
+  "13546": "items/13546.gif",
+  "13547": "items/13547.gif",
+  "13548": "items/13548.gif",
+  "13549": "items/13549.gif",
+  "13550": "items/13550.gif",
+  "13551": "items/13551.gif",
+  "13552": "items/13552.gif",
+  "13553": "items/13553.gif",
+  "13554": "items/13554.gif",
+  "13555": "items/13555.gif",
+  "13556": "items/13556.gif",
+  "13557": "items/13557.gif",
+  "13558": "items/13558.gif",
+  "13562": "items/13562.gif",
+  "13563": "items/13563.gif",
+  "13564": "items/13564.gif",
+  "13565": "items/13565.gif",
+  "13566": "items/13566.gif",
+  "13567": "items/13567.gif",
+  "13568": "items/13568.gif",
+  "13569": "items/13569.gif",
+  "13570": "items/13570.gif",
+  "13571": "items/13571.gif",
+  "13572": "items/13572.gif",
+  "13573": "items/13573.gif",
+  "13574": "items/13574.gif",
+  "13575": "items/13575.gif",
+  "13576": "items/13576.gif",
+  "13577": "items/13577.gif",
+  "13578": "items/13578.gif",
+  "13579": "items/13579.gif",
+  "13580": "items/13580.gif",
+  "13581": "items/13581.gif",
+  "13582": "items/13582.gif",
+  "13583": "items/13583.gif",
+  "13584": "items/13584.gif",
+  "13585": "items/13585.gif",
+  "13586": "items/13586.gif",
+  "13587": "items/13587.gif",
+  "13588": "items/13588.gif",
+  "13592": "items/13592.gif",
+  "13593": "items/13593.gif",
+  "13595": "items/13595.gif",
+  "13596": "items/13596.gif",
+  "13597": "items/13597.gif",
+  "13601": "items/13601.gif",
+  "13602": "items/13602.gif",
+  "13603": "items/13603.gif",
+  "13604": "items/13604.gif",
+  "13605": "items/13605.gif",
+  "13606": "items/13606.gif",
+  "13607": "items/13607.gif",
+  "13608": "items/13608.gif",
+  "13609": "items/13609.gif",
+  "13610": "items/13610.gif",
+  "13611": "items/13611.gif",
+  "13612": "items/13612.gif",
+  "13613": "items/13613.gif",
+  "13614": "items/13614.gif",
+  "13615": "items/13615.gif",
+  "13616": "items/13616.gif",
+  "13617": "items/13617.gif",
+  "13618": "items/13618.gif",
+  "13619": "items/13619.gif",
+  "13620": "items/13620.gif",
+  "13621": "items/13621.gif",
+  "13622": "items/13622.gif",
+  "13623": "items/13623.gif",
+  "13624": "items/13624.gif",
+  "13625": "items/13625.gif",
+  "13626": "items/13626.gif",
+  "13627": "items/13627.gif",
+  "13628": "items/13628.gif",
+  "13629": "items/13629.gif",
+  "13630": "items/13630.gif",
+  "13634": "items/13634.gif",
+  "13635": "items/13635.gif",
+  "13636": "items/13636.gif",
+  "13637": "items/13637.gif",
+  "13638": "items/13638.gif",
+  "13639": "items/13639.gif",
+  "13640": "items/13640.gif",
+  "13641": "items/13641.gif",
+  "13642": "items/13642.gif",
+  "13643": "items/13643.gif",
+  "13644": "items/13644.gif",
+  "13645": "items/13645.gif",
+  "13646": "items/13646.gif",
+  "13647": "items/13647.gif",
+  "13648": "items/13648.gif",
+  "13649": "items/13649.gif",
+  "13650": "items/13650.gif",
+  "13651": "items/13651.gif",
+  "13652": "items/13652.gif",
+  "13653": "items/13653.gif",
+  "13654": "items/13654.gif",
+  "13655": "items/13655.gif",
+  "13656": "items/13656.gif",
+  "13657": "items/13657.gif",
+  "13658": "items/13658.gif",
+  "13659": "items/13659.gif",
+  "13660": "items/13660.gif",
+  "13661": "items/13661.gif",
+  "13662": "items/13662.gif",
+  "13663": "items/13663.gif",
+  "13664": "items/13664.gif",
+  "13665": "items/13665.gif",
+  "13666": "items/13666.gif",
+  "13667": "items/13667.gif",
+  "13668": "items/13668.gif",
+  "13669": "items/13669.gif",
+  "13670": "items/13670.gif",
+  "13671": "items/13671.gif",
+  "13672": "items/13672.gif",
+  "13673": "items/13673.gif",
+  "13674": "items/13674.gif",
+  "13675": "items/13675.gif",
+  "13676": "items/13676.gif",
+  "13677": "items/13677.gif",
+  "13678": "items/13678.gif",
+  "13923": "items/13923.gif",
+  "13925": "items/13925.gif",
+  "13926": "items/13926.gif",
+  "13927": "items/13927.gif",
+  "14258": "items/14258.gif",
+  "14259": "items/14259.gif",
+  "14284": "items/14284.gif",
+  "14285": "items/14285.gif",
+  "14286": "items/14286.gif",
+  "14287": "items/14287.gif",
+  "14288": "items/14288.gif",
+  "14289": "items/14289.gif",
+  "14290": "items/14290.gif",
+  "14291": "items/14291.gif",
+  "14292": "items/14292.gif",
+  "14293": "items/14293.gif",
+  "14294": "items/14294.gif",
+  "14295": "items/14295.gif",
+  "14297": "items/14297.gif",
+  "14298": "items/14298.gif",
+  "14299": "items/14299.gif",
+  "14300": "items/14300.gif",
+  "14301": "items/14301.gif",
+  "14302": "items/14302.gif",
+  "14310": "items/14310.gif",
+  "14326": "items/14326.gif",
+  "14327": "items/14327.gif",
+  "14328": "items/14328.gif",
+  "14341": "items/14341.gif",
+  "14342": "items/14342.gif",
+  "14343": "items/14343.gif",
+  "14344": "items/14344.gif",
+  "14351": "items/14351.gif",
+  "14356": "items/14356.gif",
+  "14381": "items/14381.gif",
+  "14382": "items/14382.gif",
+  "14383": "items/14383.gif",
+  "15478": "items/15478.gif",
+  "15479": "items/15479.gif",
+  "15480": "items/15480.gif",
+  "15481": "items/15481.gif",
+  "15485": "items/15485.gif",
+  "15486": "items/15486.gif",
+  "15487": "items/15487.gif",
+  "15488": "items/15488.gif",
+  "15489": "items/15489.gif",
+  "15490": "items/15490.gif",
+  "15749": "items/15749.gif",
+  "15750": "items/15750.gif",
+  "15751": "items/15751.gif",
+  "15752": "items/15752.gif",
+  "15753": "items/15753.gif",
+  "15754": "items/15754.gif",
+  "15755": "items/15755.gif",
+  "15756": "items/15756.gif",
+  "15757": "items/15757.gif",
+  "15758": "items/15758.gif",
+  "15759": "items/15759.gif",
+  "15760": "items/15760.gif",
+  "15761": "items/15761.gif",
+  "15762": "items/15762.gif",
+  "15763": "items/15763.gif",
+  "15770": "items/15770.gif",
+  "15771": "items/15771.gif",
+  "15773": "items/15773.gif",
+  "15774": "items/15774.gif",
+  "15776": "items/15776.gif",
+  "15781": "items/15781.gif",
+  "15782": "items/15782.gif",
+  "15784": "items/15784.gif",
+  "15790": "items/15790.gif",
+  "15791": "items/15791.gif",
+  "15792": "items/15792.gif",
+  "16101": "items/16101.gif",
+  "16123": "items/16123.gif",
+  "16125": "items/16125.gif",
+  "16126": "items/16126.gif",
+  "16127": "items/16127.gif",
+  "16128": "items/16128.gif",
+  "16129": "items/16129.gif",
+  "16324": "items/16324.gif",
+  "16367": "items/16367.png",
+  "16369": "items/16369.gif",
+  "16472": "items/16472.gif",
+  "16473": "items/16473.gif",
+  "16474": "items/16474.gif",
+  "16475": "items/16475.gif",
+  "16476": "items/16476.gif",
+  "16477": "items/16477.gif",
+  "17200": "items/17200.gif",
+  "17201": "items/17201.gif",
+  "17202": "items/17202.gif",
+  "17203": "items/17203.gif",
+  "17204": "items/17204.gif",
+  "17205": "items/17205.gif",
+  "17206": "items/17206.gif",
+  "17207": "items/17207.gif",
+  "17208": "items/17208.gif",
+  "17209": "items/17209.gif",
+  "17210": "items/17210.gif",
+  "17211": "items/17211.gif",
+  "17212": "items/17212.gif",
+  "17213": "items/17213.gif",
+  "17214": "items/17214.gif",
+  "17215": "items/17215.gif",
+  "17425": "items/17425.gif",
+  "17426": "items/17426.gif",
+  "17428": "items/17428.gif",
+  "17429": "items/17429.gif",
+  "17435": "items/17435.gif",
+  "17436": "items/17436.gif",
+  "17437": "items/17437.gif",
+  "17438": "items/17438.gif",
+  "17457": "items/17457.gif",
+  "17497": "items/17497.gif",
+  "17498": "items/17498.gif",
+  "17499": "items/17499.gif",
+  "17500": "items/17500.gif",
+  "17501": "items/17501.gif",
+  "17502": "items/17502.gif",
+  "17503": "items/17503.gif",
+  "17504": "items/17504.gif",
+  "17505": "items/17505.gif",
+  "17615": "items/17615.gif",
+  "17616": "items/17616.gif",
+  "17621": "items/17621.gif",
+  "17626": "items/17626.gif",
+  "17627": "items/17627.gif",
+  "17628": "items/17628.gif",
+  "17629": "items/17629.gif",
+  "17630": "items/17630.gif",
+  "17631": "items/17631.gif",
+  "17634": "items/17634.gif",
+  "17635": "items/17635.gif",
+  "17636": "items/17636.gif",
+  "17637": "items/17637.gif",
+  "17638": "items/17638.gif",
+  "17639": "items/17639.gif",
+  "17642": "items/17642.gif",
+  "17643": "items/17643.gif",
+  "17644": "items/17644.gif",
+  "17645": "items/17645.gif",
+  "17646": "items/17646.gif",
+  "17647": "items/17647.gif",
+  "17650": "items/17650.gif",
+  "17651": "items/17651.gif",
+  "17652": "items/17652.gif",
+  "17653": "items/17653.gif",
+  "17654": "items/17654.gif",
+  "17655": "items/17655.gif",
+  "17659": "items/17659.gif",
+  "17660": "items/17660.gif",
+  "17661": "items/17661.gif",
+  "17662": "items/17662.gif",
+  "17666": "items/17666.gif",
+  "17667": "items/17667.gif",
+  "17668": "items/17668.gif",
+  "17669": "items/17669.gif",
+  "17670": "items/17670.gif",
+  "17671": "items/17671.gif",
+  "17675": "items/17675.gif",
+  "17676": "items/17676.gif",
+  "17677": "items/17677.gif",
+  "17678": "items/17678.gif",
+  "17679": "items/17679.gif",
+  "17680": "items/17680.gif",
+  "17684": "items/17684.gif",
+  "17685": "items/17685.gif",
+  "17686": "items/17686.gif",
+  "17687": "items/17687.gif",
+  "17688": "items/17688.gif",
+  "17689": "items/17689.gif",
+  "17690": "items/17690.gif",
+  "17691": "items/17691.gif",
+  "17692": "items/17692.gif",
+  "17693": "items/17693.gif",
+  "17694": "items/17694.gif",
+  "17695": "items/17695.gif",
+  "17696": "items/17696.gif",
+  "17697": "items/17697.gif",
+  "17698": "items/17698.gif",
+  "17699": "items/17699.gif",
+  "17700": "items/17700.gif",
+  "17810": "items/17810.gif",
+  "17811": "items/17811.gif",
+  "17812": "items/17812.gif",
+  "17813": "items/17813.gif"
+ },
+ "rarity": {
+  "normal": "items/normal.png",
+  "rare": "items/rare.png",
+  "epic": "items/epic.png",
+  "legendary": "items/legendary.png"
+ },
+ "fonts": [
+  "tibia/fonts/cipsoftFont.otfont",
+  "tibia/fonts/cipsoftFont.png",
+  "tibia/fonts/sans-bold-16px.otfont",
+  "tibia/fonts/sans-bold-16px_cp1252.png",
+  "tibia/fonts/small-9px.otfont",
+  "tibia/fonts/small-9px.png",
+  "tibia/fonts/terminus-10px.otfont",
+  "tibia/fonts/terminus-10px.png",
+  "tibia/fonts/terminus-14px-bold.otfont",
+  "tibia/fonts/terminus-14px-bold.png",
+  "tibia/fonts/verdana-11px-antialised.otfont",
+  "tibia/fonts/verdana-11px-antialised_cp1250.png",
+  "tibia/fonts/verdana-11px-antialised_cp1252.png",
+  "tibia/fonts/verdana-11px-monochrome.otfont",
+  "tibia/fonts/verdana-11px-monochrome_cp1250.png",
+  "tibia/fonts/verdana-11px-monochrome_cp1252.png",
+  "tibia/fonts/verdana-11px-rounded.otfont",
+  "tibia/fonts/verdana-11px-rounded_cp1250.png",
+  "tibia/fonts/verdana-11px-rounded_cp1252.png",
+  "tibia/fonts/verdana-9px-bold.otfont",
+  "tibia/fonts/verdana-9px-bold.png",
+  "tibia/fonts/verdana-9px-italic.otfont",
+  "tibia/fonts/verdana-9px-italic.png",
+  "tibia/fonts/verdana-9px.otfont",
+  "tibia/fonts/verdana-9px.png"
+ ]
+}
