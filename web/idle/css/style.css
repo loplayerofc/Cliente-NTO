@@ -8,6 +8,14 @@ body {
 main { max-width: 960px; margin: 0 auto; padding: 16px; }
 h1, h2, h3 { margin: 8px 0; }
 .hidden { display: none !important; }
+.banner {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #3a2e12;
+  color: #f6d55c;
+  font-size: 0.9em;
+}
 .grow { flex: 1; }
 .top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .portrait { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; background: #222; }
