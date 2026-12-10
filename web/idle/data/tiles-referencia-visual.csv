@@ -23,3 +23,94 @@ cid,arquivo_exportado,dimensoes,fundo_magenta,descricao_visual,familia_provavel,
 6838,item_6838.png,128x128,nao,gelo ou neve clara com veios azuis,gelo,media,confirmar tipo no mapa
 6869,item_6869.png,192x192,sim (75%),agua clara ciano (sheet com 9 frames e fundo magenta),agua clara animada,alta,sheet com fundo magenta
 799,item_799.png,32x32,nao,gelo claro (tile unico),gelo,media,mesma familia de 6838
+1224,item_1224.png,32x32,nao,tabuas de madeira clara com juntas,madeira,alta,
+231,item_231.png,128x128,nao,areia clara com ondas,areia,alta,
+351,item_351.png,128x128,nao,terra avermelhada com pedrinhas e flores roxas,terra com decoracao,alta,flores e pedrinhas sobre o tile
+1197,item_1197.png,32x32,nao,madeira escura em tabuas irregulares,madeira,media,
+106,item_106.png,96x96,nao,grama escura,grama,alta,
+8767,item_8767.png,32x32,nao,madeira marrom em tabuas verticais,madeira,alta,
+12246,item_12246.png,32x32,nao,madeira cinza envelhecida em tabuas verticais,madeira,alta,
+11012,item_11012.png,32x32,nao,terra clara com textura granulada,terra,media,confirmar terra x areia
+10739,item_10739.png,128x128,nao,grama verde-limao com padrao,grama,alta,
+409,item_409.png,128x64,nao,piso de pedra bege em quadrados,piso de pedra,alta,
+800,item_800.png,32x32,nao,agua clara com espuma branca,agua clara,alta,
+429,item_429.png,128x64,nao,piso de pedra cinza em quadrados,piso de pedra,alta,
+16037,item_16037.png,32x32,nao,madeira avermelhada em tabuas verticais,madeira,alta,
+16024,item_16024.png,32x32,nao,pedras claras irregulares sobre fundo claro,pedras claras,media,
+13233,item_13233.png,32x192,nao,faixa azul vertical com textura,agua (faixa),media,azul mais claro que 4809/4811
+1152,item_1152.png,128x64,nao,madeira marrom avermelhada em tabuas horizontais,madeira,media,
+408,item_408.png,32x32,nao,tijolo ou arenito claro com juntas,tijolo claro,media,
+464,item_464.png,32x32,nao,piso bege com juntas,piso,media,
+1019,item_1019.png,128x128,nao,grama verde com manchas claras,grama,alta,
+16757,item_16757.png,32x32,nao,pedra escura em blocos,pedra escura,alta,
+16034,item_16034.png,32x32,nao,madeira clara em tabuas,madeira,alta,
+5409,item_5409.png,32x96,nao,faixa de pedra escura azulada,pedra escura (faixa),baixa,pode ser borda ou parede
+5815,item_5815.png,128x192,nao,terra escura com brasas amarelas,terra queimada,baixa,confirmar no mapa
+10567,item_10567.png,32x32,nao,musgo verde misturado com terra,grama com terra,media,
+11452,item_11452.png,64x64,nao,verde-azulado escuro com pontos claros,desconhecido,baixa,confirmar no mapa
+6686,item_6686.png,32x32,nao,agua clara com espuma,agua clara,alta,
+6685,item_6685.png,32x32,nao,agua clara com espuma,agua clara,alta,
+416,item_416.png,64x64,nao,pedra escura com entalhes,pedra escura entalhada,media,
+6683,item_6683.png,32x32,nao,agua clara com espuma,agua clara,alta,
+6684,item_6684.png,32x32,nao,agua clara com espuma,agua clara,alta,
+4809,item_4809.png,32x192,nao,faixa azul escura vertical,agua (faixa),media,azul mais escuro que 13233
+15929,item_15929.png,32x32,nao,piso de pedra lilas e cinza em quadrantes,piso de pedra,media,
+4811,item_4811.png,32x192,nao,faixa azul escura vertical,agua (faixa),media,mesma cor media de 4809
+11471,item_11471.png,64x64,nao,terra rachada clara,terra rachada,alta,
+410,item_410.png,128x64,nao,piso de pedra escura em quadrados,piso de pedra,alta,
+6967,item_6967.png,32x32,nao,gelo cristalino com padrao hexagonal,gelo,media,
+16033,item_16033.png,32x32,nao,tijolo ou madeira avermelhada em blocos,tijolo,media,
+15930,item_15930.png,32x32,nao,piso verde-claro e cinza em quadrantes,piso de pedra,media,
+11008,item_11008.png,32x32,nao,madeira escura em tabuas verticais,madeira,alta,
+462,item_462.png,32x32,nao,pedra cinza em blocos,pedra cinza,alta,
+15894,item_15894.png,32x448,nao,faixa verde escura vertical,grama escura (faixa),baixa,pode ser borda
+17547,item_17547.png,32x32,nao,pedra com padrao quadriculado marrom,pedra com padrao,media,
+4568,item_4568.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+727,item_727.png,128x256,nao,lava laranja e vermelha,lava,alta,
+6593,item_6593.png,32x32,nao,gelo claro e liso,gelo,alta,
+15967,item_15967.png,32x32,nao,faixa azul vertical com linhas escuras,agua (faixa),media,
+4566,item_4566.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+1221,item_1221.png,32x32,nao,piso claro com juntas cinzas,piso,media,
+353,item_353.png,128x128,nao,terra com flores roxas,terra com decoracao,alta,
+4560,item_4560.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+4565,item_4565.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+4561,item_4561.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+6925,item_6925.png,192x128,nao (transparencia),blocos ciano separados por frestas,desconhecido,baixa,192x128 com 75% transparente; confirmar no mapa
+4567,item_4567.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+354,item_354.png,128x128,nao,terra com flores roxas,terra com decoracao,alta,
+4564,item_4564.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+4563,item_4563.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+4562,item_4562.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+4559,item_4559.png,32x32,nao,cascalho cinza com pedrinhas,cascalho cinza,alta,familia 4559-4568
+13162,item_13162.png,64x64,nao (transparencia),borda de piso com grade azul escura e canto de areia,desconhecido,baixa,64x64 com 51% transparente; confirmar no mapa
+352,item_352.png,128x128,nao,terra com flores roxas,terra com decoracao,alta,
+355,item_355.png,128x128,nao,terra com flores roxas,terra com decoracao,alta,
+16032,item_16032.png,32x32,nao,madeira clara em tabuas,madeira,alta,
+16003,item_16003.png,32x32,nao,tijolo avermelhado em juntas,tijolo,alta,
+10744,item_10744.png,128x128,nao,grama verde com flores brancas e objeto,grama com decoracao,alta,objeto faz parte do sprite
+10747,item_10747.png,128x128,nao,grama verde com flores brancas e objeto,grama com decoracao,alta,objeto faz parte do sprite
+6587,item_6587.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6589,item_6589.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+11450,item_11450.png,128x96,nao,terra escura com pedrinhas,terra,alta,
+6581,item_6581.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6582,item_6582.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6585,item_6585.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6584,item_6584.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6580,item_6580.png,32x32,nao,neve/gelo branco liso,gelo,alta,familia 6580-6592
+6583,item_6583.png,32x32,nao,neve branca com manchas cinza,gelo,media,familia 6580-6592
+6591,item_6591.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6590,item_6590.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+17839,item_17839.png,64x32,nao,tijolo vermelho em fiadas,tijolo,alta,
+6592,item_6592.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6586,item_6586.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+6588,item_6588.png,32x32,nao,neve/gelo branco com veios,gelo,alta,familia 6580-6592
+459,item_459.png,128x96,nao,terra marrom com pedrinhas,terra,alta,
+4517,item_4517.png,96x96,nao,grama verde,grama,alta,
+15364,item_15364.png,160x64,nao,grama verde escura,grama,media,
+16749,item_16749.png,32x32,nao,piso bege com moldura,piso,alta,
+5188,item_5188.png,32x32,nao,faixa azul vertical,agua (faixa),media,
+7348,item_7348.png,32x32,nao,pedra marrom com padrao diagonal,pedra marrom,media,
+4525,item_4525.png,96x96,nao,grama verde,grama,alta,
+4521,item_4521.png,96x96,nao,grama verde,grama,alta,
+10472,item_10472.png,64x64,nao,pedra bege em blocos com juntas,piso de pedra,alta,
+65277,,,,,,,nao enviado (lote 2)
