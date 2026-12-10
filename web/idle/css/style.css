@@ -411,3 +411,24 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hud-top { left: 340px; transform: none; }
   .hud-minimap { display: none; }
 }
+
+/* ----- Ajustes da interface de jogo (protótipo) ----- */
+button.mode-btn { font: inherit; padding: 0; cursor: pointer; color: #f0e6c8; }
+button.mode-btn:disabled { opacity: 0.45; cursor: default; }
+button.mode-btn.on { box-shadow: 0 0 0 2px #f6d55c inset; }
+button.mode-btn.talk { width: 72px; height: 56px; border-radius: 6px; }
+.skill-bar { display: flex; gap: 6px; align-items: center; }
+.skill-bar .mode-btn { width: 56px; height: 56px; font-size: 10px; }
+.hud-bar-hp > div { background: linear-gradient(#e04a4a, #8a1f1f); }
+.hud-bar-hp > span { font-size: 10px; }
+.node {
+  padding: 6px 8px;
+  text-align: left;
+  background: #2b2734;
+  color: #f0e6c8;
+  border: 1px solid #5a5268;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.node:disabled { cursor: default; opacity: 0.6; }
+.node.done { border-color: #7bd389; color: #7bd389; }

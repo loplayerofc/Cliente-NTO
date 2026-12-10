@@ -51,6 +51,7 @@
             <li>Sagas: <span id="c-sagas">0</span></li>
             <li>Ranks: <span id="c-ranks">0</span></li>
             <li>Pontos disponíveis: <strong id="c-points">0</strong></li>
+            <li>Premium Points: <strong id="c-pp">0</strong></li>
           </ul>
         </div>
         <div class="panel">
@@ -67,11 +68,14 @@
         <span>Pontos: <strong id="t-points">0</strong></span>
       </header>
       <p id="tree-msg" class="note"></p>
-      <h3>Elementos base</h3>
+      <p>Premium Points: <strong id="t-pp">0</strong> • Equipadas: <span id="equipped" class="note"></span></p>
+      <h3>Elementos base (maestria)</h3>
       <div id="elements" class="grid"></div>
-      <h3>Fusões</h3>
+      <h3>Centro e braços</h3>
+      <div id="layout" class="grid"></div>
+      <h3>Fusões (2 ativas e 1 passiva equipadas)</h3>
       <div id="fusions" class="grid"></div>
-      <p class="note">Respec indisponível: moeda e preço ainda não definidos.</p>
+      <p class="note">Respec devolve os pontos gastos na árvore. Os contadores de etapas, sagas e ranks não mudam.</p>
       <button id="btn-respec" disabled>Respec</button>
     </section>
 
@@ -87,6 +91,7 @@
           <div class="hud-bar hud-bar-etapa"><div id="game-bar-etapa"></div><span>Etapa</span></div>
           <div class="hud-bar hud-bar-saga"><div id="game-bar-saga"></div><span>Saga</span></div>
           <div class="hud-bar hud-bar-rank"><div id="game-bar-rank"></div><span>Rank</span></div>
+          <div class="hud-bar hud-bar-hp"><div id="hp-bar"></div><span id="hp-text"></span></div>
           <div class="hud-sub">Pontos: <strong id="game-points">0</strong></div>
         </div>
       </div>
@@ -125,23 +130,28 @@
       <!-- Barra de ação (base) -->
       <div class="hud-bottom">
         <div class="hud-modes">
-          <div class="mode-btn" title="Em breve: combate ainda não existe">HUNT<span>ON</span></div>
-          <div class="mode-btn" title="Em breve: combate ainda não existe">TARGET<span>ON</span></div>
-          <div class="mode-btn" title="Em breve: seguir ainda não existe">SEGUIR<span>ON</span></div>
+          <button id="btn-hunt" class="mode-btn" title="Caça automática (H)" aria-pressed="false">CAÇA<span>H</span></button>
+          <button class="mode-btn" disabled title="Em breve">ALVO<span>—</span></button>
+          <button class="mode-btn" disabled title="Em breve">SEGUIR<span>—</span></button>
+          <button id="btn-talk" class="mode-btn talk hidden" title="Falar com NPC próximo (T)">FALAR<span>T</span></button>
+          <div id="skill-bar" class="skill-bar"></div>
         </div>
         <div id="hotbar" class="hotbar"></div>
         <div class="hud-level">Nv <strong id="hud-level">1</strong></div>
       </div>
 
-      <p class="hud-hint">WASD ou setas: andar • 1–0: atalhos da mochila • + / −: zoom</p>
+      <p class="hud-hint">WASD ou setas: andar • H: caça • T: falar com NPC • F1/F2: fusões ativas • 1–0: mochila • + / −: zoom</p>
     </section>
   </main>
 
   <script src="js/shinobi-system.js"></script>
-  <script src="js/idle-engine.js"></script>
   <script src="js/map-core.js"></script>
+  <script src="js/combat-core.js"></script>
+  <script src="js/world-core.js"></script>
+  <script src="js/idle-engine.js"></script>
   <script src="js/inventory-core.js"></script>
   <script src="js/drop-core.js"></script>
+  <script src="js/game-core.js"></script>
   <script src="js/map-view.js"></script>
   <script src="js/app.js"></script>
 </body>

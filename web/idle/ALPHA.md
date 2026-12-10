@@ -12,35 +12,39 @@ rodarem, acumular etapas, sagas e ranks, e gastar os pontos na árvore shuriken.
 
 | Área | Entrega | Status |
 | ---- | ------- | ------ |
-| Criação | nome, vila, cabelo, olhos, cores; nível 8; spawn na town 12 | pronto |
-| Progresso | missões → etapas → sagas → ranks (idle) | pronto |
-| Árvore shuriken | maestria dos 5 elementos e 10 fusões | pronto |
+| Criação | nome, vila, cabelo, olhos, cores; nível 8; spawn no tutorial (town 12), depois Konoha (town 1) | pronto |
+| Progresso | missões → etapas → sagas → ranks (idle, sem penalidade de morte) | pronto |
+| Recompensa | ouro e 35% de saque por etapa concluída (não por abate) | pronto |
+| Mapa | Konoha (`data/world/z5.bin`), tile de 64 px, minimapa, zoom | pronto (sem sprites reais) |
+| Combate | caça automática, monstros (6 tipos), morte e regeneração; a conversa da saga é automática com a caça ligada | protótipo, números não equilibrados |
+| Árvore shuriken | maestria dos 5 elementos, 10 fusões, layout, equipar 2 ativas e 1 passiva, respec com PP | pronto |
+| Mochila | 20 slots, ícones do site, descarte, atalhos 1–0 | pronto |
+| HUD | HP, etapa/saga/rank, chat, minimapa, botões de caça, falar e fusões | pronto |
+| Loja | regras prontas (`shop-core.js`) | sem tela |
 | Retratos | 4 ranks (provisórios, IA) | pronto |
-| HUD | barra de missão, contadores, registro | pronto |
-| HUD reaproveitado | slots, estados, botões e fontes do cliente Tibia | copiado, ainda não usado |
-| Ícones de itens | 850 ícones do site, com manifesto | copiado, ainda não usado |
 
 ## Fora do escopo da alpha
 
-- Mapa e movimentação.
-- Inventário e loja funcionais.
-- Guarda-Roupa e acessórios.
-- Combate.
+- Guarda-Roupa e acessórios (lógica de PP existe; sem tela).
+- Loja em tela.
 - Salvamento e contas.
-- Respec (sem moeda definida).
-- Combos e itens.
+- Sprites reais de monstros e NPCs (formas provisórias no canvas).
+- Tutorial como mapa (a town 12 não foi extraída; o treino é em Konoha).
 
 ## Critérios de aceite
 
 1. A criação recusa dados inválidos e aceita dados válidos.
-2. Com o tempo, a missão gera etapas, sagas e ranks, sem passar de Jounin.
-3. Os pontos disponíveis batem com a fórmula `etapas + 2×sagas + 2×ranks`.
-4. A árvore não deixa gastar mais pontos do que o disponível.
-5. Uma fusão só desbloqueia com os dois elementos base em Mestre.
-6. A lógica tem testes: `node --test web/tests/shinobi-system.test.js web/tests/idle-engine.test.js`.
+2. No tutorial, a partida só começa ao entrar em Konoha.
+3. Com a caça ligada, há abates; cada etapa concluída rende ouro e 35% de chance de item. A morte volta ao spawn sem perder itens.
+4. Com o tempo, as missões geram etapas, sagas e ranks, sem passar de Jounin.
+5. Os pontos disponíveis batem com a fórmula `etapas + 2×sagas + 2×ranks`.
+6. A árvore não deixa gastar mais pontos do que o disponível, e a fusão só desbloqueia com os dois elementos em Mestre.
+7. Uma fusão equipada (F1/F2) dispara com recarga.
+8. Os testes passam: `node --test` por arquivo (ver README) e `app-smoke.js`.
 
 ## Próxima fase (beta)
 
-- Usar os ícones de HUD e de itens reaproveitados.
-- Mapa de Konoha, a partir de `web/idle/data/world/`.
+- Sprites novas (ver `web/SPRITES-NOVAS.md`).
+- Tela de loja e Guarda-Roupa.
+- Equilíbrio de combate (dano, vida e regeneração dos monstros).
 - Salvamento local.

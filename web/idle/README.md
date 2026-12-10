@@ -13,7 +13,16 @@ python3 -m http.server 8090 --directory web/idle
 ## Testes
 
 ```bash
-node --test web/tests/shinobi-system.test.js web/tests/idle-engine.test.js
+# um arquivo por vez (no Node 22, `node --test web/tests/` falha)
+node --test web/tests/shinobi-system.test.js
+node --test web/tests/idle-engine.test.js
+node --test web/tests/combat-world-game.test.js
+node --test web/tests/map-core.test.js
+node --test web/tests/inventory-core.test.js
+node --test web/tests/drop-core.test.js
+
+# fumaça em DOM simulado (precisa de jsdom)
+NODE_PATH=/caminho/node_modules node web/tests/app-smoke.js
 ```
 
 ## Publicar
@@ -23,10 +32,20 @@ com **Publish directory** `web/idle` e sem comando de build.
 
 ## Estrutura
 
-- `index.html`, `css/style.css`: telas de criação, painel principal e árvore shuriken.
+- `index.html`, `css/style.css`: telas de criação, painel principal, árvore shuriken e HUD de jogo.
 - `js/shinobi-system.js`: regras de pontos, árvore, criação e rank (lógica pura).
 - `js/idle-engine.js`: missões, etapas, sagas e ranks (lógica pura).
-- `js/app.js`: interface.
+- `js/combat-core.js`: jogador e monstros (HP, ataque, fusões, maestria). PLACEHOLDER de números.
+- `js/world-core.js`: NPCs, spawn de monstros e perseguição (BFS limitado).
+- `js/game-core.js`: partida em Konoha: tick, caça automática, saque, morte e regeneração.
+- `js/map-core.js`, `js/map-view.js`: mapa de Konoha (`data/world/z5.bin`) e desenho em canvas (tile 64 px).
+- `js/inventory-core.js`, `js/drop-core.js`: mochila e tabela de saque.
+- `js/shop-core.js`: loja (lógica pronta, ainda sem tela).
+- `js/app.js`: interface, ligada ao GameCore.
+
+## Controles (em Konoha)
+
+WASD ou setas andam • H liga/desliga a caça • T fala com o NPC perto • F1/F2 usam as fusões ativas equipadas • 1–0 selecionam slot da mochila • + / − zoom.
 - `assets/`: retratos provisórios gerados por IA.
 - Lógica da árvore: `web/idle/js/shinobi-system.js`.
 
