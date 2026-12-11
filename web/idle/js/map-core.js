@@ -41,6 +41,58 @@
     return { x0: x0, y0: y0, w: w, h: h, cid: cid, flags: flags };
   }
 
+  // Formato lateral NTOB v1: header 28 bytes + registros de 10 bytes.
+  // Cada registro: tileIndex u32, serverId u16, clientId u16, flags u16.
+  function parseObjects(buf, region) {
+    var bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (bytes.byteLength < 28) throw new Error("arquivo de objetos truncado");
+    if (String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== "NTOB") {
+      throw new Error("assinatura de objetos inválida");
+    }
+    var version = dv.getUint16(4, true);
+    var recordSize = dv.getUint16(6, true);
+    var x0 = dv.getUint32(8, true);
+    var y0 = dv.getUint32(12, true);
+    var w = dv.getUint32(16, true);
+    var h = dv.getUint32(20, true);
+    var count = dv.getUint32(24, true);
+    if (version !== 1 || recordSize !== 10) {
+      throw new Error("versão/formato de objetos não suportado");
+    }
+    if (bytes.byteLength !== 28 + count * recordSize) {
+      throw new Error("arquivo de objetos truncado ou com tamanho inválido");
+    }
+    if (region && (x0 !== region.x0 || y0 !== region.y0 ||
+        w !== region.w || h !== region.h)) {
+      throw new Error("região dos objetos não corresponde ao mapa");
+    }
+    var byTile = new Array(w * h);
+    for (var i = 0; i < count; i++) {
+      var offset = 28 + i * recordSize;
+      var tileIndex = dv.getUint32(offset, true);
+      if (tileIndex >= w * h) throw new Error("índice de tile inválido nos objetos");
+      var item = {
+        serverId: dv.getUint16(offset + 4, true),
+        clientId: dv.getUint16(offset + 6, true),
+        flags: dv.getUint16(offset + 8, true)
+      };
+      if (!byTile[tileIndex]) byTile[tileIndex] = [];
+      byTile[tileIndex].push(item);
+    }
+    return {
+      version: version, x0: x0, y0: y0, w: w, h: h,
+      count: count, byTile: byTile
+    };
+  }
+
+  function objectsAt(objects, region, x, y) {
+    if (!objects || !region || x < region.x0 || y < region.y0 ||
+        x >= region.x0 + region.w || y >= region.y0 + region.h) return [];
+    var index = (y - region.y0) * region.w + (x - region.x0);
+    return objects.byTile[index] || [];
+  }
+
   function inBounds(r, x, y) {
     return x >= r.x0 && y >= r.y0 && x < r.x0 + r.w && y < r.y0 + r.h;
   }
@@ -162,6 +214,8 @@
     FLAG_BLOCK: FLAG_BLOCK,
     FLAG_LIQUID: FLAG_LIQUID,
     parseRegion: parseRegion,
+    parseObjects: parseObjects,
+    objectsAt: objectsAt,
     inBounds: inBounds,
     indexOf: indexOf,
     tileAt: tileAt,

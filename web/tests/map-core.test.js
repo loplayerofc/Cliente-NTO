@@ -82,3 +82,54 @@ test("dados reais: região de Konoha carrega e tem andáveis perto do spawn", ()
   const spawn = MC.findWalkableNear(r, 2051, 2038, 20);
   assert.ok(spawn, "nenhum tile andável perto do spawn de Konoha");
 });
+
+test("parseObjects preserva objetos empilhados e seus IDs", () => {
+  const header = Buffer.alloc(28);
+  header.write("NTOB", 0, "ascii");
+  header.writeUInt16LE(1, 4);
+  header.writeUInt16LE(10, 6);
+  header.writeUInt32LE(10, 8);
+  header.writeUInt32LE(20, 12);
+  header.writeUInt32LE(2, 16);
+  header.writeUInt32LE(1, 20);
+  header.writeUInt32LE(2, 24);
+
+  const records = Buffer.alloc(20);
+  records.writeUInt32LE(0, 0);
+  records.writeUInt16LE(500, 4);
+  records.writeUInt16LE(1500, 6);
+  records.writeUInt16LE(1, 8);
+  records.writeUInt32LE(0, 10);
+  records.writeUInt16LE(501, 14);
+  records.writeUInt16LE(1501, 16);
+  records.writeUInt16LE(0, 18);
+
+  const region = { x0: 10, y0: 20, w: 2, h: 1 };
+  const parsed = MC.parseObjects(Buffer.concat([header, records]), region);
+  assert.equal(parsed.count, 2);
+  assert.deepEqual(MC.objectsAt(parsed, region, 10, 20), [
+    { serverId: 500, clientId: 1500, flags: 1 },
+    { serverId: 501, clientId: 1501, flags: 0 }
+  ]);
+  assert.deepEqual(MC.objectsAt(parsed, region, 11, 20), []);
+});
+
+test("parseObjects rejeita assinatura, região e tamanho inválidos", () => {
+  const header = Buffer.alloc(28);
+  header.write("NTOB", 0, "ascii");
+  header.writeUInt16LE(1, 4);
+  header.writeUInt16LE(10, 6);
+  header.writeUInt32LE(1, 16);
+  header.writeUInt32LE(1, 20);
+  header.writeUInt32LE(0, 24);
+  const region = { x0: 0, y0: 0, w: 1, h: 1 };
+
+  const badMagic = Buffer.from(header);
+  badMagic.write("NOPE", 0, "ascii");
+  assert.throws(() => MC.parseObjects(badMagic, region), /assinatura/);
+
+  const wrongRegion = { x0: 1, y0: 0, w: 1, h: 1 };
+  assert.throws(() => MC.parseObjects(header, wrongRegion), /não corresponde/);
+
+  assert.throws(() => MC.parseObjects(header.subarray(0, 20), region), /truncado/);
+});
