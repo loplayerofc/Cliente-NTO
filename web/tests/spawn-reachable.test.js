@@ -90,7 +90,7 @@ test("dados reais: o spawn de Konoha cai numa área grande e conectada", () => {
   const file = path.join(__dirname, "..", "idle", "data", "world", "z7.bin");
   const r = MC.parseRegion(fs.readFileSync(file));
   MC.components(r);
-  const world = WC.createWorld(r, { x: 2051, y: 2038, safeRadius: 28, spawnOuter: 48 });
+  const world = WC.createWorld(r, { x: 2051, y: 2038, safeRadius: 28, spawnOuter: 34 });
   const size = MC.componentSize(r, world.comp);
   assert.ok(size >= WC.MIN_COMPONENT, "componente pequeno: " + size);
   // Monstros nascem só no mesmo componente do jogador.
