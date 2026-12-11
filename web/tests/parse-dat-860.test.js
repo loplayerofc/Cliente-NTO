@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const assert=require("node:assert/strict");
-const {parseDat,buildGroundIndex}=require("../tools/parse-dat-860.js");
+const {parseDat,buildGroundIndex,buildObjectIndex}=require("../tools/parse-dat-860.js");
 
 function thing(spriteId, attrs=[]) {
   const header=Buffer.from([255,1,1,1,1,1,1,1]);
@@ -31,5 +31,10 @@ assert.equal(index.groundItemCount,1);
 assert.equal(index.groundItems[0].clientId,100);
 assert.equal(index.groundItems[0].groundSpeed,110);
 assert.deepEqual(index.groundItems[0].spriteIds,[86]);
+const objects=buildObjectIndex(parsed,[100,101]);
+assert.equal(objects.items.length,1);
+assert.equal(objects.items[0].clientId,100);
+assert.deepEqual(objects.items[0].sprites,[86]);
+assert.deepEqual(objects.missingClientIds,[101]);
 assert.throws(()=>parseDat(data.subarray(0,data.length-1)),/truncado/);
 console.log("parse-dat-860: testes passaram.");
