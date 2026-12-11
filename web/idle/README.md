@@ -84,3 +84,5 @@ nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código
   Proporção padrão (cabeça de cerca de 16 px). Só a pose parada, de frente, 1 frame.
 - Cabelo e addons são desenhados para a caixa da cabeça: cabelo x 22–42, y 0–26; faixa x 22–42, y 5–11; máscara x 25–39, y 12–19.
 - Pendente: direções (4) e frames de andar.
+- Olhos: `olhos` (2 estilos) e `coresOlhos` (6 cores hex) no catálogo. Não são PNG: cada estilo é uma lista de pixels
+  do quadro 64×64, pintada na cor escolhida. O rosto tem cerca de 16 px, então os estilos diferem só por 1–2 px.

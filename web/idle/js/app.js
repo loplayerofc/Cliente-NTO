@@ -16,13 +16,13 @@
   var PC = window.PersonagemCore;
 
   // Estilos de cabelo, cores e addons vêm de data/personagem/catalogo.json (preenchido em loadData).
-  // PLACEHOLDER: estilos de olhos (ainda na paleta antiga, 0-132).
   var CFG = {
     hairStyles: [],
     hairColors: [],
     addons: [],
     addonCosts: {},
-    eyeStyles: ["normal", "afiado"]
+    eyeStyles: [],
+    eyeColors: []
   };
 
   var LABELS = {
@@ -152,6 +152,18 @@
     CFG.hairStyles = catalog.cabelos.map(function (h) { return h.id; });
     CFG.hairColors = catalog.coresCabelo.slice();
     CFG.addons = catalog.addons.slice();
+    var eyeSel = field(form, "eyeStyle");
+    eyeSel.innerHTML = "";
+    catalog.olhos.forEach(function (o) { eyeSel.add(new Option(o.nome, o.id)); });
+    var eyeCol = field(form, "eyeColor");
+    eyeCol.innerHTML = "";
+    catalog.coresOlhos.forEach(function (hex, i) {
+      var opt = new Option("Cor " + (i + 1), String(i));
+      opt.style.background = hex;
+      eyeCol.add(opt);
+    });
+    CFG.eyeStyles = catalog.olhos.map(function (o) { return o.id; });
+    CFG.eyeColors = catalog.coresOlhos.slice();
     CFG.addonCosts = {};
     catalog.addons.forEach(function (a) { CFG.addonCosts[a.slot] = a.custo; });
   }
@@ -216,7 +228,6 @@
   function initCreate() {
     var form = $("create-form");
     fillSelect(field(form, "village"), S.VILLAGES, LABELS.village);
-    fillSelect(field(form, "eyeStyle"), CFG.eyeStyles);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();

@@ -341,9 +341,10 @@
     if (!Number.isInteger(v) || v < 0 || v > maxHair) {
       errors.push("hairColor deve ser inteiro entre 0 e " + maxHair);
     }
+    var maxEye = cfg.eyeColors ? cfg.eyeColors.length - 1 : 132;
     var vEye = input.eyeColor;
-    if (!Number.isInteger(vEye) || vEye < 0 || vEye > 132) {
-      errors.push("eyeColor deve ser inteiro entre 0 e 132");
+    if (!Number.isInteger(vEye) || vEye < 0 || vEye > maxEye) {
+      errors.push("eyeColor deve ser inteiro entre 0 e " + maxEye);
     }
 
     // Addons escolhidos na criação: só os gratuitos (custo 0). Pagos são comprados depois.

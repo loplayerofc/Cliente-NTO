@@ -3,6 +3,7 @@
   "tamanho": 64,
   "ordemCamadas": [
     "corpo",
+    "olhos",
     "cabelo",
     "addon1",
     "addon2"
@@ -56,5 +57,59 @@
     "genin": "assets/personagem/corpo-genin.png",
     "chunin": "assets/personagem/corpo-chunin.png",
     "jounin": "assets/personagem/corpo-jounin.png"
-  }
+  },
+  "coresOlhos": [
+    "#2b1d12",
+    "#2f4f7a",
+    "#2f6b3a",
+    "#5a2a7a",
+    "#7a1f1f",
+    "#555555"
+  ],
+  "olhos": [
+    {
+      "id": "normal",
+      "nome": "Normal",
+      "pixels": [
+        [
+          30,
+          11
+        ],
+        [
+          30,
+          12
+        ],
+        [
+          35,
+          11
+        ],
+        [
+          35,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "afiado",
+      "nome": "Afiado",
+      "pixels": [
+        [
+          29,
+          11
+        ],
+        [
+          30,
+          11
+        ],
+        [
+          35,
+          11
+        ],
+        [
+          36,
+          11
+        ]
+      ]
+    }
+  ]
 }

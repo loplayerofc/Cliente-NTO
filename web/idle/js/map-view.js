@@ -99,7 +99,9 @@
           cabelo: ch.hairStyle,
           corCabelo: ch.hairColor,
           addons: ch.addons || [],
-          rank: ch.rank
+          rank: ch.rank,
+          olhos: ch.eyeStyle,
+          corOlhos: ch.eyeColor
         });
       } catch (e) {
         return []; // escolha antiga ou inválida: sem camadas
@@ -115,7 +117,15 @@
 
     function drawLayers(ctx, ch, cx, cy, T) {
       var x = cx - T / 2, y = cy - T / 2;
+      var k = T / 64; // escala do quadro 64x64
       camadasDo(ch).forEach(function (c) {
+        if (c.camada === "olhos") {
+          ctx.fillStyle = c.cor;
+          c.pixels.forEach(function (px) {
+            ctx.fillRect(x + px[0] * k, y + px[1] * k, k, k);
+          });
+          return;
+        }
         var img = c.arquivo && persImgs[c.arquivo];
         if (!img || !img.complete || !img.naturalWidth) return;
         ctx.drawImage(c.tingir ? tinted(c.arquivo, img, c.cor) : img, x, y, T, T);
