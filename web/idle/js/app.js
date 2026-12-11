@@ -38,7 +38,8 @@
   var KONOHA = S.TOWN.KONOHA;
   var TUTORIAL = S.TOWN.TUTORIAL;
   var WORLD_FILE = "data/world/z7.bin";   // Konoha (andar 7: andar de caminhada da vila)
-  var KONOHA_SPAWN = { x: 2051, y: 2038 };
+  // Depot de Konoha: área segura de 28 tiles; spawns de monstros começam fora dela.
+  var KONOHA_SPAWN = { x: 2051, y: 2038, safeRadius: 28, spawnOuter: 48 };
 
   var app = {
     character: null,   // ShinobiSystem
