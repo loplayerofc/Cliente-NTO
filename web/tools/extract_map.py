@@ -23,6 +23,7 @@ Saída em web/idle/data/world/:
                  flags: bit0 = item bloqueante, bit1 = líquido
 """
 import argparse
+import collections
 import json
 import os
 import re
