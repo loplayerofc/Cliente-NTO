@@ -197,6 +197,8 @@
   function monstersAct(g) {
     var events = [];
     var p = g.world.player;
+    // Dentro do depot de Konoha o jogador fica protegido, inclusive contra ataques adjacentes.
+    if (WC.isSafeZone && WC.isSafeZone(g.world, p.x, p.y)) return events;
     g.world.monsters.slice().forEach(function (m) {
       var def = CC.monsterDef(m.id);
       var d = CC.dist(m, p);
