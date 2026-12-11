@@ -274,11 +274,14 @@
       app.last = Date.now();
       $("log").innerHTML = "";
       $("game-log").innerHTML = "";
-      log("Shinobi criado. Você começa na vila de treinamento.");
-      log("Para treinar, vá para Konoha.");
-      renderMain();
-      renderInventory();
-      showScreen("screen-main");
+      log("Shinobi criado. Bem-vindo a Konoha.");
+      // O fluxo normal começa diretamente no mundo jogável; o painel de treinamento
+      // deixa de ser uma etapa obrigatória entre a criação e o mapa.
+      if (!enterKonoha()) {
+        $("create-error").textContent = "Não foi possível carregar Konoha. Verifique se o mapa terminou de carregar e tente novamente.";
+        return;
+      }
+      openGame();
       if (!app.timer) app.timer = setInterval(tick, TICK_MS);
     });
   }
