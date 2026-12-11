@@ -35,3 +35,21 @@ O parser não exporta nem redistribui arte do cliente. O índice contém somente
 metadados e referências numéricas para uso técnico. O próximo passo é cruzar
 esses IDs com os CIDs presentes no mapa e selecionar os PNGs autorais que irão
 substituir os placeholders visuais.
+
+## Validação executada no arquivo real
+
+Arquivo enviado pelo usuário: 1.400.414 bytes, assinatura `0x4c2c7993`.
+A leitura integral terminou exatamente no byte 1.400.414, sem sobras nem
+truncamentos. Contagens lidas (após aplicar o deslocamento do formato):
+18.186 itens, 1.977 criaturas, 1.231 efeitos e 171 projéteis. Foram identificados
+1.459 itens com atributo Ground.
+
+Conferência de amostras contra os CIDs mais frequentes do mapa:
+- CID 101: Ground speed 500; sprite IDs começam em 12508.
+- CID 103: Ground speed 110; sprite IDs começam em 12512.
+- CID 4515: Ground speed 150; sprite IDs 10848, 10842, 10845...
+- CID 4609: 6 fases de animação; sprite IDs 10850–10855.
+- CID 13278: 4 fases de animação; sprite IDs começam em 76466.
+- CID 65277: fora do intervalo do DAT (máximo 18285); deve ser tratado como CID inválido e não exportado.
+
+Teste automatizado: `node web/tests/parse-dat-860.test.js`.
