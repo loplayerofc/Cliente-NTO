@@ -4,7 +4,7 @@ Uso: python web/tools/build-autotile-assets.py "OtClient 1.7/data/things/860/Tib
 Os PNGs extraídos são referências locais. Não os versione nem redistribua sem autorização.
 """
 from __future__ import annotations
-import importlib.util, json, subprocess, argparse
+import importlib.util, json, subprocess, argparse, struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,7 +30,7 @@ def read_object_client_ids(world_dir: Path):
         data = path.read_bytes()
         if len(data) < 28:
             raise ValueError(f"Sidecar NTOB truncado: {path}")
-        magic, version, record_size, x0, y0, w, h, count = __import__("struct").unpack_from("<4sHHIIIII", data)
+        magic, version, record_size, x0, y0, w, h, count = struct.unpack_from("<4sHHIIIII", data)
         if magic != b"NTOB" or version != 1 or record_size != 10:
             raise ValueError(f"Formato NTOB não suportado: {path}")
         if len(data) != 28 + count * record_size:
