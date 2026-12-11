@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORLD = ROOT / "web/idle/data/world"
 MANIFEST = ROOT / "web/idle/data/sprite-manifest.json"
+ITEMS = ROOT / "web/idle/data/items.json"
 
 
 def read_region(path):
@@ -62,12 +63,23 @@ def main():
     ap.add_argument("--floor", type=int, default=7)
     ap.add_argument("--world", type=Path, default=WORLD)
     ap.add_argument("--manifest", type=Path, default=MANIFEST)
+    ap.add_argument("--items", type=Path, default=ITEMS,
+                    help="items.json do servidor para resolver nomes dos IDs")
     args = ap.parse_args()
 
     manifest = {}
     if args.manifest.exists():
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     tiles_meta = manifest.get("tiles", {})
+    item_names = {}
+    if args.items.exists():
+        raw_items = json.loads(args.items.read_text(encoding="utf-8"))
+        for server_id, item in raw_items.items():
+            client_id = int(item.get("cid", server_id))
+            item_names.setdefault(client_id, []).append({
+                "serverId": int(server_id), "name": item.get("n") or "sem nome",
+                "blocking": bool(item.get("bl")), "ground": bool(item.get("g"))
+            })
     symbols = {"grass": "g", "dirt": "d", "stone": "s", "water": "~",
                "wood": "w", "sand": "a"}
     floor_files = sorted(args.world.glob("z[0-9]*.bin"))
@@ -119,11 +131,27 @@ def main():
     print("\nTOP GROUND CIDs in shown area:")
     for cid, count in ground_counts.most_common(24):
         family = tiles_meta.get(str(cid), {}).get("family", "unclassified")
-        print(f"  cid={cid:5d} count={count:4d} family={family}")
+        names = item_names.get(cid, [])
+        label = " / ".join(dict.fromkeys(v["name"] for v in names[:3])) or "nome não encontrado em items.json"
+        print(f"  cid={cid:5d} count={count:4d} family={family} name={label}")
     print("\nTOP OBJECTS in shown area (serverId / clientId / flags / count / sample coordinates):")
     for (sid, cid, flags), count in object_counts.most_common(40):
         points = object_examples[(sid, cid, flags)]
-        print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} at={points}")
+        names = [v["name"] for v in item_names.get(cid, []) if v["serverId"] == sid]
+        label = names[0] if names else "nome não encontrado"
+        print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} name={label} at={points}")
+
+    print("\\nSTAIRS / HOLES / RAMPS / TELEPORTS (por nome em items.json):")
+    keywords = ("stair", "ladder", "hole", "ramp", "down", "up", "teleport", "escada", "buraco")
+    found = 0
+    for (sid, cid, flags), count in sorted(object_counts.items(), key=lambda pair: (-pair[1], pair[0])):
+        names = [v["name"] for v in item_names.get(cid, []) if v["serverId"] == sid]
+        label = names[0] if names else ""
+        if label and any(word in label.lower() for word in keywords):
+            print(f"  server={sid} client={cid} count={count} name={label} at={object_examples[(sid, cid, flags)]}")
+            found += 1
+    if not found:
+        print("  Nenhum nome de escada encontrado; confira se --items aponta para items.json.")
     print("\nOTHER FLOOR COVERAGE near same coordinates:")
     for path in floor_files:
         fx0, fy0, fw, fh, ftiles = read_region(path)
