@@ -53,3 +53,19 @@ Conferência de amostras contra os CIDs mais frequentes do mapa:
 - CID 65277: fora do intervalo do DAT (máximo 18285); deve ser tratado como CID inválido e não exportado.
 
 Teste automatizado: `node web/tests/parse-dat-860.test.js`.
+## Conferência dos CIDs do mapa
+
+Depois de gerar `tiles-cid-lista.csv`, execute:
+
+```bash
+node web/tools/validate-map-cids.js
+node web/tests/validate-map-cids.test.js
+```
+
+O relatório classifica cada CID em:
+- Ground válido no DAT: traz os sprite IDs e as propriedades do chão.
+- CID inválido: não existe no intervalo de itens do DAT.
+- Item não Ground: existe, mas não possui atributo de terreno.
+
+O relatório não inventa sprite IDs e não altera o mapa. CIDs inválidos precisam ser
+corrigidos na origem dos dados do mundo antes de qualquer renderização.
