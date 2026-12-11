@@ -665,3 +665,130 @@ button.mode-btn.on { border-color:#e7b86b;box-shadow:inset 0 0 0 1px #e7b86b; }
  .hud-inv { top:158px;width:min(220px,calc(100vw - 16px));max-height:calc(100% - 240px); }
  .hud-hint { display:none; }
 }
+
+/* ===== Correção de viewport OTC: canvas realmente ocupa a tela ===== */
+.game-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+#map-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  image-rendering: pixelated;
+  background: #101015;
+}
+
+/* HUD com margens constantes: mapa no centro, painéis nas bordas. */
+.hud-char { left: 12px; top: 12px; width: min(306px, calc(100vw - 24px)); }
+.hud-top { top: 12px; left: 50%; transform: translateX(-50%); }
+.hud-minimap { top: 12px; right: 12px; }
+.hud-chat { left: 12px; bottom: 94px; width: min(330px, calc(100vw - 24px)); height: 150px; }
+.hud-inv { right: 12px; top: 176px; width: 232px; max-height: calc(100dvh - 300px); }
+.hud-bottom {
+  left: 50%;
+  right: auto;
+  bottom: 12px;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 24px);
+  justify-content: center;
+}
+.hud-hint { left: 12px; bottom: 5px; }
+
+/* A área de criação ganha palco e profundidade sem substituir os sprites do jogador. */
+#screen-create:not(.hidden) {
+  min-height: calc(100vh - 24px);
+  padding: 22px;
+  border: 1px solid #58303a;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(135,55,52,.22), transparent 55%),
+    linear-gradient(135deg, #171116 0%, #0c0b10 55%, #191116 100%);
+  box-shadow: 0 12px 40px rgba(0,0,0,.38), inset 0 0 0 1px rgba(231,184,107,.08);
+}
+#screen-create .create-head {
+  max-width: 1180px;
+  margin: 0 auto 16px;
+  padding: 10px 4px 14px;
+  border-bottom: 1px solid rgba(183,139,74,.38);
+}
+#screen-create .create-head h1 {
+  color: #e7b86b;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#screen-create .create-head .note { color: #c5b2a5; }
+#screen-create .create-form { max-width: 1180px; margin: 0 auto; }
+#screen-create .stage-panel,
+#screen-create .wardrobe {
+  background: linear-gradient(180deg, rgba(36,24,29,.96), rgba(15,13,17,.98));
+  border: 1px solid #71313b;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.32), inset 0 0 0 1px rgba(231,184,107,.08);
+}
+#screen-create .stage-frame {
+  position: relative;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid #9b7445;
+  border-radius: 3px;
+  background: #202c3c;
+}
+#screen-create #create-preview {
+  border: 1px solid rgba(231,184,107,.35);
+  border-radius: 2px;
+  background: #202c3c;
+  image-rendering: pixelated;
+}
+#screen-create .stage-name { color: #e7b86b; letter-spacing: .04em; }
+#screen-create .stage-info { color: #c5b2a5; }
+#screen-create .wardrobe { overflow: hidden; }
+#screen-create .tabs { background: #100d11; border-bottom-color: #71313b; }
+#screen-create .tab { border-radius: 2px 2px 0 0; }
+#screen-create .tab.on { background: #7f2635; border-color: #b78b4a; color: #f6e7d0; }
+#screen-create .card { background: #21171c; border-color: #54303a; border-radius: 3px; }
+#screen-create .card.on { background: #382027; border-color: #e7b86b; }
+#screen-create .swatch.on { border-color: #e7b86b; box-shadow: 0 0 0 2px rgba(231,184,107,.28); }
+#screen-create .bottombar { background: #100d11; border-color: #71313b; border-radius: 3px; }
+#screen-create button.primary { background: linear-gradient(#e7bd79,#b98243); color: #1b1113; border: 1px solid #f0d39d; border-radius: 3px; }
+#screen-create button.ghost { border-color: #71313b; border-radius: 3px; }
+
+@media (max-width: 1100px) {
+  .hud-minimap { display: none; }
+  .hud-top { top: 104px; left: 12px; transform: none; align-items: flex-start; }
+  .hud-toolbar { flex-wrap: wrap; max-width: 210px; }
+  .hud-inv { width: min(220px, calc(100vw - 24px)); top: 160px; }
+  .hud-chat { width: min(280px, calc(100vw - 24px)); height: 120px; bottom: 78px; }
+  .hud-bottom { left: 12px; right: 12px; bottom: 10px; transform: none; justify-content: flex-start; overflow-x: auto; }
+  .hud-hint { display: none; }
+}
+@media (max-width: 700px) {
+  #screen-create:not(.hidden) { padding: 12px; }
+  #screen-create .create-wrap { grid-template-columns: minmax(0,1fr); }
+  #screen-create .wardrobe-body { grid-template-columns: minmax(0,1fr); }
+  #screen-create .colors { flex-direction: row; flex-wrap: wrap; }
+  #screen-create .bottombar { flex-wrap: wrap; }
+  .hud-char { transform: scale(.88); transform-origin: top left; }
+  .hud-top { top: 90px; }
+  .hud-inv { top: 150px; max-height: 36vh; }
+}
