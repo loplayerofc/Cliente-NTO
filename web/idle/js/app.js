@@ -199,7 +199,11 @@
       fetch(WORLD_FILE).then(function (r) {
         if (!r.ok) throw new Error(WORLD_FILE + " (" + r.status + ")");
         return r.arrayBuffer();
-      })
+      }),
+      // Sidecar opcional: clientes/mapas antigos continuam abrindo sem objetos extras.
+      fetch(WORLD_FILE.replace(/\.bin$/, ".objects.bin")).then(function (r) {
+        return r.ok ? r.arrayBuffer() : null;
+      }).catch(function () { return null; })
     ]).then(function (res) {
       var personagem = res[0];
       PC.validarCatalogo(personagem);
@@ -211,6 +215,14 @@
       app.table = res[2];
       app.palette = res[3];
       app.region = MC.parseRegion(new Uint8Array(res[4]));
+      app.region.objects = null;
+      if (res[5]) {
+        try {
+          app.region.objects = MC.parseObjects(new Uint8Array(res[5]), app.region);
+        } catch (objectError) {
+          log("Camadas do mapa indisponíveis: " + objectError.message);
+        }
+      }
       app.dataOk = true;
       initView();
       startDev();
