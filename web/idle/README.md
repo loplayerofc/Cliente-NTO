@@ -81,6 +81,6 @@ nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código
 - Lógica e validação: `js/personagem-core.js` (testes em `tests/personagem-core.test.js`).
 - Ainda sem arte: corpo por rank (o círculo colorido segue como corpo provisório) e olhos (paleta antiga 0–132).
 - Corpo por rank: `corpos` no catálogo (`aluno`, `genin`, `chunin`, `jounin`), PNG 64×64 em `assets/personagem/corpo-<rank>.png`.
-  Cabeça grande (proporção chibi) para encaixar cabelo e addons. Só a pose parada, frente, 1 frame.
-- Pendente: direções (4) e frames de andar; olhos da cabeça ficam cobertos pela franja de `cabelo-curto` e `cabelo-espetado`
-  (franja e cabeça foram desenhadas para alturas diferentes). Ajustar a franja ou a cabeça.
+  Proporção padrão (cabeça de cerca de 16 px). Só a pose parada, de frente, 1 frame.
+- Cabelo e addons são desenhados para a caixa da cabeça: cabelo x 22–42, y 0–26; faixa x 22–42, y 5–11; máscara x 25–39, y 12–19.
+- Pendente: direções (4) e frames de andar.
