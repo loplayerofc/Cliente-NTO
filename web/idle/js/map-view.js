@@ -93,24 +93,6 @@
     // ---------- Personagem em camadas (catálogo em data/personagem) ----------
     var pers = null;          // catálogo validado
     var persImgs = {};        // arquivo -> HTMLImageElement
-    var tintCache = {};
-
-    function tinted(arquivo, img, hex) {
-      var key = arquivo + "|" + hex;
-      if (tintCache[key]) return tintCache[key];
-      var c = document.createElement("canvas");
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      var g = c.getContext("2d");
-      g.drawImage(img, 0, 0);
-      g.globalCompositeOperation = "multiply";
-      g.fillStyle = hex;
-      g.fillRect(0, 0, c.width, c.height);
-      g.globalCompositeOperation = "destination-in";
-      g.drawImage(img, 0, 0);
-      tintCache[key] = c;
-      return c;
-    }
 
     // Camadas do personagem na ordem de desenho; vazio se o catálogo não estiver pronto.
     function camadasDo(ch) {
@@ -138,20 +120,9 @@
     }
 
     function drawLayers(ctx, ch, cx, cy, T) {
-      var x = cx - T / 2, y = cy - T / 2;
-      var k = T / 64; // escala do quadro 64x64
-      camadasDo(ch).forEach(function (c) {
-        if (c.camada === "olhos") {
-          ctx.fillStyle = c.cor;
-          c.pixels.forEach(function (px) {
-            ctx.fillRect(x + px[0] * k, y + px[1] * k, k, k);
-          });
-          return;
-        }
-        var img = c.arquivo && persImgs[c.arquivo];
-        if (!img || !img.complete || !img.naturalWidth) return;
-        ctx.drawImage(c.tingir ? tinted(c.arquivo, img, c.cor) : img, x, y, T, T);
-      });
+      var PR = window.PersonagemRender;
+      if (!PR) return;
+      PR.desenhar(ctx, camadasDo(ch), persImgs, cx - T / 2, cy - T / 2, T);
     }
 
     function drawEntities(game, T, left, top) {
@@ -278,7 +249,7 @@
       setPersonagem: function (catalog, images) {
         pers = catalog;
         persImgs = images || {};
-        tintCache = {};
+        if (window.PersonagemRender) window.PersonagemRender.limparCache();
       },
       draw: function (game) {
         if (!game || !st.ctx) return;

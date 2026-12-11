@@ -11,18 +11,57 @@
     <p class="banner">Versão teste (alpha) • progresso não é salvo • dados e visuais são provisórios</p>
 
     <section id="screen-create" class="screen hidden">
-      <h1>Criar shinobi</h1>
-      <form id="create-form">
-        <label>Nome <input name="name" maxlength="20" required></label>
-        <label>Vila <select name="village"></select></label>
-        <label>Estilo de cabelo <select name="hairStyle"></select></label>
-        <label>Estilo de olhos <select name="eyeStyle"></select></label>
-        <label>Cor do cabelo <select name="hairColor"></select></label>
-        <label>Cor dos olhos <select name="eyeColor"></select></label>
-        <fieldset id="addon-choices"><legend>Acessórios (grátis)</legend></fieldset>
-        <button type="submit">Começar</button>
-        <p id="create-error" class="error"></p>
-      </form>
+      <header class="create-head">
+        <h1>Criar shinobi</h1>
+        <p class="note">Monte a aparência. A prévia muda a cada escolha.</p>
+      </header>
+      <div class="create-wrap">
+        <aside class="stage-panel">
+          <canvas id="create-preview" width="256" height="256"></canvas>
+          <div class="stage-name" id="create-name-preview">Shinobi</div>
+          <div class="stage-info" id="create-info"></div>
+        </aside>
+        <form id="create-form" class="create-form">
+          <div class="group">
+            <h3>Nome</h3>
+            <input name="name" maxlength="20" required placeholder="3 a 20 letras" class="text">
+          </div>
+          <div class="group">
+            <h3>Vila</h3>
+            <select name="village" class="text"></select>
+          </div>
+          <div class="group">
+            <h3>Cabelo</h3>
+            <div class="cards" id="cards-hair"></div>
+          </div>
+          <div class="group">
+            <h3>Cor do cabelo</h3>
+            <div class="swatches" id="sw-hair"></div>
+          </div>
+          <div class="group">
+            <h3>Olhos</h3>
+            <div class="cards" id="cards-eyes"></div>
+          </div>
+          <div class="group">
+            <h3>Cor dos olhos</h3>
+            <div class="swatches" id="sw-eyes"></div>
+          </div>
+          <div class="group">
+            <h3>Acessórios (grátis)</h3>
+            <div id="addon-choices" class="chips"></div>
+          </div>
+          <div class="create-actions">
+            <button type="submit" class="primary">Começar</button>
+            <p id="create-error" class="error"></p>
+          </div>
+          <div class="hidden-controls" aria-hidden="true">
+            <select name="hairStyle"></select>
+            <select name="hairColor"></select>
+            <select name="eyeStyle"></select>
+            <select name="eyeColor"></select>
+          </div>
+        </form>
+      </div>
       <p class="note">Vilas, estilos, cores e nomes de missão são placeholders.</p>
     </section>
 
@@ -154,11 +193,13 @@
   <script src="js/drop-core.js"></script>
   <script src="js/game-core.js"></script>
   <script src="js/personagem-core.js"></script>
+  <script src="js/personagem-render.js"></script>
   <script src="js/tile-art.js"></script>
   <script src="js/map-view.js"></script>
   <script src="js/tuning-params.js"></script>
   <script src="js/sim-core.js"></script>
   <script src="js/dev-panel.js"></script>
+  <script src="js/create-ui.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -164,6 +164,7 @@
     });
     CFG.eyeStyles = catalog.olhos.map(function (o) { return o.id; });
     CFG.eyeColors = catalog.coresOlhos.slice();
+    if (window.CreateUI) window.CreateUI.build(catalog, form, $("create-preview"));
     CFG.addonCosts = {};
     catalog.addons.forEach(function (a) { CFG.addonCosts[a.slot] = a.custo; });
   }
@@ -217,6 +218,7 @@
       loadPersonagemImages(personagem).then(function (imgs) {
         app.personagemImgs = imgs;
         app.view.setPersonagem(personagem, imgs);
+        if (window.CreateUI) window.CreateUI.setImagens(imgs);
       });
     }).catch(function (err) {
       log("Dados indisponíveis: " + err.message);
