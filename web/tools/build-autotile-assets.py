@@ -36,7 +36,7 @@ def read_object_client_ids(world_dir: Path):
         if len(data) != 28 + count * record_size:
             raise ValueError(f"Tamanho inválido no sidecar: {path}")
         for index in range(count):
-            _, _, client_id, _ = __import__("struct").unpack_from("<IHHH", data, 28 + index * record_size)
+            _, _, client_id, _ = struct.unpack_from("<IHHH", data, 28 + index * record_size)
             if client_id:
                 ids.add(client_id)
     return ids
