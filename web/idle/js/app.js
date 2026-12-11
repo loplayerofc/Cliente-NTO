@@ -201,7 +201,7 @@
         return r.arrayBuffer();
       }),
       // Sidecar opcional: clientes/mapas antigos continuam abrindo sem objetos extras.
-      fetch(WORLD_FILE.replace(/\\.bin$/, ".objects.bin")).then(function (r) {
+      fetch(WORLD_FILE.replace(/\.bin$/, ".objects.bin")).then(function (r) {
         return r.ok ? r.arrayBuffer() : null;
       }).catch(function () { return null; })
     ]).then(function (res) {
