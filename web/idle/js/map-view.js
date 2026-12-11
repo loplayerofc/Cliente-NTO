@@ -58,37 +58,24 @@
       if (c.height !== h) c.height = h;
     }
 
-    // Textura procedural por cid (ver tile-art.js), cacheada como canvas 32×32.
-    var floorCache = {};
-    function floorTexture(cid) {
-      if (floorCache[cid]) return floorCache[cid];
-      var TA = window.TileArt;
-      if (!TA || typeof document === "undefined") return null;
-      var c = document.createElement("canvas");
-      c.width = c.height = TA.SIZE;
-      var g = c.getContext("2d");
-      var img = g.createImageData(TA.SIZE, TA.SIZE);
-      img.data.set(TA.pixelsDoTile(cid, st.palette[cid]));
-      g.putImageData(img, 0, 0);
-      floorCache[cid] = c;
-      return c;
-    }
-
+    // O mapa usa somente sprites exportados do DAT/SPR 8.60.
+    // Sem PNG disponível, a cor da paleta é fallback técnico, nunca textura inventada.
     function drawTiles(game, T, cols, rows, left, top) {
       var ctx = st.ctx;
       ctx.imageSmoothingEnabled = false;
       for (var cy = 0; cy < rows; cy++) {
         for (var cx = 0; cx < cols; cx++) {
           var t = MC.tileAt(game.world.region, left + cx, top + cy);
+          var neighborAt = function (dx, dy) {
+            var neighbor = MC.tileAt(game.world.region, left + cx + dx, top + cy + dy);
+            return neighbor ? neighbor.cid : null;
+          };
           var spriteDrawn = t && spriteRenderer
-            ? spriteRenderer.drawTile(ctx, t.cid, cx * T, cy * T, T)
+            ? (spriteRenderer.drawAutotile
+              ? spriteRenderer.drawAutotile(ctx, t.cid, neighborAt, cx * T, cy * T, T)
+              : spriteRenderer.drawTile(ctx, t.cid, cx * T, cy * T, T))
             : false;
-          var tex = !spriteDrawn && t && t.cid ? floorTexture(t.cid) : null;
-          if (spriteDrawn) {
-            // PNG/atlas próprio encontrado no manifesto.
-          } else if (tex) {
-            ctx.drawImage(tex, cx * T, cy * T, T, T);
-          } else {
+          if (!spriteDrawn) {
             ctx.fillStyle = MC.tileColor(st.palette, t);
             ctx.fillRect(cx * T, cy * T, T, T);
           }
@@ -248,8 +235,14 @@
       for (var cy = 0; cy < rows; cy++) {
         for (var cx = 0; cx < cols; cx++) {
           var t = MC.tileAt(game.world.region, left + cx, top + cy);
+          var miniNeighborAt = function (dx, dy) {
+            var neighbor = MC.tileAt(game.world.region, left + cx + dx, top + cy + dy);
+            return neighbor ? neighbor.cid : null;
+          };
           var spriteDrawn = t && spriteRenderer
-            ? spriteRenderer.drawTile(ctx, t.cid, cx * MINI_TILE, cy * MINI_TILE, MINI_TILE)
+            ? (spriteRenderer.drawAutotile
+              ? spriteRenderer.drawAutotile(ctx, t.cid, miniNeighborAt, cx * MINI_TILE, cy * MINI_TILE, MINI_TILE)
+              : spriteRenderer.drawTile(ctx, t.cid, cx * MINI_TILE, cy * MINI_TILE, MINI_TILE))
             : false;
           if (!spriteDrawn) {
             ctx.fillStyle = MC.tileColor(st.palette, t);
