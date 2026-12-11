@@ -212,26 +212,29 @@ def main():
                 closed = stack.pop()
                 if closed in (T_TILE, T_HOUSETILE):
                     # grava o tile assim que fecha
-                    if cur and cur[3] and cur[2] in floors:
+                    if cur and cur[2] in floors:
                         cx, cy, cz = cur[0], cur[1], cur[2]
                         if x0 <= cx < x0 + w and y0 <= cy < y0 + h:
                             ground, items_here = cur[3], cur[4]
-                            cid, _, _ = items.get(ground, (ground, False, False))
-                            block = any(items.get(sid, (0, False, False))[1] for sid in items_here)
-                            liquid = items.get(ground, (0, False, False))[2] or any(
-                                items.get(sid, (0, False, False))[2] for sid in items_here
-                            )
-                            flags = (1 if block else 0) | (2 if liquid else 0)
-                            idx = ((cy - y0) * w + (cx - x0)) * 3
-                            buf = floors[cz][0]
-                            buf[idx:idx + 2] = struct.pack("<H", cid)
-                            buf[idx + 2] = flags
-                            floors[cz][1] += 1
+                            tile_index = (cy - y0) * w + (cx - x0)
+
+                            # O ground permanece no arquivo legado quando existe.
+                            if ground:
+                                cid, _, _ = items.get(ground, (ground, False, False))
+                                block = any(items.get(sid, (0, False, False))[1] for sid in items_here)
+                                liquid = items.get(ground, (0, False, False))[2] or any(
+                                    items.get(sid, (0, False, False))[2] for sid in items_here
+                                )
+                                flags = (1 if block else 0) | (2 if liquid else 0)
+                                idx = tile_index * 3
+                                buf = floors[cz][0]
+                                buf[idx:idx + 2] = struct.pack("<H", cid)
+                                buf[idx + 2] = flags
+                                floors[cz][1] += 1
 
                             # Preserva todos os itens acima do ground, na ordem OTBM.
                             # Guardamos serverId e clientId: itens ainda sem mapeamento
                             # não são perdidos e podem ser resolvidos posteriormente.
-                            tile_index = (cy - y0) * w + (cx - x0)
                             for sid in items_here:
                                 object_info = items.get(sid)
                                 if object_info is None:
