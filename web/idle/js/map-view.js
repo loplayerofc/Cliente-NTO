@@ -29,6 +29,19 @@
 
   // Cria uma vista ligada a dois canvas (mundo e minimapa).
   function create(canvas, mini, palette) {
+    var spriteRenderer = null;
+    // PNGs próprios têm prioridade; o TileArt procedural continua como fallback.
+    if (typeof window !== "undefined" && window.SpriteRenderer && typeof fetch === "function") {
+      fetch("data/sprite-manifest.json").then(function (r) {
+        if (!r.ok) throw new Error("manifesto de sprites indisponível");
+        return r.json();
+      }).then(function (manifest) {
+        spriteRenderer = window.SpriteRenderer.create({ manifest: manifest });
+      }).catch(function () {
+        spriteRenderer = null;
+      });
+    }
+
     var st = {
       canvas: canvas,
       ctx: canvas.getContext("2d"),
@@ -67,8 +80,13 @@
       for (var cy = 0; cy < rows; cy++) {
         for (var cx = 0; cx < cols; cx++) {
           var t = MC.tileAt(game.world.region, left + cx, top + cy);
-          var tex = t && t.cid ? floorTexture(t.cid) : null;
-          if (tex) {
+          var spriteDrawn = t && spriteRenderer
+            ? spriteRenderer.drawTile(ctx, t.cid, cx * T, cy * T, T)
+            : false;
+          var tex = !spriteDrawn && t && t.cid ? floorTexture(t.cid) : null;
+          if (spriteDrawn) {
+            // PNG/atlas próprio encontrado no manifesto.
+          } else if (tex) {
             ctx.drawImage(tex, cx * T, cy * T, T, T);
           } else {
             ctx.fillStyle = MC.tileColor(st.palette, t);
@@ -226,11 +244,17 @@
 
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
+      ctx.imageSmoothingEnabled = false;
       for (var cy = 0; cy < rows; cy++) {
         for (var cx = 0; cx < cols; cx++) {
           var t = MC.tileAt(game.world.region, left + cx, top + cy);
-          ctx.fillStyle = MC.tileColor(st.palette, t);
-          ctx.fillRect(cx * MINI_TILE, cy * MINI_TILE, MINI_TILE, MINI_TILE);
+          var spriteDrawn = t && spriteRenderer
+            ? spriteRenderer.drawTile(ctx, t.cid, cx * MINI_TILE, cy * MINI_TILE, MINI_TILE)
+            : false;
+          if (!spriteDrawn) {
+            ctx.fillStyle = MC.tileColor(st.palette, t);
+            ctx.fillRect(cx * MINI_TILE, cy * MINI_TILE, MINI_TILE, MINI_TILE);
+          }
         }
       }
       ctx.fillStyle = "#f6d55c";
