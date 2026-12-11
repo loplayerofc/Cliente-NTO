@@ -13,6 +13,7 @@ Não altera nenhum arquivo.
 import argparse
 import json
 import struct
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORLD = ROOT / "web/idle/data/world"
 MANIFEST = ROOT / "web/idle/data/sprite-manifest.json"
 ITEMS = ROOT / "web/idle/data/items.json"
+ITEMS_XML = ROOT / "serv/data/items/items.xml"
 
 
 def read_region(path):
@@ -64,20 +66,35 @@ def main():
     ap.add_argument("--world", type=Path, default=WORLD)
     ap.add_argument("--manifest", type=Path, default=MANIFEST)
     ap.add_argument("--items", type=Path, default=ITEMS,
-                    help="items.json do servidor para resolver nomes dos IDs")
+                    help="items.json do servidor (serverId -> clientId)")
+    ap.add_argument("--xml", type=Path, default=ITEMS_XML,
+                    help="items.xml do servidor (serverId -> nome)")
     args = ap.parse_args()
 
     manifest = {}
     if args.manifest.exists():
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     tiles_meta = manifest.get("tiles", {})
+    server_names = {}
+    if args.xml.exists():
+        root = ET.parse(args.xml).getroot()
+        for node in root.findall(".//item"):
+            name = node.get("name", "")
+            if not name:
+                continue
+            first = int(node.get("id", node.get("fromid", "0")))
+            last = int(node.get("toid", first))
+            for server_id in range(first, last + 1):
+                server_names[server_id] = name
+
     item_names = {}
     if args.items.exists():
         raw_items = json.loads(args.items.read_text(encoding="utf-8"))
         for server_id, item in raw_items.items():
-            client_id = int(item.get("cid", server_id))
+            sid = int(server_id)
+            client_id = int(item.get("cid", sid))
             item_names.setdefault(client_id, []).append({
-                "serverId": int(server_id), "name": item.get("n") or "sem nome",
+                "serverId": sid, "name": server_names.get(sid, ""),
                 "blocking": bool(item.get("bl")), "ground": bool(item.get("g"))
             })
     symbols = {"grass": "g", "dirt": "d", "stone": "s", "water": "~",
@@ -141,7 +158,7 @@ def main():
         label = names[0] if names else "nome não encontrado"
         print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} name={label} at={points}")
 
-    print("\\nSTAIRS / HOLES / RAMPS / TELEPORTS (por nome em items.json):")
+    print("\nSTAIRS / HOLES / RAMPS / TELEPORTS (por nome em items.xml):")
     keywords = ("stair", "ladder", "hole", "ramp", "down", "up", "teleport", "escada", "buraco")
     found = 0
     for (sid, cid, flags), count in sorted(object_counts.items(), key=lambda pair: (-pair[1], pair[0])):
@@ -151,7 +168,7 @@ def main():
             print(f"  server={sid} client={cid} count={count} name={label} at={object_examples[(sid, cid, flags)]}")
             found += 1
     if not found:
-        print("  Nenhum nome de escada encontrado; confira se --items aponta para items.json.")
+        print("  Nenhum nome de escada encontrado; confira se --xml aponta para items.xml e se os IDs estão mapeados.")
     print("\nOTHER FLOOR COVERAGE near same coordinates:")
     for path in floor_files:
         fx0, fy0, fw, fh, ftiles = read_region(path)
