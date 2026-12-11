@@ -13,10 +13,15 @@
   var CC = window.CombatCore;
   var WC = window.WorldCore;
   var DevPanel = window.DevPanel;
+  var PC = window.PersonagemCore;
 
-  // PLACEHOLDER: estilos e cores disponíveis na criação
+  // Estilos de cabelo, cores e addons vêm de data/personagem/catalogo.json (preenchido em loadData).
+  // PLACEHOLDER: estilos de olhos (ainda na paleta antiga, 0-132).
   var CFG = {
-    hairStyles: ["curto", "longo", "espetado"],
+    hairStyles: [],
+    hairColors: [],
+    addons: [],
+    addonCosts: {},
     eyeStyles: ["normal", "afiado"]
   };
 
@@ -118,8 +123,63 @@
     });
   }
 
+  // Preenche as opções de criação a partir do catálogo do personagem.
+  function fillCreateOptions(catalog) {
+    var form = $("create-form");
+    var hair = field(form, "hairStyle");
+    hair.innerHTML = "";
+    catalog.cabelos.forEach(function (h) {
+      hair.add(new Option(h.nome, h.id));
+    });
+    var color = field(form, "hairColor");
+    color.innerHTML = "";
+    catalog.coresCabelo.forEach(function (hex, i) {
+      var opt = new Option("Cor " + (i + 1), String(i));
+      opt.style.background = hex;
+      color.add(opt);
+    });
+    var box = $("addon-choices");
+    box.querySelectorAll("label").forEach(function (el) { el.remove(); });
+    catalog.addons.forEach(function (a) {
+      var lab = document.createElement("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.name = "addon" + a.slot;
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + a.nome + (a.custo === 0 ? " (grátis)" : " (" + a.custo + " PP)")));
+      box.appendChild(lab);
+    });
+    CFG.hairStyles = catalog.cabelos.map(function (h) { return h.id; });
+    CFG.hairColors = catalog.coresCabelo.slice();
+    CFG.addons = catalog.addons.slice();
+    CFG.addonCosts = {};
+    catalog.addons.forEach(function (a) { CFG.addonCosts[a.slot] = a.custo; });
+  }
+
+  // Pré-carrega as imagens do personagem. Falha de uma imagem não derruba o jogo.
+  function loadPersonagemImages(catalog) {
+    var PC = window.PersonagemCore;
+    var files = PC.arquivos(catalog);
+    return Promise.all(files.map(function (f) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        var feito = false;
+        function fim(par) { if (!feito) { feito = true; resolve(par); } }
+        img.onload = function () { fim([f, img]); };
+        img.onerror = function () { fim([f, null]); };
+        setTimeout(function () { fim([f, null]); }, 3000); // sem travar se o navegador não disparar onload
+        img.src = f;
+      });
+    })).then(function (pares) {
+      var mapa = {};
+      pares.forEach(function (par) { if (par[1]) mapa[par[0]] = par[1]; });
+      return mapa;
+    });
+  }
+
   function loadData() {
     return Promise.all([
+      getJson("data/personagem/catalogo.json"),
       getJson("data/items-catalog.json"),
       getJson("data/drop-table.json"),
       getJson("data/palette.json"),
@@ -128,15 +188,24 @@
         return r.arrayBuffer();
       })
     ]).then(function (res) {
-      app.catalog = res[0];
+      var personagem = res[0];
+      PC.validarCatalogo(personagem);
+      fillCreateOptions(personagem);
+      app.personagemCatalog = personagem;
+      app.catalog = res[1];
       app.byId = {};
-      res[0].items.forEach(function (it) { app.byId[it.id] = it; });
-      app.table = res[1];
-      app.palette = res[2];
-      app.region = MC.parseRegion(new Uint8Array(res[3]));
+      res[1].items.forEach(function (it) { app.byId[it.id] = it; });
+      app.table = res[2];
+      app.palette = res[3];
+      app.region = MC.parseRegion(new Uint8Array(res[4]));
       app.dataOk = true;
       initView();
       startDev();
+      // As imagens do personagem entram quando carregarem; o jogo não espera por elas.
+      loadPersonagemImages(personagem).then(function (imgs) {
+        app.personagemImgs = imgs;
+        app.view.setPersonagem(personagem, imgs);
+      });
     }).catch(function (err) {
       log("Dados indisponíveis: " + err.message);
     });
@@ -147,7 +216,6 @@
   function initCreate() {
     var form = $("create-form");
     fillSelect(field(form, "village"), S.VILLAGES, LABELS.village);
-    fillSelect(field(form, "hairStyle"), CFG.hairStyles);
     fillSelect(field(form, "eyeStyle"), CFG.eyeStyles);
 
     form.addEventListener("submit", function (e) {
@@ -160,6 +228,10 @@
         eyeStyle: field(f, "eyeStyle").value,
         hairColor: Number(field(f, "hairColor").value),
         eyeColor: Number(field(f, "eyeColor").value),
+        addons: CFG.addons.filter(function (a) {
+          var cb = f.elements.namedItem("addon" + a.slot);
+          return cb && cb.checked;
+        }).map(function (a) { return a.slot; }),
         // PLACEHOLDER: dois elementos escolhidos na criação
         elements: ["fogo", "raio"]
       };

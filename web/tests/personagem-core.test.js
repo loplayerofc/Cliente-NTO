@@ -1,0 +1,78 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const fs = require("node:fs");
+const P = require(path.join(__dirname, "..", "idle", "js", "personagem-core.js"));
+
+const CAT = JSON.parse(fs.readFileSync(
+  path.join(__dirname, "..", "idle", "data", "personagem", "catalogo.json"), "utf8"));
+
+function copia() {
+  return JSON.parse(JSON.stringify(CAT));
+}
+
+test("catálogo real é válido: 3 cabelos, 2 addons gratuitos", () => {
+  P.validarCatalogo(CAT);
+  assert.equal(CAT.cabelos.length, 3);
+  assert.equal(CAT.addons.length, 2);
+  assert.ok(CAT.addons.every((a) => a.custo === 0));
+  assert.equal(CAT.tamanho, 64);
+});
+
+test("arquivos referenciados existem no disco", () => {
+  const base = path.join(__dirname, "..", "idle");
+  P.arquivos(CAT).forEach((f) => {
+    assert.ok(fs.existsSync(path.join(base, f)), "falta " + f);
+  });
+});
+
+test("catálogo rejeita cor hex inválida e slot de addon fora de 1..2", () => {
+  const c = copia();
+  c.coresCabelo.push("azul");
+  c.addons[0].slot = 3;
+  assert.throws(() => P.validarCatalogo(c), /cor inválida: azul.*slot inválido: 3/);
+});
+
+test("catálogo rejeita id de cabelo duplicado", () => {
+  const c = copia();
+  c.cabelos.push({ ...c.cabelos[0] });
+  assert.throws(() => P.validarCatalogo(c), /cabelo duplicado: curto/);
+});
+
+test("escolha válida: cabelo, cor e dois addons gratuitos", () => {
+  const r = P.validarEscolha(CAT, { cabelo: "longo", corCabelo: 2, addons: [1, 2] });
+  assert.equal(r.ok, true);
+  assert.equal(r.custoPP, 0);
+});
+
+test("escolha inválida: cabelo, cor fora da paleta, addon inexistente e repetido", () => {
+  const r = P.validarEscolha(CAT, { cabelo: "nada", corCabelo: 99, addons: [1, 1] });
+  assert.equal(r.ok, false);
+  assert.ok(r.erros.some((e) => /cabelo inválido/.test(e)));
+  assert.ok(r.erros.some((e) => /cor de cabelo inválida/.test(e)));
+  assert.ok(r.erros.some((e) => /repetido/.test(e)));
+  const r2 = P.validarEscolha(CAT, { cabelo: "curto", corCabelo: 0, addons: [3] });
+  assert.ok(r2.erros.some((e) => /inexistente no slot 3/.test(e)));
+});
+
+test("camadas saem na ordem corpo, cabelo, addon1, addon2, só com o escolhido", () => {
+  const camadas = P.montarCamadas(CAT, { cabelo: "espetado", corCabelo: 4, addons: [2] });
+  assert.deepEqual(camadas.map((c) => c.camada), ["corpo", "cabelo", "addon2"]);
+  const cabelo = camadas[1];
+  assert.equal(cabelo.cor, CAT.coresCabelo[4]);
+  assert.equal(cabelo.tingir, true);
+  assert.equal(cabelo.arquivo, "assets/personagem/cabelo-espetado.png");
+  assert.equal(camadas[2].tingir, false);
+});
+
+test("montarCamadas recusa escolha inválida", () => {
+  assert.throws(() => P.montarCamadas(CAT, { cabelo: "x", corCabelo: 0, addons: [] }), /cabelo inválido/);
+});
+
+test("novo cabelo entra só pelo catálogo, sem mudar o código", () => {
+  const c = copia();
+  c.cabelos.push({ id: "coque", nome: "Coque", arquivo: "assets/personagem/cabelo-coque.png", tingir: true });
+  P.validarCatalogo(c);
+  const camadas = P.montarCamadas(c, { cabelo: "coque", corCabelo: 0, addons: [] });
+  assert.equal(camadas[1].arquivo, "assets/personagem/cabelo-coque.png");
+});

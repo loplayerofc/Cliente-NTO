@@ -302,13 +302,14 @@
 
   // ---------- Guarda-Roupa ----------
 
-  function buyAddon(character, slot) {
+  function buyAddon(character, slot, custo) {
+    var cost = custo === undefined ? ADDON_COST_PP : custo;
     if (!Number.isInteger(slot) || slot < 1 || slot > ADDON_SLOTS) {
       throw new Error("addon inválido: " + slot);
     }
     if (character.addons.indexOf(slot) >= 0) throw new Error("addon já comprado");
-    if (character.tree.pp < ADDON_COST_PP) throw new Error("Premium Points insuficientes");
-    character.tree.pp -= ADDON_COST_PP;
+    if (character.tree.pp < cost) throw new Error("Premium Points insuficientes");
+    character.tree.pp -= cost;
     character.addons.push(slot);
     character.addons.sort();
     return character;
@@ -335,11 +336,28 @@
     if (cfg.eyeStyles.indexOf(input.eyeStyle) < 0) {
       errors.push("estilo de olhos inválido");
     }
-    ["hairColor", "eyeColor"].forEach(function (k) {
-      var v = input[k];
-      if (!Number.isInteger(v) || v < 0 || v > 132) {
-        errors.push(k + " deve ser inteiro entre 0 e 132");
+    var maxHair = cfg.hairColors ? cfg.hairColors.length - 1 : 132;
+    var v = input.hairColor;
+    if (!Number.isInteger(v) || v < 0 || v > maxHair) {
+      errors.push("hairColor deve ser inteiro entre 0 e " + maxHair);
+    }
+    var vEye = input.eyeColor;
+    if (!Number.isInteger(vEye) || vEye < 0 || vEye > 132) {
+      errors.push("eyeColor deve ser inteiro entre 0 e 132");
+    }
+
+    // Addons escolhidos na criação: só os gratuitos (custo 0). Pagos são comprados depois.
+    var addonsIn = input.addons || [];
+    var vistos = {};
+    addonsIn.forEach(function (slot) {
+      if (!Number.isInteger(slot) || slot < 1 || slot > ADDON_SLOTS) {
+        errors.push("addon inválido: " + slot);
+      } else if (vistos[slot]) {
+        errors.push("addon repetido: " + slot);
+      } else if (cfg.addonCosts && cfg.addonCosts[slot] > 0) {
+        errors.push("addon " + slot + " é pago: compre depois da criação");
       }
+      vistos[slot] = true;
     });
 
     var els = input.elements || [];
@@ -364,7 +382,7 @@
       level: CREATE_LEVEL,
       townId: TOWN.TUTORIAL,
       rank: "aluno", // PLACEHOLDER: rank inicial assumido como Aluno
-      addons: [],
+      addons: addonsIn.slice().sort(),
       tree: createTree(chosen)
     };
   }

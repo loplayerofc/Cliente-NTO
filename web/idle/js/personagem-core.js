@@ -1,0 +1,123 @@
+/*
+ * personagem-core.js — aparência do shinobi no site idle (sem cliente OT).
+ *
+ * Tudo vem de web/idle/data/personagem/catalogo.json:
+ *   - cabelos: lista de estilos (arquivo PNG em tons de cinza, tingido pela cor escolhida)
+ *   - coresCabelo: paleta em hex; o personagem guarda o índice
+ *   - addons: slots 1 e 2 (PNG colorido, sobreposto); custo 0 = gratuito
+ *
+ * Para acrescentar um cabelo ou um addon, basta incluir a entrada no catálogo.
+ * Este módulo não depende do DOM e roda em Node (testes).
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.PersonagemCore = factory();
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var HEX_RE = /^#[0-9a-fA-F]{6}$/;
+  var ID_RE = /^[a-z][a-z0-9-]{1,30}$/;
+
+  function erro(msg) {
+    var e = new Error(msg);
+    e.details = [msg];
+    return e;
+  }
+
+  // Valida a estrutura do catálogo. Lança erro com todos os problemas encontrados.
+  function validarCatalogo(c) {
+    var errs = [];
+    if (!c || typeof c !== "object") throw erro("catálogo vazio");
+    if (c.tamanho !== 64) errs.push("tamanho deve ser 64");
+    if (!Array.isArray(c.cabelos) || c.cabelos.length < 1) errs.push("cabelos: precisa de pelo menos 1 estilo");
+    var ids = {};
+    (c.cabelos || []).forEach(function (h) {
+      if (!ID_RE.test(h.id || "")) errs.push("cabelo com id inválido: " + h.id);
+      if (ids[h.id]) errs.push("cabelo duplicado: " + h.id);
+      ids[h.id] = true;
+      if (!h.arquivo) errs.push("cabelo sem arquivo: " + h.id);
+    });
+    if (!Array.isArray(c.coresCabelo) || c.coresCabelo.length < 1) errs.push("coresCabelo vazio");
+    (c.coresCabelo || []).forEach(function (cor) {
+      if (!HEX_RE.test(cor)) errs.push("cor inválida: " + cor);
+    });
+    if (!Array.isArray(c.addons)) errs.push("addons precisa ser uma lista");
+    var slots = {};
+    (c.addons || []).forEach(function (a) {
+      if (a.slot !== 1 && a.slot !== 2) errs.push("addon com slot inválido: " + a.slot);
+      if (slots[a.slot]) errs.push("slot de addon duplicado: " + a.slot);
+      slots[a.slot] = true;
+      if (!ID_RE.test(a.id || "")) errs.push("addon com id inválido: " + a.id);
+      if (!a.arquivo) errs.push("addon sem arquivo: " + a.id);
+      if (typeof a.custo !== "number" || a.custo < 0) errs.push("custo inválido no addon " + a.id);
+    });
+    if (errs.length) {
+      var e = erro(errs.join("; "));
+      e.details = errs;
+      throw e;
+    }
+    return c;
+  }
+
+  // Valida a escolha: { cabelo: id, corCabelo: índice, addons: [slots] }.
+  // Devolve { ok, erros, custoPP }.
+  function validarEscolha(c, esc) {
+    var erros = [];
+    var hair = (c.cabelos || []).filter(function (h) { return h.id === esc.cabelo; })[0];
+    if (!hair) erros.push("estilo de cabelo inválido");
+    if (!Number.isInteger(esc.corCabelo) || esc.corCabelo < 0 || esc.corCabelo >= c.coresCabelo.length) {
+      erros.push("cor de cabelo inválida");
+    }
+    var addons = esc.addons || [];
+    var custo = 0;
+    var vistos = {};
+    addons.forEach(function (slot) {
+      if (vistos[slot]) { erros.push("addon repetido: " + slot); return; }
+      vistos[slot] = true;
+      var a = c.addons.filter(function (x) { return x.slot === slot; })[0];
+      if (!a) { erros.push("addon inexistente no slot " + slot); return; }
+      custo += a.custo;
+    });
+    return { ok: erros.length === 0, erros: erros, custoPP: custo };
+  }
+
+  // Lista de camadas na ordem de desenho, só com o que o personagem usa.
+  // Cada camada: { camada, arquivo, cor?, tingir? }. A cor é hex, usada só se tingir=true.
+  function montarCamadas(c, esc) {
+    var r = validarEscolha(c, esc);
+    if (!r.ok) throw erro(r.erros.join("; "));
+    var hair = c.cabelos.filter(function (h) { return h.id === esc.cabelo; })[0];
+    var out = [];
+    c.ordemCamadas.forEach(function (nome) {
+      if (nome === "corpo") {
+        out.push({ camada: "corpo" });
+      } else if (nome === "cabelo") {
+        out.push({ camada: "cabelo", arquivo: hair.arquivo, tingir: !!hair.tingir, cor: c.coresCabelo[esc.corCabelo] });
+      } else if (nome.indexOf("addon") === 0) {
+        var slot = Number(nome.slice(5));
+        if ((esc.addons || []).indexOf(slot) >= 0) {
+          var a = c.addons.filter(function (x) { return x.slot === slot; })[0];
+          out.push({ camada: nome, arquivo: a.arquivo, tingir: false });
+        }
+      }
+    });
+    return out;
+  }
+
+  // Lista de todos os arquivos de imagem do catálogo (para pré-carregar).
+  function arquivos(c) {
+    var lista = c.cabelos.map(function (h) { return h.arquivo; });
+    c.addons.forEach(function (a) { lista.push(a.arquivo); });
+    return lista;
+  }
+
+  return {
+    validarCatalogo: validarCatalogo,
+    validarEscolha: validarEscolha,
+    montarCamadas: montarCamadas,
+    arquivos: arquivos
+  };
+});

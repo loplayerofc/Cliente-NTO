@@ -68,6 +68,50 @@
       ctx.fillText(text, x, y - 2);
     }
 
+    // ---------- Personagem em camadas (catálogo em data/personagem) ----------
+    var pers = null;          // catálogo validado
+    var persImgs = {};        // arquivo -> HTMLImageElement
+    var tintCache = {};
+
+    function tinted(arquivo, img, hex) {
+      var key = arquivo + "|" + hex;
+      if (tintCache[key]) return tintCache[key];
+      var c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      var g = c.getContext("2d");
+      g.drawImage(img, 0, 0);
+      g.globalCompositeOperation = "multiply";
+      g.fillStyle = hex;
+      g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = "destination-in";
+      g.drawImage(img, 0, 0);
+      tintCache[key] = c;
+      return c;
+    }
+
+    function drawLayers(ctx, ch, cx, cy, T) {
+      var PC = window.PersonagemCore;
+      if (!pers || !PC || !ch) return;
+      var camadas;
+      try {
+        camadas = PC.montarCamadas(pers, {
+          cabelo: ch.hairStyle,
+          corCabelo: ch.hairColor,
+          addons: ch.addons || []
+        });
+      } catch (e) {
+        return; // escolha antiga ou inválida: sem camadas, só o corpo provisório
+      }
+      var x = cx - T / 2, y = cy - T / 2;
+      camadas.forEach(function (c) {
+        if (c.camada === "corpo") return;
+        var img = persImgs[c.arquivo];
+        if (!img || !img.complete || !img.naturalWidth) return;
+        ctx.drawImage(c.tingir ? tinted(c.arquivo, img, c.cor) : img, x, y, T, T);
+      });
+    }
+
     function drawEntities(game, T, left, top) {
       var ctx = st.ctx;
       var px = function (x) { return (x - left) * T + T / 2; };
@@ -112,6 +156,7 @@
       ctx.lineWidth = 2;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
+      drawLayers(ctx, game.character, ppx, ppy, T);
       label(ctx, game.character.name, ppx, ppy - T * 0.9, "#f6d55c");
     }
 
@@ -172,6 +217,11 @@
     }
 
     return {
+      setPersonagem: function (catalog, images) {
+        pers = catalog;
+        persImgs = images || {};
+        tintCache = {};
+      },
       draw: function (game) {
         if (!game || !st.ctx) return;
         drawMain(game);

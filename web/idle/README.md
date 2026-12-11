@@ -70,3 +70,13 @@ nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código
 - Simulação pelo terminal: `node web/tools/sim-idle.js --minutes 20 --seeds 1,2,3` (aplica `data/tuning.json`; use `--no-tuning` para ignorar, `--json` para saída estruturada). Sai com código 1 se houver violação de invariante.
 - Monstros e spawns: o jogador só nasce e caça dentro da área conectada do mapa (`MapCore.components`), para não ficar preso em bolsões fechados (o andar 5 é quase todo vazio). Um monstro só nasce se o jogador achar caminho até ele, então muros longos não geram monstros inalcançáveis.
 - Testes novos: `spawn-reachable.test.js`, `tuning-params.test.js`; smoke de desenvolvimento: `NODE_PATH=... node web/tests/dev-smoke.js`.
+
+## Personagem (aparência, 64 px, sem cliente OT)
+
+- Catálogo: `data/personagem/catalogo.json` (cabelos, paleta de cabelo em hex, addons dos slots 1 e 2).
+- Imagens: `assets/personagem/`. Cabelo em tons de cinza, tingido pela cor escolhida (multiplicação no canvas).
+  Addons são coloridos e não são tingidos.
+- Para acrescentar um cabelo ou addon: inclua a entrada no catálogo e o PNG 64×64. Não é preciso mudar código.
+- Addons com `custo: 0` são gratuitos e podem ser escolhidos na criação. Addon pago só se compra depois.
+- Lógica e validação: `js/personagem-core.js` (testes em `tests/personagem-core.test.js`).
+- Ainda sem arte: corpo por rank (o círculo colorido segue como corpo provisório) e olhos (paleta antiga 0–132).
