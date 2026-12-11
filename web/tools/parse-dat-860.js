@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 // Parser DAT 8.60 estendido: quatro contagens u16, atributos terminados em
-// 0xFF, sprite IDs u32. Gera apenas o índice dos itens de chão para o mapa.
+// 0xFF, sprite IDs u32. Gera índices de chão e de objetos usados no mapa.
 const fs = require("node:fs");
 const path = require("node:path");
 const U16 = new Set([0, 8, 9, 25, 28, 29, 32, 34]);
@@ -96,12 +96,44 @@ function buildGroundIndex(parsed) {
   };
 }
 
+function buildObjectIndex(parsed, clientIds) {
+  const wanted = new Set((clientIds || []).map(Number));
+  const byId = new Map(parsed.categories.items.map(item => [item.id, item]));
+  const items = [];
+  for (const id of wanted) {
+    const item = byId.get(id);
+    if (!item) continue;
+    items.push({
+      clientId: item.id, width: item.width, height: item.height,
+      realSize: item.realSize, layers: item.layers,
+      patternX: item.patternX, patternY: item.patternY,
+      patternZ: item.patternZ, phases: item.phases,
+      sprites: item.sprites
+    });
+  }
+  items.sort((a, b) => a.clientId - b.clientId);
+  return {
+    format: "tibia-dat-860-map-objects",
+    signature: parsed.signature,
+    sourceVersion: "8.60 extended",
+    items,
+    missingClientIds: [...wanted].filter(id => !byId.has(id)).sort((a, b) => a - b)
+  };
+}
+
 function main() {
   const input=process.argv[2]||path.resolve(__dirname,"../../OtClient 1.7/data/things/860/Tibia.dat");
   const output=process.argv[3]||path.resolve(__dirname,"../idle/data/dat-860-index.json");
+  const objectsOutput=process.argv[4];
+  const idsInput=process.argv[5];
   const parsed=parseDat(fs.readFileSync(input)), index=buildGroundIndex(parsed);
   fs.mkdirSync(path.dirname(output),{recursive:true});
   fs.writeFileSync(output,JSON.stringify(index));
+  if (objectsOutput && idsInput) {
+    const clientIds=JSON.parse(fs.readFileSync(idsInput,"utf8"));
+    const objectIndex=buildObjectIndex(parsed,clientIds);
+    fs.writeFileSync(objectsOutput,JSON.stringify(objectIndex));
+  }
   console.log(JSON.stringify({
     signature:"0x"+parsed.signature.toString(16).padStart(8,"0"),
     counts:parsed.counts,bytesRead:parsed.bytesRead,
@@ -109,4 +141,4 @@ function main() {
   },null,2));
 }
 if(require.main===module) main();
-module.exports={parseDat,buildGroundIndex};
+module.exports={parseDat,buildGroundIndex,buildObjectIndex};
