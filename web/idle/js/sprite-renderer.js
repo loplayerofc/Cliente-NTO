@@ -64,7 +64,8 @@
       var def = definitionFor(clientId);
       if (!def || !Array.isArray(def.sprites) || !def.family) return false;
       var index = patternIndex(def, neighborAt);
-      var spriteId = def.sprites[index] || def.sprites[0];
+      var spriteId = def.sprites[index];
+      if (!spriteId) spriteId = def.sprites.find(function (id) { return Number(id) > 0; });
       return drawSprite(ctx, spriteId, x, y, tileSize);
     }
     function drawTile(ctx, clientId, x, y, tileSize) {
