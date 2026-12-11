@@ -1,6 +1,8 @@
 /* Narutibia Idle — desenho do mundo em canvas (só renderização).
  * Lê o estado da partida (GameCore) e o mapa de Konoha (MapCore).
- * Tile de 64 px por padrão (escala da arte, SPRITES-NOVAS.md D3); zoom de 32 a 96 px.
+ * Mundo em tiles de 32 px. Zoom só em múltiplos de 32 (32, 64, 96), para a arte
+ * ficar com pixels inteiros (sem serrilhado). O personagem (arte 64 px) ocupa 2×2 tiles,
+ * com os pés no fim do tile.
  * Sem sprites ainda: monstros, NPCs e jogador são formas provisórias. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -11,10 +13,10 @@
 })(typeof self !== "undefined" ? self : this, function (MC, CC) {
   "use strict";
 
-  var TILE_DEFAULT = 64;
+  var TILE_DEFAULT = 32;   // 1 tile = 32 px (escala 1:1 da arte de tile)
   var TILE_MIN = 32;
   var TILE_MAX = 96;
-  var TILE_STEP = 8;
+  var TILE_STEP = 32;      // zoom sempre múltiplo de 32: escala inteira
   var MINI_TILE = 3;
 
   // PLACEHOLDER: cor do personagem por rank.
@@ -125,10 +127,11 @@
       });
     }
 
-    function drawLayers(ctx, ch, cx, cy, T) {
+    // Desenha o personagem com canto superior esquerdo (x0, y0) e lado `size` (64 px × escala).
+    function drawLayers(ctx, ch, x0, y0, size) {
       var PR = window.PersonagemRender;
       if (!PR) return;
-      PR.desenhar(ctx, camadasDo(ch), persImgs, cx - T / 2, cy - T / 2, T);
+      PR.desenhar(ctx, camadasDo(ch), persImgs, x0, y0, size);
     }
 
     function drawEntities(game, T, left, top) {
@@ -178,8 +181,12 @@
         ctx.strokeStyle = "#ffffff";
         ctx.stroke();
       }
-      drawLayers(ctx, game.character, ppx, ppy, T);
-      label(ctx, game.character.name, ppx, ppy - T * 0.9, "#f6d55c");
+      // Personagem: 2×2 tiles, pés no fim do tile do jogador, coordenadas inteiras.
+      var size = T * 2;
+      var x0 = Math.round(ppx - size / 2);
+      var y0 = Math.round(ppy + T / 2 - size);
+      drawLayers(ctx, game.character, x0, y0, size);
+      label(ctx, game.character.name, ppx, y0 - 4, "#f6d55c");
     }
 
     function drawMain(game) {
@@ -249,7 +256,7 @@
         g.imageSmoothingEnabled = false;
         var camadas = camadasDo(ch);
         if (!camadas.some(function (k) { return k.camada === "corpo" && persImgs[k.arquivo]; })) return null;
-        drawLayers(g, ch, s / 2, s / 2, s);
+        drawLayers(g, ch, 0, 0, s);
         return c.toDataURL("image/png");
       },
       setPersonagem: function (catalog, images) {
