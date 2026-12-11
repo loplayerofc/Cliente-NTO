@@ -75,6 +75,9 @@ def main():
     w = h = args.r * 2 + 1
     zlist = sorted(args.z)
     floors = {z: [bytearray(w * h * 3), 0] for z in zlist}
+    # Objetos adicionais ficam em arquivo lateral para manter z<z>.bin compatível.
+    objects_by_floor = {z: [] for z in zlist}
+    unmapped_objects = collections.Counter()
 
     items = load_item_info(args.items)
     print(f"itens: {len(items)} • recorte {w}x{h} em ({x0},{y0}) • andares {zlist}")
@@ -219,6 +222,24 @@ def main():
                             buf[idx:idx + 2] = struct.pack("<H", cid)
                             buf[idx + 2] = flags
                             floors[cz][1] += 1
+
+                            # Preserva todos os itens acima do ground, na ordem OTBM.
+                            # Guardamos serverId e clientId: itens ainda sem mapeamento
+                            # não são perdidos e podem ser resolvidos posteriormente.
+                            tile_index = (cy - y0) * w + (cx - x0)
+                            for sid in items_here:
+                                object_info = items.get(sid)
+                                if object_info is None:
+                                    unmapped_objects[sid] += 1
+                                    object_cid = 0
+                                    object_block = False
+                                    object_liquid = False
+                                else:
+                                    object_cid, object_block, object_liquid = object_info
+                                object_flags = (1 if object_block else 0) | (2 if object_liquid else 0)
+                                objects_by_floor[cz].append(
+                                    (tile_index, sid, object_cid, object_flags)
+                                )
                     cur = None
             continue
 
@@ -226,6 +247,15 @@ def main():
 
     print(f"tiles lidos: {tile_count:,} • offset final {i:,}/{n:,}")
     print("towns:", ", ".join(f"{t['name']}@{t['x']},{t['y']},{t['z']}" for t in towns) or "(nenhuma)")
+    if unmapped_objects:
+        print(
+            f"objetos sem mapeamento em items.json: {sum(unmapped_objects.values()):,} "
+            f"instâncias • {len(unmapped_objects)} serverIds distintos"
+        )
+        for sid, quantity in unmapped_objects.most_common(20):
+            print(f"  serverId={sid}: {quantity}")
+    else:
+        print("objetos sem mapeamento: 0")
 
     os.makedirs(args.out, exist_ok=True)
     meta = {
@@ -246,8 +276,30 @@ def main():
         fname = f"z{z}.bin"
         with open(os.path.join(args.out, fname), "wb") as f:
             f.write(head + bytes(buf))
-        meta["floors"].append({"z": z, "file": fname, "tiles": count})
-        print(f"  z={z}: {count:,} tiles -> {fname}")
+
+        # Formato lateral NTOB v1: header fixo de 28 bytes + registros de 10 bytes.
+        # Cada registro preserva a posição, serverId, clientId e flags do objeto.
+        object_records = objects_by_floor[z]
+        object_head = struct.pack(
+            "<4sHHIIIII",
+            b"NTOB", 1, 10, x0, y0, w, h, len(object_records)
+        )
+        object_name = f"z{z}.objects.bin"
+        with open(os.path.join(args.out, object_name), "wb") as f:
+            f.write(object_head)
+            for tile_index, server_id, client_id, object_flags in object_records:
+                f.write(struct.pack(
+                    "<IHHH", tile_index, server_id, client_id, object_flags
+                ))
+
+        meta["floors"].append({
+            "z": z, "file": fname, "tiles": count,
+            "objectsFile": object_name, "objects": len(object_records)
+        })
+        print(
+            f"  z={z}: {count:,} tiles -> {fname} • "
+            f"{len(object_records):,} objetos -> {object_name}"
+        )
 
     with open(os.path.join(args.out, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1, ensure_ascii=False)
