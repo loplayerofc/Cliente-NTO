@@ -11,7 +11,8 @@
       tileSize: Number(data.tileSize) || 32,
       atlas: data.atlas || null,
       spritePath: data.spritePath || "assets/tiles-860/sprite_{id}.png",
-      tiles: data.tiles && typeof data.tiles === "object" ? data.tiles : {}
+      tiles: data.tiles && typeof data.tiles === "object" ? data.tiles : {},
+      objects: data.objects && typeof data.objects === "object" ? data.objects : {}
     };
   }
   function create(options) {
