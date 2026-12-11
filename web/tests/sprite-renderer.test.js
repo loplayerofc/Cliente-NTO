@@ -6,6 +6,7 @@ test("normaliza manifesto ausente sem inventar tiles", () => {
   const manifest = Renderer.normalizeManifest(null);
   assert.equal(manifest.tileSize, 32);
   assert.deepEqual(manifest.tiles, {});
+  assert.deepEqual(manifest.objects, {});
   assert.equal(manifest.atlas, null);
 });
 
@@ -23,6 +24,17 @@ test("retorna definição apenas para clientId mapeado", () => {
   const renderer = Renderer.create({ manifest: { tiles: { "120": { src: "tile.png" } } } });
   assert.deepEqual(renderer.definitionFor(120), { src: "tile.png" });
   assert.equal(renderer.definitionFor(121), null);
+});
+
+test("consulta objetos e calcula margem para sprites grandes", () => {
+  const renderer = Renderer.create({ manifest: { objects: {
+    "100": { width: 2, height: 3, layers: 1, sprites: [1,2,3,4,5,6] },
+    "101": { width: 1, height: 2, layers: 1, sprites: [7,8] }
+  } } });
+  assert.equal(renderer.objectDefinitionFor(100).width, 2);
+  assert.equal(renderer.objectDefinitionFor(999), null);
+  assert.equal(renderer.maxObjectWidth(), 2);
+  assert.equal(renderer.maxObjectHeight(), 3);
 });
 
 test("não tenta desenhar sprite inexistente", () => {
