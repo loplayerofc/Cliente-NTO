@@ -1,6 +1,5 @@
-/* Narutibia — renderer de sprites para o mapa web.
- * Aceita atlas (recorte por sprite) e PNGs individuais.
- */
+/* Narutibia — renderizador de tiles 8.60 com autotile por vizinhança.
+ * Os PNGs são extraídos localmente do SPR; o repositório guarda somente metadados. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.SpriteRenderer = factory();
@@ -11,6 +10,7 @@
     return {
       tileSize: Number(data.tileSize) || 32,
       atlas: data.atlas || null,
+      spritePath: data.spritePath || "assets/tiles-860/sprite_{id}.png",
       tiles: data.tiles && typeof data.tiles === "object" ? data.tiles : {}
     };
   }
@@ -33,26 +33,62 @@
     function definitionFor(clientId) {
       return manifest.tiles[String(clientId)] || null;
     }
+    function drawSprite(ctx, spriteId, x, y, tileSize) {
+      if (!spriteId) return false;
+      var src = manifest.spritePath.replace("{id}", String(spriteId));
+      var img = imageFor(src);
+      if (!img) return false;
+      ctx.drawImage(img, 0, 0, img.naturalWidth || manifest.tileSize,
+        img.naturalHeight || manifest.tileSize, x, y, tileSize, tileSize);
+      return true;
+    }
+    function axisPattern(size, before, after) {
+      if (size <= 1) return 0;
+      if (size === 2) return before ? 1 : 0;
+      if (size === 3) return !before ? 0 : (!after ? 2 : 1);
+      return before && after ? 3 : (before ? 1 : (after ? 2 : 0));
+    }
+    function patternIndex(def, neighborAt) {
+      var px = Math.max(1, Number(def.patternX) || 1);
+      var py = Math.max(1, Number(def.patternY) || 1);
+      function joins(dx, dy) {
+        var cid = neighborAt(dx, dy);
+        if (cid === null || cid === undefined) return false;
+        var other = manifest.tiles[String(cid)];
+        return !!other && other.family === def.family;
+      }
+      return axisPattern(py, joins(0, -1), joins(0, 1)) * px +
+        axisPattern(px, joins(-1, 0), joins(1, 0));
+    }
+    function drawAutotile(ctx, clientId, neighborAt, x, y, tileSize) {
+      var def = definitionFor(clientId);
+      if (!def || !Array.isArray(def.sprites) || !def.family) return false;
+      var index = patternIndex(def, neighborAt);
+      var spriteId = def.sprites[index] || def.sprites[0];
+      return drawSprite(ctx, spriteId, x, y, tileSize);
+    }
     function drawTile(ctx, clientId, x, y, tileSize) {
       var def = definitionFor(clientId);
       if (!def) return false;
+      if (Array.isArray(def.sprites)) {
+        var first = def.sprites.find(function (id) { return Number(id) > 0; });
+        return drawSprite(ctx, first, x, y, tileSize);
+      }
       var img = imageFor(def.src || manifest.atlas);
       if (!img) return false;
       var sw = Number(def.sw) || Number(def.width) || manifest.tileSize;
       var sh = Number(def.sh) || Number(def.height) || manifest.tileSize;
       var sx = Number(def.sx) || 0;
       var sy = Number(def.sy) || 0;
-      var dw = Number(def.drawWidth) || tileSize;
-      var dh = Number(def.drawHeight) || tileSize;
       ctx.drawImage(img, sx, sy, sw, sh,
-        x + (Number(def.offsetX) || 0), y + (Number(def.offsetY) || 0), dw, dh);
+        x + (Number(def.offsetX) || 0), y + (Number(def.offsetY) || 0),
+        Number(def.drawWidth) || tileSize, Number(def.drawHeight) || tileSize);
       return true;
     }
     return {
-      drawTile: drawTile,
-      definitionFor: definitionFor,
-      manifest: manifest,
-      clearCache: function () { imageCache = Object.create(null); }
+      drawTile: drawTile, drawAutotile: drawAutotile,
+      patternIndex: patternIndex, definitionFor: definitionFor,
+      manifest: manifest, clearCache: function () { imageCache = Object.create(null); }
     };
   }
   return { normalizeManifest: normalizeManifest, create: create };
