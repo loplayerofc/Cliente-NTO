@@ -10,3 +10,6 @@ package-lock.json
 .DS_Store
 __pycache__/
 *.pyc
+
+# sprites 8.60 extraídos localmente (não versionar)
+web/idle/assets/tiles-860/
