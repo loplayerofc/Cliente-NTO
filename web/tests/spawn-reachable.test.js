@@ -107,7 +107,7 @@ test("dados reais: o spawn de Konoha cai numa área grande e conectada", () => {
 test("zona segura: monstros nascem fora do depot e não conseguem entrar", () => {
   const rows = Array.from({ length: 101 }, () => ".".repeat(101));
   const r = buildRegion(0, 0, rows);
-  const world = WC.createWorld(r, { x: 50, y: 50, safeRadius: 10, spawnOuter: 48 });
+  const world = WC.createWorld(r, { x: 50, y: 50, safeRadius: 10, spawnOuter: 14 });
   const monster = WC.spawnMonster(world, "mouse", () => 0.99);
   assert.ok(monster, "deve encontrar um ponto de spawn fora da cidade");
   assert.equal(WC.isSafeZone(world, monster.x, monster.y), false);
