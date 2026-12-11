@@ -63,11 +63,17 @@
     function drawTiles(game, T, cols, rows, left, top) {
       var ctx = st.ctx;
       ctx.imageSmoothingEnabled = false;
-      for (var cy = 0; cy < rows; cy++) {
-        for (var cx = 0; cx < cols; cx++) {
-          var t = MC.tileAt(game.world.region, left + cx, top + cy);
+      var padX = spriteRenderer && spriteRenderer.maxObjectWidth
+        ? Math.max(0, spriteRenderer.maxObjectWidth() - 1) : 0;
+      var padY = spriteRenderer && spriteRenderer.maxObjectHeight
+        ? Math.max(0, spriteRenderer.maxObjectHeight() - 1) : 0;
+      for (var cy = -padY; cy < rows; cy++) {
+        for (var cx = -padX; cx < cols; cx++) {
+          var worldX = left + cx;
+          var worldY = top + cy;
+          var t = MC.tileAt(game.world.region, worldX, worldY);
           var neighborAt = function (dx, dy) {
-            var neighbor = MC.tileAt(game.world.region, left + cx + dx, top + cy + dy);
+            var neighbor = MC.tileAt(game.world.region, worldX + dx, worldY + dy);
             return neighbor ? neighbor.cid : null;
           };
           var spriteDrawn = t && spriteRenderer
@@ -79,7 +85,16 @@
             ctx.fillStyle = MC.tileColor(st.palette, t);
             ctx.fillRect(cx * T, cy * T, T, T);
           }
-          if (t && (t.flags & MC.FLAG_BLOCK)) {
+          var objectDrawn = false;
+          if (spriteRenderer && spriteRenderer.drawObject && game.world.region.objects) {
+            MC.objectsAt(game.world.region.objects, game.world.region, worldX, worldY)
+              .forEach(function (object) {
+                if (spriteRenderer.drawObject(ctx, object, cx * T, cy * T, T)) {
+                  objectDrawn = true;
+                }
+              });
+          }
+          if (t && (t.flags & MC.FLAG_BLOCK) && !objectDrawn) {
             // Parede/obstáculo: topo claro e base escura, para dar volume.
             var e = Math.max(2, Math.round(T * 0.08));
             ctx.fillStyle = "rgba(0,0,0,0.30)";
