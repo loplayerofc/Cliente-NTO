@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 // Parser DAT 8.60 estendido: quatro contagens u16, atributos terminados em
-// 0xFF, sprite IDs u32. Gera apenas o índice dos itens de chão para o mapa.
+// 0xFF, sprite IDs u32. Gera índices de chão e de objetos usados no mapa.
 const fs = require("node:fs");
 const path = require("node:path");
 const U16 = new Set([0, 8, 9, 25, 28, 29, 32, 34]);
