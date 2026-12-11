@@ -96,3 +96,24 @@ test("os 4 corpos existem no disco e estão no catálogo", () => {
     assert.ok(fs.existsSync(path.join(base, CAT.corpos[r])), "falta " + CAT.corpos[r]);
   });
 });
+
+test("olhos: estilo e cor entram como camada de pixels, depois do corpo", () => {
+  const camadas = P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [], rank: "aluno", olhos: "afiado", corOlhos: 1 });
+  assert.deepEqual(camadas.map((c) => c.camada), ["corpo", "olhos", "cabelo"]);
+  assert.equal(camadas[1].cor, CAT.coresOlhos[1]);
+  assert.equal(camadas[1].pixels.length, 4);
+});
+
+test("olhos inválidos são recusados; sem olhos na escolha, não há camada de olhos", () => {
+  const r = P.validarEscolha(CAT, { cabelo: "curto", corCabelo: 0, addons: [], olhos: "nada", corOlhos: 99 });
+  assert.ok(r.erros.some((e) => /estilo de olhos inválido/.test(e)));
+  assert.ok(r.erros.some((e) => /cor de olhos inválida/.test(e)));
+  const semOlhos = P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [] });
+  assert.ok(!semOlhos.some((c) => c.camada === "olhos"));
+});
+
+test("catálogo rejeita pixel de olho fora do quadro", () => {
+  const c = copia();
+  c.olhos[0].pixels.push([64, 3]);
+  assert.throws(() => P.validarCatalogo(c), /pixel de olho fora do quadro/);
+});
