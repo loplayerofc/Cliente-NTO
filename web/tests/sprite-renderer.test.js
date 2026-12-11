@@ -32,3 +32,23 @@ test("não tenta desenhar sprite inexistente", () => {
   assert.equal(renderer.drawTile(ctx, 999, 0, 0, 32), false);
   assert.equal(called, false);
 });
+
+test("seleciona variação 3x3 de acordo com vizinhos cardeais", () => {
+  const renderer = Renderer.create({ manifest: { tiles: {
+    "4515": { family: "grass", patternX: 3, patternY: 3, sprites: [1,2,3,4,5,6,7,8,9] },
+    "4516": { family: "grass", patternX: 3, patternY: 3, sprites: [11,12,13,14,15,16,17,18,19] },
+    "103": { family: "dirt", patternX: 4, patternY: 3, sprites: new Array(12).fill(20) }
+  } } });
+  const neighbors = { "-1,0": null, "1,0": 4515, "0,-1": 4515, "0,1": null };
+  assert.equal(renderer.patternIndex(renderer.definitionFor(4515),
+    (dx,dy) => neighbors[dx+","+dy] ?? null), 6);
+  assert.equal(renderer.patternIndex(renderer.definitionFor(4515), () => null), 0);
+});
+
+test("famílias diferentes não se conectam no autotile", () => {
+  const renderer = Renderer.create({ manifest: { tiles: {
+    "4515": { family: "grass", patternX: 3, patternY: 3, sprites: [1,2,3,4,5,6,7,8,9] },
+    "103": { family: "dirt", patternX: 4, patternY: 3, sprites: new Array(12).fill(20) }
+  } } });
+  assert.equal(renderer.patternIndex(renderer.definitionFor(4515), () => 103), 0);
+});
