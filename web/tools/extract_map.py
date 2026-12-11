@@ -17,10 +17,14 @@ Uso:
     python3 web/tools/extract_map.py --x 2050 --y 2038 --r 400 --z 4 5 6 7 8
 
 Saída em web/idle/data/world/:
-    meta.json    { x0, y0, w, h, floors:[{z,file,tiles}], towns, waypoints }
-    towns.json   { towns:[...] } (mesmos dados de meta.towns)
-    z<z>.bin     u32 x0,u32 y0,u32 w,u32 h + w*h*(u16 clientId, u8 flags)
-                 flags: bit0 = item bloqueante, bit1 = líquido
+    meta.json           { x0, y0, w, h, floors:[...], towns, waypoints }
+    towns.json          { towns:[...] } (mesmos dados de meta.towns)
+    z<z>.bin            u32 x0,u32 y0,u32 w,u32 h + w*h*(u16 clientId, u8 flags)
+    z<z>.objects.bin    NTOB v1: header 28 bytes + registros de 10 bytes
+                        tileIndex u32, serverId u16, clientId u16, flags u16
+    flags: bit0 = item bloqueante, bit1 = líquido
+    O arquivo z<z>.bin permanece compatível; objetos desconhecidos mantêm serverId
+    e usam clientId=0 até serem mapeados em items.json.
 """
 import argparse
 import collections
