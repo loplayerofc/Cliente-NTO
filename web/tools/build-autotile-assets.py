@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--world", type=Path, default=DEFAULT_WORLD,
                     help="Pasta com z*.objects.bin gerados por extract_map.py")
     args = ap.parse_args()
+    args.manifest.parent.mkdir(parents=True, exist_ok=True)
     index_path = args.manifest.with_suffix(".dat-index.tmp.json")
     objects_path = args.manifest.with_suffix(".objects-index.tmp.json")
     ids_path = args.manifest.with_suffix(".objects-ids.tmp.json")
