@@ -45,6 +45,35 @@ test("não tenta desenhar sprite inexistente", () => {
   assert.equal(called, false);
 });
 
+test("desenha cada célula de um objeto multi-tile na posição ancorada", () => {
+  const OriginalImage = global.Image;
+  global.Image = class {
+    constructor() {
+      this.complete = true;
+      this.naturalWidth = 32;
+      this.naturalHeight = 32;
+    }
+    set src(value) { this._src = value; }
+  };
+  try {
+    const renderer = Renderer.create({ manifest: {
+      spritePath: "sprite_{id}.png",
+      objects: { "100": { width: 2, height: 1, layers: 1, sprites: [11, 12] } }
+    } });
+    const calls = [];
+    const ctx = { drawImage: (...args) => calls.push(args) };
+    assert.equal(renderer.drawObject(ctx, { clientId: 100 }, 64, 96, 32), true);
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0][5], 32);
+    assert.equal(calls[0][6], 96);
+    assert.equal(calls[1][5], 64);
+    assert.equal(calls[1][6], 96);
+  } finally {
+    if (OriginalImage === undefined) delete global.Image;
+    else global.Image = OriginalImage;
+  }
+});
+
 test("seleciona variação 3x3 de acordo com vizinhos cardeais", () => {
   const renderer = Renderer.create({ manifest: { tiles: {
     "4515": { family: "grass", patternX: 3, patternY: 3, sprites: [1,2,3,4,5,6,7,8,9] },
