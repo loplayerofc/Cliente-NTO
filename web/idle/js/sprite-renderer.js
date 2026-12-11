@@ -86,9 +86,44 @@
         Number(def.drawWidth) || tileSize, Number(def.drawHeight) || tileSize);
       return true;
     }
+    function objectDefinitionFor(clientId) {
+      return manifest.objects[String(clientId)] || null;
+    }
+    function drawObject(ctx, object, x, y, tileSize) {
+      var def = object && objectDefinitionFor(object.clientId);
+      if (!def || !Array.isArray(def.sprites)) return false;
+      var width = Math.max(1, Number(def.width) || 1);
+      var height = Math.max(1, Number(def.height) || 1);
+      var layers = Math.max(1, Number(def.layers) || 1);
+      var drawn = false;
+      var originX = x - (width - 1) * tileSize;
+      var originY = y - (height - 1) * tileSize;
+      // A primeira combinação de padrão/fase é a representação estática do item.
+      // Cada célula 32x32 ocupa seu próprio sprite no DAT, não uma imagem ampliada.
+      for (var layer = 0; layer < layers; layer++) {
+        for (var row = 0; row < height; row++) {
+          for (var col = 0; col < width; col++) {
+            var spriteId = def.sprites[layer * width * height + row * width + col];
+            if (drawSprite(ctx, spriteId, originX + col * tileSize,
+                originY + row * tileSize, tileSize)) drawn = true;
+          }
+        }
+      }
+      return drawn;
+    }
+    function maxObjectDimension(field) {
+      var max = 1;
+      Object.keys(manifest.objects).forEach(function (id) {
+        max = Math.max(max, Number(manifest.objects[id][field]) || 1);
+      });
+      return max;
+    }
     return {
-      drawTile: drawTile, drawAutotile: drawAutotile,
+      drawTile: drawTile, drawAutotile: drawAutotile, drawObject: drawObject,
       patternIndex: patternIndex, definitionFor: definitionFor,
+      objectDefinitionFor: objectDefinitionFor,
+      maxObjectWidth: function () { return maxObjectDimension("width"); },
+      maxObjectHeight: function () { return maxObjectDimension("height"); },
       manifest: manifest, clearCache: function () { imageCache = Object.create(null); }
     };
   }
