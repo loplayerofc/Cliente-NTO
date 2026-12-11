@@ -1,0 +1,17 @@
+{
+  "source": "Tibia 8.60 SPR/DAT local",
+  "tileSize": 32,
+  "families": {
+    "grass": [4515, 10736, 10737, 10738, 106, 1019],
+    "dirt": [101, 103, 11403, 17954, 351, 11471],
+    "stone": [1128, 13696, 16757, 409, 429, 410],
+    "water": [4609, 4610, 4611, 4612, 4613, 4614, 4653, 4654, 4655, 6869, 13278, 800],
+    "wood": [1224, 1197, 8767],
+    "sand": [231]
+  },
+  "notes": [
+    "Seleção inicial prioriza chão frequente e variações de grama, terra, pedra, água, madeira e areia.",
+    "O gerador usa padrões X/Y e sprite IDs reais do DAT; sprites com ID zero são ignorados.",
+    "PNGs extraídos permanecem locais e não são versionados."
+  ]
+}
