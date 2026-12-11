@@ -35,6 +35,13 @@
   // Tamanho mínimo de componente para nascer (evita bolsões fechados do mapa).
   var MIN_COMPONENT = 200;
 
+  // Zonas seguras opcionais (ex.: depot de Konoha). Monstros não nascem
+  // nem entram nelas; o jogador continua livre para atravessar a cidade.
+  function isSafeZone(world, x, y) {
+    var z = world && world.safeZone;
+    return !!(z && Math.max(Math.abs(x - z.x), Math.abs(y - z.y)) <= z.radius);
+  }
+
   function createWorld(region, spawn) {
     MC.components(region);
     // Nasce no tile mais próximo que pertence a uma área grande e conectada.
@@ -44,6 +51,10 @@
       region: region,
       spawn: { x: start.x, y: start.y },
       comp: start.comp,
+      safeZone: spawn.safeRadius > 0 ? {
+        x: spawn.x, y: spawn.y, radius: spawn.safeRadius,
+        spawnOuter: spawn.spawnOuter || (spawn.safeRadius + 18)
+      } : null,
       player: { x: start.x, y: start.y },
       monsters: [],
       npcs: []
@@ -73,15 +84,18 @@
     return false;
   }
 
-  function canEnter(world, x, y) {
-    return MC.isWalkable(world.region, x, y) && !occupied(world, x, y);
+  function canEnter(world, x, y, ent) {
+    if (!MC.isWalkable(world.region, x, y) || occupied(world, x, y)) return false;
+    // Entidades com home são monstros; não podem invadir o perímetro seguro.
+    if (ent && ent.home && isSafeZone(world, x, y)) return false;
+    return true;
   }
 
   // Move `ent` por (dx, dy) se o destino estiver livre.
   function moveBy(world, ent, dx, dy) {
     var nx = ent.x + dx;
     var ny = ent.y + dy;
-    if (!canEnter(world, nx, ny)) return false;
+    if (!canEnter(world, nx, ny, ent)) return false;
     ent.x = nx;
     ent.y = ny;
     return true;
@@ -108,7 +122,8 @@
         var key = nx + "," + ny;
         if (seen[key]) continue;
         var isGoal = nx === tx && ny === ty;
-        if (!isGoal && !canEnter(world, nx, ny)) continue;
+        if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
+        if (isGoal && ent.home && isSafeZone(world, nx, ny)) continue;
         seen[key] = true;
         var first = cur.first || { dx: dx, dy: dy };
         if (isGoal) return first;
@@ -158,14 +173,25 @@
   function spawnMonster(world, id, rng) {
     if (world.monsters.length >= TUNE.MAX_MONSTERS) return null;
     var p = world.player;
-    for (var tries = 0; tries < 60; tries++) {
-      var span = TUNE.SPAWN_MAX - TUNE.SPAWN_MIN;
+    var safe = world.safeZone;
+    var playerInsideSafe = isSafeZone(world, p.x, p.y);
+    for (var tries = 0; tries < 120; tries++) {
+      var anchorX = playerInsideSafe ? safe.x : p.x;
+      var anchorY = playerInsideSafe ? safe.y : p.y;
+      var span = playerInsideSafe
+        ? Math.max(1, safe.spawnOuter)
+        : (TUNE.SPAWN_MAX - TUNE.SPAWN_MIN);
       var dx = Math.floor(rng() * (span * 2 + 1)) - span;
       var dy = Math.floor(rng() * (span * 2 + 1)) - span;
       var d = Math.max(Math.abs(dx), Math.abs(dy));
-      if (d < TUNE.SPAWN_MIN) continue;
-      var x = p.x + dx;
-      var y = p.y + dy;
+      if (playerInsideSafe) {
+        if (d < safe.radius + 3 || d > safe.spawnOuter) continue;
+      } else if (d < TUNE.SPAWN_MIN || d > TUNE.SPAWN_MAX) {
+        continue;
+      }
+      var x = anchorX + dx;
+      var y = anchorY + dy;
+      if (isSafeZone(world, x, y)) continue;
       // Só nasce no mesmo componente do jogador: monstro inalcançável não serve para caça.
       if (MC.componentAt(world.region, x, y) !== world.comp) continue;
       // Só nasce se o jogador achar caminho até ele (muro longo separa áreas do mesmo componente).
@@ -203,6 +229,7 @@
     nearestMonster: nearestMonster,
     nearestReachable: nearestReachable,
     MIN_COMPONENT: MIN_COMPONENT,
+    isSafeZone: isSafeZone,
     removeMonster: removeMonster,
     spawnMonster: spawnMonster,
     wander: wander
