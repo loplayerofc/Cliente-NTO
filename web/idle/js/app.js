@@ -1,38 +1,59 @@
-/* Narutibia Idle — interface (criação, painel, jogo com HUD, mochila e árvore shuriken). */
+/* Narutibia Idle — interface: criação, painel, jogo (mapa de Konoha com HUD), mochila e árvore shuriken.
+ * Toda a lógica está em GameCore/ShinobiSystem/IdleEngine; aqui só há DOM e eventos. */
 (function () {
   "use strict";
 
   var S = window.ShinobiSystem;
-  var E = window.IdleEngine;
-  var INV = window.InventoryCore;
-  var DROP = window.DropCore;
+  var IE = window.IdleEngine;
+  var IC = window.InventoryCore;
+  var DC = window.DropCore;
+  var GC = window.GameCore;
+  var MC = window.MapCore;
+  var MV = window.MapView;
+  var CC = window.CombatCore;
+  var WC = window.WorldCore;
+  var DevPanel = window.DevPanel;
+  var PC = window.PersonagemCore;
 
-  // PLACEHOLDER: estilos e cores disponíveis na criação
+  // Estilos de cabelo, cores e addons vêm de data/personagem/catalogo.json (preenchido em loadData).
   var CFG = {
-    hairStyles: ["curto", "longo", "espetado"],
-    eyeStyles: ["normal", "afiado"]
+    hairStyles: [],
+    hairColors: [],
+    addons: [],
+    addonCosts: {},
+    eyeStyles: [],
+    eyeColors: []
   };
 
   var LABELS = {
-    village: { vila1: "Vila 1", vila2: "Vila 2", vila3: "Vila 3", vila4: "Vila 4", vila5: "Vila 5" },
-    rank: { aluno: "Aluno", genin: "Genin", chunin: "Chunin", jounin: "Jounin" },
-    element: { fogo: "Fogo", agua: "Água", vento: "Vento", terra: "Terra", raio: "Raio" },
-    stage: { iniciante: "Iniciante", intermediario: "Intermediário", avancado: "Avançado", mestre: "Mestre" }
+    rank: S.RANK_LABEL,
+    village: S.VILLAGE_LABEL,
+    element: S.ELEMENT_LABEL,
+    stage: S.STAGE_LABEL
   };
 
-  var TOWN_TUTORIAL = S.TOWN.TUTORIAL;
   var LOG_MAX = 50;
+  var TICK_MS = 200;
+  var MAX_DT_MS = 1000;   // evita saltos grandes quando a aba fica em segundo plano
+  var KONOHA = S.TOWN.KONOHA;
+  var TUTORIAL = S.TOWN.TUTORIAL;
+  var WORLD_FILE = "data/world/z7.bin";   // Konoha (andar 7: andar de caminhada da vila)
+  var KONOHA_SPAWN = { x: 2051, y: 2038 };
 
-  var game = {
-    character: null,
-    run: null,
-    inv: null,
+  var app = {
+    character: null,   // ShinobiSystem
+    g: null,           // GameCore (partida em Konoha)
+    inv: null,         // inventário (usado antes da partida e na mochila)
+    catalog: null,
+    byId: {},
+    table: null,
+    palette: {},
+    region: null,      // mapa de Konoha (MapCore)
+    view: null,        // MapView
     last: 0,
     timer: null,
-    selected: -1,
-    catalog: null,       // items-catalog.json
-    byId: {},            // itemId -> item do catalogo
-    table: null          // drop-table.json (tabela de saque)
+    raf: 0,
+    selected: -1
   };
 
   function $(id) { return document.getElementById(id); }
@@ -45,6 +66,7 @@
     ["screen-create", "screen-main", "screen-tree", "screen-map"].forEach(function (s) {
       $(s).classList.toggle("hidden", s !== id);
     });
+    if (id === "screen-map") startDrawLoop(); else stopDrawLoop();
   }
 
   // form.name é propriedade nativa do formulário: acessar por namedItem.
@@ -67,16 +89,20 @@
   }
 
   function itemName(sid) {
-    var it = game.byId[sid];
+    var it = app.byId[sid];
     return it ? it.name : "Item #" + sid;
   }
 
   function itemIcon(sid) {
-    var it = game.byId[sid];
+    var it = app.byId[sid];
     return it ? it.icon : "";
   }
 
-  // ---------- Log (painel e console do jogo) ----------
+  function rankIdx(c) {
+    return Math.max(0, S.RANKS.indexOf(c.rank));
+  }
+
+  // ---------- Registro (painel e chat do jogo) ----------
 
   function log(text) {
     ["log", "game-log"].forEach(function (id) {
@@ -88,28 +114,113 @@
     });
   }
 
-  // ---------- Catálogo de itens ----------
+  // ---------- Dados (catálogo, saque, paleta e mapa) ----------
 
-  function loadCatalog() {
-    var cat = fetch("data/items-catalog.json")
-      .then(function (r) {
-        if (!r.ok) throw new Error("catálogo não encontrado (" + r.status + ")");
-        return r.json();
-      })
-      .then(function (cat) {
-        game.catalog = cat;
-        game.byId = {};
-        cat.items.forEach(function (it) {
-          game.byId[it.id] = it;
-        });
+  function getJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(url + " (" + r.status + ")");
+      return r.json();
+    });
+  }
+
+  // Preenche as opções de criação a partir do catálogo do personagem.
+  function fillCreateOptions(catalog) {
+    var form = $("create-form");
+    var hair = field(form, "hairStyle");
+    hair.innerHTML = "";
+    catalog.cabelos.forEach(function (h) {
+      hair.add(new Option(h.nome, h.id));
+    });
+    var color = field(form, "hairColor");
+    color.innerHTML = "";
+    catalog.coresCabelo.forEach(function (hex, i) {
+      var opt = new Option("Cor " + (i + 1), String(i));
+      opt.style.background = hex;
+      color.add(opt);
+    });
+    var box = $("addon-hidden");
+    box.querySelectorAll("label").forEach(function (el) { el.remove(); });
+    catalog.addons.forEach(function (a) {
+      var lab = document.createElement("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.name = "addon" + a.slot;
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + a.nome + (a.custo === 0 ? " (grátis)" : " (" + a.custo + " PP)")));
+      box.appendChild(lab);
+    });
+    CFG.hairStyles = catalog.cabelos.map(function (h) { return h.id; });
+    CFG.hairColors = catalog.coresCabelo.slice();
+    CFG.addons = catalog.addons.slice();
+    var eyeSel = field(form, "eyeStyle");
+    eyeSel.innerHTML = "";
+    catalog.olhos.forEach(function (o) { eyeSel.add(new Option(o.nome, o.id)); });
+    var eyeCol = field(form, "eyeColor");
+    eyeCol.innerHTML = "";
+    catalog.coresOlhos.forEach(function (hex, i) {
+      var opt = new Option("Cor " + (i + 1), String(i));
+      opt.style.background = hex;
+      eyeCol.add(opt);
+    });
+    CFG.eyeStyles = catalog.olhos.map(function (o) { return o.id; });
+    CFG.eyeColors = catalog.coresOlhos.slice();
+    if (window.CreateUI) window.CreateUI.build(catalog, form, $("create-preview"));
+    CFG.addonCosts = {};
+    catalog.addons.forEach(function (a) { CFG.addonCosts[a.slot] = a.custo; });
+  }
+
+  // Pré-carrega as imagens do personagem. Falha de uma imagem não derruba o jogo.
+  function loadPersonagemImages(catalog) {
+    var PC = window.PersonagemCore;
+    var files = PC.arquivos(catalog);
+    return Promise.all(files.map(function (f) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        var feito = false;
+        function fim(par) { if (!feito) { feito = true; resolve(par); } }
+        img.onload = function () { fim([f, img]); };
+        img.onerror = function () { fim([f, null]); };
+        setTimeout(function () { fim([f, null]); }, 3000); // sem travar se o navegador não disparar onload
+        img.src = f;
       });
-    var table = fetch("data/drop-table.json")
-      .then(function (r) {
-        if (!r.ok) throw new Error("tabela de saque não encontrada (" + r.status + ")");
-        return r.json();
+    })).then(function (pares) {
+      var mapa = {};
+      pares.forEach(function (par) { if (par[1]) mapa[par[0]] = par[1]; });
+      return mapa;
+    });
+  }
+
+  function loadData() {
+    return Promise.all([
+      getJson("data/personagem/catalogo.json"),
+      getJson("data/items-catalog.json"),
+      getJson("data/drop-table.json"),
+      getJson("data/palette.json"),
+      fetch(WORLD_FILE).then(function (r) {
+        if (!r.ok) throw new Error(WORLD_FILE + " (" + r.status + ")");
+        return r.arrayBuffer();
       })
-      .then(function (t) { game.table = t; });
-    return Promise.all([cat, table]).catch(function (err) {
+    ]).then(function (res) {
+      var personagem = res[0];
+      PC.validarCatalogo(personagem);
+      fillCreateOptions(personagem);
+      app.personagemCatalog = personagem;
+      app.catalog = res[1];
+      app.byId = {};
+      res[1].items.forEach(function (it) { app.byId[it.id] = it; });
+      app.table = res[2];
+      app.palette = res[3];
+      app.region = MC.parseRegion(new Uint8Array(res[4]));
+      app.dataOk = true;
+      initView();
+      startDev();
+      // As imagens do personagem entram quando carregarem; o jogo não espera por elas.
+      loadPersonagemImages(personagem).then(function (imgs) {
+        app.personagemImgs = imgs;
+        app.view.setPersonagem(personagem, imgs);
+        if (window.CreateUI) window.CreateUI.setImagens(imgs);
+      });
+    }).catch(function (err) {
       log("Dados indisponíveis: " + err.message);
     });
   }
@@ -119,10 +230,8 @@
   function initCreate() {
     var form = $("create-form");
     fillSelect(field(form, "village"), S.VILLAGES, LABELS.village);
-    fillSelect(field(form, "hairStyle"), CFG.hairStyles);
-    fillSelect(field(form, "eyeStyle"), CFG.eyeStyles);
 
-    $("create-form").addEventListener("submit", function (e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target;
       var input = {
@@ -131,155 +240,334 @@
         hairStyle: field(f, "hairStyle").value,
         eyeStyle: field(f, "eyeStyle").value,
         hairColor: Number(field(f, "hairColor").value),
-        eyeColor: Number(field(f, "eyeColor").value)
+        eyeColor: Number(field(f, "eyeColor").value),
+        addons: CFG.addons.filter(function (a) {
+          var cb = f.elements.namedItem("addon" + a.slot);
+          return cb && cb.checked;
+        }).map(function (a) { return a.slot; }),
+        // PLACEHOLDER: dois elementos escolhidos na criação
+        elements: ["fogo", "raio"]
       };
       try {
-        game.character = S.createCharacter(input, CFG);
+        app.character = S.createCharacter(input, CFG);
       } catch (err) {
         $("create-error").textContent = (err.details || [err.message]).join(" • ");
         return;
       }
       $("create-error").textContent = "";
-      game.run = E.createRun();
-      game.inv = INV.createInventory();
-      game.selected = -1;
-      game.last = Date.now();
+      app.g = null;
+      app.inv = IC.createInventory();
+      app.selected = -1;
+      app.last = Date.now();
       $("log").innerHTML = "";
       $("game-log").innerHTML = "";
       log("Shinobi criado. Você começa na vila de treinamento.");
+      log("Para treinar, vá para Konoha.");
       renderMain();
-      renderGame();
       renderInventory();
       showScreen("screen-main");
-      if (!game.timer) game.timer = setInterval(tick, 500);
+      if (!app.timer) app.timer = setInterval(tick, TICK_MS);
     });
   }
 
-  // ---------- Loop idle ----------
+  // ---------- Entrar em Konoha / partida ----------
+
+  function enterKonoha() {
+    if (!app.dataOk) {
+      log("Mapa ainda não carregou. Recarregue a página.");
+      return false;
+    }
+    app.character.townId = KONOHA;
+    app.g = GC.createGame({
+      character: app.character,
+      region: app.region,
+      spawn: KONOHA_SPAWN,
+      table: app.table,
+      inv: app.inv,
+      rng: Math.random
+    });
+    log("Você chegou a Konoha.");
+    return true;
+  }
+
+  // ---------- Loop ----------
 
   function tick() {
-    if (!game.character) return;
+    if (!app.character) return;
     var now = Date.now();
-    var dt = (now - game.last) / 1000;
-    game.last = now;
+    var dt = Math.min(MAX_DT_MS, now - app.last);
+    app.last = now;
 
-    var events = E.tick(game.character, game.run, dt);
-    events.forEach(handleEvent);
+    if (app.g && app.character.townId === KONOHA) {
+      GC.refreshStats(app.g);
+      var events = GC.tick(app.g, dt);
+      events.forEach(handleEvent);
+    }
 
     renderMain();
-    if (isVisible("screen-tree")) renderTree();
     if (isVisible("screen-map")) renderGame();
+    if (isVisible("screen-tree")) renderTree();
   }
 
   function handleEvent(ev) {
-    if (ev.type === "etapa") {
-      log("Etapa " + ev.total + " concluída.");
-      var rankIdx = Math.max(0, S.RANKS.indexOf(game.character.rank));
-      var gold = DROP.ouroDaEtapa(ev.total, rankIdx);
-      INV.addGold(game.inv, gold);
-      log("+" + gold + " de ouro.");
-      if (game.table && Math.random() < game.table.rules.itemChancePerEtapa) {
-        var loot = DROP.sortearSaque(game.table, ev.total, rankIdx, Math.random);
-        if (loot) {
-          var res = INV.addItem(game.inv, loot.itemId, loot.count, loot.rarity);
-          var name = itemName(loot.itemId) + (loot.rarity !== "comum" ? " (" + loot.rarity + ")" : "");
-          if (res.added === 0) log("Mochila cheia: " + name + " ficou no chão.");
-          else log("Você encontrou: " + name + ".");
-        }
-      }
-      renderInventory();
-    } else if (ev.type === "saga") {
-      log("Saga concluída: " + ev.name + " (total " + ev.total + ").");
-    } else if (ev.type === "rank") {
-      log("Novo rank: " + LABELS.rank[ev.rank] + "!");
+    switch (ev.type) {
+      case "morte_monstro":
+        log(ev.name + " derrotado.");
+        break;
+      case "ouro":
+        log("+" + ev.amount + " de ouro.");
+        renderInventory();
+        break;
+      case "drop":
+        log("Você encontrou: " + itemName(ev.itemId) +
+          (ev.rarity !== "comum" ? " (" + ev.rarity + ")" : "") + ".");
+        renderInventory();
+        break;
+      case "aviso":
+        log(ev.text + ".");
+        break;
+      case "conversa":
+        log("Você fala com " + ev.npc + ".");
+        break;
+      case "habilidade":
+        log("Fusão ativada: " + ev.label + " (próximo golpe em dobro).");
+        break;
+      case "caca":
+        log(ev.on ? "Caça automática ligada." : "Caça automática desligada.");
+        break;
+      case "morte_jogador":
+        log("Você caiu e voltou ao spawn.");
+        break;
+      case "etapa":
+        log("Etapa " + ev.total + " concluída.");
+        break;
+      case "saga":
+        log("Saga concluída: " + ev.name + " (total " + ev.total + ").");
+        break;
+      case "rank":
+        log("Novo rank: " + LABELS.rank[ev.rank] + "!");
+        break;
+      default:
+        break;
     }
   }
 
   // ---------- Painel principal ----------
 
+  function missionDescription(run) {
+    var m = IE.missionAt(run);
+    if (m.type === "talk") {
+      var npc = app.g ? WC.npcById(app.g.world, m.npc) : null;
+      return "Fale com " + (npc ? npc.name : m.npc) + " (missão " + m.number + " da saga " + m.saga + ").";
+    }
+    var names = m.monsters.map(function (id) { return CC.monsterDef(id).name; }).join(" ou ");
+    return "Derrote " + m.need + " de: " + names + " (" + m.progress + "/" + m.need + ").";
+  }
+
   function renderMain() {
-    var c = game.character;
+    var c = app.character;
     var counters = c.tree.counters;
+    var run = app.g ? app.g.run : IE.createRun();
     $("char-name").textContent = c.name;
     $("char-info").textContent =
       "Nível " + c.level + " • " + LABELS.rank[c.rank] + " • " + LABELS.village[c.village];
-    $("portrait").src = "assets/rank-" + c.rank + ".png";
-    $("mission-bar").style.width = pct(game.run.progress / E.ETAPA_SECONDS);
-    $("mission-text").textContent = E.missionText(counters.etapas);
-    $("location").textContent =
-      c.townId === TOWN_TUTORIAL ? "Local: vila de treinamento (tutorial)" : "Local: Konoha";
-    $("btn-konoha").classList.toggle("hidden", c.townId !== TOWN_TUTORIAL);
+    setPortrait("portrait", c);
+    $("mission-bar").style.width = pct(missionProgress(run));
+    $("mission-text").textContent = c.townId === KONOHA ? missionDescription(run) : "Treinamento na vila (tutorial).";
+    $("location").textContent = c.townId === TUTORIAL
+      ? "Local: vila de treinamento (tutorial)"
+      : "Local: Konoha";
+    $("btn-konoha").classList.toggle("hidden", c.townId !== TUTORIAL);
     $("c-etapas").textContent = counters.etapas;
     $("c-sagas").textContent = counters.sagas;
     $("c-ranks").textContent = counters.ranks;
     $("c-points").textContent = S.available(c.tree);
+    $("c-pp").textContent = c.tree.pp;
+  }
+
+  function missionProgress(run) {
+    var m = IE.missionAt(run);
+    return m.need ? m.progress / m.need : 0;
   }
 
   // ---------- Jogo (HUD em estilo Tibia) ----------
 
   function renderGame() {
-    var c = game.character;
+    var c = app.character;
     var counters = c.tree.counters;
-    $("game-portrait").src = "assets/rank-" + c.rank + ".png";
+    var run = app.g ? app.g.run : IE.createRun();
+    setPortrait("game-portrait", c);
     $("game-name").textContent = c.name;
     $("game-info").textContent =
       "Nível " + c.level + " • " + LABELS.rank[c.rank] + " • " + LABELS.village[c.village];
-    $("game-bar-etapa").style.width = pct(game.run.progress / E.ETAPA_SECONDS);
-    $("game-bar-saga").style.width = pct(game.run.stepInSaga / E.ETAPAS_PER_SAGA);
+    $("game-bar-etapa").style.width = pct(missionProgress(run));
+    $("game-bar-saga").style.width = pct(run.missionIndex / IE.MISSIONS_PER_SAGA);
     $("game-bar-rank").style.width = c.rank === "jounin"
       ? "100%"
-      : pct((counters.sagas % E.SAGAS_PER_RANK) / E.SAGAS_PER_RANK);
+      : pct((counters.sagas % IE.SAGAS_PER_RANK) / IE.SAGAS_PER_RANK);
     $("game-points").textContent = S.available(c.tree);
-    $("inv-gold").textContent = game.inv.gold;
+    $("hud-level").textContent = c.level;
+    $("inv-gold").textContent = app.inv.gold;
+    $("hp-bar").style.width = app.g ? pct(app.g.hp / app.g.hpMax) : "100%";
+    $("hp-text").textContent = app.g ? app.g.hp + " / " + app.g.hpMax : "";
+    $("btn-hunt").classList.toggle("on", !!(app.g && app.g.hunt));
+    $("btn-hunt").setAttribute("aria-pressed", app.g && app.g.hunt ? "true" : "false");
+    renderNpcAction();
+    renderSkills();
+  }
+
+  // Botão "Falar" aparece quando um NPC está ao alcance.
+  function nearestNpc() {
+    if (!app.g) return null;
+    var p = app.g.world.player;
+    var best = null;
+    app.g.world.npcs.forEach(function (n) {
+      var d = CC.dist(p, n);
+      if (d <= GC.TALK_RANGE && (!best || d < best.d)) best = { npc: n, d: d };
+    });
+    return best ? best.npc : null;
+  }
+
+  function renderNpcAction() {
+    var npc = nearestNpc();
+    var btn = $("btn-talk");
+    btn.classList.toggle("hidden", !npc);
+    if (npc) btn.textContent = "Falar com " + npc.name + " (T)";
+  }
+
+  // Fusões ativas equipadas: botões F1 e F2, com recarga.
+  function renderSkills() {
+    var bar = $("skill-bar");
+    if (!app.g) { bar.innerHTML = ""; return; }
+    var ids = GC.activeSkills(app.g);
+    if (bar.dataset.key !== ids.join("|")) {
+      bar.dataset.key = ids.join("|");
+      bar.innerHTML = "";
+      ids.forEach(function (id, i) {
+        var b = document.createElement("button");
+        b.className = "mode-btn skill";
+        b.setAttribute("data-skill", id);
+        var label = (S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id).slice(0, 8);
+        b.textContent = label;
+        b.setAttribute("data-label", label);
+        b.title = (S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id) + " (F" + (i + 1) + ")";
+        b.addEventListener("click", function () { useSkill(id); });
+        bar.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(bar.children, function (b) {
+      var cd = GC.skillCooldownMs(app.g, b.getAttribute("data-skill"));
+      b.disabled = cd > 0;
+      b.textContent = cd > 0 ? Math.ceil(cd / 1000) + "s" : b.getAttribute("data-label");
+    });
+  }
+
+  function useSkill(id) {
+    if (!app.g) return;
+    GC.useSkill(app.g, id).forEach(handleEvent);
+    renderGame();
+  }
+
+  function talkNearest() {
+    if (!app.g) return;
+    var npc = nearestNpc();
+    if (!npc) { log("Nenhum NPC por perto."); return; }
+    GC.talk(app.g, npc.id).forEach(handleEvent);
+    renderMain();
+  }
+
+  function toggleHunt() {
+    if (!app.g) return;
+    GC.setHunt(app.g, !app.g.hunt).forEach(handleEvent);
+    renderGame();
+  }
+
+  function walk(dx, dy) {
+    if (!app.g) return;
+    GC.move(app.g, dx, dy).forEach(handleEvent);
+  }
+
+  // Desenho contínuo do mapa enquanto a tela de jogo está aberta.
+  function drawFrame() {
+    if (!isVisible("screen-map")) { app.raf = 0; return; }
+    if (app.view && app.g) {
+      app.view.draw(app.g);
+      $("map-info").textContent = "Abates: " + app.g.kills + " • Mortes: " + app.g.deaths;
+    }
+    app.raf = requestAnimationFrame(drawFrame);
+  }
+
+  function startDrawLoop() {
+    if (!app.raf) app.raf = requestAnimationFrame(drawFrame);
+  }
+
+  function stopDrawLoop() {
+    if (app.raf) cancelAnimationFrame(app.raf);
+    app.raf = 0;
   }
 
   // ---------- Mochila ----------
 
+  function slotElement(i, s, keyLabel) {
+    var d = document.createElement("div");
+    d.className = "slot" + (i === app.selected ? " selected" : "");
+    if (keyLabel) d.setAttribute("data-key", keyLabel);
+    if (s) {
+      var img = document.createElement("img");
+      img.src = itemIcon(s.sid);
+      img.alt = itemName(s.sid);
+      d.appendChild(img);
+      var frameKey = DC.FRAME[s.rarity];
+      if (frameKey && app.catalog && app.catalog.rarity[frameKey]) {
+        var fr = document.createElement("img");
+        fr.className = "frame";
+        fr.src = app.catalog.rarity[frameKey];
+        fr.alt = "";
+        d.appendChild(fr);
+      }
+      if (s.count > 1) {
+        var n = document.createElement("span");
+        n.className = "count";
+        n.textContent = s.count;
+        d.appendChild(n);
+      }
+      d.title = itemName(s.sid) + (s.count > 1 ? " x" + s.count : "");
+    }
+    d.addEventListener("click", function () {
+      app.selected = i;
+      renderInventory();
+    });
+    return d;
+  }
+
   function renderInventory() {
-    if (!game.inv) return;
+    if (!app.inv) return;
     var grid = $("inv-grid");
     grid.innerHTML = "";
     var used = 0;
-
-    game.inv.slots.forEach(function (s, i) {
-      var d = document.createElement("div");
-      d.className = "slot" + (i === game.selected ? " selected" : "");
-      if (s) {
-        used += 1;
-        var img = document.createElement("img");
-        img.src = itemIcon(s.sid);
-        img.alt = itemName(s.sid);
-        d.appendChild(img);
-        var frameKey = DROP.FRAME[s.rarity];
-        if (frameKey && game.catalog && game.catalog.rarity[frameKey]) {
-          var fr = document.createElement("img");
-          fr.className = "frame";
-          fr.src = game.catalog.rarity[frameKey];
-          fr.alt = "";
-          d.appendChild(fr);
-        }
-        if (s.count > 1) {
-          var n = document.createElement("span");
-          n.className = "count";
-          n.textContent = s.count;
-          d.appendChild(n);
-        }
-        d.title = itemName(s.sid) + (s.count > 1 ? " x" + s.count : "");
-      }
-      d.addEventListener("click", function () {
-        game.selected = i;
-        renderInventory();
-      });
-      grid.appendChild(d);
+    app.inv.slots.forEach(function (s, i) {
+      if (s) used += 1;
+      grid.appendChild(slotElement(i, s, null));
     });
-
-    $("inv-count").textContent = used + "/" + game.inv.capacity;
-    $("inv-gold").textContent = game.inv.gold;
+    $("inv-count").textContent = used + "/" + app.inv.capacity;
+    $("inv-gold").textContent = app.inv.gold;
+    renderHotbar();
     renderDetail();
   }
 
+  // Barra de ação: os 10 primeiros slots da mochila, com teclas 1–0.
+  function renderHotbar() {
+    var bar = $("hotbar");
+    if (!bar || !app.inv) return;
+    bar.innerHTML = "";
+    var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+    for (var i = 0; i < 10; i++) {
+      bar.appendChild(slotElement(i, app.inv.slots[i], keys[i]));
+    }
+  }
+
   function renderDetail() {
-    var s = game.inv.slots[game.selected];
+    var s = app.inv.slots[app.selected];
     var detail = $("inv-detail");
     var drop = $("btn-drop");
     if (!s) {
@@ -292,12 +580,12 @@
   }
 
   function dropSelected() {
-    var s = game.inv.slots[game.selected];
+    var s = app.inv.slots[app.selected];
     if (!s) return;
     var name = itemName(s.sid);
-    INV.removeAt(game.inv, game.selected);
+    IC.removeAt(app.inv, app.selected);
     log("Item descartado: " + name + ".");
-    game.selected = -1;
+    app.selected = -1;
     renderInventory();
   }
 
@@ -307,94 +595,138 @@
     $("tree-msg").textContent = msg;
   }
 
-  function renderTree() {
-    var tree = game.character.tree;
-    var points = S.available(tree);
-    $("t-points").textContent = points;
+  // Botão de nó: compra se puder; senão mostra o motivo.
+  function nodeButton(node, label) {
+    var tree = app.character.tree;
+    var btn = document.createElement("button");
+    var done = !!tree.unlocked[node.id];
+    btn.textContent = label;
+    btn.disabled = done;
+    btn.className = done ? "node done" : "node";
+    btn.title = done ? "Desbloqueado" : (S.canBuy(tree, node.id).reason || "Disponível");
+    btn.addEventListener("click", function () {
+      try {
+        S.buyNode(tree, node.id);
+        flash("Desbloqueado: " + (node.label || node.id) + ".");
+      } catch (err) {
+        flash(err.message);
+      }
+      renderTree();
+      renderMain();
+    });
+    return btn;
+  }
 
+  function renderTree() {
+    var tree = app.character.tree;
+    $("t-points").textContent = S.available(tree);
+    $("t-pp").textContent = tree.pp;
+
+    // Maestria: uma linha por elemento escolhido ou não.
     var el = $("elements");
     el.innerHTML = "";
     S.ELEMENTS.forEach(function (e) {
-      var m = tree.mastery[e];
       var card = document.createElement("div");
       card.className = "card elem-" + e;
       var title = document.createElement("strong");
       title.textContent = LABELS.element[e];
-      var stage = document.createElement("span");
-      stage.textContent = LABELS.stage[S.MASTERY_STAGES[m]];
-      var btn = document.createElement("button");
-      btn.textContent = "Evoluir";
-      btn.disabled = m >= S.MASTERY_MAX || points < S.MASTERY_STEP_COST;
-      btn.addEventListener("click", function () {
-        try {
-          S.upgradeMastery(tree, e);
-          flash(LABELS.element[e] + " evoluído.");
-        } catch (err) {
-          flash(err.message);
-        }
-        renderTree();
-        renderMain();
-      });
+      var lvl = document.createElement("span");
+      lvl.className = "note";
+      lvl.textContent = LABELS.stage[S.masteryLevel(tree, e)];
       card.appendChild(title);
-      card.appendChild(stage);
-      card.appendChild(btn);
+      card.appendChild(lvl);
+      for (var L = 1; L <= S.MASTERY_MAX; L++) {
+        var node = S.NODE_BY_ID[S.masteryId(e, L)];
+        card.appendChild(nodeButton(node, "Nível " + L + ": " + LABELS.stage[L]));
+      }
       el.appendChild(card);
     });
 
+    // Layout: hub, braços e anel externo, na ordem de desbloqueio.
+    var lay = $("layout");
+    lay.innerHTML = "";
+    S.NODES.filter(function (n) { return n.kind === "hub" || n.kind === "braco" || n.kind === "anel"; })
+      .forEach(function (n) {
+        var label = n.kind === "hub" ? "Centro" : (n.kind === "braco" ? "Braço " + n.id : "Anel " + n.id);
+        lay.appendChild(nodeButton(n, label));
+      });
+
+    // Fusões: desbloquear e equipar (2 ativas e 1 passiva).
     var fu = $("fusions");
     fu.innerHTML = "";
-    S.fusionList().forEach(function (f) {
-      var done = !!tree.fusions[f.id];
+    S.NODES.filter(function (n) { return n.kind === "fusao"; }).forEach(function (n) {
       var card = document.createElement("div");
       card.className = "card";
       var title = document.createElement("strong");
-      title.textContent = f.name || LABELS.element[f.a] + " + " + LABELS.element[f.b];
-      var req = document.createElement("span");
-      req.textContent = done
-        ? "Desbloqueada"
-        : "Exige " + LABELS.element[f.a] + " e " + LABELS.element[f.b] + " em Mestre";
-      var btn = document.createElement("button");
-      btn.textContent = done ? "Ativa" : "Desbloquear";
-      btn.disabled = done || !S.canUnlockFusion(tree, f.a, f.b) || points < S.FUSION_COST;
-      btn.addEventListener("click", function () {
-        try {
-          S.unlockFusion(tree, f.a, f.b);
-          flash("Fusão desbloqueada: " + title.textContent + ".");
-        } catch (err) {
-          flash(err.message);
-        }
-        renderTree();
-        renderMain();
-      });
+      title.textContent = n.label + " (" + (n.type === "ativa" ? "ativa" : "passiva") + ")";
       card.appendChild(title);
-      card.appendChild(req);
-      card.appendChild(btn);
+      card.appendChild(nodeButton(n, tree.unlocked[n.id] ? "Desbloqueada" : "Desbloquear"));
+      if (tree.unlocked[n.id]) {
+        var equipped = tree.equipped[n.type].indexOf(n.id) >= 0;
+        var eq = document.createElement("button");
+        eq.textContent = equipped ? "Desequipar" : "Equipar";
+        eq.addEventListener("click", function () {
+          try {
+            if (equipped) S.unequip(tree, n.id); else S.equip(tree, n.id);
+            flash((equipped ? "Desequipada: " : "Equipada: ") + n.label + ".");
+          } catch (err) {
+            flash(err.message);
+          }
+          renderTree();
+        });
+        card.appendChild(eq);
+      }
       fu.appendChild(card);
     });
+
+    $("equipped").textContent =
+      "Ativas: " + (tree.equipped.ativa.length ? tree.equipped.ativa.map(nodeLabel).join(", ") : "nenhuma") +
+      " • Passiva: " + (tree.equipped.passiva.length ? tree.equipped.passiva.map(nodeLabel).join(", ") : "nenhuma");
+
+    var respec = $("btn-respec");
+    respec.disabled = tree.pp < S.RESPEC_COST_PP;
+    respec.textContent = "Respec (" + S.RESPEC_COST_PP + " PP)";
+  }
+
+  function nodeLabel(id) {
+    return S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id;
+  }
+
+  function doRespec() {
+    try {
+      app.character.tree = S.respec(app.character.tree);
+      app.selected = -1;
+      flash("Árvore refeita. Pontos devolvidos.");
+    } catch (err) {
+      flash(err.message);
+    }
+    renderTree();
+    renderMain();
   }
 
   // ---------- Navegação ----------
 
   function openGame() {
+    if (!app.g && !enterKonoha()) return;
+    if (app.character.townId !== KONOHA) return;
     showScreen("screen-map");
     renderGame();
     renderInventory();
-    MapView.open($("map-canvas"), game.character, function (t) {
-      $("map-info").textContent = t;
-    }, $("minimap-canvas"));
   }
 
   function initNav() {
     $("btn-map").addEventListener("click", openGame);
 
+    $("btn-konoha").addEventListener("click", function () {
+      if (enterKonoha()) renderMain();
+    });
+
     $("btn-map-back").addEventListener("click", function () {
-      MapView.close();
       renderMain();
       showScreen("screen-main");
     });
 
     $("btn-game-tree").addEventListener("click", function () {
-      MapView.close();
       renderTree();
       flash("");
       showScreen("screen-tree");
@@ -408,22 +740,138 @@
 
     $("btn-back").addEventListener("click", function () {
       renderMain();
-      showScreen("screen-main");
+      showScreen(app.g ? "screen-map" : "screen-main");
     });
 
-    $("btn-konoha").addEventListener("click", function () {
-      game.character.townId = S.townAfterTutorial();
-      log("Você chegou a Konoha.");
-      renderMain();
-    });
-
+    $("btn-respec").addEventListener("click", doRespec);
     $("btn-drop").addEventListener("click", dropSelected);
+
+    $("btn-hunt").addEventListener("click", toggleHunt);
+    $("btn-talk").addEventListener("click", talkNearest);
+
+    $("btn-inv-toggle").addEventListener("click", function () {
+      $("hud-inv").classList.toggle("closed");
+    });
+    $("btn-zoom-in").addEventListener("click", function () { if (app.view) app.view.zoom(1); });
+    $("btn-zoom-out").addEventListener("click", function () { if (app.view) app.view.zoom(-1); });
+
+    document.addEventListener("keydown", onKey);
+  }
+
+  var MOVES = {
+    ArrowUp: [0, -1], w: [0, -1], W: [0, -1],
+    ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
+    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0],
+    ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
+  };
+
+  function onKey(e) {
+    if (!isVisible("screen-map")) return;
+    if (e.target && e.target.tagName === "INPUT") return;
+
+    if (MOVES[e.key]) {
+      e.preventDefault();
+      walk(MOVES[e.key][0], MOVES[e.key][1]);
+      return;
+    }
+    if (e.key === "h" || e.key === "H") { toggleHunt(); return; }
+    if (e.key === "t" || e.key === "T") { talkNearest(); return; }
+    if (e.key === "+" || e.key === "=") { if (app.view) app.view.zoom(1); return; }
+    if (e.key === "-" || e.key === "_") { if (app.view) app.view.zoom(-1); return; }
+    if (e.key === "F1" || e.key === "F2") {
+      e.preventDefault();
+      var ids = app.g ? GC.activeSkills(app.g) : [];
+      var idx = e.key === "F1" ? 0 : 1;
+      if (ids[idx]) useSkill(ids[idx]);
+      return;
+    }
+
+    // Teclas 1–0: selecionam o slot da barra de ação (mochila).
+    var n = e.key === "0" ? 9 : (e.key >= "1" && e.key <= "9" ? Number(e.key) - 1 : -1);
+    if (n < 0) return;
+    app.selected = n;
+    renderInventory();
+  }
+
+  // Criada depois de carregar a paleta (MapView guarda a referência).
+  // ---------- Modo de desenvolvimento (?dev=1): recarga sem perder o personagem ----------
+
+  // Guarda personagem, mochila e tela na sessão do navegador (só usado com ?dev=1).
+  function saveSnapshot() {
+    if (!app.character) return;
+    var screen = ["screen-create", "screen-main", "screen-tree", "screen-map"].filter(isVisible)[0] || "screen-main";
+    try {
+      sessionStorage.setItem(DevPanel.SNAPSHOT_KEY, JSON.stringify({
+        character: app.character,
+        inv: app.inv,
+        screen: screen,
+        inKonoha: !!app.g,
+        hunt: !!(app.g && app.g.hunt)
+      }));
+    } catch (err) {
+      log("Não foi possível guardar a partida: " + err.message);
+    }
+  }
+
+  // Retoma o que foi guardado antes da recarga. A posição volta ao spawn de Konoha.
+  function restoreSnapshot() {
+    var raw = null;
+    try { raw = sessionStorage.getItem(DevPanel.SNAPSHOT_KEY); } catch (err) { return false; }
+    if (!raw) return false;
+    var snap;
+    try { snap = JSON.parse(raw); } catch (err) { DevPanel.clearSnapshot(); return false; }
+    if (!snap || !snap.character) return false;
+    app.character = snap.character;
+    app.inv = snap.inv || IC.createInventory();
+    app.selected = -1;
+    app.last = Date.now();
+    $("log").innerHTML = "";
+    $("game-log").innerHTML = "";
+    log("Recarregado (desenvolvimento): personagem mantido.");
+    if (snap.inKonoha) {
+      enterKonoha();
+      if (snap.hunt && app.g) GC.setHunt(app.g, true);
+    }
+    renderMain();
+    renderInventory();
+    showScreen(snap.screen && snap.screen !== "screen-create" ? snap.screen : "screen-main");
+    if (!app.timer) app.timer = setInterval(tick, TICK_MS);
+    return true;
+  }
+
+  // Entrada do painel de desenvolvimento (só com ?dev=1).
+  function startDev() {
+    if (!DevPanel || !DevPanel.isDevUrl()) return;
+    restoreSnapshot();
+    DevPanel.init({ state: app, saveSnapshot: saveSnapshot });
+  }
+
+  // Retrato: o personagem criado (camadas); se ainda não carregou, a imagem do rank.
+  function setPortrait(id, c) {
+    var url = app.view && app.view.retrato ? app.view.retrato(c, 128) : null;
+    $(id).src = url || ("assets/rank-" + c.rank + ".png");
+  }
+
+  function initView() {
+    var canvas = $("map-canvas");
+    var mini = $("minimap-canvas");
+    app.view = MV.create(canvas, mini, app.palette);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     initCreate();
     initNav();
-    loadCatalog();
     showScreen("screen-create");
+    loadData();
   });
+
+  // Expostos para testes em DOM simulado.
+  window.NarutibiaApp = {
+    state: app,
+    enterKonoha: enterKonoha,
+    tick: tick,
+    handleEvent: handleEvent,
+    saveSnapshot: saveSnapshot,
+    restoreSnapshot: restoreSnapshot
+  };
 })();

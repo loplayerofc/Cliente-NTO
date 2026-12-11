@@ -1,240 +1,130 @@
 {
- "towns": [
-  {
-   "id": 1,
-   "name": "KonohaGakure",
-   "x": 2051,
-   "y": 2038,
-   "z": 5
-  },
-  {
-   "id": 2,
-   "name": "premios",
-   "x": 0,
-   "y": 0,
-   "z": 0
-  },
-  {
-   "id": 3,
-   "name": "SunaGakure",
-   "x": 1302,
-   "y": 2204,
-   "z": 7
-  },
-  {
-   "id": 4,
-   "name": "Yu No Kuni",
-   "x": 2521,
-   "y": 1799,
-   "z": 7
-  },
-  {
-   "id": 5,
-   "name": "KumoGakure",
-   "x": 2658,
-   "y": 1608,
-   "z": 5
-  },
-  {
-   "id": 6,
-   "name": "GetsuGakure",
-   "x": 3073,
-   "y": 65021,
-   "z": 6
-  },
-  {
-   "id": 7,
-   "name": "AmeGakure",
-   "x": 1541,
-   "y": 2060,
-   "z": 6
-  },
-  {
-   "id": 8,
-   "name": "house",
-   "x": 0,
-   "y": 0,
-   "z": 0
-  },
-  {
-   "id": 9,
-   "name": "pvp",
-   "x": 2374,
-   "y": 3115,
-   "z": 7
-  },
-  {
-   "id": 10,
-   "name": "KiriGakure",
-   "x": 2309,
-   "y": 2366,
-   "z": 4
-  },
-  {
-   "id": 11,
-   "name": "staff items",
-   "x": 1934,
-   "y": 3215,
-   "z": 7
-  },
-  {
-   "id": 12,
-   "name": "Tutorial",
-   "x": 1613,
-   "y": 3900,
-   "z": 5
-  },
-  {
-   "id": 13,
-   "name": "Castle",
-   "x": 2885,
-   "y": 1986,
-   "z": 4
-  },
-  {
-   "id": 14,
-   "name": "IwaGakure",
-   "x": 1070,
-   "y": 1593,
-   "z": 5
-  },
-  {
-   "id": 15,
-   "name": "Itachi Time",
-   "x": 1051,
-   "y": 1201,
-   "z": 6
-  },
-  {
-   "id": 16,
-   "name": "Kabuto Time",
-   "x": 1179,
-   "y": 1197,
-   "z": 6
-  },
-  {
-   "id": 17,
-   "name": "TetsuGakure",
-   "x": 3410,
-   "y": 893,
-   "z": 4
-  },
-  {
-   "id": 18,
-   "name": "Takumi No Sato",
-   "x": 2043,
-   "y": 1391,
-   "z": 6
-  }
- ],
- "waypoints": [
-  {
-   "name": "1",
-   "x": 2864,
-   "y": 2568,
-   "z": 7
-  },
-  {
-   "name": "bau susanoo",
-   "x": 2996,
-   "y": 3366,
-   "z": 7
-  },
-  {
-   "name": "evento bandeira",
-   "x": 1134,
-   "y": 1192,
-   "z": 7
-  },
-  {
-   "name": "evento blood castle",
-   "x": 961,
-   "y": 1330,
-   "z": 7
-  },
-  {
-   "name": "evento boss",
-   "x": 2733,
-   "y": 3562,
-   "z": 6
-  },
-  {
-   "name": "evento dota",
-   "x": 2751,
-   "y": 3095,
-   "z": 7
-  },
-  {
-   "name": "evento zombie",
-   "x": 1029,
-   "y": 1288,
-   "z": 7
-  },
-  {
-   "name": "inicio da torre",
-   "x": 2727,
-   "y": 2914,
-   "z": 14
-  },
-  {
-   "name": "portal quest kaguya 4",
-   "x": 782,
-   "y": 3832,
-   "z": 7
-  },
-  {
-   "name": "quest hashirama",
-   "x": 1346,
-   "y": 2785,
-   "z": 12
-  },
-  {
-   "name": "quest itachi",
-   "x": 1901,
-   "y": 2429,
-   "z": 8
-  },
-  {
-   "name": "quest jinpachi",
-   "x": 848,
-   "y": 2577,
-   "z": 7
-  },
-  {
-   "name": "quest madara",
-   "x": 1742,
-   "y": 2266,
-   "z": 8
-  },
-  {
-   "name": "quest piramide",
-   "x": 3000,
-   "y": 2501,
-   "z": 7
-  },
-  {
-   "name": "quest sasuke set",
-   "x": 1972,
-   "y": 2190,
-   "z": 8
-  },
-  {
-   "name": "recompensa tobi",
-   "x": 475,
-   "y": 235,
-   "z": 7
-  },
-  {
-   "name": "TORNEIO",
-   "x": 1182,
-   "y": 3363,
-   "z": 7
-  },
-  {
-   "name": "torneio espera",
-   "x": 1115,
-   "y": 3439,
-   "z": 5
-  }
- ]
+  "towns": [
+    {
+      "id": 1,
+      "name": "KonohaGakure",
+      "x": 2051,
+      "y": 2038,
+      "z": 5
+    },
+    {
+      "id": 2,
+      "name": "premios",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": 3,
+      "name": "SunaGakure",
+      "x": 1302,
+      "y": 2204,
+      "z": 7
+    },
+    {
+      "id": 4,
+      "name": "Yu No Kuni",
+      "x": 2521,
+      "y": 1799,
+      "z": 7
+    },
+    {
+      "id": 5,
+      "name": "KumoGakure",
+      "x": 2658,
+      "y": 1608,
+      "z": 5
+    },
+    {
+      "id": 6,
+      "name": "GetsuGakure",
+      "x": 3073,
+      "y": 1789,
+      "z": 5
+    },
+    {
+      "id": 7,
+      "name": "AmeGakure",
+      "x": 1541,
+      "y": 2060,
+      "z": 6
+    },
+    {
+      "id": 8,
+      "name": "house",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "id": 9,
+      "name": "pvp",
+      "x": 2374,
+      "y": 3115,
+      "z": 7
+    },
+    {
+      "id": 10,
+      "name": "KiriGakure",
+      "x": 2309,
+      "y": 2366,
+      "z": 4
+    },
+    {
+      "id": 11,
+      "name": "staff items",
+      "x": 1934,
+      "y": 3215,
+      "z": 7
+    },
+    {
+      "id": 12,
+      "name": "Tutorial",
+      "x": 1613,
+      "y": 3900,
+      "z": 5
+    },
+    {
+      "id": 13,
+      "name": "Castle",
+      "x": 2885,
+      "y": 1986,
+      "z": 4
+    },
+    {
+      "id": 14,
+      "name": "IwaGakure",
+      "x": 1070,
+      "y": 1593,
+      "z": 5
+    },
+    {
+      "id": 15,
+      "name": "Itachi Time",
+      "x": 1051,
+      "y": 1201,
+      "z": 6
+    },
+    {
+      "id": 16,
+      "name": "Kabuto Time",
+      "x": 1179,
+      "y": 1197,
+      "z": 6
+    },
+    {
+      "id": 17,
+      "name": "TetsuGakure",
+      "x": 3410,
+      "y": 893,
+      "z": 4
+    },
+    {
+      "id": 18,
+      "name": "Takumi No Sato",
+      "x": 2043,
+      "y": 1391,
+      "z": 6
+    }
+  ]
 }

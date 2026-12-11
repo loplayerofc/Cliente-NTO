@@ -69,12 +69,87 @@
   }
 
   // Procura o tile andável mais próximo, em anéis crescentes.
-  function findWalkableNear(r, x, y, radius) {
+  // Se compId for dado, só aceita tiles desse componente conectado.
+  function findWalkableNear(r, x, y, radius, compId) {
     for (var d = 0; d <= radius; d++) {
       for (var dy = -d; dy <= d; dy++) {
         for (var dx = -d; dx <= d; dx++) {
           if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
-          if (isWalkable(r, x + dx, y + dy)) return { x: x + dx, y: y + dy };
+          var px = x + dx;
+          var py = y + dy;
+          if (!isWalkable(r, px, py)) continue;
+          if (compId !== undefined && componentAt(r, px, py) !== compId) continue;
+          return { x: px, y: py };
+        }
+      }
+    }
+    return null;
+  }
+
+  // Componentes conectados de andáveis (8 direções), calculados uma vez por mapa.
+  // Um tile isolado (bolsão) não alcança o resto do mapa; o jogo usa isso para
+  // nascer e caçar só onde dá para chegar.
+  function components(r) {
+    if (r._comp) return r;
+    var W = r.w;
+    var H = r.h;
+    var comp = new Int32Array(W * H).fill(-1);
+    var sizes = [];
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    var queue = new Int32Array(W * H);
+    for (var s = 0; s < W * H; s++) {
+      if (comp[s] !== -1) continue;
+      var sx = s % W;
+      var sy = (s / W) | 0;
+      if (!isWalkable(r, r.x0 + sx, r.y0 + sy)) continue;
+      var id = sizes.length;
+      var head = 0;
+      var tail = 0;
+      queue[tail++] = s;
+      comp[s] = id;
+      while (head < tail) {
+        var c = queue[head++];
+        var cx = c % W;
+        var cy = (c / W) | 0;
+        for (var i = 0; i < dirs.length; i++) {
+          var nx = cx + dirs[i][0];
+          var ny = cy + dirs[i][1];
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          var n = ny * W + nx;
+          if (comp[n] !== -1) continue;
+          if (!isWalkable(r, r.x0 + nx, r.y0 + ny)) continue;
+          comp[n] = id;
+          queue[tail++] = n;
+        }
+      }
+      sizes.push(tail);
+    }
+    r._comp = comp;
+    r._sizes = sizes;
+    return r;
+  }
+
+  // Id do componente do tile (-1 se não andável ou fora do mapa).
+  function componentAt(r, x, y) {
+    if (!r._comp) components(r);
+    if (!inBounds(r, x, y) || !isWalkable(r, x, y)) return -1;
+    return r._comp[(y - r.y0) * r.w + (x - r.x0)];
+  }
+
+  function componentSize(r, id) {
+    if (!r._comp) components(r);
+    return id >= 0 && id < r._sizes.length ? r._sizes[id] : 0;
+  }
+
+  // Tile andável mais próximo de (x, y) que pertence a um componente com pelo menos minSize tiles.
+  function spawnNear(r, x, y, minSize, radius) {
+    if (!r._comp) components(r);
+    for (var d = 0; d <= radius; d++) {
+      for (var dy = -d; dy <= d; dy++) {
+        for (var dx = -d; dx <= d; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue;
+          var id = componentAt(r, x + dx, y + dy);
+          if (id >= 0 && r._sizes[id] >= minSize) return { x: x + dx, y: y + dy, comp: id };
         }
       }
     }
@@ -92,6 +167,10 @@
     tileAt: tileAt,
     isWalkable: isWalkable,
     tileColor: tileColor,
-    findWalkableNear: findWalkableNear
+    findWalkableNear: findWalkableNear,
+    components: components,
+    componentAt: componentAt,
+    componentSize: componentSize,
+    spawnNear: spawnNear
   };
 });

@@ -1,0 +1,325 @@
+/*
+ * create-ui.js — guarda-roupa da criação do shinobi (sem roupas: o corpo segue o rank).
+ *
+ * Abas: Cabelo, Olhos e Acessórios. Cada aba tem uma fileira de cartões com setas
+ * e o painel de cores. A prévia atualiza a cada escolha.
+ * A aparência fica salva no localStorage (chave própria, separada do progresso),
+ * e "Restaurar" volta ao padrão e apaga o que estava salvo.
+ *
+ * Os controles reais continuam no formulário (selects e checkboxes escondidos),
+ * então o app lê os mesmos campos de antes.
+ */
+(function (root) {
+  "use strict";
+
+  var SAVE_KEY = "narutibia.aparencia.v1";
+  var TABS = {
+    cabelo: { titulo: "Cabelo", desc: "Escolha o estilo e a cor do cabelo. A prévia mostra o resultado." },
+    olhos: { titulo: "Olhos", desc: "Escolha o formato e a cor dos olhos." },
+    acessorios: { titulo: "Acessórios", desc: "Toque para usar. Os dois acessórios são grátis." }
+  };
+
+  var st = {
+    catalog: null,
+    form: null,
+    canvas: null,
+    imgs: {},
+    tab: "cabelo",
+    running: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function PC() { return root.PersonagemCore; }
+  function PR() { return root.PersonagemRender; }
+
+  function ctrl(name) { return st.form.elements.namedItem(name); }
+
+  function setValue(name, value) {
+    var el = ctrl(name);
+    if (!el) return;
+    el.value = String(value);
+  }
+
+  function escolha(rank) {
+    var addons = [];
+    st.catalog.addons.forEach(function (a) {
+      var cb = ctrl("addon" + a.slot);
+      if (cb && cb.checked) addons.push(a.slot);
+    });
+    return {
+      cabelo: ctrl("hairStyle").value,
+      corCabelo: Number(ctrl("hairColor").value),
+      olhos: ctrl("eyeStyle").value,
+      corOlhos: Number(ctrl("eyeColor").value),
+      addons: addons,
+      rank: rank || "aluno"
+    };
+  }
+
+  function camadas(extra) {
+    var e = escolha();
+    if (extra) Object.keys(extra).forEach(function (k) { e[k] = extra[k]; });
+    try {
+      return PC().montarCamadas(st.catalog, e);
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function miniatura(size, lista) {
+    var c = document.createElement("canvas");
+    c.width = c.height = size;
+    c.className = "thumb-img";
+    var g = c.getContext("2d");
+    if (lista.length && PR()) PR().desenhar(g, lista, st.imgs, 0, 0, size);
+    return c;
+  }
+
+  // Cartões de uma fileira (cabelo, olhos ou acessórios).
+  function cartao(titulo, valor, ativo, lista, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "card" + (ativo ? " on" : "");
+    b.dataset.value = valor;
+    b.appendChild(miniatura(72, lista));
+    var s = document.createElement("span");
+    s.textContent = titulo;
+    b.appendChild(s);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function renderFileiras() {
+    var hair = $("cards-hair");
+    var eyes = $("cards-eyes");
+    var acc = $("cards-acessorios");
+    hair.innerHTML = eyes.innerHTML = acc.innerHTML = "";
+    var atual = escolha();
+
+    st.catalog.cabelos.forEach(function (h) {
+      hair.appendChild(cartao(h.nome, h.id, atual.cabelo === h.id,
+        camadas({ cabelo: h.id, olhos: undefined }).filter(function (c) { return c.camada !== "olhos"; }),
+        function () { setValue("hairStyle", h.id); changed(); }));
+    });
+
+    st.catalog.olhos.forEach(function (o) {
+      eyes.appendChild(cartao(o.nome, o.id, atual.olhos === o.id,
+        camadas({ olhos: o.id }).filter(function (c) { return c.camada !== "cabelo" && c.camada.indexOf("addon") !== 0; }),
+        function () { setValue("eyeStyle", o.id); changed(); }));
+    });
+
+    st.catalog.addons.forEach(function (a) {
+      var on = atual.addons.indexOf(a.slot) >= 0;
+      acc.appendChild(cartao(a.nome, a.slot, on,
+        camadas({ addons: [a.slot] }),
+        function () {
+          var cb = ctrl("addon" + a.slot);
+          if (cb) cb.checked = !cb.checked;
+          changed();
+        }));
+    });
+  }
+
+  function renderSwatches() {
+    var h = $("sw-hair");
+    var e = $("sw-eyes");
+    h.innerHTML = e.innerHTML = "";
+    st.catalog.coresCabelo.forEach(function (hex, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch";
+      b.dataset.value = String(i);
+      b.style.background = hex;
+      b.title = "Cor " + (i + 1);
+      b.addEventListener("click", function () { setValue("hairColor", i); changed(); });
+      h.appendChild(b);
+    });
+    st.catalog.coresOlhos.forEach(function (hex, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch";
+      b.dataset.value = String(i);
+      b.style.background = hex;
+      b.title = "Cor " + (i + 1);
+      b.addEventListener("click", function () { setValue("eyeColor", i); changed(); });
+      e.appendChild(b);
+    });
+  }
+
+  function marcarSwatches() {
+    function marca(boxId, value) {
+      Array.prototype.forEach.call($(boxId).children, function (el) {
+        el.classList.toggle("on", el.dataset.value === String(value));
+      });
+    }
+    marca("sw-hair", ctrl("hairColor").value);
+    marca("sw-eyes", ctrl("eyeColor").value);
+  }
+
+  function mostrarAba(tab) {
+    st.tab = tab;
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      b.classList.toggle("on", b.dataset.tab === tab);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"), function (el) {
+      el.classList.toggle("hidden", el.dataset.pane !== tab);
+    });
+    $("create-desc").textContent = TABS[tab].desc;
+  }
+
+  function nomePrevia() {
+    var nome = (ctrl("name").value || "").trim();
+    $("create-name-preview").textContent = nome || "Shinobi";
+    var v = ctrl("village");
+    $("create-info").textContent = "Aluno" + (v && v.selectedIndex >= 0 ? " • " + v.options[v.selectedIndex].text : "");
+  }
+
+  // Desenho da prévia: fundo noturno e personagem com leve respiração.
+  function quadro(t) {
+    var c = st.canvas;
+    if (!c) return;
+    var g = c.getContext("2d");
+    var W = c.width, H = c.height;
+    var grad = typeof g.createLinearGradient === "function" ? g.createLinearGradient(0, 0, 0, H) : null;
+    if (grad && typeof grad.addColorStop === "function") {
+      grad.addColorStop(0, "#1b2238");
+      grad.addColorStop(1, "#0d0f18");
+      g.fillStyle = grad;
+    } else {
+      g.fillStyle = "#14172a";
+    }
+    g.fillRect(0, 0, W, H);
+    if (typeof g.ellipse === "function") {
+      g.fillStyle = "rgba(246,213,92,0.10)";
+      g.beginPath();
+      g.ellipse(W / 2, H * 0.92, W * 0.30, H * 0.05, 0, 0, Math.PI * 2);
+      g.fill();
+    }
+    var lista = camadas();
+    var pronto = lista.some(function (k) { return k.camada === "corpo" && k.arquivo && st.imgs[k.arquivo]; });
+    if (pronto && PR()) {
+      var bob = Math.round(Math.sin(t / 420) * 2) * (W / 64);
+      g.save();
+      g.translate(0, bob);
+      PR().desenhar(g, lista, st.imgs, 0, 0, W);
+      g.restore();
+    } else {
+      g.fillStyle = "#9aa0a6";
+      g.font = "14px Verdana, sans-serif";
+      g.textAlign = "center";
+      g.fillText("carregando...", W / 2, H / 2);
+    }
+  }
+
+  function loop(t) {
+    if (!st.running) return;
+    quadro(t);
+    requestAnimationFrame(loop);
+  }
+
+  // Salva a aparência (nome e vila incluídos) no navegador.
+  function salvar() {
+    var dados = {
+      name: ctrl("name").value,
+      village: ctrl("village").value,
+      hairStyle: ctrl("hairStyle").value,
+      hairColor: ctrl("hairColor").value,
+      eyeStyle: ctrl("eyeStyle").value,
+      eyeColor: ctrl("eyeColor").value,
+      addons: escolha().addons
+    };
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(dados)); } catch (err) { /* sem armazenamento: segue sem salvar */ }
+  }
+
+  // Carrega a aparência salva, validando contra o catálogo atual.
+  function carregar() {
+    var raw = null;
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (err) { return false; }
+    if (!raw) return false;
+    var d;
+    try { d = JSON.parse(raw); } catch (err) { return false; }
+    if (!d || typeof d !== "object") return false;
+    var cat = st.catalog;
+    if (typeof d.name === "string") ctrl("name").value = d.name;
+    if (d.village && ctrl("village").querySelector('option[value="' + d.village + '"]')) ctrl("village").value = d.village;
+    if (cat.cabelos.some(function (h) { return h.id === d.hairStyle; })) setValue("hairStyle", d.hairStyle);
+    if (cat.olhos.some(function (o) { return o.id === d.eyeStyle; })) setValue("eyeStyle", d.eyeStyle);
+    var hc = Number(d.hairColor), ec = Number(d.eyeColor);
+    if (Number.isInteger(hc) && hc >= 0 && hc < cat.coresCabelo.length) setValue("hairColor", hc);
+    if (Number.isInteger(ec) && ec >= 0 && ec < cat.coresOlhos.length) setValue("eyeColor", ec);
+    (Array.isArray(d.addons) ? d.addons : []).forEach(function (slot) {
+      var cb = ctrl("addon" + slot);
+      if (cb) cb.checked = true;
+    });
+    return true;
+  }
+
+  // Restaurar: padrão de fábrica e apaga o que estava salvo.
+  function restaurar() {
+    ctrl("name").value = "";
+    ctrl("village").selectedIndex = 0;
+    setValue("hairStyle", st.catalog.cabelos[0].id);
+    setValue("hairColor", 0);
+    setValue("eyeStyle", st.catalog.olhos[0].id);
+    setValue("eyeColor", 0);
+    st.catalog.addons.forEach(function (a) {
+      var cb = ctrl("addon" + a.slot);
+      if (cb) cb.checked = false;
+    });
+    try { localStorage.removeItem(SAVE_KEY); } catch (err) { /* ignora */ }
+    // Redesenha sem salvar: o que vale agora é o padrão, e nada fica guardado.
+    renderFileiras();
+    marcarSwatches();
+    nomePrevia();
+    quadro(performance.now());
+  }
+
+  // Qualquer mudança: redesenha fileiras, cores, nome e salva.
+  function changed() {
+    renderFileiras();
+    marcarSwatches();
+    nomePrevia();
+    salvar();
+    quadro(performance.now());
+  }
+
+  // Liga a tela aos dados (chamado depois de fillCreateOptions).
+  function build(catalog, form, canvas) {
+    st.catalog = catalog;
+    st.form = form;
+    st.canvas = canvas;
+    carregar();
+    renderSwatches();
+    renderFileiras();
+    marcarSwatches();
+    nomePrevia();
+    mostrarAba(st.tab);
+
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
+      b.addEventListener("click", function () { mostrarAba(b.dataset.tab); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".arrow"), function (b) {
+      b.addEventListener("click", function () {
+        var alvo = $(b.dataset.target);
+        if (alvo) alvo.scrollBy({ left: Number(b.dataset.dir) * 160, behavior: "smooth" });
+      });
+    });
+    $("btn-restaurar").addEventListener("click", restaurar);
+    form.addEventListener("change", changed);
+    form.addEventListener("input", function () { nomePrevia(); salvar(); quadro(performance.now()); });
+    if (!st.running) {
+      st.running = true;
+      requestAnimationFrame(loop);
+    }
+    changed();
+  }
+
+  // Imagens prontas: redesenha miniaturas e prévia.
+  function setImagens(imgs) {
+    st.imgs = imgs || {};
+    renderFileiras();
+    quadro(performance.now());
+  }
+
+  root.CreateUI = { build: build, setImagens: setImagens, escolha: escolha, SAVE_KEY: SAVE_KEY };
+})(typeof self !== "undefined" ? self : this);

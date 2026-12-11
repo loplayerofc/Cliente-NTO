@@ -3,6 +3,11 @@
 Este documento lista o que já existe no repositório e o que precisa ser criado
 para a versão web ficar ativa: personagem, mapa, inventário e HUD.
 
+> **Política de reaproveitamento (atualizada):** a arte do jogo é nova (`web/SPRITES-NOVAS.md`).
+> O que já existe e está pronto para uso pode continuar em uso: botões, fontes e molduras
+> do cliente Tibia, e os ícones de item já casados com o pool de saque. Nada é apagado de
+> `web/idle/assets` sem pedido explícito. A pipeline de sprites do `.spr` está cancelada.
+
 ## 1. Já existe no repositório (reaproveitável)
 
 | Pasta | Conteúdo | Qtd. PNG | Uso |

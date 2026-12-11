@@ -1,0 +1,2 @@
+# Lote 2 — concluido. Todos os 27 IDs pendentes foram recebidos e classificados.
+# Classificacao: web/idle/data/tiles-referencia-visual.csv (65277 segue invalido e fora do lote).

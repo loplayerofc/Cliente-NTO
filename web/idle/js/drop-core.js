@@ -17,6 +17,13 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
+  // Ouro da etapa = (base + por_etapa × etapa) × (1 + por_rank × rank). Ajustável (ver tuning-params.js).
+  var TUNE = {
+    GOLD_BASE: 4,
+    GOLD_PER_ETAPA: 2,
+    GOLD_PER_RANK: 0.10
+  };
+
   var RARITIES = ["comum", "incomum", "raro", "epico", "lendario"];
 
   // Raridade da tabela -> moldura de raridade do catálogo (assets/items/*.png).
@@ -127,10 +134,11 @@
 
   // Ouro da etapa (fórmula sugerida na seção 6 da tabela).
   function ouroDaEtapa(etapa, rank) {
-    return Math.round((4 + 2 * etapa) * (1 + 0.10 * Math.max(0, rank)));
+    return Math.round((TUNE.GOLD_BASE + TUNE.GOLD_PER_ETAPA * etapa) * (1 + TUNE.GOLD_PER_RANK * Math.max(0, rank)));
   }
 
   return {
+    TUNE: TUNE,
     RARITIES: RARITIES,
     FRAME: FRAME,
     faixaDaEtapa: faixaDaEtapa,

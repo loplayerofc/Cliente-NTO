@@ -73,7 +73,7 @@ test("findWalkableNear acha o andável mais próximo", () => {
 });
 
 test("dados reais: região de Konoha carrega e tem andáveis perto do spawn", () => {
-  const file = path.join(__dirname, "..", "idle", "data", "world", "z5.bin");
+  const file = path.join(__dirname, "..", "idle", "data", "world", "z7.bin");
   const r = MC.parseRegion(fs.readFileSync(file));
   assert.equal(r.x0, 1650);
   assert.equal(r.y0, 1638);

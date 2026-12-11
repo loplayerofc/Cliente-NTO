@@ -13,8 +13,11 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  var CAPACITY = 20;       // PLACEHOLDER: slots da mochila
-  var MAX_STACK = 100;     // PLACEHOLDER: quantidade máxima por slot
+  // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
+  var TUNE = {
+    CAPACITY: 20,  // PLACEHOLDER: slots da mochila (vale para mochila nova)
+    MAX_STACK: 100  // PLACEHOLDER: quantidade máxima por slot
+  };
   var DROP_CHANCE = 0.35;  // PLACEHOLDER: chance de cair um item por etapa
 
   // PLACEHOLDER: pesos de raridade (soma 100)
@@ -26,7 +29,7 @@
   ];
 
   function createInventory(capacity) {
-    var n = capacity || CAPACITY;
+    var n = capacity || TUNE.CAPACITY;
     var slots = [];
     for (var i = 0; i < n; i++) slots.push(null);
     return { capacity: n, slots: slots, gold: 0 };
@@ -41,15 +44,15 @@
 
     for (i = 0; i < inv.capacity && left > 0; i++) {
       s = inv.slots[i];
-      if (s && s.sid === sid && s.rarity === r && s.count < MAX_STACK) {
-        add = Math.min(left, MAX_STACK - s.count);
+      if (s && s.sid === sid && s.rarity === r && s.count < TUNE.MAX_STACK) {
+        add = Math.min(left, TUNE.MAX_STACK - s.count);
         s.count += add;
         left -= add;
       }
     }
     for (i = 0; i < inv.capacity && left > 0; i++) {
       if (!inv.slots[i]) {
-        add = Math.min(left, MAX_STACK);
+        add = Math.min(left, TUNE.MAX_STACK);
         inv.slots[i] = { sid: sid, count: add, rarity: r };
         left -= add;
       }
@@ -93,8 +96,9 @@
   }
 
   return {
-    CAPACITY: CAPACITY,
-    MAX_STACK: MAX_STACK,
+    TUNE: TUNE,
+    CAPACITY: TUNE.CAPACITY,
+    MAX_STACK: TUNE.MAX_STACK,
     DROP_CHANCE: DROP_CHANCE,
     RARITY_TABLE: RARITY_TABLE,
     createInventory: createInventory,
