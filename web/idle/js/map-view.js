@@ -3,7 +3,7 @@
  * Mundo em tiles de 32 px. Zoom só em múltiplos de 32 (32, 64, 96), para a arte
  * ficar com pixels inteiros (sem serrilhado). O personagem (arte 64 px) ocupa 2×2 tiles,
  * com os pés no fim do tile.
- * Sem sprites ainda: monstros, NPCs e jogador são formas provisórias. */
+ * Entidades provisórias usam ordenação de profundidade até receberem sprites próprios. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
     module.exports = factory(require("./map-core.js"), require("./combat-core.js"));
@@ -58,8 +58,9 @@
       if (c.height !== h) c.height = h;
     }
 
-    // O mapa usa somente sprites exportados do DAT/SPR 8.60.
-    // Sem PNG disponível, a cor da paleta é fallback técnico, nunca textura inventada.
+    // Renderização em duas fases: primeiro o piso inteiro, depois objetos.
+    // Isso impede que o chão dos tiles seguintes apague partes de árvores,
+    // paredes e construções que ocupam mais de um tile.
     function drawTiles(game, T, cols, rows, left, top) {
       var ctx = st.ctx;
       ctx.imageSmoothingEnabled = false;
@@ -67,8 +68,12 @@
         ? Math.max(0, spriteRenderer.maxObjectWidth() - 1) : 0;
       var padY = spriteRenderer && spriteRenderer.maxObjectHeight
         ? Math.max(0, spriteRenderer.maxObjectHeight() - 1) : 0;
-      for (var cy = -padY; cy < rows; cy++) {
-        for (var cx = -padX; cx < cols; cx++) {
+      var objects = [];
+      var sequence = 0;
+
+      // Passagem 1: somente chão e fallback visual de bloqueios sem objeto mapeado.
+      for (var cy = 0; cy < rows; cy++) {
+        for (var cx = 0; cx < cols; cx++) {
           var worldX = left + cx;
           var worldY = top + cy;
           var t = MC.tileAt(game.world.region, worldX, worldY);
@@ -85,27 +90,64 @@
             ctx.fillStyle = MC.tileColor(st.palette, t);
             ctx.fillRect(cx * T, cy * T, T, T);
           }
-          var objectDrawn = false;
-          if (spriteRenderer && spriteRenderer.drawObject && game.world.region.objects) {
-            MC.objectsAt(game.world.region.objects, game.world.region, worldX, worldY)
-              .forEach(function (object) {
-                if (spriteRenderer.drawObject(ctx, object, cx * T, cy * T, T)) {
-                  objectDrawn = true;
-                }
+
+          if (t && (t.flags & MC.FLAG_BLOCK)) {
+            var tileObjects = game.world.region.objects
+              ? MC.objectsAt(game.world.region.objects, game.world.region, worldX, worldY)
+              : [];
+            var hasMappedObject = spriteRenderer && spriteRenderer.objectDefinitionFor &&
+              tileObjects.some(function (obj) {
+                return !!spriteRenderer.objectDefinitionFor(obj.clientId);
               });
-          }
-          if (t && (t.flags & MC.FLAG_BLOCK) && !objectDrawn) {
-            // Parede/obstáculo: topo claro e base escura, para dar volume.
-            var e = Math.max(2, Math.round(T * 0.08));
-            ctx.fillStyle = "rgba(0,0,0,0.30)";
-            ctx.fillRect(cx * T, cy * T, T, T);
-            ctx.fillStyle = "rgba(255,255,255,0.14)";
-            ctx.fillRect(cx * T, cy * T, T, e);
-            ctx.fillStyle = "rgba(0,0,0,0.45)";
-            ctx.fillRect(cx * T, cy * T + T - e * 2, T, e * 2);
+            if (!hasMappedObject) {
+              var e = Math.max(2, Math.round(T * 0.08));
+              ctx.fillStyle = "rgba(0,0,0,0.30)";
+              ctx.fillRect(cx * T, cy * T, T, T);
+              ctx.fillStyle = "rgba(255,255,255,0.14)";
+              ctx.fillRect(cx * T, cy * T, T, e);
+              ctx.fillStyle = "rgba(0,0,0,0.45)";
+              ctx.fillRect(cx * T, cy * T + T - e * 2, T, e * 2);
+            }
           }
         }
       }
+
+      // Passagem 2: objetos ancorados no tile. A margem positiva é necessária
+      // porque sprites multi-tile crescem para cima e para a esquerda da âncora.
+      if (spriteRenderer && spriteRenderer.drawObject && game.world.region.objects) {
+        for (var oy = 0; oy < rows + padY; oy++) {
+          for (var ox = 0; ox < cols + padX; ox++) {
+            var anchorX = left + ox;
+            var anchorY = top + oy;
+            MC.objectsAt(game.world.region.objects, game.world.region, anchorX, anchorY)
+              .forEach(function (object, stackIndex) {
+                if (!spriteRenderer.objectDefinitionFor ||
+                    !spriteRenderer.objectDefinitionFor(object.clientId)) return;
+                objects.push({
+                  kind: "object",
+                  depth: anchorY,
+                  x: anchorX,
+                  order: 0,
+                  sequence: sequence++,
+                  object: object,
+                  screenX: ox * T,
+                  screenY: oy * T,
+                  stackIndex: stackIndex
+                });
+              });
+          }
+        }
+      }
+      objects.sort(compareDepth);
+      objects.forEach(function (entry) {
+        spriteRenderer.drawObject(ctx, entry.object, entry.screenX, entry.screenY, T);
+      });
+    }
+
+    // Ordem de pintura estável: profundidade (Y), X e ordem explícita.
+    function compareDepth(a, b) {
+      return a.depth - b.depth || a.x - b.x ||
+        (a.order || 0) - (b.order || 0) || a.sequence - b.sequence;
     }
 
     function label(ctx, text, x, y, color) {
@@ -158,55 +200,74 @@
       var ctx = st.ctx;
       var px = function (x) { return (x - left) * T + T / 2; };
       var py = function (y) { return (y - top) * T + T / 2; };
+      var commands = [];
+      var sequence = 0;
 
       game.world.npcs.forEach(function (n) {
-        var x = px(n.x) - T * 0.3;
-        var y = py(n.y) - T * 0.3;
-        ctx.fillStyle = "#f6d55c";
-        ctx.fillRect(x, y, T * 0.6, T * 0.6);
-        ctx.strokeStyle = "#1b1b1b";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x, y, T * 0.6, T * 0.6);
-        label(ctx, n.name, px(n.x), py(n.y) - T * 0.4, "#f6d55c");
+        commands.push({ kind: "npc", entity: n, depth: n.y, x: n.x,
+          order: 1, sequence: sequence++ });
       });
-
       game.world.monsters.forEach(function (m) {
-        var def = CC.monsterDef(m.id);
-        var cx = px(m.x);
-        var cy = py(m.y);
-        ctx.beginPath();
-        ctx.arc(cx, cy, T * 0.33, 0, Math.PI * 2);
-        ctx.fillStyle = def.color;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#000";
-        ctx.stroke();
-        var bw = T * 0.7;
-        ctx.fillStyle = "#300";
-        ctx.fillRect(cx - bw / 2, cy - T * 0.5, bw, 4);
-        ctx.fillStyle = "#3ddc84";
-        ctx.fillRect(cx - bw / 2, cy - T * 0.5, bw * (m.hp / m.hpMax), 4);
+        commands.push({ kind: "monster", entity: m, depth: m.y, x: m.x,
+          order: 1, sequence: sequence++ });
       });
-
       var p = game.world.player;
-      var ppx = px(p.x);
-      var ppy = py(p.y);
-      if (!temCorpo(game.character)) {
-        // Corpo provisório (círculo por rank) enquanto o sprite do rank não carregou.
-        ctx.beginPath();
-        ctx.arc(ppx, ppy, T * 0.38, 0, Math.PI * 2);
-        ctx.fillStyle = RANK_COLOR[game.character.rank] || "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
-        ctx.stroke();
-      }
-      // Personagem: 2×2 tiles, pés no fim do tile do jogador, coordenadas inteiras.
-      var size = T * 2;
-      var x0 = Math.round(ppx - size / 2);
-      var y0 = Math.round(ppy + T / 2 - size);
-      drawLayers(ctx, game.character, x0, y0, size);
-      label(ctx, game.character.name, ppx, y0 - 4, "#f6d55c");
+      commands.push({ kind: "player", entity: p, depth: p.y, x: p.x,
+        order: 2, sequence: sequence++ });
+
+      commands.sort(compareDepth);
+      commands.forEach(function (entry) {
+        var entity = entry.entity;
+        var cx = px(entity.x);
+        var cy = py(entity.y);
+
+        if (entry.kind === "npc") {
+          var nx = cx - T * 0.3;
+          var ny = cy - T * 0.3;
+          ctx.fillStyle = "#f6d55c";
+          ctx.fillRect(nx, ny, T * 0.6, T * 0.6);
+          ctx.strokeStyle = "#1b1b1b";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(nx, ny, T * 0.6, T * 0.6);
+          label(ctx, entity.name, cx, cy - T * 0.4, "#f6d55c");
+          return;
+        }
+
+        if (entry.kind === "monster") {
+          var def = CC.monsterDef(entity.id);
+          ctx.beginPath();
+          ctx.arc(cx, cy, T * 0.33, 0, Math.PI * 2);
+          ctx.fillStyle = def.color;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#000";
+          ctx.stroke();
+          var bw = T * 0.7;
+          ctx.fillStyle = "#300";
+          ctx.fillRect(cx - bw / 2, cy - T * 0.5, bw, 4);
+          ctx.fillStyle = "#3ddc84";
+          ctx.fillRect(cx - bw / 2, cy - T * 0.5,
+            bw * (entity.hp / entity.hpMax), 4);
+          return;
+        }
+
+        if (!temCorpo(game.character)) {
+          // Fallback temporário enquanto o sprite do rank não carregou.
+          ctx.beginPath();
+          ctx.arc(cx, cy, T * 0.38, 0, Math.PI * 2);
+          ctx.fillStyle = RANK_COLOR[game.character.rank] || "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        }
+        // Personagem: 2×2 tiles, com os pés no tile lógico.
+        var size = T * 2;
+        var x0 = Math.round(cx - size / 2);
+        var y0 = Math.round(cy + T / 2 - size);
+        drawLayers(ctx, game.character, x0, y0, size);
+        label(ctx, game.character.name, cx, y0 - 4, "#f6d55c");
+      });
     }
 
     function drawMain(game) {
