@@ -85,8 +85,21 @@ def main():
             name = node.get("name", "")
             if not name:
                 continue
-            first = int(node.get("id", node.get("fromid", "0")))
-            last = int(node.get("toid", first))
+            raw_id = node.get("id")
+            raw_from = node.get("fromid")
+            raw_to = node.get("toid")
+            if raw_id and "-" in raw_id:
+                first_text, last_text = raw_id.split("-", 1)
+            else:
+                first_text = raw_id or raw_from or "0"
+                last_text = raw_to or first_text
+            try:
+                first = int(first_text)
+                last = int(last_text)
+            except ValueError:
+                continue
+            if last < first:
+                first, last = last, first
             for server_id in range(first, last + 1):
                 server_names[server_id] = name
 
