@@ -61,7 +61,7 @@ def load_item_info(path):
     for k, v in raw.items():
         name = (v.get("n") or "").lower()
         liquid = bool(re.search(r"water|river|ocean|lake|lava|magma|swamp", name))
-        info[int(k)] = (v.get("cid", int(k)), bool(v.get("bl")), liquid)
+        info[int(k)] = (v.get("cid", int(k)), bool(v.get("bl")), liquid, bool(v.get("g")))
     return info
 
 
@@ -181,7 +181,11 @@ def main():
                 # nó ITEM: id (u16) + atributos do próprio item
                 sid, i = u16(i)
                 if cur is not None:
-                    if not cur[3]:
+                    # Um tile pode não ter chão. Nesse caso, não classifique
+                    # o primeiro item decorativo como ground: consulte a flag
+                    # Ground do DAT (campo g em items.json) e preserve-o no sidecar.
+                    is_ground = items.get(sid, (0, False, False, False))[3]
+                    if not cur[3] and is_ground:
                         cur[3] = sid
                     else:
                         cur[4].append(sid)
@@ -220,10 +224,10 @@ def main():
 
                             # O ground permanece no arquivo legado quando existe.
                             if ground:
-                                cid, _, _ = items.get(ground, (ground, False, False))
-                                block = any(items.get(sid, (0, False, False))[1] for sid in items_here)
-                                liquid = items.get(ground, (0, False, False))[2] or any(
-                                    items.get(sid, (0, False, False))[2] for sid in items_here
+                                cid, _, _, _ = items.get(ground, (ground, False, False, False))
+                                block = any(items.get(sid, (0, False, False, False))[1] for sid in items_here)
+                                liquid = items.get(ground, (0, False, False, False))[2] or any(
+                                    items.get(sid, (0, False, False, False))[2] for sid in items_here
                                 )
                                 flags = (1 if block else 0) | (2 if liquid else 0)
                                 idx = tile_index * 3
@@ -243,7 +247,7 @@ def main():
                                     object_block = False
                                     object_liquid = False
                                 else:
-                                    object_cid, object_block, object_liquid = object_info
+                                    object_cid, object_block, object_liquid, _ = object_info
                                 object_flags = (1 if object_block else 0) | (2 if object_liquid else 0)
                                 objects_by_floor[cz].append(
                                     (tile_index, sid, object_cid, object_flags)
