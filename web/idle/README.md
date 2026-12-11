@@ -80,3 +80,7 @@ nomes de sagas e textos de missão. Todos marcados como `PLACEHOLDER` no código
 - Addons com `custo: 0` são gratuitos e podem ser escolhidos na criação. Addon pago só se compra depois.
 - Lógica e validação: `js/personagem-core.js` (testes em `tests/personagem-core.test.js`).
 - Ainda sem arte: corpo por rank (o círculo colorido segue como corpo provisório) e olhos (paleta antiga 0–132).
+- Corpo por rank: `corpos` no catálogo (`aluno`, `genin`, `chunin`, `jounin`), PNG 64×64 em `assets/personagem/corpo-<rank>.png`.
+  Cabeça grande (proporção chibi) para encaixar cabelo e addons. Só a pose parada, frente, 1 frame.
+- Pendente: direções (4) e frames de andar; olhos da cabeça ficam cobertos pela franja de `cabelo-curto` e `cabelo-espetado`
+  (franja e cabeça foram desenhadas para alturas diferentes). Ajustar a franja ou a cabeça.

@@ -33,6 +33,11 @@
     if (!c || typeof c !== "object") throw erro("catálogo vazio");
     if (c.tamanho !== 64) errs.push("tamanho deve ser 64");
     if (!Array.isArray(c.cabelos) || c.cabelos.length < 1) errs.push("cabelos: precisa de pelo menos 1 estilo");
+    if (!c.corpos || typeof c.corpos !== "object") errs.push("corpos: falta o mapa rank -> arquivo");
+    Object.keys(c.corpos || {}).forEach(function (r) {
+      if (!ID_RE.test(r)) errs.push("rank inválido em corpos: " + r);
+      if (!c.corpos[r]) errs.push("corpo sem arquivo: " + r);
+    });
     var ids = {};
     (c.cabelos || []).forEach(function (h) {
       if (!ID_RE.test(h.id || "")) errs.push("cabelo com id inválido: " + h.id);
@@ -68,6 +73,7 @@
     var erros = [];
     var hair = (c.cabelos || []).filter(function (h) { return h.id === esc.cabelo; })[0];
     if (!hair) erros.push("estilo de cabelo inválido");
+    if (esc.rank !== undefined && !(c.corpos && c.corpos[esc.rank])) erros.push("rank sem corpo: " + esc.rank);
     if (!Number.isInteger(esc.corCabelo) || esc.corCabelo < 0 || esc.corCabelo >= c.coresCabelo.length) {
       erros.push("cor de cabelo inválida");
     }
@@ -93,7 +99,9 @@
     var out = [];
     c.ordemCamadas.forEach(function (nome) {
       if (nome === "corpo") {
-        out.push({ camada: "corpo" });
+        var corpo = { camada: "corpo" };
+        if (esc.rank !== undefined) corpo.arquivo = c.corpos[esc.rank];
+        out.push(corpo);
       } else if (nome === "cabelo") {
         out.push({ camada: "cabelo", arquivo: hair.arquivo, tingir: !!hair.tingir, cor: c.coresCabelo[esc.corCabelo] });
       } else if (nome.indexOf("addon") === 0) {
@@ -110,6 +118,7 @@
   // Lista de todos os arquivos de imagem do catálogo (para pré-carregar).
   function arquivos(c) {
     var lista = c.cabelos.map(function (h) { return h.arquivo; });
+    Object.keys(c.corpos || {}).forEach(function (r) { lista.push(c.corpos[r]); });
     c.addons.forEach(function (a) { lista.push(a.arquivo); });
     return lista;
   }

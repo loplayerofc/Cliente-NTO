@@ -90,23 +90,33 @@
       return c;
     }
 
-    function drawLayers(ctx, ch, cx, cy, T) {
+    // Camadas do personagem na ordem de desenho; vazio se o catálogo não estiver pronto.
+    function camadasDo(ch) {
       var PC = window.PersonagemCore;
-      if (!pers || !PC || !ch) return;
-      var camadas;
+      if (!pers || !PC || !ch) return [];
       try {
-        camadas = PC.montarCamadas(pers, {
+        return PC.montarCamadas(pers, {
           cabelo: ch.hairStyle,
           corCabelo: ch.hairColor,
-          addons: ch.addons || []
+          addons: ch.addons || [],
+          rank: ch.rank
         });
       } catch (e) {
-        return; // escolha antiga ou inválida: sem camadas, só o corpo provisório
+        return []; // escolha antiga ou inválida: sem camadas
       }
+    }
+
+    // true se o corpo do rank já carregou (aí o círculo provisório não é desenhado).
+    function temCorpo(ch) {
+      return camadasDo(ch).some(function (c) {
+        return c.camada === "corpo" && persImgs[c.arquivo] && persImgs[c.arquivo].naturalWidth;
+      });
+    }
+
+    function drawLayers(ctx, ch, cx, cy, T) {
       var x = cx - T / 2, y = cy - T / 2;
-      camadas.forEach(function (c) {
-        if (c.camada === "corpo") return;
-        var img = persImgs[c.arquivo];
+      camadasDo(ch).forEach(function (c) {
+        var img = c.arquivo && persImgs[c.arquivo];
         if (!img || !img.complete || !img.naturalWidth) return;
         ctx.drawImage(c.tingir ? tinted(c.arquivo, img, c.cor) : img, x, y, T, T);
       });
@@ -149,13 +159,16 @@
       var p = game.world.player;
       var ppx = px(p.x);
       var ppy = py(p.y);
-      ctx.beginPath();
-      ctx.arc(ppx, ppy, T * 0.38, 0, Math.PI * 2);
-      ctx.fillStyle = RANK_COLOR[game.character.rank] || "#ffffff";
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
+      if (!temCorpo(game.character)) {
+        // Corpo provisório (círculo por rank) enquanto o sprite do rank não carregou.
+        ctx.beginPath();
+        ctx.arc(ppx, ppy, T * 0.38, 0, Math.PI * 2);
+        ctx.fillStyle = RANK_COLOR[game.character.rank] || "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      }
       drawLayers(ctx, game.character, ppx, ppy, T);
       label(ctx, game.character.name, ppx, ppy - T * 0.9, "#f6d55c");
     }

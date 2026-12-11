@@ -76,3 +76,23 @@ test("novo cabelo entra só pelo catálogo, sem mudar o código", () => {
   const camadas = P.montarCamadas(c, { cabelo: "coque", corCabelo: 0, addons: [] });
   assert.equal(camadas[1].arquivo, "assets/personagem/cabelo-coque.png");
 });
+
+test("corpo por rank: camada corpo leva o arquivo do rank escolhido", () => {
+  const camadas = P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [], rank: "chunin" });
+  assert.equal(camadas[0].camada, "corpo");
+  assert.equal(camadas[0].arquivo, "assets/personagem/corpo-chunin.png");
+});
+
+test("rank sem corpo é recusado; sem rank a camada corpo fica sem arquivo", () => {
+  assert.throws(() => P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [], rank: "hokage" }), /rank sem corpo/);
+  const semRank = P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [] });
+  assert.equal(semRank[0].arquivo, undefined);
+});
+
+test("os 4 corpos existem no disco e estão no catálogo", () => {
+  const base = path.join(__dirname, "..", "idle");
+  ["aluno", "genin", "chunin", "jounin"].forEach((r) => {
+    assert.ok(CAT.corpos[r], "sem corpo " + r);
+    assert.ok(fs.existsSync(path.join(base, CAT.corpos[r])), "falta " + CAT.corpos[r]);
+  });
+});

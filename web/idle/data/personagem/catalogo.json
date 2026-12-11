@@ -1,15 +1,60 @@
 {
   "versao": 1,
   "tamanho": 64,
-  "ordemCamadas": ["corpo", "cabelo", "addon1", "addon2"],
-  "cabelos": [
-    { "id": "curto", "nome": "Curto", "arquivo": "assets/personagem/cabelo-curto.png", "tingir": true },
-    { "id": "longo", "nome": "Longo", "arquivo": "assets/personagem/cabelo-longo.png", "tingir": true },
-    { "id": "espetado", "nome": "Espetado", "arquivo": "assets/personagem/cabelo-espetado.png", "tingir": true }
+  "ordemCamadas": [
+    "corpo",
+    "cabelo",
+    "addon1",
+    "addon2"
   ],
-  "coresCabelo": ["#2b1d12", "#6b3f1d", "#c9a24a", "#e8e8e8", "#7a1f1f", "#2f4f7a"],
+  "cabelos": [
+    {
+      "id": "curto",
+      "nome": "Curto",
+      "arquivo": "assets/personagem/cabelo-curto.png",
+      "tingir": true
+    },
+    {
+      "id": "longo",
+      "nome": "Longo",
+      "arquivo": "assets/personagem/cabelo-longo.png",
+      "tingir": true
+    },
+    {
+      "id": "espetado",
+      "nome": "Espetado",
+      "arquivo": "assets/personagem/cabelo-espetado.png",
+      "tingir": true
+    }
+  ],
+  "coresCabelo": [
+    "#2b1d12",
+    "#6b3f1d",
+    "#c9a24a",
+    "#e8e8e8",
+    "#7a1f1f",
+    "#2f4f7a"
+  ],
   "addons": [
-    { "slot": 1, "id": "faixa", "nome": "Faixa ninja", "arquivo": "assets/personagem/addon-faixa.png", "custo": 0 },
-    { "slot": 2, "id": "mascara", "nome": "Máscara", "arquivo": "assets/personagem/addon-mascara.png", "custo": 0 }
-  ]
+    {
+      "slot": 1,
+      "id": "faixa",
+      "nome": "Faixa ninja",
+      "arquivo": "assets/personagem/addon-faixa.png",
+      "custo": 0
+    },
+    {
+      "slot": 2,
+      "id": "mascara",
+      "nome": "Máscara",
+      "arquivo": "assets/personagem/addon-mascara.png",
+      "custo": 0
+    }
+  ],
+  "corpos": {
+    "aluno": "assets/personagem/corpo-aluno.png",
+    "genin": "assets/personagem/corpo-genin.png",
+    "chunin": "assets/personagem/corpo-chunin.png",
+    "jounin": "assets/personagem/corpo-jounin.png"
+  }
 }
