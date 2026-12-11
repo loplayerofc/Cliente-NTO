@@ -369,7 +369,7 @@
     $("char-name").textContent = c.name;
     $("char-info").textContent =
       "Nível " + c.level + " • " + LABELS.rank[c.rank] + " • " + LABELS.village[c.village];
-    $("portrait").src = "assets/rank-" + c.rank + ".png";
+    setPortrait("portrait", c);
     $("mission-bar").style.width = pct(missionProgress(run));
     $("mission-text").textContent = c.townId === KONOHA ? missionDescription(run) : "Treinamento na vila (tutorial).";
     $("location").textContent = c.townId === TUTORIAL
@@ -394,7 +394,7 @@
     var c = app.character;
     var counters = c.tree.counters;
     var run = app.g ? app.g.run : IE.createRun();
-    $("game-portrait").src = "assets/rank-" + c.rank + ".png";
+    setPortrait("game-portrait", c);
     $("game-name").textContent = c.name;
     $("game-info").textContent =
       "Nível " + c.level + " • " + LABELS.rank[c.rank] + " • " + LABELS.village[c.village];
@@ -842,6 +842,12 @@
     if (!DevPanel || !DevPanel.isDevUrl()) return;
     restoreSnapshot();
     DevPanel.init({ state: app, saveSnapshot: saveSnapshot });
+  }
+
+  // Retrato: o personagem criado (camadas); se ainda não carregou, a imagem do rank.
+  function setPortrait(id, c) {
+    var url = app.view && app.view.retrato ? app.view.retrato(c, 128) : null;
+    $(id).src = url || ("assets/rank-" + c.rank + ".png");
   }
 
   function initView() {

@@ -43,13 +43,35 @@
       if (c.height !== h) c.height = h;
     }
 
+    // Textura procedural por cid (ver tile-art.js), cacheada como canvas 32×32.
+    var floorCache = {};
+    function floorTexture(cid) {
+      if (floorCache[cid]) return floorCache[cid];
+      var TA = window.TileArt;
+      if (!TA || typeof document === "undefined") return null;
+      var c = document.createElement("canvas");
+      c.width = c.height = TA.SIZE;
+      var g = c.getContext("2d");
+      var img = g.createImageData(TA.SIZE, TA.SIZE);
+      img.data.set(TA.pixelsDoTile(cid, st.palette[cid]));
+      g.putImageData(img, 0, 0);
+      floorCache[cid] = c;
+      return c;
+    }
+
     function drawTiles(game, T, cols, rows, left, top) {
       var ctx = st.ctx;
+      ctx.imageSmoothingEnabled = false;
       for (var cy = 0; cy < rows; cy++) {
         for (var cx = 0; cx < cols; cx++) {
           var t = MC.tileAt(game.world.region, left + cx, top + cy);
-          ctx.fillStyle = MC.tileColor(st.palette, t);
-          ctx.fillRect(cx * T, cy * T, T, T);
+          var tex = t && t.cid ? floorTexture(t.cid) : null;
+          if (tex) {
+            ctx.drawImage(tex, cx * T, cy * T, T, T);
+          } else {
+            ctx.fillStyle = MC.tileColor(st.palette, t);
+            ctx.fillRect(cx * T, cy * T, T, T);
+          }
           if (t && (t.flags & MC.FLAG_BLOCK)) {
             ctx.fillStyle = "rgba(0,0,0,0.35)";
             ctx.fillRect(cx * T, cy * T, T, T);
@@ -240,6 +262,19 @@
     }
 
     return {
+      // Retrato do personagem (dataURL) com as camadas atuais, ou null se não estiver pronto.
+      retrato: function (ch, tamanho) {
+        if (!pers || !ch || typeof document === "undefined") return null;
+        var s = tamanho || 128;
+        var c = document.createElement("canvas");
+        c.width = c.height = s;
+        var g = c.getContext("2d");
+        g.imageSmoothingEnabled = false;
+        var camadas = camadasDo(ch);
+        if (!camadas.some(function (k) { return k.camada === "corpo" && persImgs[k.arquivo]; })) return null;
+        drawLayers(g, ch, s / 2, s / 2, s);
+        return c.toDataURL("image/png");
+      },
       setPersonagem: function (catalog, images) {
         pers = catalog;
         persImgs = images || {};
