@@ -22,6 +22,7 @@ WORLD = ROOT / "web/idle/data/world"
 MANIFEST = ROOT / "web/idle/data/sprite-manifest.json"
 ITEMS = ROOT / "web/idle/data/items.json"
 ITEMS_XML = ROOT / "serv/data/items/items.xml"
+ITEMS_CSV = ROOT / "web/idle/data/items-xml-lista.csv"
 
 
 def read_region(path):
@@ -69,6 +70,8 @@ def main():
                     help="items.json do servidor (serverId -> clientId)")
     ap.add_argument("--xml", type=Path, default=ITEMS_XML,
                     help="items.xml do servidor (serverId -> nome)")
+    ap.add_argument("--csv", type=Path, default=ITEMS_CSV,
+                    help="items-xml-lista.csv (clientId -> nome)")
     args = ap.parse_args()
 
     manifest = {}
@@ -87,6 +90,24 @@ def main():
             for server_id in range(first, last + 1):
                 server_names[server_id] = name
 
+    client_names = {}
+    if args.csv.exists():
+        for line in args.csv.read_text(encoding="utf-8-sig").splitlines()[1:]:
+            parts = line.split(",", 1)
+            if len(parts) != 2:
+                continue
+            ids, name = parts[0].strip(), parts[1].strip()
+            if not name:
+                continue
+            bounds = ids.split("-", 1)
+            try:
+                first = int(bounds[0])
+                last = int(bounds[1]) if len(bounds) > 1 else first
+            except ValueError:
+                continue
+            for client_id in range(first, last + 1):
+                client_names[client_id] = name
+
     item_names = {}
     if args.items.exists():
         raw_items = json.loads(args.items.read_text(encoding="utf-8"))
@@ -94,7 +115,7 @@ def main():
             sid = int(server_id)
             client_id = int(item.get("cid", sid))
             item_names.setdefault(client_id, []).append({
-                "serverId": sid, "name": server_names.get(sid, ""),
+                "serverId": sid, "name": client_names.get(client_id) or server_names.get(sid, ""),
                 "blocking": bool(item.get("bl")), "ground": bool(item.get("g"))
             })
     symbols = {"grass": "g", "dirt": "d", "stone": "s", "water": "~",
@@ -158,7 +179,7 @@ def main():
         label = names[0] if names else "nome não encontrado"
         print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} name={label} at={points}")
 
-    print("\nSTAIRS / HOLES / RAMPS / TELEPORTS (por nome em items.xml):")
+    print("\nSTAIRS / HOLES / RAMPS / TELEPORTS (por nome em CSV/XML):")
     keywords = ("stair", "ladder", "hole", "ramp", "down", "up", "teleport", "escada", "buraco")
     found = 0
     for (sid, cid, flags), count in sorted(object_counts.items(), key=lambda pair: (-pair[1], pair[0])):
@@ -168,7 +189,7 @@ def main():
             print(f"  server={sid} client={cid} count={count} name={label} at={object_examples[(sid, cid, flags)]}")
             found += 1
     if not found:
-        print("  Nenhum nome de escada encontrado; confira se --xml aponta para items.xml e se os IDs estão mapeados.")
+        print("  Nenhum nome de escada encontrado no CSV/XML; confira os arquivos de catálogo.")
     print("\nOTHER FLOOR COVERAGE near same coordinates:")
     for path in floor_files:
         fx0, fy0, fw, fh, ftiles = read_region(path)
