@@ -792,3 +792,64 @@ button.mode-btn.on { border-color:#e7b86b;box-shadow:inset 0 0 0 1px #e7b86b; }
   .hud-top { top: 90px; }
   .hud-inv { top: 150px; max-height: 36vh; }
 }
+
+
+/* Refinamento do editor: palco maior, opções mais legíveis e estados de seleção claros. */
+#screen-create .create-wrap {
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 20px;
+}
+#screen-create .stage-panel {
+  align-self: start;
+  padding: 12px;
+  background: linear-gradient(160deg, #281b22 0%, #120f14 72%);
+}
+#screen-create .stage-frame {
+  padding: 6px;
+  background:
+    radial-gradient(ellipse at 50% 72%, rgba(224,166,94,.18), transparent 58%),
+    linear-gradient(#28394b, #17232e);
+  box-shadow: inset 0 0 22px rgba(0,0,0,.35);
+}
+#screen-create #create-preview {
+  width: 100%;
+  max-width: 336px;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+#screen-create .stage-name { font-size: 22px; }
+#screen-create .wardrobe-body { grid-template-columns: minmax(0,1fr) 190px; gap: 16px; }
+#screen-create .thumbs .card {
+  min-height: 112px;
+  transition: border-color .12s ease, background .12s ease, transform .12s ease;
+}
+#screen-create .thumbs .card:hover { transform: translateY(-2px); }
+#screen-create .thumbs .card.on {
+  box-shadow: inset 0 0 0 1px rgba(231,184,107,.24), 0 0 12px rgba(183,139,74,.12);
+}
+#screen-create .thumb-img { width: 80px; height: 80px; }
+#screen-create .swatch {
+  cursor: pointer;
+  outline: 1px solid rgba(255,255,255,.12);
+  outline-offset: 1px;
+}
+#screen-create .swatch:hover { transform: scale(1.07); }
+#screen-create .swatch.on {
+  border-color: #f7e4bd;
+  box-shadow: 0 0 0 2px #9d713f, 0 0 0 4px rgba(231,184,107,.32);
+}
+#screen-create .bottombar { position: sticky; bottom: 8px; z-index: 3; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+#screen-create .error { max-width: 1180px; margin: 8px auto 0; }
+@media (max-width: 900px) {
+  #screen-create .create-wrap { grid-template-columns: minmax(0,1fr); }
+  #screen-create .stage-panel { position: static; max-width: 460px; width: 100%; margin: 0 auto; }
+  #screen-create #create-preview { max-width: 360px; margin: 0 auto; }
+  #screen-create .wardrobe-body { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 520px) {
+  #screen-create .tabs { overflow-x: auto; }
+  #screen-create .tab { flex: 1 0 auto; padding: 9px 12px; }
+  #screen-create .bottombar { position: static; }
+  #screen-create .bottombar .descr { flex-basis: 100%; }
+}
