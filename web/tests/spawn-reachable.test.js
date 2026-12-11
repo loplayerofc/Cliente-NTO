@@ -90,14 +90,29 @@ test("dados reais: o spawn de Konoha cai numa área grande e conectada", () => {
   const file = path.join(__dirname, "..", "idle", "data", "world", "z7.bin");
   const r = MC.parseRegion(fs.readFileSync(file));
   MC.components(r);
-  const world = WC.createWorld(r, { x: 2051, y: 2038 });
+  const world = WC.createWorld(r, { x: 2051, y: 2038, safeRadius: 28, spawnOuter: 48 });
   const size = MC.componentSize(r, world.comp);
   assert.ok(size >= WC.MIN_COMPONENT, "componente pequeno: " + size);
   // Monstros nascem só no mesmo componente do jogador.
   let seed = 7;
   const rng = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
   for (let i = 0; i < 40; i++) WC.spawnMonster(world, "mouse", rng);
-  world.monsters.forEach((m) => assert.equal(MC.componentAt(r, m.x, m.y), world.comp));
+  world.monsters.forEach((m) => {
+    assert.equal(MC.componentAt(r, m.x, m.y), world.comp);
+    assert.equal(WC.isSafeZone(world, m.x, m.y), false, "monstro não pode nascer no depot");
+  });
+});
+
+
+test("zona segura: monstros nascem fora do depot e não conseguem entrar", () => {
+  const rows = Array.from({ length: 101 }, () => ".".repeat(101));
+  const r = buildRegion(0, 0, rows);
+  const world = WC.createWorld(r, { x: 50, y: 50, safeRadius: 10, spawnOuter: 48 });
+  const monster = WC.spawnMonster(world, "mouse", () => 0.99);
+  assert.ok(monster, "deve encontrar um ponto de spawn fora da cidade");
+  assert.equal(WC.isSafeZone(world, monster.x, monster.y), false);
+  assert.equal(WC.canEnter(world, 51, 50, monster), false, "monstro não entra no perímetro seguro");
+  assert.equal(WC.canEnter(world, 51, 50, world.player), true, "jogador pode circular no depot");
 });
 
 test("nearestReachable ignora monstro em bolsão separado, mesmo mais perto", () => {
