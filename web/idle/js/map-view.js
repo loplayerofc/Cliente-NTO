@@ -73,8 +73,14 @@
             ctx.fillRect(cx * T, cy * T, T, T);
           }
           if (t && (t.flags & MC.FLAG_BLOCK)) {
-            ctx.fillStyle = "rgba(0,0,0,0.35)";
+            // Parede/obstáculo: topo claro e base escura, para dar volume.
+            var e = Math.max(2, Math.round(T * 0.08));
+            ctx.fillStyle = "rgba(0,0,0,0.30)";
             ctx.fillRect(cx * T, cy * T, T, T);
+            ctx.fillStyle = "rgba(255,255,255,0.14)";
+            ctx.fillRect(cx * T, cy * T, T, e);
+            ctx.fillStyle = "rgba(0,0,0,0.45)";
+            ctx.fillRect(cx * T, cy * T + T - e * 2, T, e * 2);
           }
         }
       }

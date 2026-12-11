@@ -39,6 +39,10 @@
         c.pixels.forEach(function (p) {
           ctx.fillRect(x + p[0] * k, y + p[1] * k, k, k);
         });
+        ctx.fillStyle = "#ffffff";
+        (c.realce || []).forEach(function (p) {
+          ctx.fillRect(x + p[0] * k, y + p[1] * k, k, k);
+        });
         return;
       }
       var img = c.arquivo && imgs[c.arquivo];

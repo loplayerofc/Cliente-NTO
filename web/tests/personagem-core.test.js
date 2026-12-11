@@ -101,7 +101,7 @@ test("olhos: estilo e cor entram como camada de pixels, depois do corpo", () => 
   const camadas = P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [], rank: "aluno", olhos: "afiado", corOlhos: 1 });
   assert.deepEqual(camadas.map((c) => c.camada), ["corpo", "olhos", "cabelo"]);
   assert.equal(camadas[1].cor, CAT.coresOlhos[1]);
-  assert.equal(camadas[1].pixels.length, 4);
+  assert.equal(camadas[1].pixels.length, CAT.olhos[1].pixels.length);
 });
 
 test("olhos inválidos são recusados; sem olhos na escolha, não há camada de olhos", () => {
@@ -115,5 +115,15 @@ test("olhos inválidos são recusados; sem olhos na escolha, não há camada de 
 test("catálogo rejeita pixel de olho fora do quadro", () => {
   const c = copia();
   c.olhos[0].pixels.push([64, 3]);
+  assert.throws(() => P.validarCatalogo(c), /pixel de olho fora do quadro/);
+});
+
+test("olhos têm realce branco dentro do quadro, e a camada o leva", () => {
+  const camadas = P.montarCamadas(CAT, { cabelo: "curto", corCabelo: 0, addons: [], olhos: "normal", corOlhos: 0 });
+  const olhos = camadas.filter((c) => c.camada === "olhos")[0];
+  assert.ok(olhos.realce.length >= 1);
+  assert.ok(olhos.pixels.length >= 4);
+  const c = copia();
+  c.olhos[0].realce.push([70, 2]);
   assert.throws(() => P.validarCatalogo(c), /pixel de olho fora do quadro/);
 });

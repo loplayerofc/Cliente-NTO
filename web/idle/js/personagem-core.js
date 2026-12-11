@@ -59,7 +59,7 @@
       if (!ID_RE.test(o.id || "")) errs.push("estilo de olhos com id inválido: " + o.id);
       if (oIds[o.id]) errs.push("estilo de olhos duplicado: " + o.id);
       oIds[o.id] = true;
-      (o.pixels || []).forEach(function (px) {
+      (o.pixels || []).concat(o.realce || []).forEach(function (px) {
         if (!Array.isArray(px) || px.length !== 2 || px.some(function (v) { return !Number.isInteger(v) || v < 0 || v > 63; })) {
           errs.push("pixel de olho fora do quadro 64x64 em " + o.id);
         }
@@ -128,7 +128,7 @@
       } else if (nome === "olhos") {
         if (esc.olhos !== undefined) {
           var eyes = c.olhos.filter(function (o) { return o.id === esc.olhos; })[0];
-          out.push({ camada: "olhos", pixels: eyes.pixels, cor: c.coresOlhos[esc.corOlhos], tingir: false });
+          out.push({ camada: "olhos", pixels: eyes.pixels, realce: eyes.realce || [], cor: c.coresOlhos[esc.corOlhos], tingir: false });
         }
       } else if (nome === "cabelo") {
         out.push({ camada: "cabelo", arquivo: hair.arquivo, tingir: !!hair.tingir, cor: c.coresCabelo[esc.corCabelo] });
