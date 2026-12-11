@@ -853,3 +853,8 @@ button.mode-btn.on { border-color:#e7b86b;box-shadow:inset 0 0 0 1px #e7b86b; }
   #screen-create .bottombar { position: static; }
   #screen-create .bottombar .descr { flex-basis: 100%; }
 }
+
+
+/* Ao entrar no mundo, o cliente ocupa a tela sem a faixa de aviso da página inicial. */
+body:has(#screen-map:not(.hidden)) .banner { display: none; }
+body:has(#screen-map:not(.hidden)) { overflow: hidden; }
