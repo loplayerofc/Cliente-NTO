@@ -524,3 +524,93 @@ button.primary:hover { filter: brightness(1.08); }
   .stage-panel { position: static; }
   .create-form { grid-template-columns: 1fr; }
 }
+
+/* ---------- Guarda-roupa (criação, sem roupas) ---------- */
+.create-form { display: flex; flex-direction: column; gap: 14px; max-width: none; }
+.create-wrap {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.stage-panel { display: flex; flex-direction: column; gap: 10px; }
+.stage-frame {
+  background: #1a1726;
+  border: 1px solid #3b3550;
+  border-radius: 10px;
+  padding: 10px;
+}
+#create-preview { width: 100%; height: auto; aspect-ratio: 1 / 1; image-rendering: pixelated; border-radius: 6px; display: block; }
+.fld { display: flex; flex-direction: column; gap: 4px; color: #c9c3d6; font-size: 13px; }
+.stage-panel .stage-name { text-align: center; margin-top: 2px; }
+.stage-panel .stage-info { text-align: center; }
+.wardrobe {
+  background: #1a1726;
+  border: 1px solid #3b3550;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tabs { display: flex; gap: 4px; padding: 8px 8px 0; background: #14121c; border-bottom: 1px solid #3b3550; }
+.tab {
+  background: #221e2e;
+  border: 1px solid #3b3550;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: #9a94a8;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.tab.on { background: #f6d55c; color: #15131a; font-weight: bold; border-color: #f6d55c; }
+.wardrobe-body { display: grid; grid-template-columns: 1fr 200px; gap: 14px; padding: 14px; }
+.rows { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.row-block h3, .color-block h3 { margin: 0 0 8px; color: #c9c3d6; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+.row { display: flex; align-items: center; gap: 8px; }
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 4px;
+  flex: 1;
+  scrollbar-width: none;
+}
+.thumbs::-webkit-scrollbar { display: none; }
+.thumbs .card { flex: 0 0 108px; }
+.arrow {
+  width: 34px;
+  height: 84px;
+  background: #221e2e;
+  border: 1px solid #3b3550;
+  border-radius: 8px;
+  color: #f6d55c;
+  font-size: 22px;
+}
+.thumb-img { width: 72px; height: 72px; image-rendering: pixelated; }
+.card { color: #eee; }
+.card span { font-size: 13px; }
+.colors { display: flex; flex-direction: column; gap: 18px; }
+.colors .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.colors .swatch { width: 100%; aspect-ratio: 1 / 1; height: auto; }
+.bottombar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #14121c;
+  border: 1px solid #3b3550;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.bottombar .descr { flex: 1; margin: 0; color: #c9c3d6; font-size: 13px; }
+button.ghost {
+  background: #221e2e;
+  border: 1px solid #443e52;
+  color: #eee;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+.create-actions { display: none; }
+@media (max-width: 900px) {
+  .create-wrap { grid-template-columns: 1fr; }
+  .wardrobe-body { grid-template-columns: 1fr; }
+  .colors { flex-direction: row; flex-wrap: wrap; }
+}

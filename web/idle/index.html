@@ -12,56 +12,89 @@
 
     <section id="screen-create" class="screen hidden">
       <header class="create-head">
-        <h1>Criar shinobi</h1>
-        <p class="note">Monte a aparência. A prévia muda a cada escolha.</p>
+        <h1>Criar Personagem</h1>
+        <p class="note">Monte a aparência do seu shinobi. O corpo segue o rank. Suas escolhas ficam salvas neste navegador.</p>
       </header>
-      <div class="create-wrap">
-        <aside class="stage-panel">
-          <canvas id="create-preview" width="256" height="256"></canvas>
-          <div class="stage-name" id="create-name-preview">Shinobi</div>
-          <div class="stage-info" id="create-info"></div>
-        </aside>
-        <form id="create-form" class="create-form">
-          <div class="group">
-            <h3>Nome</h3>
-            <input name="name" maxlength="20" required placeholder="3 a 20 letras" class="text">
+      <form id="create-form" class="create-form">
+        <div class="create-wrap">
+          <aside class="stage-panel">
+            <div class="stage-frame"><canvas id="create-preview" width="256" height="256"></canvas></div>
+            <label class="fld">Nome
+              <input name="name" maxlength="20" required placeholder="3 a 20 letras" class="text">
+            </label>
+            <label class="fld">Vila
+              <select name="village" class="text"></select>
+            </label>
+            <div class="stage-name" id="create-name-preview">Shinobi</div>
+            <div class="stage-info" id="create-info"></div>
+          </aside>
+
+          <div class="wardrobe">
+            <nav class="tabs" role="tablist">
+              <button type="button" class="tab on" data-tab="cabelo">Cabelo</button>
+              <button type="button" class="tab" data-tab="olhos">Olhos</button>
+              <button type="button" class="tab" data-tab="acessorios">Acessórios</button>
+            </nav>
+            <div class="wardrobe-body">
+              <div class="rows">
+                <section class="row-block" data-pane="cabelo">
+                  <h3>Estilo de cabelo</h3>
+                  <div class="row">
+                    <button type="button" class="arrow" data-dir="-1" data-target="cards-hair">‹</button>
+                    <div class="thumbs" id="cards-hair"></div>
+                    <button type="button" class="arrow" data-dir="1" data-target="cards-hair">›</button>
+                  </div>
+                </section>
+                <section class="row-block" data-pane="olhos">
+                  <h3>Formato dos olhos</h3>
+                  <div class="row">
+                    <button type="button" class="arrow" data-dir="-1" data-target="cards-eyes">‹</button>
+                    <div class="thumbs" id="cards-eyes"></div>
+                    <button type="button" class="arrow" data-dir="1" data-target="cards-eyes">›</button>
+                  </div>
+                </section>
+                <section class="row-block" data-pane="acessorios">
+                  <h3>Acessórios (grátis, até 2)</h3>
+                  <div class="row">
+                    <button type="button" class="arrow" data-dir="-1" data-target="cards-acessorios">‹</button>
+                    <div class="thumbs" id="cards-acessorios"></div>
+                    <button type="button" class="arrow" data-dir="1" data-target="cards-acessorios">›</button>
+                  </div>
+                </section>
+              </div>
+              <aside class="colors">
+                <div class="color-block" data-pane="cabelo">
+                  <h3>Cor do cabelo</h3>
+                  <div class="swatches" id="sw-hair"></div>
+                </div>
+                <div class="color-block" data-pane="olhos">
+                  <h3>Cor dos olhos</h3>
+                  <div class="swatches" id="sw-eyes"></div>
+                </div>
+                <div class="color-block" data-pane="acessorios">
+                  <h3>Acessórios</h3>
+                  <p class="note">Toque num acessório para usar ou tirar.</p>
+                </div>
+              </aside>
+            </div>
           </div>
-          <div class="group">
-            <h3>Vila</h3>
-            <select name="village" class="text"></select>
-          </div>
-          <div class="group">
-            <h3>Cabelo</h3>
-            <div class="cards" id="cards-hair"></div>
-          </div>
-          <div class="group">
-            <h3>Cor do cabelo</h3>
-            <div class="swatches" id="sw-hair"></div>
-          </div>
-          <div class="group">
-            <h3>Olhos</h3>
-            <div class="cards" id="cards-eyes"></div>
-          </div>
-          <div class="group">
-            <h3>Cor dos olhos</h3>
-            <div class="swatches" id="sw-eyes"></div>
-          </div>
-          <div class="group">
-            <h3>Acessórios (grátis)</h3>
-            <div id="addon-choices" class="chips"></div>
-          </div>
-          <div class="create-actions">
-            <button type="submit" class="primary">Começar</button>
-            <p id="create-error" class="error"></p>
-          </div>
-          <div class="hidden-controls" aria-hidden="true">
-            <select name="hairStyle"></select>
-            <select name="hairColor"></select>
-            <select name="eyeStyle"></select>
-            <select name="eyeColor"></select>
-          </div>
-        </form>
-      </div>
+        </div>
+
+        <div class="bottombar">
+          <p class="descr" id="create-desc"></p>
+          <button type="button" id="btn-restaurar" class="ghost">Restaurar</button>
+          <button type="submit" class="primary">Confirmar</button>
+        </div>
+        <p id="create-error" class="error"></p>
+
+        <div class="hidden-controls" aria-hidden="true">
+          <select name="hairStyle"></select>
+          <select name="hairColor"></select>
+          <select name="eyeStyle"></select>
+          <select name="eyeColor"></select>
+          <div id="addon-hidden"></div>
+        </div>
+      </form>
       <p class="note">Vilas, estilos, cores e nomes de missão são placeholders.</p>
     </section>
 

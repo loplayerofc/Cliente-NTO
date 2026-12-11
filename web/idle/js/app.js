@@ -138,7 +138,7 @@
       opt.style.background = hex;
       color.add(opt);
     });
-    var box = $("addon-choices");
+    var box = $("addon-hidden");
     box.querySelectorAll("label").forEach(function (el) { el.remove(); });
     catalog.addons.forEach(function (a) {
       var lab = document.createElement("label");
