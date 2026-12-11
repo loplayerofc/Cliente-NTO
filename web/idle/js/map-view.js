@@ -19,6 +19,12 @@
   var TILE_STEP = 32;      // zoom sempre múltiplo de 32: escala inteira
   var MINI_TILE = 3;
 
+  // Ordem de pintura estável: profundidade (Y), X e ordem explícita.
+  function compareDepth(a, b) {
+    return a.depth - b.depth || a.x - b.x ||
+      (a.order || 0) - (b.order || 0) || a.sequence - b.sequence;
+  }
+
   // PLACEHOLDER: cor do personagem por rank.
   var RANK_COLOR = {
     aluno: "#9aa0a6",
@@ -139,12 +145,6 @@
         }
       }
       return objects;
-    }
-
-    // Ordem de pintura estável: profundidade (Y), X e ordem explícita.
-    function compareDepth(a, b) {
-      return a.depth - b.depth || a.x - b.x ||
-        (a.order || 0) - (b.order || 0) || a.sequence - b.sequence;
     }
 
     function label(ctx, text, x, y, color) {
