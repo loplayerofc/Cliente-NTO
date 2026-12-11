@@ -138,10 +138,7 @@
           }
         }
       }
-      objects.sort(compareDepth);
-      objects.forEach(function (entry) {
-        spriteRenderer.drawObject(ctx, entry.object, entry.screenX, entry.screenY, T);
-      });
+      return objects;
     }
 
     // Ordem de pintura estável: profundidade (Y), X e ordem explícita.
@@ -196,12 +193,12 @@
       PR.desenhar(ctx, camadasDo(ch), persImgs, x0, y0, size);
     }
 
-    function drawEntities(game, T, left, top) {
+    function drawEntities(game, T, left, top, objects) {
       var ctx = st.ctx;
       var px = function (x) { return (x - left) * T + T / 2; };
       var py = function (y) { return (y - top) * T + T / 2; };
-      var commands = [];
-      var sequence = 0;
+      var commands = (objects || []).slice();
+      var sequence = commands.length;
 
       game.world.npcs.forEach(function (n) {
         commands.push({ kind: "npc", entity: n, depth: n.y, x: n.x,
@@ -217,6 +214,10 @@
 
       commands.sort(compareDepth);
       commands.forEach(function (entry) {
+        if (entry.kind === "object") {
+          spriteRenderer.drawObject(ctx, entry.object, entry.screenX, entry.screenY, T);
+          return;
+        }
         var entity = entry.entity;
         var cx = px(entity.x);
         var cy = py(entity.y);
@@ -283,8 +284,8 @@
 
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
-      drawTiles(game, T, cols, rows, left, top);
-      drawEntities(game, T, left, top);
+      var objectCommands = drawTiles(game, T, cols, rows, left, top);
+      drawEntities(game, T, left, top, objectCommands);
 
       // Luz de noite: vinheta leve.
       var grad = ctx.createRadialGradient(c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
@@ -376,6 +377,7 @@
     TILE_MIN: TILE_MIN,
     TILE_MAX: TILE_MAX,
     TILE_STEP: TILE_STEP,
-    RANK_COLOR: RANK_COLOR
+    RANK_COLOR: RANK_COLOR,
+    compareDepth: compareDepth
   };
 });
