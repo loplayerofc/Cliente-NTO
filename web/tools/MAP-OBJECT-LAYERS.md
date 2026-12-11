@@ -30,11 +30,13 @@ Os registros mantêm a ordem em que os itens aparecem no OTBM. Objetos sem entra
 
 ## Regeneração
 
-A execução do extrator continua usando o mesmo comando e os mesmos argumentos de antes. Para cada andar selecionado, ele atualiza o arquivo legado e cria também o arquivo lateral de objetos. O cliente atual continua lendo apenas `z<z>.bin`; a integração visual dos objetos será feita em uma etapa posterior.
+A execução do extrator continua usando o mesmo comando e os mesmos argumentos de antes. Para cada andar selecionado, ele atualiza o arquivo legado e cria também o arquivo lateral de objetos. O cliente lê `z<z>.bin` para o chão e, quando disponível, `z<z>.objects.bin` para desenhar os objetos empilhados. Mapas antigos continuam funcionando sem o sidecar.
 
-## API do cliente
+## API e renderização do cliente
 
 `MapCore.parseObjects(buffer, region)` valida assinatura, versão, tamanho e dimensões. O retorno agrupa os objetos por índice de tile. `MapCore.objectsAt(objects, region, x, y)` consulta a pilha preservando a ordem original.
+
+`app.js` carrega o sidecar de forma opcional. `SpriteRenderer` usa `sprite-manifest.json` para desenhar as células 32×32 de cada item, respeitando largura, altura e camadas do DAT. Objetos maiores que um tile são ancorados pelo canto inferior direito e podem começar fora da área visível; o `MapView` amplia a área de leitura para incluí-los.
 
 ## Compatibilidade e segurança
 
@@ -42,3 +44,4 @@ A execução do extrator continua usando o mesmo comando e os mesmos argumentos 
 - Não substitui nem remove os arquivos `z<z>.bin`.
 - Não inventa clientIds para itens desconhecidos.
 - O parser rejeita arquivos truncados, regiões incompatíveis e índices fora dos limites.
+- Itens sem clientId resolvido são preservados no sidecar, mas não são desenhados até serem mapeados.
