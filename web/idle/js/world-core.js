@@ -102,7 +102,7 @@
   }
 
   var DIRS8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
-  var PATH_NODES = 1200; // limite de busca por passo (custo fixo)
+  var PATH_NODES = 6000; // alcança spawns fora de zonas seguras sem busca excessiva
 
   // Primeiro passo de um caminho até (tx, ty), por busca em largura.
   // O alvo pode estar ocupado (é o ponto de chegada). Devolve {dx, dy} ou null.
