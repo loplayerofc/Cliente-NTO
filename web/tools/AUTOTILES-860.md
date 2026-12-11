@@ -15,9 +15,10 @@ A seleção está em `web/idle/data/autotile-selection.json`. Ela prioriza os CI
 
 ## Gerar os PNGs locais
 
-Na raiz do projeto, com o cliente 8.60 instalado localmente:
+Primeiro regenere os arquivos do mapa para criar os sidecars de objetos. Na raiz do projeto, com o arquivo OTBM e o cliente 8.60 disponíveis localmente:
 
 ```bash
+python web/tools/extract_map.py
 python web/tools/build-autotile-assets.py "OtClient 1.7/data/things/860/Tibia.dat" "OtClient 1.7/data/things/860/Tibia.spr"
 ```
 
@@ -25,7 +26,9 @@ O script:
 1. valida/gera o índice Ground pelo parser DAT 8.60;
 2. seleciona os sprite IDs declarados para cada CID;
 3. extrai PNG RGBA 32×32 para `web/idle/assets/tiles-860/`;
-4. gera `web/idle/data/sprite-manifest.json`.
+4. lê os `z*.objects.bin` e resolve os clientIds encontrados no DAT;
+5. exporta também os sprites de paredes, árvores, construções e decorações usadas no recorte;
+6. gera `web/idle/data/sprite-manifest.json` com as definições em `tiles` e `objects`.
 
 Depois, abra a tela de jogo e aguarde o carregamento dos PNGs. O renderizador carrega os arquivos sob demanda.
 
@@ -33,6 +36,6 @@ Depois, abra a tela de jogo e aguarde o carregamento dos PNGs. O renderizador ca
 
 Os PNGs extraídos do SPR são somente referências locais do cliente 8.60. Eles ficam ignorados pelo Git e não devem ser enviados ao repositório ou redistribuídos sem autorização do titular. O repositório mantém apenas o código, a seleção de CIDs e o procedimento de geração.
 
-## Limite desta etapa
+## Limites atuais
 
-A seleção é uma primeira camada de autotile baseada nos padrões X/Y do DAT. Itens decorativos, paredes altas, árvores e objetos multi-tile exigem uma etapa separada de renderização em camadas e ordenação por profundidade; não são tratados como chão nesta etapa.
+Os objetos já são carregados e desenhados em células 32×32, incluindo sprites multi-tile e camadas do DAT. A escolha visual usa a primeira combinação de padrão e fase; animações de objetos, seleção de variações por orientação e ordenação fina de profundidade (por exemplo, personagem passando atrás da copa de uma árvore) ainda precisam de refinamento.
