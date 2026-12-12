@@ -197,10 +197,10 @@ def main():
         print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} name={label} at={points}")
 
     access_pattern = re.compile(
-        r"\\b(stairs?|staircase|ladder|hole|ramp|trapdoor|teleport|up|down|escada|buraco|alçapão)\\b",
+        r"\b(stairs?|staircase|ladder|hole|ramp|trapdoor|teleport|up|down|escada|buraco|alçapão)\\b",
         re.IGNORECASE,
     )
-    print("\\nGROUND ACCESS TILES (clientId -> nome no CSV):")
+    print("\nGROUND ACCESS TILES (clientId -> nome no CSV):")
     ground_access = 0
     for cid, count in sorted(ground_counts.items(), key=lambda pair: (-pair[1], pair[0])):
         label = client_names.get(cid, "")
@@ -210,7 +210,7 @@ def main():
     if not ground_access:
         print("  Nenhum piso de acesso identificado por nome neste recorte.")
 
-    print("\\nOBJECT ACCESS (serverId/clientId -> nome XML/CSV):")
+    print("\nOBJECT ACCESS (serverId/clientId -> nome XML/CSV):")
     object_access = 0
     for (sid, cid, flags), count in sorted(object_counts.items(), key=lambda pair: (-pair[1], pair[0])):
         label = server_names.get(sid) or client_names.get(cid, "")
