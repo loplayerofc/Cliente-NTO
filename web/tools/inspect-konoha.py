@@ -12,6 +12,7 @@ Não altera nenhum arquivo.
 """
 import argparse
 import json
+import re
 import struct
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -153,6 +154,7 @@ def main():
     print("     " + "".join(str(x % 10) for x in range(x1, x2 + 1)))
 
     ground_counts = Counter()
+    ground_examples = defaultdict(list)
     object_counts = Counter()
     object_examples = defaultdict(list)
     for y in range(y1, y2 + 1):
@@ -162,6 +164,8 @@ def main():
             cid, flags = tiles[idx]
             if cid:
                 ground_counts[cid] += 1
+                if len(ground_examples[cid]) < 6:
+                    ground_examples[cid].append((x, y))
                 meta = tiles_meta.get(str(cid), {})
                 family = meta.get("family", "")
                 char = symbols.get(family, "x")
@@ -182,27 +186,39 @@ def main():
     print("\nTOP GROUND CIDs in shown area:")
     for cid, count in ground_counts.most_common(24):
         family = tiles_meta.get(str(cid), {}).get("family", "unclassified")
-        names = item_names.get(cid, [])
-        label = " / ".join(dict.fromkeys(v["name"] for v in names[:3])) or "nome não encontrado em items.json"
-        print(f"  cid={cid:5d} count={count:4d} family={family} name={label}")
+        # Ground CIDs are client IDs; do not resolve them through serverId -> clientId.
+        label = client_names.get(cid) or "nome não encontrado no catálogo de clientId"
+        print(f"  cid={cid:5d} count={count:4d} family={family} name={label} at={ground_examples[cid]}")
     print("\nTOP OBJECTS in shown area (serverId / clientId / flags / count / sample coordinates):")
     for (sid, cid, flags), count in object_counts.most_common(40):
         points = object_examples[(sid, cid, flags)]
-        names = [v["name"] for v in item_names.get(cid, []) if v["serverId"] == sid]
-        label = names[0] if names else "nome não encontrado"
+        # For stacked objects, the XML serverId name is authoritative; CSV clientId is fallback.
+        label = server_names.get(sid) or client_names.get(cid) or "nome não encontrado"
         print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} name={label} at={points}")
 
-    print("\nSTAIRS / HOLES / RAMPS / TELEPORTS (por nome em CSV/XML):")
-    keywords = ("stair", "ladder", "hole", "ramp", "down", "up", "teleport", "escada", "buraco")
-    found = 0
+    access_pattern = re.compile(
+        r"\\b(stairs?|staircase|ladder|hole|ramp|trapdoor|teleport|up|down|escada|buraco|alçapão)\\b",
+        re.IGNORECASE,
+    )
+    print("\\nGROUND ACCESS TILES (clientId -> nome no CSV):")
+    ground_access = 0
+    for cid, count in sorted(ground_counts.items(), key=lambda pair: (-pair[1], pair[0])):
+        label = client_names.get(cid, "")
+        if label and access_pattern.search(label):
+            print(f"  cid={cid} count={count} name={label} at={ground_examples[cid]}")
+            ground_access += 1
+    if not ground_access:
+        print("  Nenhum piso de acesso identificado por nome neste recorte.")
+
+    print("\\nOBJECT ACCESS (serverId/clientId -> nome XML/CSV):")
+    object_access = 0
     for (sid, cid, flags), count in sorted(object_counts.items(), key=lambda pair: (-pair[1], pair[0])):
-        names = [v["name"] for v in item_names.get(cid, []) if v["serverId"] == sid]
-        label = names[0] if names else ""
-        if label and any(word in label.lower() for word in keywords):
+        label = server_names.get(sid) or client_names.get(cid, "")
+        if label and access_pattern.search(label):
             print(f"  server={sid} client={cid} count={count} name={label} at={object_examples[(sid, cid, flags)]}")
-            found += 1
-    if not found:
-        print("  Nenhum nome de escada encontrado no CSV/XML; confira os arquivos de catálogo.")
+            object_access += 1
+    if not object_access:
+        print("  Nenhum objeto de acesso identificado por nome neste recorte.")
     print("\nOTHER FLOOR COVERAGE near same coordinates:")
     for path in floor_files:
         fx0, fy0, fw, fh, ftiles = read_region(path)
