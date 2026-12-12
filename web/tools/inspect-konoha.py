@@ -197,7 +197,7 @@ def main():
         print(f"  server={sid:5d} client={cid:5d} flags={flags:04b} count={count:4d} name={label} at={points}")
 
     access_pattern = re.compile(
-        r"\b(stairs?|staircase|ladder|hole|ramp|trapdoor|teleport|up|down|escada|buraco|alçapão)\\b",
+        r"\b(stairs?|staircase|ladder|hole|ramp|trapdoor|teleport|up|down|escada|buraco|alçapão)\b",
         re.IGNORECASE,
     )
     print("\nGROUND ACCESS TILES (clientId -> nome no CSV):")
