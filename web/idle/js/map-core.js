@@ -108,9 +108,35 @@
   }
 
   function isWalkable(r, x, y) {
-    var t = tileAt(r, x, y);
-    return !!t && t.cid !== 0 && (t.flags & FLAG_BLOCK) === 0;
+  var t = tileAt(r, x, y);
+  if (!t || t.cid === 0 || (t.flags & FLAG_BLOCK) !== 0) return false;
+
+  var objects = objectsAt(r.objects, r, x, y);
+  for (var i = 0; i < objects.length; i++) {
+    if ((objects[i].flags & 1) !== 0) return false;
   }
+
+  return true;
+}
+
+function canStep(r, fromX, fromY, toX, toY) {
+  var dx = toX - fromX;
+  var dy = toY - fromY;
+
+  if (Math.abs(dx) > 1 || Math.abs(dy) > 1 || (dx === 0 && dy === 0)) {
+    return false;
+  }
+
+  if (!isWalkable(r, toX, toY)) return false;
+
+  // Diagonais só são permitidas quando os dois lados estão livres.
+  if (dx !== 0 && dy !== 0) {
+    if (!isWalkable(r, fromX + dx, fromY)) return false;
+    if (!isWalkable(r, fromX, fromY + dy)) return false;
+  }
+
+  return true;
+}
 
   function tileColor(palette, t) {
     if (!t || t.cid === 0) return "#000000";
@@ -169,7 +195,13 @@
           if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
           var n = ny * W + nx;
           if (comp[n] !== -1) continue;
-          if (!isWalkable(r, r.x0 + nx, r.y0 + ny)) continue;
+            if (!canStep(
+            r,
+            r.x0 + cx,
+            r.y0 + cy,
+            r.x0 + nx,
+            r.y0 + ny
+          )) continue;
           comp[n] = id;
           queue[tail++] = n;
         }
@@ -220,6 +252,7 @@
     indexOf: indexOf,
     tileAt: tileAt,
     isWalkable: isWalkable,
+    canStep: canStep,
     tileColor: tileColor,
     findWalkableNear: findWalkableNear,
     components: components,

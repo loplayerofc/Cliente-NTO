@@ -251,27 +251,37 @@
   {
    "z": 4,
    "file": "z4.bin",
-   "tiles": 18436
+   "tiles": 14589,
+   "objectsFile": "z4.objects.bin",
+   "objects": 8167
   },
   {
    "z": 5,
    "file": "z5.bin",
-   "tiles": 38417
+   "tiles": 30962,
+   "objectsFile": "z5.objects.bin",
+   "objects": 20632
   },
   {
    "z": 6,
    "file": "z6.bin",
-   "tiles": 94057
+   "tiles": 82978,
+   "objectsFile": "z6.objects.bin",
+   "objects": 49688
   },
   {
    "z": 7,
    "file": "z7.bin",
-   "tiles": 641601
+   "tiles": 641447,
+   "objectsFile": "z7.objects.bin",
+   "objects": 168520
   },
   {
    "z": 8,
    "file": "z8.bin",
-   "tiles": 231399
+   "tiles": 222038,
+   "objectsFile": "z8.objects.bin",
+   "objects": 75852
   }
  ]
 }

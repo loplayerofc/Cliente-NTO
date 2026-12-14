@@ -133,3 +133,40 @@ test("parseObjects rejeita assinatura, região e tamanho inválidos", () => {
 
   assert.throws(() => MC.parseObjects(header.subarray(0, 20), region), /truncado/);
 });
+
+test("isWalkable bloqueia objetos solidos e respeita objetos empilhados", () => {
+  const tiles = Array.from({ length: 4 }, () => ({ cid: 100, flags: 0 }));
+  const region = MC.parseRegion(buildRegion(0, 0, 4, 1, tiles));
+
+  const header = Buffer.alloc(28);
+  header.write("NTOB", 0, "ascii");
+  header.writeUInt16LE(1, 4);
+  header.writeUInt16LE(10, 6);
+  header.writeUInt32LE(0, 8);
+  header.writeUInt32LE(0, 12);
+  header.writeUInt32LE(4, 16);
+  header.writeUInt32LE(1, 20);
+  header.writeUInt32LE(4, 24);
+
+  const records = Buffer.alloc(40);
+
+  const addObject = (record, tileIndex, serverId, clientId, flags) => {
+    const offset = record * 10;
+    records.writeUInt32LE(tileIndex, offset);
+    records.writeUInt16LE(serverId, offset + 4);
+    records.writeUInt16LE(clientId, offset + 6);
+    records.writeUInt16LE(flags, offset + 8);
+  };
+
+  addObject(0, 1, 500, 1500, 1);
+  addObject(1, 2, 501, 1501, 0);
+  addObject(2, 3, 502, 1502, 0);
+  addObject(3, 3, 503, 1503, 1);
+
+  region.objects = MC.parseObjects(Buffer.concat([header, records]), region);
+
+  assert.equal(MC.isWalkable(region, 0, 0), true);
+  assert.equal(MC.isWalkable(region, 1, 0), false);
+  assert.equal(MC.isWalkable(region, 2, 0), true);
+  assert.equal(MC.isWalkable(region, 3, 0), false);
+});

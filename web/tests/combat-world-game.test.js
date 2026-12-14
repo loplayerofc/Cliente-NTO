@@ -142,6 +142,71 @@ test("mundo: caminho contorna parede (busca em largura, não linha reta)", () =>
   assert.ok(visitados.some((p) => p.x === 2015 && p.y >= 2015), "cruzou o muro por baixo");
 });
 
+
+test("mundo: movimento e caminho respeitam parede de objetos sólidos", () => {
+  const r = region();
+
+  // Cria uma parede de objetos sólidos em x=2015, até y=2014.
+  const count = 15;
+  const header = Buffer.alloc(28);
+  header.write("NTOB", 0, "ascii");
+  header.writeUInt16LE(1, 4);
+  header.writeUInt16LE(10, 6);
+  header.writeUInt32LE(r.x0, 8);
+  header.writeUInt32LE(r.y0, 12);
+  header.writeUInt32LE(r.w, 16);
+  header.writeUInt32LE(r.h, 20);
+  header.writeUInt32LE(count, 24);
+
+  const records = Buffer.alloc(count * 10);
+
+  for (let i = 0; i < count; i++) {
+    const y = 2000 + i;
+    const offset = i * 10;
+    const tileIndex = (y - r.y0) * r.w + (2015 - r.x0);
+
+    records.writeUInt32LE(tileIndex, offset);
+    records.writeUInt16LE(500, offset + 4);
+    records.writeUInt16LE(1500, offset + 6);
+    records.writeUInt16LE(1, offset + 8);
+  }
+
+  r.objects = MC.parseObjects(Buffer.concat([header, records]), r);
+
+  assert.equal(MC.isWalkable(r, 2015, 2010), false);
+
+  const w = WC.createWorld(r, { x: 2010, y: 2010 });
+
+  // Testa a tentativa direta de atravessar o objeto.
+  w.player.x = 2014;
+  w.player.y = 2010;
+  assert.equal(WC.moveBy(w, w.player, 1, 0), false);
+
+  // Testa se o caminho automático encontra uma passagem por baixo.
+  w.player.x = 2010;
+  w.player.y = 2010;
+
+  const m = CC_monster(w, 2020, 2010);
+  const visitados = [];
+  let steps = 0;
+
+  while (CC.dist(w.player, m) > 1 && steps < 200) {
+    const st = WC.nextStep(w, w.player, m.x, m.y);
+    assert.ok(st, "deve encontrar um caminho ao redor dos objetos");
+
+    assert.equal(WC.moveBy(w, w.player, st.dx, st.dy), true);
+    visitados.push({ x: w.player.x, y: w.player.y });
+    steps++;
+  }
+
+  assert.ok(CC.dist(w.player, m) <= 1, "deve chegar perto do alvo");
+  assert.ok(
+    visitados.some((p) => p.x === 2015 && p.y >= 2015),
+    "deve contornar a parede de objetos por baixo"
+  );
+});
+
+
 function CC_monster(w, x, y) {
   const m = CC.createMonster("mouse", x, y);
   w.monsters.push(m);
@@ -355,4 +420,60 @@ test("partida: com a caça ligada, a missão de conversa leva ao NPC e conversa 
 });
 
 const E_TALK_INDEX = IE.MISSIONS_PER_SAGA - 1;
+
+// ---------- sistema de andares ----------
+
+test("andares: registra e troca de piso preservando a posição anterior", () => {
+  const r5 = region();
+  const r6 = region();
+  const w = WC.createWorld(r5, { x: 2010, y: 2010 });
+
+  const posicaoInicial = { ...w.player };
+
+  assert.equal(
+    WC.registerFloor(w, "z6", r6, { x: 2020, y: 2020 }),
+    true
+  );
+
+  assert.equal(WC.changeFloor(w, "z6"), true);
+  assert.equal(w.floorId, "z6");
+  assert.equal(w.region, r6);
+  assert.deepEqual(w.player, { x: 2020, y: 2020 });
+  assert.equal(w.npcs.length, 0);
+
+  assert.equal(WC.changeFloor(w, "default"), true);
+  assert.equal(w.region, r5);
+  assert.deepEqual(w.player, posicaoInicial);
+  assert.ok(w.npcs.length > 0);
+});
+
+test("andares: monstros permanecem no piso em que estavam", () => {
+  const w = WC.createWorld(region(), { x: 2010, y: 2010 });
+  const monstro = { id: "teste", x: 2015, y: 2015, home: { x: 2015, y: 2015 } };
+
+  w.monsters.push(monstro);
+
+  WC.registerFloor(w, "z6", region(), { x: 2020, y: 2020 });
+  assert.equal(WC.changeFloor(w, "z6"), true);
+  assert.equal(w.monsters.length, 0);
+
+  assert.equal(WC.changeFloor(w, "default"), true);
+  assert.equal(w.monsters.length, 1);
+  assert.equal(w.monsters[0], monstro);
+});
+
+test("andares: recusa piso inexistente e registro duplicado", () => {
+  const w = WC.createWorld(region(), { x: 2010, y: 2010 });
+
+  assert.equal(WC.changeFloor(w, "z99"), false);
+  assert.equal(
+    WC.registerFloor(w, "z6", region(), { x: 2020, y: 2020 }),
+    true
+  );
+  assert.equal(
+    WC.registerFloor(w, "z6", region(), { x: 2020, y: 2020 }),
+    false
+  );
+  assert.equal(w.floorId, "default");
+});
 

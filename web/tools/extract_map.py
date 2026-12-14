@@ -83,6 +83,7 @@ def main():
     # Objetos adicionais ficam em arquivo lateral para manter z<z>.bin compatível.
     objects_by_floor = {z: [] for z in zlist}
     unmapped_objects = collections.Counter()
+    access_points = []
 
     items = load_item_info(args.items)
     print(f"itens: {len(items)} • recorte {w}x{h} em ({x0},{y0}) • andares {zlist}")
@@ -178,20 +179,61 @@ def main():
                         i = skip_attr(i, a)
 
             elif t == T_ITEM:
-                # nó ITEM: id (u16) + atributos do próprio item
+                # Nó ITEM: id (u16) + atributos do próprio item.
                 sid, i = u16(i)
+
                 if cur is not None:
-                    # Um tile pode não ter chão. Nesse caso, não classifique
-                    # o primeiro item decorativo como ground: consulte a flag
-                    # Ground do DAT (campo g em items.json) e preserve-o no sidecar.
-                    is_ground = items.get(sid, (0, False, False, False))[3]
+                    is_ground = items.get(
+                        sid, (0, False, False, False)
+                    )[3]
+
                     if not cur[3] and is_ground:
                         cur[3] = sid
                     else:
                         cur[4].append(sid)
+
+                item_data = {
+                    "serverId": sid,
+                    "teleportDestination": None,
+                    "actionId": None,
+                    "uniqueId": None,
+                }
+
                 while i < n and d[i] not in (NODE_START, NODE_END):
                     a, i = u8(i)
-                    i = skip_attr(i, a)
+
+                    if a == A_TELE_DEST:
+                        dest_x, i = u16(i)
+                        dest_y, i = u16(i)
+                        dest_z, i = u8(i)
+                        item_data["teleportDestination"] = {
+                            "x": dest_x,
+                            "y": dest_y,
+                            "z": dest_z,
+                        }
+
+                    elif a == A_ACTION_ID:
+                        item_data["actionId"], i = u16(i)
+
+                    elif a == A_UNIQUE_ID:
+                        item_data["uniqueId"], i = u16(i)
+
+                    else:
+                        i = skip_attr(i, a)
+
+                if cur is not None and (
+                    item_data["teleportDestination"] is not None
+                    or item_data["actionId"] is not None
+                    or item_data["uniqueId"] is not None
+                ):
+                    access_points.append({
+                        "origin": {
+                            "x": cur[0],
+                            "y": cur[1],
+                            "z": cur[2],
+                        },
+                        **item_data,
+                    })
 
             elif t == T_TOWN:
                 tid, i = u32(i)
@@ -318,7 +360,19 @@ def main():
     with open(os.path.join(args.out, "towns.json"), "w", encoding="utf-8") as f:
         json.dump({"towns": towns}, f, indent=2, ensure_ascii=False)
         f.write("\n")
+
+    access_path = os.path.join(args.out, "access-points.json")
+    with open(access_path, "w", encoding="utf-8") as f:
+        json.dump(
+            {"accessPoints": access_points},
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+        f.write("\n")
+
     print("meta.json e towns.json escritos")
+    print(f"access-points.json: {len(access_points)} registros")
 
 
 if __name__ == "__main__":
