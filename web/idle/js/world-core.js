@@ -35,6 +35,81 @@
   // Tamanho mínimo de componente para nascer (evita bolsões fechados do mapa).
   var MIN_COMPONENT = 200;
 
+  // Estados independentes por andar.
+  function floorState(world) {
+    return {
+      region: world.region,
+      spawn: { x: world.spawn.x, y: world.spawn.y },
+      comp: world.comp,
+      safeZone: world.safeZone ? Object.assign({}, world.safeZone) : null,
+      player: { x: world.player.x, y: world.player.y },
+      monsters: world.monsters,
+      npcs: world.npcs
+    };
+  }
+
+  function restoreFloor(world, state) {
+    world.region = state.region;
+    world.spawn = state.spawn;
+    world.comp = state.comp;
+    world.safeZone = state.safeZone;
+    world.player = state.player;
+    world.monsters = state.monsters;
+    world.npcs = state.npcs;
+  }
+
+  function registerFloor(world, id, region, spawn) {
+    if (!world || !id || !region || !spawn) return false;
+    if (world.floors[id]) return false;
+
+    MC.components(region);
+
+    var start = MC.spawnNear(
+      region, spawn.x, spawn.y, MIN_COMPONENT, 300
+    );
+
+    if (!start) return false;
+
+    world.floors[id] = {
+      region: region,
+      spawn: { x: start.x, y: start.y },
+      comp: start.comp,
+      safeZone: spawn.safeRadius > 0 ? {
+        x: spawn.x,
+        y: spawn.y,
+        radius: spawn.safeRadius,
+        spawnOuter: spawn.spawnOuter || (spawn.safeRadius + 18)
+      } : null,
+      player: { x: start.x, y: start.y },
+      monsters: [],
+      npcs: []
+    };
+
+    return true;
+  }
+
+  function changeFloor(world, id) {
+    if (!world || !world.floors || id === world.floorId) return false;
+
+    var target = world.floors[id];if (!target || !MC.isWalkable(target.region, target.spawn.x, target.spawn.y)) {
+  return false;
+}
+
+var nextComp = MC.componentAt(
+  target.region, target.spawn.x, target.spawn.y
+);
+if (nextComp < 0) return false;
+
+target.comp = nextComp;
+
+    // Salva o piso atual antes de ativar o destino.
+    world.floors[world.floorId] = floorState(world);
+    restoreFloor(world, target);
+    world.floorId = id;
+
+    return true;
+  }
+
   // Zonas seguras opcionais (ex.: depot de Konoha). Monstros não nascem
   // nem entram nelas; o jogador continua livre para atravessar a cidade.
   function isSafeZone(world, x, y) {
@@ -47,7 +122,9 @@
     // Nasce no tile mais próximo que pertence a uma área grande e conectada.
     var start = MC.spawnNear(region, spawn.x, spawn.y, MIN_COMPONENT, 300) ||
       { x: spawn.x, y: spawn.y, comp: MC.componentAt(region, spawn.x, spawn.y) };
-    var world = {
+   var world = {
+      floorId: "default",
+      floors: {},
       region: region,
       spawn: { x: start.x, y: start.y },
       comp: start.comp,
@@ -63,6 +140,9 @@
       var p = MC.findWalkableNear(region, start.x + n.dx, start.y + n.dy, 6, start.comp);
       if (p) world.npcs.push({ id: n.id, name: n.name, x: p.x, y: p.y });
     });
+
+    world.floors.default = floorState(world);
+
     return world;
   }
 
@@ -95,6 +175,7 @@
   function moveBy(world, ent, dx, dy) {
     var nx = ent.x + dx;
     var ny = ent.y + dy;
+    if (!MC.canStep(world.region, ent.x, ent.y, nx, ny)) return false;
     if (!canEnter(world, nx, ny, ent)) return false;
     ent.x = nx;
     ent.y = ny;
@@ -121,8 +202,10 @@
         var ny = cur.y + dy;
         var key = nx + "," + ny;
         if (seen[key]) continue;
-        var isGoal = nx === tx && ny === ty;
-        if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
+if (!MC.canStep(world.region, cur.x, cur.y, nx, ny)) continue;
+
+var isGoal = nx === tx && ny === ty;
+if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
         if (isGoal && ent.home && isSafeZone(world, nx, ny)) continue;
         seen[key] = true;
         var first = cur.first || { dx: dx, dy: dy };
@@ -220,6 +303,8 @@
     SPAWN_MAX: TUNE.SPAWN_MAX,
     LEASH: TUNE.LEASH,
     createWorld: createWorld,
+    registerFloor: registerFloor,
+    changeFloor: changeFloor,
     npcById: npcById,
     occupied: occupied,
     canEnter: canEnter,

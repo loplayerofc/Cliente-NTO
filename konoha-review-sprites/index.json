@@ -1,0 +1,1762 @@
+{
+  "format": "extended-spr-u32-offsets",
+  "signature": "0x4c220594",
+  "spriteCount": 132900,
+  "tableEnd": 531608,
+  "fileBytes": 177390042,
+  "validatedSprites": null,
+  "exported": [
+    {
+      "spriteId": 35,
+      "offset": 586487,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 163,
+      "offset": 836139,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 177,
+      "offset": 879273,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 183,
+      "offset": 897759,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 486,
+      "offset": 1364542,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 487,
+      "offset": 1367623,
+      "payloadBytes": 1151,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 349,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 1206,
+      "offset": 2401206,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5113,
+      "offset": 7985206,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5167,
+      "offset": 8090865,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5168,
+      "offset": 8093946,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5169,
+      "offset": 8097027,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5170,
+      "offset": 8100108,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5171,
+      "offset": 8103189,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5172,
+      "offset": 8106270,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5173,
+      "offset": 8109351,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5174,
+      "offset": 8112432,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 5718,
+      "offset": 8795656,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 6572,
+      "offset": 9911483,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12512,
+      "offset": 17765388,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12513,
+      "offset": 17768469,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12514,
+      "offset": 17771550,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12515,
+      "offset": 17774631,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12516,
+      "offset": 17777712,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12517,
+      "offset": 17780793,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12518,
+      "offset": 17783874,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12519,
+      "offset": 17786955,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12520,
+      "offset": 17790036,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12521,
+      "offset": 17793117,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12522,
+      "offset": 17796198,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12523,
+      "offset": 17799279,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12581,
+      "offset": 17941277,
+      "payloadBytes": 1188,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 360,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12774,
+      "offset": 18208590,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12775,
+      "offset": 18211671,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12776,
+      "offset": 18214752,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 12777,
+      "offset": 18217833,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15187,
+      "offset": 21688717,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15188,
+      "offset": 21691798,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15189,
+      "offset": 21694879,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15190,
+      "offset": 21697960,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15216,
+      "offset": 21744400,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15378,
+      "offset": 22049181,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15529,
+      "offset": 22351191,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 15546,
+      "offset": 22372275,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 16236,
+      "offset": 23325903,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 16773,
+      "offset": 24189123,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 16777,
+      "offset": 24201447,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 70681,
+      "offset": 92921076,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75860,
+      "offset": 99911362,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75864,
+      "offset": 99915422,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75868,
+      "offset": 99920046,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75872,
+      "offset": 99924537,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75876,
+      "offset": 99929080,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75880,
+      "offset": 99934547,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75884,
+      "offset": 99939703,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75888,
+      "offset": 99944379,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75892,
+      "offset": 99949846,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75896,
+      "offset": 99955110,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75900,
+      "offset": 99961133,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75904,
+      "offset": 99967140,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 75908,
+      "offset": 99972921,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 76402,
+      "offset": 100473782,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 79637,
+      "offset": 105384902,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 79639,
+      "offset": 105391064,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 84331,
+      "offset": 112285329,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 84332,
+      "offset": 112288410,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 84333,
+      "offset": 112291491,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 89384,
+      "offset": 118188732,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92579,
+      "offset": 122782604,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92580,
+      "offset": 122785685,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92581,
+      "offset": 122788766,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92583,
+      "offset": 122794928,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92802,
+      "offset": 123118490,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92803,
+      "offset": 123121571,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92804,
+      "offset": 123124652,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92805,
+      "offset": 123127733,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92806,
+      "offset": 123130814,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92807,
+      "offset": 123133895,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92808,
+      "offset": 123136976,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92809,
+      "offset": 123140057,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 92810,
+      "offset": 123143138,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93900,
+      "offset": 124609399,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93982,
+      "offset": 124716565,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93983,
+      "offset": 124719646,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93984,
+      "offset": 124722727,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93985,
+      "offset": 124725808,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93986,
+      "offset": 124728889,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93987,
+      "offset": 124731970,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93988,
+      "offset": 124735051,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 93989,
+      "offset": 124738132,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 94050,
+      "offset": 124909489,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 94051,
+      "offset": 124912570,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 94052,
+      "offset": 124915651,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 103197,
+      "offset": 137233745,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 109197,
+      "offset": 143763967,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 109198,
+      "offset": 143767048,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 109373,
+      "offset": 144078435,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 116313,
+      "offset": 153333704,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 116377,
+      "offset": 153491794,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 117163,
+      "offset": 154673558,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 117164,
+      "offset": 154676639,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 117165,
+      "offset": 154679720,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 117166,
+      "offset": 154682801,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "spriteId": 130162,
+      "offset": 173406873,
+      "payloadBytes": 3076,
+      "transparentKey": [
+        255,
+        0,
+        255
+      ],
+      "opaquePixels": 1024,
+      "bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    }
+  ],
+  "notice": "Uso local de referência; não redistribuir arte extraída sem autorização."
+}

@@ -126,6 +126,7 @@ test("nearestReachable ignora monstro em bolsão separado, mesmo mais perto", ()
   ]);
   const world = WC.createWorld(r, { x: 0, y: 2 });
   world.player = { x: 0, y: 2 };
+  world.npcs = [];
   world.monsters = [];
   const pocket = { id: "mouse", x: 2, y: 2, home: { x: 2, y: 2 }, hp: 1, hpMax: 1 };
   const open = { id: "mouse", x: 6, y: 2, home: { x: 6, y: 2 }, hp: 1, hpMax: 1 };

@@ -37,7 +37,7 @@
   var MAX_DT_MS = 1000;   // evita saltos grandes quando a aba fica em segundo plano
   var KONOHA = S.TOWN.KONOHA;
   var TUTORIAL = S.TOWN.TUTORIAL;
-  var WORLD_FILE = "data/world/z7.bin";   // Konoha (andar 7: andar de caminhada da vila)
+  var WORLD_FLOORS = ["z4", "z5", "z6", "z7", "z8"];   // Konoha (andar 7: andar de caminhada da vila)
   // Depot de Konoha: área segura de 28 tiles; spawns de monstros começam fora dela.
   var KONOHA_SPAWN = { x: 2051, y: 2038, safeRadius: 28, spawnOuter: 34 };
 
@@ -49,7 +49,8 @@
     byId: {},
     table: null,
     palette: {},
-    region: null,      // mapa de Konoha (MapCore)
+    region: null,
+    regions: {},      // mapa de Konoha (MapCore)
     view: null,        // MapView
     last: 0,
     timer: null,
@@ -197,14 +198,28 @@
       getJson("data/items-catalog.json"),
       getJson("data/drop-table.json"),
       getJson("data/palette.json"),
-      fetch(WORLD_FILE).then(function (r) {
-        if (!r.ok) throw new Error(WORLD_FILE + " (" + r.status + ")");
-        return r.arrayBuffer();
-      }),
-      // Sidecar opcional: clientes/mapas antigos continuam abrindo sem objetos extras.
-      fetch(WORLD_FILE.replace(/\.bin$/, ".objects.bin")).then(function (r) {
-        return r.ok ? r.arrayBuffer() : null;
-      }).catch(function () { return null; })
+          // Carrega os cinco pisos e seus respectivos objetos.
+      Promise.all(WORLD_FLOORS.map(function (floorId) {
+        var file = "data/world/" + floorId + ".bin";
+
+        return fetch(file).then(function (r) {
+          if (!r.ok) throw new Error(file + " (" + r.status + ")");
+          return r.arrayBuffer();
+        }).then(function (mapBuffer) {
+          return fetch(file.replace(/\.bin$/, ".objects.bin"))
+            .then(function (r) {
+              return r.ok ? r.arrayBuffer() : null;
+            })
+            .catch(function () { return null; })
+            .then(function (objectsBuffer) {
+              return {
+                id: floorId,
+                map: mapBuffer,
+                objects: objectsBuffer
+              };
+            });
+        });
+      }))
     ]).then(function (res) {
       var personagem = res[0];
       PC.validarCatalogo(personagem);
@@ -215,15 +230,32 @@
       res[1].items.forEach(function (it) { app.byId[it.id] = it; });
       app.table = res[2];
       app.palette = res[3];
-      app.region = MC.parseRegion(new Uint8Array(res[4]));
-      app.region.objects = null;
-      if (res[5]) {
-        try {
-          app.region.objects = MC.parseObjects(new Uint8Array(res[5]), app.region);
-        } catch (objectError) {
-          log("Camadas do mapa indisponíveis: " + objectError.message);
+         app.regions = {};
+
+      res[4].forEach(function (floorData) {
+        var region = MC.parseRegion(
+          new Uint8Array(floorData.map)
+        );
+
+        region.objects = null;
+
+        if (floorData.objects) {
+          try {
+            region.objects = MC.parseObjects(
+              new Uint8Array(floorData.objects),
+              region
+            );
+          } catch (objectError) {
+            log("Objetos de " + floorData.id +
+              " indisponíveis: " + objectError.message);
+          }
         }
-      }
+
+        app.regions[floorData.id] = region;
+      });
+
+      // Konoha continua começando no andar 7.
+      app.region = app.regions.z7;
       app.dataOk = true;
       initView();
       startDev();
