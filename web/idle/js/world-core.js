@@ -105,6 +105,56 @@
     return true;
   }
 
+  // Transições direcionadas extraídas das flags floorchange da WONSR.
+  // Validação novamente no mundo carregado: pisos ausentes ou colisões
+  // diferentes nunca levam a um destino aproximado.
+  function attachTransitions(world, data) {
+    world.transitions = Object.create(null);
+    if (!data || data.version !== 1 || !Array.isArray(data.transitions)) return 0;
+    var count = 0;
+    data.transitions.forEach(function (row) {
+      if (!Array.isArray(row) || row.length !== 6 || !row.every(Number.isSafeInteger)) return;
+      var z = row[0], x = row[1], y = row[2], tz = row[3], tx = row[4], ty = row[5];
+      if (Math.abs(z - tz) !== 1) return;
+      var id = "z" + z, to = "z" + tz;
+      var fromFloor = world.floors[id], toFloor = world.floors[to];
+      if (!fromFloor || !toFloor ||
+          !MC.isWalkable(fromFloor.region, x, y) ||
+          !MC.isWalkable(toFloor.region, tx, ty)) return;
+      var index = world.transitions[id] || (world.transitions[id] = new Map());
+      var key = x + "," + y;
+      if (index.has(key)) return;
+      index.set(key, { from: id, floor: to, x: tx, y: ty, up: tz < z });
+      count++;
+    });
+    return count;
+  }
+
+  function transitionAt(world, x, y) {
+    var index = world.transitions && world.transitions[world.floorId];
+    return index && index.get(x + "," + y) || null;
+  }
+
+  // Só é chamado após um passo manual. Não encadeia escadas, não vale
+  // para spawns/viagens e não considera o jogador estacionado no outro piso.
+  function followTransition(world) {
+    var edge = transitionAt(world, world.player.x, world.player.y);
+    if (!edge) return null;
+    var target = world.floors[edge.floor];
+    if (!target || !MC.isWalkable(target.region, edge.x, edge.y) ||
+        target.npcs.concat(target.monsters).some(function (ent) {
+          return ent.x === edge.x && ent.y === edge.y;
+        })) return { blocked: true };
+    var comp = MC.componentAt(target.region, edge.x, edge.y);
+    if (comp < 0) return { blocked: true };
+    world.floors[world.floorId] = floorState(world);
+    target.player = { x: edge.x, y: edge.y };
+    target.comp = comp;
+    restoreFloor(world, target);
+    world.floorId = edge.floor;
+    return edge;
+  }
+
   // Zonas seguras opcionais (ex.: depot de Konoha). Monstros não nascem
   // nem entram nelas; o jogador continua livre para atravessar a cidade.
   function isSafeZone(world, x, y) {
@@ -311,6 +361,9 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
     connectKonoha: connectKonoha,
     registerFloor: registerFloor,
     changeFloor: changeFloor,
+    attachTransitions: attachTransitions,
+    transitionAt: transitionAt,
+    followTransition: followTransition,
     npcById: npcById,
     occupied: occupied,
     canEnter: canEnter,

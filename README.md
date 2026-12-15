@@ -7,7 +7,7 @@ Use uma aba por vez. O modo de desenvolvimento (?dev=1) fica separado.
 O botão Nova partida no painel substitui o progresso ao confirmar o novo personagem.
 
 Em Konoha, use o seletor Z4–Z8 para viajar. Cada andar guarda a última posição válida.
-A caça viaja até o andar de cada NPC de missão. O seletor ainda não reproduz as escadas originais.
+A caça viaja até o andar de cada NPC de missão. Caminhe sobre os marcadores ↑/↓ para atravessar as passagens extraídas das flags de piso da WONSR; a caça pausa ao entrar. Uma chegada ocupada bloqueia a passagem, sem deslocamento aproximado.
 Os monstros são recriados ao reabrir o jogo. Se a caça estava ligada, a recuperação offline simula até 2 horas pelo motor real. Exporte e importe saves no painel de personagem.
 
 ## Estrutura
@@ -40,7 +40,8 @@ A edição portátil usa texturas procedurais da paleta sem o atlas externo. O a
 
 - Use **Viajar** para visitar o depot, caçadas por espécie e andar, ou NPCs. Viagem manual pausa a caça.
 - **H** alterna a caça automática. Viajar para uma espécie seleciona o modo recursos; o botão Modo retorna às missões. **T** conversa com o NPC próximo.
-- As viagens são instantâneas. As áreas são agrupamentos dos pontos originais por espécie e piso.
+- As viagens do seletor são instantâneas. As áreas são agrupamentos dos pontos originais por espécie e piso.
+- As passagens naturais dos pisos Z4–Z8 são geradas por `python web/tools/build_transitions.py` usando as definições originais e as camadas do recorte. Não incluem teleporte por script nem ligações a pisos fora desse recorte.
 - O XML fornece nomes, posições e tempos de renascimento. As seis espécies de missão mantêm os atributos idle. As demais usam provisoriamente os atributos do Boxer. Os outros NPCs permitem conversa simples, sem os scripts Lua.
 - O cliente mantém até seis monstros ativos por piso e grava o tempo restante para renascer. O relógio avança durante a partida e na recuperação offline.
 

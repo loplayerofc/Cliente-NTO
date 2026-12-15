@@ -21,11 +21,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --test web/tests/*.test.js
+      - name: Reproduzir passagens da WONSR
+        run: |
+          python3 web/tools/build_transitions.py
+          git diff --exit-code -- web/idle/data/world/transitions.json
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - name: Run browser integration test
         run: |
           python3 -m http.server 8090 --bind 127.0.0.1 --directory web/idle >server.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8090/ >/dev/null
           node web/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -34,5 +39,7 @@ jobs:
           path: |
             creation.png
             gameplay.png
+            passage-desktop.png
+            creation-mobile.png
             mobile.png
             server.log

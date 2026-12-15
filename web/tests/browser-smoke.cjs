@@ -1,6 +1,31 @@
 // Teste de integração em Chromium. Execute com servidor web/tools/play_local.py ativo.
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
+// Prepare a posição adjacente a uma escada válida sem simular o passo:
+ // a interação seguinte é feita com o teclado/toque real do navegador.
+async function stagePassage(page) {
+ return page.evaluate(()=>{
+  const g=NarutibiaApp.state.g,w=g.world;
+  for(const [key,edge] of w.transitions[w.floorId]||[]) {
+   const [x,y]=key.split(",").map(Number);
+   if(WorldCore.occupied(w,x,y))continue;
+   const target=w.floors[edge.floor];
+   if(target.npcs.concat(target.monsters).some(e=>e.x===edge.x&&e.y===edge.y))continue;
+   for(const [dx,dy,key,id] of [[1,0,"ArrowRight","move-right"],[-1,0,"ArrowLeft","move-left"],[0,1,"ArrowDown","move-down"],[0,-1,"ArrowUp","move-up"]]){
+    if(!MapCore.canStep(w.region,x-dx,y-dy,x,y)||WorldCore.occupied(w,x-dx,y-dy))continue;
+    w.player={x:x-dx,y:y-dy};w.comp=MapCore.componentAt(w.region,w.player.x,w.player.y);
+    g.nextMoveAt=g.now;
+    return {key,id,floor:edge.floor,x:edge.x,y:edge.y};
+   }
+  }
+  throw Error("Passagem adjacente indisponível");
+ });
+}
+async function checkPassage(page, edge) {
+ await page.waitForFunction(f=>NarutibiaApp.state.g.world.floorId===f,edge.floor);
+ assert.equal(await page.locator("#floor").inputValue(),edge.floor);
+ assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),{x:edge.x,y:edge.y});
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
@@ -18,6 +43,13 @@ const assert=require("node:assert/strict");
   await page.locator("#confirm-create").click();
   await page.locator("#screen-map").waitFor({state:"visible"});
   assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.character.tree.elements),["terra","raio"]);
+  const edge=await stagePassage(page);
+  await page.keyboard.press(edge.key);
+  await checkPassage(page,edge);
+  await page.screenshot({path:"passage-desktop.png"});
+  await page.reload();
+  await page.locator("#screen-map").waitFor({state:"visible"});
+  await checkPassage(page,edge);
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
   assert.equal(await page.locator("#floor").inputValue(),"z8");
@@ -33,9 +65,24 @@ const assert=require("node:assert/strict");
   assert.ok((await page.locator("#hunt-mode").textContent()).includes("recursos"));
   await page.locator("#btn-hunt").click();
   await page.screenshot({path:"gameplay.png"});
-  await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:"mobile.png"});
+  const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  const phone=await mobile.newPage();
+  phone.on("pageerror",e=>errors.push(e.message));
+  await phone.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
+  await phone.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
+  await phone.locator("[name=name]").fill("Ninja Mobile");
+  await phone.screenshot({path:"creation-mobile.png",fullPage:true});
+  await phone.locator("#confirm-create").tap();
+  await phone.locator("#screen-map").waitFor({state:"visible"});
+  const touchEdge=await stagePassage(phone);
+  await phone.locator("#"+touchEdge.id).tap();
+  await checkPassage(phone,touchEdge);
+  await phone.screenshot({path:"mobile.png"});
+  await phone.reload();
+  await phone.locator("#screen-map").waitFor({state:"visible"});
+  await checkPassage(phone,touchEdge);
+  await mobile.close();
   assert.deepEqual(errors,[]);
-  console.log("Criação, afinidade, mapa, caça, save e HUD: OK");
+  console.log("Criação, afinidade, mapa, escadas por teclado e toque, caça, save e HUD: OK");
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

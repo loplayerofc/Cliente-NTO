@@ -225,7 +225,8 @@
           return null;
         });
       })),
-      getJson("data/world/spawns.json")
+      getJson("data/world/spawns.json"),
+      getJson("data/world/transitions.json")
     ]).then(function (res) {
       var personagem = res[0];
       PC.validarCatalogo(personagem);
@@ -237,6 +238,7 @@
       app.table = res[2];
       app.palette = res[3];
       app.spawns = res[5];
+      app.transitions = res[6];
       app.regions = {};
 
       res[4].forEach(function (floorData) {
@@ -355,6 +357,7 @@
     });
     var w = app.g.world;
     WC.connectKonoha(w, app.regions);
+    WC.attachTransitions(w, app.transitions);
     buildDestinations(window.Wonsr.attach(app.g, app.spawns));
     $("floor").options.length = 0;
     WORLD_FLOORS.forEach(function (id) {
@@ -409,6 +412,12 @@
         break;
       case "aviso":
         log(ev.text + ".");
+        break;
+      case "andar":
+        $("floor").value = app.g.world.floorId;
+        log("Passagem: " + ev.from.toUpperCase() + " → " + ev.to.toUpperCase() + ".");
+        renderGame();
+        autosave();
         break;
       case "conversa":
         log("Você fala com " + ev.npc + ".");
@@ -929,7 +938,9 @@
         var saved=progress.decode(await file.text());
         if(!saved)throw new Error("save inválido");
         var next=GC.createGame({character:saved.character,inv:saved.inv,region:app.regions.z7,spawn:KONOHA_SPAWN,table:app.table,rng:Math.random});
-        WC.connectKonoha(next.world,app.regions);window.Wonsr.attach(next,app.spawns);
+        WC.connectKonoha(next.world,app.regions);
+        WC.attachTransitions(next.world,app.transitions);
+        window.Wonsr.attach(next,app.spawns);
         progress.restore(next,saved,MC,WC);
         if(!confirm("Substituir a partida atual por "+saved.character.name+"?"))return;
         app.g=next;app.character=next.character;app.inv=next.inv;app.selected=-1;

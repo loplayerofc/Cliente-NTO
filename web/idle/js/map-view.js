@@ -308,6 +308,28 @@
       });
     }
 
+    // Marcadores discretos nos tiles com passagem realmente disponível.
+    function drawPassages(game, T, cols, rows, left, top) {
+      var index = game.world.transitions && game.world.transitions[game.world.floorId];
+      if (!index) return;
+      var ctx = st.ctx;
+      ctx.save();
+      ctx.font = "bold " + Math.max(12, Math.round(T * .44)) + "px monospace";
+      ctx.textAlign = "left";
+      for (var cy = 0; cy < rows; cy++) {
+        for (var cx = 0; cx < cols; cx++) {
+          var edge = index.get((left + cx) + "," + (top + cy));
+          if (!edge) continue;
+          var x = cx * T + 2, y = cy * T + Math.round(T * .44);
+          ctx.fillStyle = "rgba(15,25,29,.85)";
+          ctx.fillRect(x, cy * T + 1, Math.round(T * .44), Math.round(T * .48));
+          ctx.fillStyle = edge.up ? "#f6d383" : "#91d5f0";
+          ctx.fillText(edge.up ? "↑" : "↓", x, y);
+        }
+      }
+      ctx.restore();
+    }
+
     function drawMain(game) {
       fit(st.canvas);
       var c = st.canvas;
@@ -323,6 +345,7 @@
       ctx.fillRect(0, 0, c.width, c.height);
       var objectCommands = drawTiles(game, T, cols, rows, left, top);
       drawEntities(game, T, left, top, objectCommands);
+      drawPassages(game,T,cols,rows,left,top);
       drawHits(game,T,left,top);
 
       // Luz de noite: vinheta leve.

@@ -28,7 +28,7 @@ def embed(match):
 asset = re.compile(r"assets/[\w./-]+\.(?:png|gif|webp)")
 html = asset.sub(embed, html)
 data = {}
-for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns"]:
+for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns", "world/transitions"]:
     path = "data/" + name + ".json"
     raw = asset.sub(embed, (root / path).read_text(encoding="utf8"))
     data[path] = encode(gzip.compress(raw.encode(), mtime=0))

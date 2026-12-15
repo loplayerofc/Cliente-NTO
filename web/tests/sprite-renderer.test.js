@@ -64,9 +64,11 @@ test("desenha cada célula de um objeto multi-tile na posição ancorada", () =>
     const ctx = { drawImage: (...args) => calls.push(args) };
     assert.equal(renderer.drawObject(ctx, { clientId: 100 }, 64, 96, 32), true);
     assert.equal(calls.length, 2);
-    assert.equal(calls[0][5], 32);
+    assert.equal(calls[0][0]._src, "sprite_11.png");
+    assert.equal(calls[0][5], 64);
     assert.equal(calls[0][6], 96);
-    assert.equal(calls[1][5], 64);
+    assert.equal(calls[1][0]._src, "sprite_12.png");
+    assert.equal(calls[1][5], 32);
     assert.equal(calls[1][6], 96);
   } finally {
     if (OriginalImage === undefined) delete global.Image;
