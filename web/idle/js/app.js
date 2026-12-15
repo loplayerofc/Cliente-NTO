@@ -292,6 +292,10 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!app.dataOk || $("confirm-create").disabled) return;
+      if (!window.Affinity.valid(window.CreateUI.affinities())) {
+        $("create-error").textContent = "Escolha duas afinidades elementais diferentes.";
+        return;
+      }
       var f = e.target;
       var input = {
         name: field(f, "name").value,
@@ -304,8 +308,7 @@
           var cb = f.elements.namedItem("addon" + a.slot);
           return cb && cb.checked;
         }).map(function (a) { return a.slot; }),
-        // PLACEHOLDER: dois elementos escolhidos na criação
-        elements: ["fogo", "raio"]
+        elements: window.CreateUI.affinities()
       };
       try {
         app.character = S.createCharacter(input, CFG);
@@ -387,6 +390,9 @@
   }
 
   function handleEvent(ev) {
+    if (app.view && app.g && isVisible("screen-map") && (ev.type === "golpe" || ev.type === "dano")) {
+      app.view.hit(ev, app.g.world.floorId);
+    }
     switch (ev.type) {
       case "morte_monstro":
         log(ev.name + " derrotado.");
@@ -478,6 +484,13 @@
     $("game-info").textContent =
       "Nível " + c.level + " • " + LABELS.rank[c.rank] + " • " + LABELS.village[c.village];
     $("game-bar-etapa").style.width = pct(missionProgress(run));
+    var mission = IE.missionAt(run);
+    $("game-etapa-label").textContent = "Etapa " + mission.progress + "/" + mission.need;
+    $("hunt-state").textContent = app.g && app.g.hunt ? "● Caça automática" : "○ Caça pausada";
+    $("hunt-status").classList.toggle("active", !!(app.g && app.g.hunt));
+    $("hunt-objective").textContent = missionDescription(run);
+    var aff = c.tree.elements.map(function (id) { return window.Affinity.data[id]; }).filter(Boolean);
+    $("game-affinities").textContent = aff.map(function (a) { return a.mark + " " + a.name; }).join("  ·  ");
     $("game-bar-saga").style.width = pct(run.missionIndex / IE.MISSIONS_PER_SAGA);
     $("game-bar-rank").style.width = c.rank === "jounin"
       ? "100%"

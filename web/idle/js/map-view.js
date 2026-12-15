@@ -272,6 +272,25 @@
       });
     }
 
+    var hits = [];
+    function drawHits(game,T,left,top) {
+      var now = performance.now(), ctx = st.ctx;
+      hits = hits.filter(function (h) { return now - h.time < 650 && h.floor === game.world.floorId; });
+      hits.forEach(function (h) {
+        var t = (now-h.time)/650;
+        var x = (h.x-left+.5)*T, y = (h.y-top+.5)*T - t*T*.8;
+        ctx.save();
+        ctx.globalAlpha = 1-t;
+        ctx.strokeStyle = h.color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x,(h.y-top+.5)*T,T*(.12+t*.36),0,Math.PI*2);ctx.stroke();
+        ctx.font = "bold " + Math.max(12, Math.min(22,T*.46)) + "px monospace";
+        ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.strokeStyle = "#14191b";
+        var label = "-" + h.dmg;
+        ctx.strokeText(label,x,y);ctx.fillStyle=h.color;ctx.fillText(label,x,y);
+        ctx.restore();
+      });
+    }
+
     function drawMain(game) {
       fit(st.canvas);
       var c = st.canvas;
@@ -287,6 +306,7 @@
       ctx.fillRect(0, 0, c.width, c.height);
       var objectCommands = drawTiles(game, T, cols, rows, left, top);
       drawEntities(game, T, left, top, objectCommands);
+      drawHits(game,T,left,top);
 
       // Luz de noite: vinheta leve.
       var grad = ctx.createRadialGradient(c.width / 2, c.height / 2, Math.min(c.width, c.height) * 0.25,
@@ -358,6 +378,12 @@
         pers = catalog;
         persImgs = images || {};
         if (window.PersonagemRender) window.PersonagemRender.limparCache();
+      },
+      hit: function (ev, floor) {
+        if (!Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return;
+        hits.push({ x:ev.x, y:ev.y, dmg:ev.dmg, floor:ev.floor || floor, time:performance.now(),
+          color:ev.type === "dano" ? "#ff7b7b" : ev.strong ? "#f9d47c" : "#f2eee2" });
+        if (hits.length > 32) hits.shift();
       },
       draw: function (game) {
         if (!game || !st.ctx) return;

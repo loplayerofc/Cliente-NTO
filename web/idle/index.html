@@ -13,24 +13,25 @@
 
     <section id="screen-create" class="screen hidden">
       <header class="create-head">
-        <h1>Criar Personagem</h1>
-        <p class="note">Monte a aparência do seu shinobi. O corpo segue o rank. Suas escolhas ficam salvas neste navegador.</p>
+        <div class="creation-brand"><span class="brand-mark">忍</span><div><strong>NARUTIBIA</strong><span>IDLE RPG</span></div></div>
+        <div class="creation-intro"><h1>Forje seu shinobi</h1>
+        <p class="note">Personalize seu ninja e escolha duas afinidades elementais para começar sua jornada.</p></div>
       </header>
       <form id="create-form" class="create-form">
         <div class="create-wrap">
           <aside class="stage-panel">
-            <div class="stage-frame"><canvas id="create-preview" width="320" height="320"></canvas></div>
-            <label class="fld">Nome
+            <div class="stage-frame"><div class="stage-tag"><span>●</span> PRÉVIA DO PERSONAGEM</div><canvas id="create-preview" width="384" height="384"></canvas>
+            <div class="stage-caption"><div class="stage-name" id="create-name-preview">Shinobi</div><div class="stage-info" id="create-info"></div><div id="preview-affinities" class="preview-affinities"></div></div></div>
+            <label class="fld">Nome do shinobi
               <input name="name" maxlength="20" required placeholder="3 a 20 letras" class="text">
             </label>
-            <label class="fld">Vila
-              <select name="village" class="text"></select>
-            </label>
-            <div class="stage-name" id="create-name-preview">Shinobi</div>
-            <div class="stage-info" id="create-info"></div>
+            <div class="identity-summary"><span>Origem</span><strong>Vila inicial</strong><span>Classe</span><strong>Ninja</strong></div>
+            <select name="village" class="hidden" aria-label="Vila inicial"></select>
+            <div class="preview-stats"><div><span>VIDA</span><strong id="preview-hp">150</strong></div><div><span>ATAQUE</span><strong id="preview-atk">8</strong></div></div>
           </aside>
 
-          <div class="wardrobe">
+          <div class="creation-controls"><div class="wardrobe">
+            <header class="section-head"><div><h2>Aparência</h2><p>Cabelo, olhos e acessórios</p></div></header>
             <nav class="tabs" role="tablist">
               <button type="button" class="tab on" data-tab="cabelo">Cabelo</button>
               <button type="button" class="tab" data-tab="olhos">Olhos</button>
@@ -79,12 +80,16 @@
               </aside>
             </div>
           </div>
+          <section class="affinity-panel"><header class="section-head"><div><h2>Natureza elemental</h2><p>Desbloqueia maestrias e bônus desde o início.</p></div><strong id="affinity-count" aria-live="polite">2 / 2</strong></header>
+            <div id="affinity-grid" class="affinity-grid"></div>
+            <p id="affinity-info" aria-live="polite"></p>
+          </section></div>
         </div>
 
         <div class="bottombar">
           <p class="descr" id="create-desc"></p>
           <button type="button" id="btn-restaurar" class="ghost">Restaurar</button>
-          <button disabled id="confirm-create" type="submit" class="primary">Confirmar</button>
+          <button disabled id="confirm-create" type="submit" class="primary">Iniciar jornada <span aria-hidden="true">→</span></button>
         </div>
         <p id="create-error" class="error"></p>
 
@@ -162,11 +167,11 @@
         <div class="hud-char-info">
           <div id="game-name" class="hud-name"></div>
           <div id="game-info" class="hud-sub"></div>
-          <div class="hud-bar hud-bar-etapa"><div id="game-bar-etapa"></div><span>Etapa</span></div>
+          <div class="hud-bar hud-bar-etapa"><div id="game-bar-etapa"></div><span id="game-etapa-label">Etapa</span></div>
           <div class="hud-bar hud-bar-saga"><div id="game-bar-saga"></div><span>Saga</span></div>
           <div class="hud-bar hud-bar-rank"><div id="game-bar-rank"></div><span>Rank</span></div>
           <div class="hud-bar hud-bar-hp"><div id="hp-bar"></div><span id="hp-text"></span></div>
-          <div class="hud-sub">Pontos: <strong id="game-points">0</strong></div>
+          <div class="hud-sub">Pontos: <strong id="game-points">0</strong></div><div id="game-affinities" class="preview-affinities"></div>
         </div>
       </div>
 
@@ -181,6 +186,7 @@
           <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><img src="assets/tibia/topbuttons/logout.png" alt="Sair"></button>
         </div>
         <select id="destination" aria-label="Viajar para área de caça ou NPC" title="Viagem rápida • pausa a caça automática"></select>
+        <div class="hunt-status" id="hunt-status" aria-live="polite"><strong id="hunt-state">Caça pausada</strong><span id="hunt-objective"></span></div>
         <div class="hud-location"><span class="hud-loc-name">Konoha</span> <select id="floor" aria-label="Andar de Konoha" title="Viajar entre andares de Konoha"></select> <span id="map-info"></span></div>
       </div>
 
@@ -189,7 +195,7 @@
 
       <!-- Chat / console (canto inferior esquerdo) -->
       <div class="hud-chat">
-        <div class="hud-chat-head">CHAT</div>
+        <div class="hud-chat-head">REGISTRO DA AVENTURA</div>
         <ul id="game-log" class="plain hud-chat-log"></ul>
       </div>
 
@@ -206,8 +212,6 @@
       <div class="hud-bottom">
         <div class="hud-modes">
           <button id="btn-hunt" class="mode-btn" title="Caça automática (H)" aria-pressed="false">CAÇA<span>H</span></button>
-          <button class="mode-btn" disabled title="Em breve">ALVO<span>—</span></button>
-          <button class="mode-btn" disabled title="Em breve">SEGUIR<span>—</span></button>
           <button id="btn-talk" class="mode-btn talk hidden" title="Falar com NPC próximo (T)">FALAR<span>T</span></button>
           <div id="skill-bar" class="skill-bar"></div>
         </div>
@@ -221,6 +225,7 @@
 
   <script src="js/shinobi-system.js"></script>
   <script src="js/map-core.js"></script>
+  <script src="js/affinity.js"></script>
   <script src="js/combat-core.js"></script>
   <script src="js/world-core.js"></script>
   <script src="js/idle-engine.js"></script>

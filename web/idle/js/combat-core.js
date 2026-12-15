@@ -8,11 +8,11 @@
  * ============================================================ */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory(require("./shinobi-system.js"));
+    module.exports = factory(require("./shinobi-system.js"), require("./affinity.js"));
   } else {
-    root.CombatCore = factory(root.ShinobiSystem);
+    root.CombatCore = factory(root.ShinobiSystem, root.Affinity);
   }
-})(typeof self !== "undefined" ? self : this, function (S) {
+})(typeof self !== "undefined" ? self : this, function (S, A) {
   "use strict";
 
   // PLACEHOLDER: monstros de Konoha. Nomes e alcance de visão.
@@ -65,9 +65,13 @@
     var layout = Object.keys(tree.unlocked).filter(function (id) {
       return id.charAt(0) === "a" || id.charAt(0) === "r";
     }).length;
+    var bonus = A.bonuses(tree.elements);
     return {
-      hpMax: PLAYER.hpBase + PLAYER.hpPerRank * r,
-      atk: PLAYER.atkBase + PLAYER.atkPerRank * r,
+      hpMax: Math.round((PLAYER.hpBase + PLAYER.hpPerRank * r) * bonus.hp),
+      atk: (PLAYER.atkBase + PLAYER.atkPerRank * r) * bonus.atk,
+      attackSpeed: bonus.speed,
+      moveSpeed: bonus.move,
+      regen: bonus.regen,
       passiveMult: 1 + PLAYER.passiveBonus * passives + PLAYER.masteryBonus * mastery + PLAYER.layoutBonus * layout
     };
   }

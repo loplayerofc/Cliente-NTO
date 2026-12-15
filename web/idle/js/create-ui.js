@@ -25,6 +25,8 @@
     canvas: null,
     imgs: {},
     tab: "cabelo",
+    affinities: ["fogo", "raio"],
+    background: null,
     running: false
   };
 
@@ -167,11 +169,46 @@
     $("create-desc").textContent = TABS[tab].desc;
   }
 
+  function renderAffinities() {
+    var A = root.Affinity, list = st.affinities, grid = $("affinity-grid");
+    grid.innerHTML = "";
+    A.ids.forEach(function (id) {
+      var a = A.data[id], selected = list.includes(id);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "affinity-card" + (selected ? " chosen" : "");
+      b.style.setProperty("--element", a.color);
+      b.setAttribute("aria-pressed", String(selected));
+      b.setAttribute("aria-label", a.name + " — " + a.text);
+      var mark = document.createElement("span"); mark.className = "element-mark"; mark.textContent = a.mark;
+      var name = document.createElement("strong"); name.textContent = a.name;
+      var desc = document.createElement("small"); desc.textContent = a.text;
+      b.appendChild(mark); b.appendChild(name); b.appendChild(desc);
+      b.addEventListener("click", function () {
+        if (!selected && list.length === 2) {
+          $("affinity-info").textContent = "Remova uma afinidade selecionada para escolher outra.";
+          return;
+        }
+        st.affinities = A.toggle(st.affinities, id);
+        changed();
+        var next = grid.children[A.ids.indexOf(id)];
+        if (next && next.focus) next.focus();
+      });
+      grid.appendChild(b);
+    });
+    $("affinity-count").textContent = list.length + " / 2";
+    $("affinity-info").textContent = list.length === 2
+      ? "Afinidades iniciais: " + list.map(function (id) { return A.data[id].name; }).join(" + ") + ". Outras maestrias ficam disponíveis na árvore."
+      : "Selecione duas naturezas elementais.";
+    $("preview-affinities").textContent = list.map(function (id) { return A.data[id].mark + " " + A.data[id].name; }).join("  ·  ");
+    var stats = root.CombatCore.playerStats({rank: "aluno", tree: root.ShinobiSystem.createTree(list)});
+    $("preview-hp").textContent = stats.hpMax;
+    $("preview-atk").textContent = (stats.atk * stats.passiveMult).toFixed(1);
+  }
+
   function nomePrevia() {
     var nome = (ctrl("name").value || "").trim();
     $("create-name-preview").textContent = nome || "Shinobi";
-    var v = ctrl("village");
-    $("create-info").textContent = "Aluno" + (v && v.selectedIndex >= 0 ? " • " + v.options[v.selectedIndex].text : "");
+    $("create-info").textContent = "Ninja aprendiz • Nível 8";
   }
 
   // Cenário pixelado de Konoha atrás do personagem (montanhas, telhados e portão).
@@ -244,7 +281,24 @@
     if (!c) return;
     var g = c.getContext("2d");
     var W = c.width, H = c.height;
-    palcoKonoha(g, W, H);
+    if (st.background && st.background.complete && st.background.naturalWidth) g.drawImage(st.background, 0, 0, W, H);
+    else palcoKonoha(g, W, H);
+    var glow = g.createRadialGradient(W/2,H*.68, 0, W/2,H*.68,W*.42);
+    glow.addColorStop(0, "rgba(255,204,130,.19)");
+    glow.addColorStop(1, "rgba(255,204,130,0)");
+    g.fillStyle = glow; g.fillRect(0,0,W,H);
+    var active = st.affinities;
+    for (var i = 0; i < 18; i++) {
+      if (!active.length) break;
+      var a = root.Affinity.data[active[i % active.length]];
+      var angle = t / 1800 + i * Math.PI * 2 / 18;
+      var rad = W * (.25 + (i % 4) * .025);
+      var x = W/2 + Math.cos(angle)*rad;
+      var y = H*.60 + Math.sin(angle)*rad*.52 - (i%3)*H*.10;
+      g.globalAlpha = .35 + .3*Math.sin(angle*2)**2;
+      g.fillStyle = a.color; g.fillRect(Math.round(x/3)*3, Math.round(y/3)*3, 3, 3);
+    }
+    g.globalAlpha = 1;
     if (typeof g.ellipse === "function") {
       g.fillStyle = "rgba(0,0,0,0.28)";
       g.beginPath();
@@ -254,10 +308,10 @@
     var lista = camadas();
     var pronto = lista.some(function (k) { return k.camada === "corpo" && k.arquivo && st.imgs[k.arquivo]; });
     if (pronto && PR()) {
-      var bob = Math.round(Math.sin(t / 420) * 2) * (W / 64);
+      var bob = Math.round(Math.sin(t / 600) * 2);
       g.save();
       g.translate(0, bob);
-      PR().desenhar(g, lista, st.imgs, 0, 0, W);
+      PR().desenhar(g, lista, st.imgs, W*.13, H*.04, W*.74);
       g.restore();
     } else {
       g.fillStyle = "#9aa0a6";
@@ -269,7 +323,7 @@
 
   function loop(t) {
     if (!st.running) return;
-    quadro(t);
+    if (!$("screen-create").classList.contains("hidden")) quadro(t);
     requestAnimationFrame(loop);
   }
 
@@ -282,7 +336,8 @@
       hairColor: ctrl("hairColor").value,
       eyeStyle: ctrl("eyeStyle").value,
       eyeColor: ctrl("eyeColor").value,
-      addons: escolha().addons
+      addons: escolha().addons,
+      affinities: st.affinities
     };
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(dados)); } catch (err) { /* sem armazenamento: segue sem salvar */ }
   }
@@ -297,7 +352,7 @@
     if (!d || typeof d !== "object") return false;
     var cat = st.catalog;
     if (typeof d.name === "string") ctrl("name").value = d.name;
-    if (d.village && ctrl("village").querySelector('option[value="' + d.village + '"]')) ctrl("village").value = d.village;
+    if (root.Affinity.valid(d.affinities)) st.affinities = root.Affinity.normalize(d.affinities);
     if (cat.cabelos.some(function (h) { return h.id === d.hairStyle; })) setValue("hairStyle", d.hairStyle);
     if (cat.olhos.some(function (o) { return o.id === d.eyeStyle; })) setValue("eyeStyle", d.eyeStyle);
     var hc = Number(d.hairColor), ec = Number(d.eyeColor);
@@ -314,6 +369,7 @@
   function restaurar() {
     ctrl("name").value = "";
     ctrl("village").selectedIndex = 0;
+    st.affinities = ["fogo", "raio"];
     setValue("hairStyle", st.catalog.cabelos[0].id);
     setValue("hairColor", 0);
     setValue("eyeStyle", st.catalog.olhos[0].id);
@@ -327,6 +383,7 @@
     renderFileiras();
     marcarSwatches();
     nomePrevia();
+    renderAffinities();
     quadro(performance.now());
   }
 
@@ -335,6 +392,7 @@
     renderFileiras();
     marcarSwatches();
     nomePrevia();
+    renderAffinities();
     salvar();
     quadro(performance.now());
   }
@@ -344,6 +402,8 @@
     st.catalog = catalog;
     st.form = form;
     st.canvas = canvas;
+    st.background = new Image();
+    st.background.src = "assets/personagem/dojo-background.webp";
     carregar();
     renderSwatches();
     renderFileiras();
@@ -377,5 +437,5 @@
     quadro(performance.now());
   }
 
-  root.CreateUI = { build: build, setImagens: setImagens, escolha: escolha, SAVE_KEY: SAVE_KEY };
+  root.CreateUI = { build: build, setImagens: setImagens, escolha: escolha, affinities: function () { return st.affinities.slice(); }, SAVE_KEY: SAVE_KEY };
 })(typeof self !== "undefined" ? self : this);

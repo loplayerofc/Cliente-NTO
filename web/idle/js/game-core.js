@@ -70,6 +70,9 @@
     var st = CC.playerStats(g.character);
     g.hpMax = st.hpMax;
     g.atk = st.atk * st.passiveMult;
+    g.attackSpeed = st.attackSpeed;
+    g.moveSpeed = st.moveSpeed;
+    g.regen = st.regen;
     if (g.hp > g.hpMax) g.hp = g.hpMax;
   }
 
@@ -107,7 +110,7 @@
   // Andar manual, respeitando o ritmo do passo.
   function move(g, dx, dy) {
     if (g.now < g.nextMoveAt) return [];
-    g.nextMoveAt = g.now + TUNE.PLAYER_STEP_MS;
+    g.nextMoveAt = g.now + TUNE.PLAYER_STEP_MS / g.moveSpeed;
     if (!WC.moveBy(g.world, g.world.player, dx, dy)) {
       return [{ type: "aviso", text: "Caminho bloqueado" }];
     }
@@ -184,11 +187,11 @@
     }
     if (!target) return events;
 
-    g.nextAttackAt = g.now + CC.PLAYER.attackMs;
+    g.nextAttackAt = g.now + CC.PLAYER.attackMs / g.attackSpeed;
     var mult = g.buffPending ? CC.PLAYER.activeMult : 1;
     g.buffPending = false;
     var dmg = CC.damage(g.atk, mult);
-    events.push({ type: "golpe", monster: target.id, dmg: dmg });
+    events.push({ type: "golpe", monster: target.id, dmg: dmg, x: target.x, y: target.y, floor: g.world.floorId, strong: mult > 1 });
     if (CC.hit(target, dmg)) {
       events = events.concat(kill(g, target));
     }
@@ -207,7 +210,7 @@
         if (g.now >= m.nextAttackAt) {
           m.nextAttackAt = g.now + def.cooldownMs;
           g.hp = Math.max(0, g.hp - def.atk);
-          events.push({ type: "dano", monster: def.name, dmg: def.atk });
+          events.push({ type: "dano", monster: def.name, dmg: def.atk, x: p.x, y: p.y, floor: g.world.floorId });
         }
       } else if (d <= def.sight) {
         if (g.now >= m.nextMoveAt) {
@@ -228,7 +231,7 @@
     if (adjacent || g.now < g.nextMoveAt) return [];
     var target = WC.nearestReachable(g.world, p, TUNE.HUNT_RANGE);
     if (!target) return [];
-    g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS;
+    g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS / g.moveSpeed;
     WC.pursue(g.world, p, target.x, target.y);
     return [];
   }
@@ -242,7 +245,7 @@
     if (!npc) return [];
     if (CC.dist(g.world.player, npc) <= TUNE.TALK_RANGE) return talk(g, m.npc);
     if (g.now >= g.nextMoveAt) {
-      g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS;
+      g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS / g.moveSpeed;
       WC.pursue(g.world, g.world.player, npc.x, npc.y);
     }
     return [];
@@ -265,7 +268,7 @@
     var near = g.world.monsters.some(function (m) { return CC.dist(p, m) <= TUNE.REGEN_SIGHT; });
     if (near || g.hp >= g.hpMax || g.now < g.nextRegenAt) return;
     g.nextRegenAt = g.now + TUNE.REGEN_MS;
-    g.hp = Math.min(g.hpMax, g.hp + Math.max(1, Math.round(g.hpMax * TUNE.REGEN_PCT)));
+    g.hp = Math.min(g.hpMax, g.hp + Math.max(1, Math.round(g.hpMax * TUNE.REGEN_PCT * g.regen)));
   }
 
   function respawnIfDead(g) {

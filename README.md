@@ -61,3 +61,7 @@ Site estático: no Render, Static Site com **Publish directory** `web/idle` e se
 ## Fase atual
 
 Alpha. Ver `web/idle/ALPHA.md`.
+
+## Direção de desenvolvimento
+
+Consulte [web/PROJETO.md](web/PROJETO.md) para a visão, prioridades e critérios de teste. A criação usa duas afinidades iniciais escolhidas pelo jogador; cada natureza modifica atributos reais da partida.

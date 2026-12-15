@@ -55,6 +55,8 @@ def inline(match):
     js = (root / match[1]).read_text(encoding="utf8")
     if match[1] in ["js/app.js", "js/map-view.js"]:
         js = js.replace("fetch(", "localData(").replace('("assets/rank-" + c.rank + ".png")', 'portraits[c.rank]')
+    if match[1] == "js/create-ui.js":
+        js = asset.sub(embed, js)
     return "<script>\n" + js.replace("</script>", "<\\/script>") + "\n</script>"
 
 
