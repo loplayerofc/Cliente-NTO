@@ -28,7 +28,7 @@ def embed(match):
 asset = re.compile(r"assets/[\w./-]+\.(?:png|gif|webp)")
 html = asset.sub(embed, html)
 data = {}
-for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns", "world/transitions"]:
+for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns", "world/transitions", "world/art-catalog"]:
     path = "data/" + name + ".json"
     raw = asset.sub(embed, (root / path).read_text(encoding="utf8"))
     data[path] = encode(gzip.compress(raw.encode(), mtime=0))
@@ -37,7 +37,7 @@ for z in range(4, 9):
         path = "data/world/z" + str(z) + suffix
         data[path] = encode(gzip.compress((root / path).read_bytes(), mtime=0))
 
-# O pacote portátil usa a paleta local sem consultar um atlas externo.
+# O pacote portátil inclui o catálogo e a arte procedural original, sem atlas externo.
 loader = """<script>
 const packedFiles = %s;
 const portraits = %s;

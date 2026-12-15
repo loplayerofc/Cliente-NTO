@@ -17,8 +17,9 @@ Os monstros são recriados ao reabrir o jogo. Se a caça estava ligada, a recupe
 | `web/idle/` | Versão teste (alpha). Site estático, pronto para publicar. |
 | `web/idle/js/shinobi-system.js` | Regras de pontos, árvore shuriken, criação e rank. |
 | `web/idle/js/idle-engine.js` | Motor de progresso (missões, etapas, sagas e ranks). |
+| `web/idle/js/world-art.js` | Arte de mapa original, determinística, desenhada em código. |
 | `web/idle/assets/` | HUD e ícones reaproveitados do cliente Tibia e do site, mais retratos. |
-| `web/idle/data/` | Dados do mundo (Konoha), itens e paleta. |
+| `web/idle/data/` | Dados do mundo (Konoha), itens, paleta e catálogo de categorias visuais. |
 | `web/tools/` | Extratores que geram `web/idle/data/` e o manifesto de assets. |
 | `web/tests/` | Testes da lógica (`node --test`). |
 | `serv/data/` | Fontes usadas pelos extratores: `items/items.otb`, `items/items.xml`, `world/nowo.otbm`, `XML/outfits.xml`. |
@@ -36,7 +37,7 @@ python3 -m http.server 8090 --directory web/idle
 
 Execute `python web/tools/play_local.py` com Python 3 para abrir o jogo em http://localhost:8090/.
 Para um arquivo portátil, execute `python web/tools/build_portable.py` e abra `Narutibia-Idle.html` em Chrome ou Edge atualizado.
-A edição portátil usa texturas procedurais da paleta sem o atlas externo. O armazenamento local depende do navegador e do caminho do arquivo.
+A edição portátil inclui os mesmos materiais e objetos procedurais originais do cliente web, sem depender de atlas externo. O armazenamento local depende do navegador e do caminho do arquivo.
 
 - Use **Viajar** para visitar o depot, caçadas por espécie e andar, ou NPCs. Viagem manual pausa a caça.
 - **H** alterna a caça automática. Viajar para uma espécie seleciona o modo recursos; o botão Modo retorna às missões. **T** conversa com o NPC próximo.
@@ -53,7 +54,7 @@ Cada linha contém tipo, nome, X, Y, Z e intervalo em segundos. Dos 2.272 regist
 
 - Ganhe XP por abate e aumente o nível. A caça por recursos gera ouro e tem chance de obter itens, sem avançar etapas.
 - A mochila tem arma, armadura e acessório equipáveis. Compare atributos, use consumíveis de cura, venda unidades e compre poções.
-- O desenho usa padrões de chão fixos por coordenada global, âncora inferior direita para objetos multi-tile e arte procedural original para entidades ainda sem sprites específicos. A conferência visual com os assets locais continua necessária.
+- O desenho do mapa usa materiais e objetos procedurais próprios, orientados pelos metadados da WONSR. Gere o catálogo com `python web/tools/build_world_art.py`. Os chãos, tapetes, paredes, árvores e demais categorias têm rasters originais; a posição e a colisão continuam vindas das camadas do mapa. Objetos sem categoria segura mantêm representação genérica ou ficam sem decoração. Não precisa baixar/extrair PNGs do atlas antigo.
 - A recuperação offline reproduz a caça com o mesmo motor, máximo de 2 horas, somente quando a caça estava ativa e a ausência excede 15 segundos. Não simula enquanto o jogo está aberto numa aba em segundo plano.
 
 ## Testes

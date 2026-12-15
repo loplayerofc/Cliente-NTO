@@ -226,7 +226,8 @@
         });
       })),
       getJson("data/world/spawns.json"),
-      getJson("data/world/transitions.json")
+      getJson("data/world/transitions.json"),
+      getJson("data/world/art-catalog.json").catch(function () { return null; })
     ]).then(function (res) {
       var personagem = res[0];
       PC.validarCatalogo(personagem);
@@ -239,6 +240,7 @@
       app.palette = res[3];
       app.spawns = res[5];
       app.transitions = res[6];
+      app.artCatalog = res[7];
       app.regions = {};
 
       res[4].forEach(function (floorData) {
@@ -1176,7 +1178,7 @@
   function initView() {
     var canvas = $("map-canvas");
     var mini = $("minimap-canvas");
-    app.view = MV.create(canvas, mini, app.palette);
+    app.view = MV.create(canvas, mini, app.palette, app.artCatalog);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

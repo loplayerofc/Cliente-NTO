@@ -1,6 +1,8 @@
 // Teste de integração em Chromium. Execute com servidor web/tools/play_local.py ativo.
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
+const {pathToFileURL}=require("node:url");
+const path=require("node:path");
 // Prepare a posição adjacente a uma escada válida sem simular o passo:
  // a interação seguinte é feita com o teclado/toque real do navegador.
 async function stagePassage(page) {
@@ -26,11 +28,27 @@ async function checkPassage(page, edge) {
  assert.equal(await page.locator("#floor").inputValue(),edge.floor);
  assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),{x:edge.x,y:edge.y});
 }
+// Wait for a real canvas frame, then verify the depot uses the original
+// material/prop catalog and not just a solid-color fallback.
+async function checkDepotArt(page, requireFurniture=true) {
+ await page.waitForFunction(wide=>{
+   const stats=window.NarutibiaApp?.state?.view?.artStats();
+   return stats&&stats.ground.wood>0&&(!wide||(stats.ground.earth>0&&stats.ground.grass>0));
+ },requireFurniture);
+ const stats=await page.evaluate(()=>NarutibiaApp.state.view.artStats());
+ assert.ok(stats.objects.carpet>0,"tapetes reais presentes no depot");
+ assert.ok(stats.objects.barrier>0,"estrutura visual dos bloqueios conectados");
+ if(requireFurniture)assert.ok(stats.objects.table>0||stats.objects.crate>0||stats.objects.bed>0,"mobiliário identificado na vista");
+ if(requireFurniture)assert.ok(stats.ground.earth>0&&stats.ground.grass>0&&stats.ground.wood>0);
+ console.log("Arte do depot:",JSON.stringify(stats));
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
   const context=await browser.newContext({viewport:{width:1440,height:900}});
-  const page=await context.newPage(), errors=[];
+  const page=await context.newPage(), errors=[], atlasRequests=[];
+  const checkRequest=r=>{if(/\/data\/sprite-manifest\.json|\/assets\/tiles-860\//.test(r.url()))atlasRequests.push(r.url());};
+  page.on("request",checkRequest);
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
   await page.locator("#confirm-create").waitFor();
@@ -45,6 +63,7 @@ async function checkPassage(page, edge) {
   await page.locator("#confirm-create").click();
   await page.locator("#screen-map").waitFor({state:"visible"});
   assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.character.tree.elements),["terra","raio"]);
+  await checkDepotArt(page);
   await page.screenshot({path:"depot-desktop.png"});
   const edge=await stagePassage(page);
   await page.keyboard.press(edge.key);
@@ -71,6 +90,7 @@ async function checkPassage(page, edge) {
   const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   const phone=await mobile.newPage();
   phone.on("pageerror",e=>errors.push(e.message));
+  phone.on("request",checkRequest);
   await phone.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
   await phone.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
   await phone.locator("[name=name]").fill("Ninja Mobile");
@@ -82,6 +102,7 @@ async function checkPassage(page, edge) {
   await phone.locator("#confirm-create").tap();
   await phone.locator("#screen-map").waitFor({state:"visible"});
   assert.equal(await phone.locator("#hud-inv").isVisible(),false,"mochila fechada por padrão");
+  await checkDepotArt(phone,false);
   await phone.screenshot({path:"depot-mobile.png"});
   const charBox=await phone.locator(".hud-char").boundingBox(),topBox=await phone.locator(".hud-top").boundingBox();
   assert.ok(charBox.y+charBox.height<=topBox.y, "perfil não pode sobrepor navegação: "+JSON.stringify({charBox,topBox}));
@@ -101,6 +122,29 @@ async function checkPassage(page, edge) {
   await phone.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(phone,touchEdge);
   await mobile.close();
+  // The distributable file is also exercised in a real browser, without
+  // a server or external map asset requests. Keep it local to the CI runner.
+  if(process.env.PORTABLE_HTML){
+   const offline=await browser.newContext({viewport:{width:1440,height:900}});
+   const local=await offline.newPage();
+   const external=[];
+   local.on("pageerror",e=>errors.push(e.message));
+   local.on("request",r=>{checkRequest(r);if(/^https?:/.test(r.url()))external.push(r.url());});
+   await local.goto(pathToFileURL(path.resolve(process.env.PORTABLE_HTML)).href);
+   await local.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
+   await local.locator("[name=name]").fill("Ninja Portatil");
+   await local.locator("#confirm-create").click();
+   await local.locator("#screen-map").waitFor({state:"visible"});
+   await checkDepotArt(local);
+   await local.screenshot({path:"portable-depot.png"});
+   await local.reload();
+   await local.locator("#screen-map").waitFor({state:"visible"});
+   assert.equal(await local.locator("#game-name").textContent(),"Ninja Portatil");
+   assert.deepEqual(external,[],"arquivo portátil não consulta HTTP");
+   await offline.close();
+   console.log("HTML portátil aberto via file://, arte e save: OK");
+  }
+  assert.deepEqual(atlasRequests,[],"mundo original não consulta atlas antigo");
   assert.deepEqual(errors,[]);
   console.log("Criação, afinidade, mapa, escadas por teclado e toque, caça, save e HUD: OK");
  } finally {await browser.close();}

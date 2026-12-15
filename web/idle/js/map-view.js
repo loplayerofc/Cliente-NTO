@@ -6,11 +6,11 @@
  * Entidades provisórias usam ordenação de profundidade até receberem sprites próprios. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory(require("./map-core.js"), require("./combat-core.js"));
+    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"));
   } else {
-    root.MapView = factory(root.MapCore, root.CombatCore);
+    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt);
   }
-})(typeof self !== "undefined" ? self : this, function (MC, CC) {
+})(typeof self !== "undefined" ? self : this, function (MC, CC, WA) {
   "use strict";
 
   var TILE_DEFAULT = 32;   // 1 tile = 32 px (escala 1:1 da arte de tile)
@@ -50,19 +50,11 @@
   };
 
   // Cria uma vista ligada a dois canvas (mundo e minimapa).
-  function create(canvas, mini, palette) {
-    var spriteRenderer = null;
-    // PNGs próprios têm prioridade; o TileArt procedural continua como fallback.
-    if (typeof window !== "undefined" && window.SpriteRenderer && typeof fetch === "function") {
-      fetch("data/sprite-manifest.json").then(function (r) {
-        if (!r.ok) throw new Error("manifesto de sprites indisponível");
-        return r.json();
-      }).then(function (manifest) {
-        spriteRenderer = window.SpriteRenderer.create({ manifest: manifest });
-      }).catch(function () {
-        spriteRenderer = null;
-      });
-    }
+  function create(canvas, mini, palette, artCatalog) {
+    // A arte procedural original é o caminho padrão, inclusive no HTML portátil.
+    // Não consulta o manifesto/PNGs ausentes e não depende de atlas externo.
+    var catalog = artCatalog && artCatalog.version === 1 ? artCatalog : {};
+    var lastArt = {ground:{}, objects:{}, unknownSolid:0, unknownDecor:0};
 
     var st = {
       canvas: canvas,
@@ -80,94 +72,92 @@
       if (c.height !== h) c.height = h;
     }
 
-    // Renderização em duas fases: primeiro o piso inteiro, depois objetos.
-    // Isso impede que o chão dos tiles seguintes apague partes de árvores,
-    // paredes e construções que ocupam mais de um tile.
+    // Cache de rasters originais em resolução lógica. A chave de variação é
+    // ancorada no mundo; zoom, câmera e redimensionamento não mudam o desenho.
     var textureCache = new Map();
-    function drawTerrain(ctx,t,x,y,T) {
-      var color=MC.tileColor(st.palette,t);
-      ctx.fillStyle=color;ctx.fillRect(x,y,T,T);
-      if(!t||!t.cid||!window.TileArt||!/^#[0-9a-f]{6}$/i.test(color))return;
-      var key=t.cid+":"+color;
-      if(!textureCache.has(key)){
-        var c=document.createElement("canvas");c.width=c.height=32;
+    function cached(key,w,h,paint) {
+      if (!textureCache.has(key)) {
+        var c=document.createElement("canvas");c.width=w;c.height=h;
         var g=c.getContext("2d");
-        if(!g||typeof g.createImageData!=="function")return;
-        var pixels=g.createImageData(32,32);
-        if(!pixels.data)return;
-        pixels.data.set(window.TileArt.pixelsDoTile(t.cid,color));g.putImageData(pixels,0,0);
+        g.imageSmoothingEnabled=false;
+        paint(g);
         textureCache.set(key,c);
-        if(textureCache.size>512)textureCache.delete(textureCache.keys().next().value);
+        if(textureCache.size>768)textureCache.delete(textureCache.keys().next().value);
       }
-      ctx.drawImage(textureCache.get(key),x,y,T,T);
+      return textureCache.get(key);
     }
+    function groundSpec(region,x,y) {return WA.ground(catalog,MC.tileAt(region,x,y));}
+    function drawTerrain(ctx,region,wx,wy,x,y,T) {
+      var spec=groundSpec(region,wx,wy), v=WA.variantAt(wx,wy);
+      var mask=WA.edgeMask(spec,function(dx,dy){return groundSpec(region,wx+dx,wy+dy);});
+      var key="g:"+WA.groundKey(spec,v)+":"+mask;
+      var c=cached(key,32,32,function(g){WA.drawTerrain(g,spec,v);WA.drawEdges(g,mask,v);});
+      ctx.drawImage(c,x,y,T,T);
+      lastArt.ground[spec[0]]=(lastArt.ground[spec[0]]||0)+1;
+    }
+    function objectAt(region,x,y) {return MC.objectsAt(region.objects,region,x,y);}
+    function drawProp(ctx,entry,T) {
+      var spec=entry.spec, o=entry.object, blocked=!!(o.flags&MC.FLAG_BLOCK);
+      if(spec[0]==="unknown") {
+        if(blocked) {
+          drawBlockingPlaceholder(ctx,entry.screenX,entry.screenY,T);
+          lastArt.unknownSolid++;
+        } else lastArt.unknownDecor++;
+        return;
+      }
+      // Uma margem transparente preserva copas e objetos altos, sem
+      // ampliar a colisão além da célula original.
+      var v=WA.variantAt(entry.x,entry.depth), mask=entry.mask;
+      var key="o:"+spec[0]+":"+spec[1]+":"+mask+":"+Number(blocked)+":"+v;
+      var c=cached(key,48,56,function(g){
+        g.translate(8,24);WA.drawObject(g,spec,mask,blocked,v);
+      });
+      ctx.drawImage(c,entry.screenX-T/4,entry.screenY-T*3/4,T*1.5,T*1.75);
+      lastArt.objects[spec[0]]=(lastArt.objects[spec[0]]||0)+1;
+    }
+    // Três passagens: chão opaco, decoração rasteira, objetos em profundidade.
+    // Tapetes e plantas baixas nunca encobrem o personagem; árvores ficam no
+    // mesmo painter das entidades. As camadas de colisão não são modificadas.
     function drawTiles(game, T, cols, rows, left, top) {
-      var ctx = st.ctx;
-      ctx.imageSmoothingEnabled = false;
-      var padX = spriteRenderer && spriteRenderer.maxObjectWidth
-        ? Math.max(0, spriteRenderer.maxObjectWidth() - 1) : 0;
-      var padY = spriteRenderer && spriteRenderer.maxObjectHeight
-        ? Math.max(0, spriteRenderer.maxObjectHeight() - 1) : 0;
-      var objects = [];
-      var sequence = 0;
-
-      // Passagem 1: somente chão e fallback visual de bloqueios sem objeto mapeado.
-      for (var cy = 0; cy < rows; cy++) {
-        for (var cx = 0; cx < cols; cx++) {
-          var worldX = left + cx;
-          var worldY = top + cy;
-          var t = MC.tileAt(game.world.region, worldX, worldY);
-          // Uma base opaca evita que partes transparentes de tiles deixem o quadro anterior aparecer.
-          drawTerrain(ctx,t,cx*T,cy*T,T);
-          if (t && spriteRenderer) spriteRenderer.drawGround(ctx,t.cid,worldX,worldY,cx*T,cy*T,T);
-
-          if (t && (t.flags & MC.FLAG_BLOCK)) {
-            var tileObjects = game.world.region.objects
-              ? MC.objectsAt(game.world.region.objects, game.world.region, worldX, worldY)
-              : [];
-            var hasBlockingObject = tileObjects.some(function (obj) {
-              return !!(obj.flags & MC.FLAG_BLOCK);
-            });
-            if (!hasBlockingObject && t.cid) {
-              var e = Math.max(2, Math.round(T * 0.08));
-              ctx.fillStyle = "rgba(0,0,0,0.30)";
-              ctx.fillRect(cx * T, cy * T, T, T);
-              ctx.fillStyle = "rgba(255,255,255,0.14)";
-              ctx.fillRect(cx * T, cy * T, T, e);
-              ctx.fillStyle = "rgba(0,0,0,0.45)";
-              ctx.fillRect(cx * T, cy * T + T - e * 2, T, e * 2);
-            }
+      var ctx=st.ctx, region=game.world.region;
+      ctx.imageSmoothingEnabled=false;
+      var objects=[], overlays=[],sequence=0;
+      lastArt={ground:{},objects:{},unknownSolid:0,unknownDecor:0};
+      for(var cy=0;cy<rows;cy++)for(var cx=0;cx<cols;cx++){
+        var wx=left+cx,wy=top+cy,t=MC.tileAt(region,wx,wy);
+        drawTerrain(ctx,region,wx,wy,cx*T,cy*T,T);
+        if(t&&t.cid&&(t.flags&MC.FLAG_BLOCK)&&!objectAt(region,wx,wy).some(function(o){return o.flags&MC.FLAG_BLOCK;})){
+          // Sombra de relevo quando o próprio solo tem flag de bloqueio;
+          // água/gelo/lava já possuem material visual evidente.
+          var material=WA.ground(catalog,t)[0];
+          if(["water","ice","lava"].indexOf(material)<0){
+            ctx.fillStyle="rgba(16,24,20,.35)";ctx.fillRect(cx*T,cy*T,T,T);
+            ctx.fillStyle="rgba(16,24,20,.30)";ctx.fillRect(cx*T,cy*T+T*0.85,T,T*0.15);
           }
         }
       }
-
-      // Passagem 2: objetos ancorados no tile. A margem positiva é necessária
-      // porque sprites multi-tile crescem para cima e para a esquerda da âncora.
-      if (game.world.region.objects) {
-        for (var oy = 0; oy < rows + padY; oy++) {
-          for (var ox = 0; ox < cols + padX; ox++) {
-            var anchorX = left + ox;
-            var anchorY = top + oy;
-            MC.objectsAt(game.world.region.objects, game.world.region, anchorX, anchorY)
-              .forEach(function (object, stackIndex) {
-                // Mesmo sem o atlas, um bloqueio precisa ser visível.
-                if (!(object.flags & MC.FLAG_BLOCK) &&
-                    !(spriteRenderer && spriteRenderer.objectDefinitionFor(object.clientId))) return;
-                objects.push({
-                  kind: "object",
-                  depth: anchorY,
-                  x: anchorX,
-                  order: 0,
-                  sequence: sequence++,
-                  object: object,
-                  screenX: ox * T,
-                  screenY: oy * T,
-                  stackIndex: stackIndex
-                });
+      if(region.objects){
+        for(var oy=0;oy<rows+1;oy++)for(var ox=-1;ox<cols+1;ox++){
+          var ax=left+ox,ay=top+oy;
+          objectAt(region,ax,ay).forEach(function(o,stackIndex){
+            var spec=WA.object(catalog,o);
+            var mask=WA.isWall(spec)?WA.wallMask(function(dx,dy){
+              return objectAt(region,ax+dx,ay+dy).some(function(n){
+                return (n.flags&MC.FLAG_BLOCK)&&WA.isWall(WA.object(catalog,n));
               });
-          }
+            }):spec[0]==="carpet"?WA.wallMask(function(dx,dy){
+              return objectAt(region,ax+dx,ay+dy).some(function(n){
+                var other=WA.object(catalog,n);
+                return other[0]==="carpet"&&other[1]===spec[1];
+              });
+            }):0;
+            var entry={kind:"object",depth:ay,x:ax,order:0,sequence:sequence++,
+              object:o,spec:spec,mask:mask,screenX:ox*T,screenY:oy*T,stackIndex:stackIndex};
+            if(WA.isOverlay(spec,o))overlays.push(entry);else objects.push(entry);
+          });
         }
       }
+      overlays.forEach(function(entry){drawProp(ctx,entry,T);});
       return objects;
     }
 
@@ -266,10 +256,7 @@
       commands.sort(compareDepth);
       commands.forEach(function (entry) {
         if (entry.kind === "object") {
-          var drawn = spriteRenderer && spriteRenderer.drawObject(ctx, entry.object, entry.screenX, entry.screenY, T);
-          if (!drawn && (entry.object.flags & MC.FLAG_BLOCK)) {
-            drawBlockingPlaceholder(ctx, entry.screenX, entry.screenY, T);
-          }
+          drawProp(ctx,entry,T);
           return;
         }
         var entity = entry.entity;
@@ -392,19 +379,11 @@
       for (var cy = 0; cy < rows; cy++) {
         for (var cx = 0; cx < cols; cx++) {
           var t = MC.tileAt(game.world.region, left + cx, top + cy);
-          var miniNeighborAt = function (dx, dy) {
-            var neighbor = MC.tileAt(game.world.region, left + cx + dx, top + cy + dy);
-            return neighbor ? neighbor.cid : null;
-          };
-          var spriteDrawn = t && spriteRenderer
-            ? (spriteRenderer.drawAutotile
-              ? spriteRenderer.drawAutotile(ctx, t.cid, miniNeighborAt, cx * MINI_TILE, cy * MINI_TILE, MINI_TILE)
-              : spriteRenderer.drawTile(ctx, t.cid, cx * MINI_TILE, cy * MINI_TILE, MINI_TILE))
-            : false;
-          if (!spriteDrawn) {
-            ctx.fillStyle = MC.tileColor(st.palette, t);
-            ctx.fillRect(cx * MINI_TILE, cy * MINI_TILE, MINI_TILE, MINI_TILE);
-          }
+          var material=WA.ground(catalog,t);
+          ctx.fillStyle=WA.color(material);
+          if(t&&t.cid&&!MC.isWalkable(game.world.region,left+cx,top+cy)&&
+             ["water","ice","lava"].indexOf(material[0])<0)ctx.fillStyle="#464c45";
+          ctx.fillRect(cx*MINI_TILE,cy*MINI_TILE,MINI_TILE,MINI_TILE);
         }
       }
       ctx.fillStyle = "#f6d55c";
@@ -453,7 +432,8 @@
         st.tile = Math.max(TILE_MIN, Math.min(TILE_MAX, st.tile + delta * TILE_STEP));
         return st.tile;
       },
-      tile: function () { return st.tile; }
+      tile: function () { return st.tile; },
+      artStats: function () { return JSON.parse(JSON.stringify(lastArt)); }
     };
   }
 
