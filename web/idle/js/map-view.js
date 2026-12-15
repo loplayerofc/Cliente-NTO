@@ -67,6 +67,24 @@
     // Renderização em duas fases: primeiro o piso inteiro, depois objetos.
     // Isso impede que o chão dos tiles seguintes apague partes de árvores,
     // paredes e construções que ocupam mais de um tile.
+    var textureCache = new Map();
+    function drawTerrain(ctx,t,x,y,T) {
+      var color=MC.tileColor(st.palette,t);
+      ctx.fillStyle=color;ctx.fillRect(x,y,T,T);
+      if(!t||!t.cid||!window.TileArt||!/^#[0-9a-f]{6}$/i.test(color))return;
+      var key=t.cid+":"+color;
+      if(!textureCache.has(key)){
+        var c=document.createElement("canvas");c.width=c.height=32;
+        var g=c.getContext("2d");
+        if(!g||typeof g.createImageData!=="function")return;
+        var pixels=g.createImageData(32,32);
+        if(!pixels.data)return;
+        pixels.data.set(window.TileArt.pixelsDoTile(t.cid,color));g.putImageData(pixels,0,0);
+        textureCache.set(key,c);
+        if(textureCache.size>512)textureCache.delete(textureCache.keys().next().value);
+      }
+      ctx.drawImage(textureCache.get(key),x,y,T,T);
+    }
     function drawTiles(game, T, cols, rows, left, top) {
       var ctx = st.ctx;
       ctx.imageSmoothingEnabled = false;
@@ -83,19 +101,9 @@
           var worldX = left + cx;
           var worldY = top + cy;
           var t = MC.tileAt(game.world.region, worldX, worldY);
-          var neighborAt = function (dx, dy) {
-            var neighbor = MC.tileAt(game.world.region, worldX + dx, worldY + dy);
-            return neighbor ? neighbor.cid : null;
-          };
-          var spriteDrawn = t && spriteRenderer
-            ? (spriteRenderer.drawAutotile
-              ? spriteRenderer.drawAutotile(ctx, t.cid, neighborAt, cx * T, cy * T, T)
-              : spriteRenderer.drawTile(ctx, t.cid, cx * T, cy * T, T))
-            : false;
-          if (!spriteDrawn) {
-            ctx.fillStyle = MC.tileColor(st.palette, t);
-            ctx.fillRect(cx * T, cy * T, T, T);
-          }
+          // Uma base opaca evita que partes transparentes de tiles deixem o quadro anterior aparecer.
+          drawTerrain(ctx,t,cx*T,cy*T,T);
+          if (t && spriteRenderer) spriteRenderer.drawGround(ctx,t.cid,worldX,worldY,cx*T,cy*T,T);
 
           if (t && (t.flags & MC.FLAG_BLOCK)) {
             var tileObjects = game.world.region.objects
@@ -193,6 +201,33 @@
       PR.desenhar(ctx, camadasDo(ch), persImgs, x0, y0, size);
     }
 
+    // Silhuetas originais em pixel art para as entidades sem sprites finais.
+    function drawCreature(ctx,e,npc,color,x,y,T,now) {
+      var scale=Math.max(1,Math.round(T/20)), originX=Math.round(x-8*scale), originY=Math.round(y-15*scale);
+      var step=Math.floor(now/360)%2, animal=!npc&&/mouse|wolf|bear|snake|tiger|spider|fish|insect/i.test(e.id);
+      ctx.save();
+      ctx.fillStyle="#0a141877";ctx.fillRect(originX+2*scale,originY+17*scale,13*scale,3*scale);
+      function r(a,b,w,h,c){ctx.fillStyle=c;ctx.fillRect(originX+a*scale,originY+b*scale,w*scale,h*scale);}
+      if(animal){
+        var mouse=e.id==="mouse", fur=color;
+        r(2,7,12,8,"#14191c");r(3,8,10,6,fur);
+        r(10,5,6,7,"#14191c");r(11,6,4,5,fur);
+        r(11,4,2,3,fur);r(14,4,2,3,fur);r(14,8,1,1,"#fff0af");
+        r(3,13,3,4+step,"#252927");r(10,13,3,5-step,"#252927");
+        r(0,10,4,2,mouse?"#c99b8a":fur);
+        r(3,8,6,1,"#d5cdac55");
+      }else{
+        // Ninja, lutador ou aldeão estilizado; tons diferentes por espécie.
+        r(5,1,7,7,"#182022");r(6,2,5,5,"#dbb88d");r(5,1,7,3,npc?"#42413b":"#293237");
+        r(6,5,1,1,"#212526");r(9,5,1,1,"#212526");
+        r(4,8,9,7,"#171e21");r(5,8,7,6,color);r(3,8,2,5,color);r(12,8,2,5,color);
+        r(5,12,7,2,"#2d3336");r(5,14,3,4+step,"#313a3b");r(9,14,3,5-step,"#313a3b");
+        r(4,18+step,4,1,"#121b1d");r(9,19-step,4,1,"#121b1d");
+        if(!npc){r(13,5,1,9,"#9ca9aa");r(12,12,3,1,"#c7a66a");}
+      }
+      ctx.restore();
+    }
+
     function drawEntities(game, T, left, top, objects) {
       var ctx = st.ctx;
       var px = function (x) { return (x - left) * T + T / 2; };
@@ -222,34 +257,16 @@
         var cx = px(entity.x);
         var cy = py(entity.y);
 
-        if (entry.kind === "npc") {
-          var nx = cx - T * 0.3;
-          var ny = cy - T * 0.3;
-          ctx.fillStyle = "#f6d55c";
-          ctx.fillRect(nx, ny, T * 0.6, T * 0.6);
-          ctx.strokeStyle = "#1b1b1b";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(nx, ny, T * 0.6, T * 0.6);
-          label(ctx, entity.name, cx, cy - T * 0.4, "#f6d55c");
-          return;
-        }
-
-        if (entry.kind === "monster") {
-          var def = CC.monsterDef(entity.id);
-          label(ctx, def.name, cx, cy - T * 0.56, "#ffd4bb");
-          ctx.beginPath();
-          ctx.arc(cx, cy, T * 0.33, 0, Math.PI * 2);
-          ctx.fillStyle = def.color;
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = "#000";
-          ctx.stroke();
-          var bw = T * 0.7;
-          ctx.fillStyle = "#300";
-          ctx.fillRect(cx - bw / 2, cy - T * 0.5, bw, 4);
-          ctx.fillStyle = "#3ddc84";
-          ctx.fillRect(cx - bw / 2, cy - T * 0.5,
-            bw * (entity.hp / entity.hpMax), 4);
+        if (cx < -T*2 || cy < -T*2 || cx > st.canvas.width+T*2 || cy > st.canvas.height+T*2) return;
+        if (entry.kind === "npc" || entry.kind === "monster") {
+          var npc=entry.kind==="npc", def=npc?{name:entity.name,color:"#c0a477"}:CC.monsterDef(entity.id);
+          drawCreature(ctx,entity,npc,def.color,cx,cy,T,game.now);
+          label(ctx,def.name,cx,cy-T*.78,npc?"#f6d55c":"#ffd4bb");
+          if(!npc){
+            var bw=T*.72;
+            ctx.fillStyle="#321e20";ctx.fillRect(cx-bw/2,cy-T*.55,bw,4);
+            ctx.fillStyle="#80d9a2";ctx.fillRect(cx-bw/2,cy-T*.55,bw*entity.hp/entity.hpMax,4);
+          }
           return;
         }
 

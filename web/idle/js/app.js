@@ -394,6 +394,7 @@
       app.view.hit(ev, app.g.world.floorId);
     }
     switch (ev.type) {
+      case "level": log("Nível " + ev.level + " alcançado!"); break;
       case "morte_monstro":
         log(ev.name + " derrotado.");
         break;
@@ -488,7 +489,14 @@
     $("game-etapa-label").textContent = "Etapa " + mission.progress + "/" + mission.need;
     $("hunt-state").textContent = app.g && app.g.hunt ? "● Caça automática" : "○ Caça pausada";
     $("hunt-status").classList.toggle("active", !!(app.g && app.g.hunt));
-    $("hunt-objective").textContent = missionDescription(run);
+    $("hunt-objective").textContent = app.g && app.g.resource
+      ? "Caçar " + CC.monsterDef(app.g.resource.id).name + " • " + app.g.resource.floor.toUpperCase()
+      : missionDescription(run);
+    $("hunt-mode").textContent = app.g && app.g.resource ? "Modo: recursos • voltar à missão" : "Modo: missões";
+    $("hunt-mode").disabled = !app.g || !app.g.resource;
+    var needXp = 100 + (c.level - 8)*35;
+    $("xp-bar").style.width = pct((c.xp||0)/needXp);
+    $("xp-label").textContent = "XP " + (c.xp||0) + "/" + needXp;
     var aff = c.tree.elements.map(function (id) { return window.Affinity.data[id]; }).filter(Boolean);
     $("game-affinities").textContent = aff.map(function (a) { return a.mark + " " + a.name; }).join("  ·  ");
     $("game-bar-saga").style.width = pct(run.missionIndex / IE.MISSIONS_PER_SAGA);
@@ -641,6 +649,7 @@
     });
     $("inv-count").textContent = used + "/" + app.inv.capacity;
     $("inv-gold").textContent = app.inv.gold;
+    renderGear();
     renderHotbar();
     renderDetail();
   }
@@ -656,16 +665,46 @@
     }
   }
 
+  function renderGear() {
+    var wrap = $("gear-slots");wrap.innerHTML="";
+    var gear=window.Gear.init(app.inv), names={arma:"Arma",armadura:"Armadura",acessorio:"Acessório"};
+    window.Gear.slots.forEach(function(slot){
+      var item=gear[slot],b=document.createElement("button");
+      b.type="button";b.className="gear-slot";
+      b.textContent=names[slot] + (item?" • "+itemName(item.sid):" • vazio");
+      b.disabled=!item;
+      if(item){b.title="Desequipar"; b.addEventListener("click",function(){
+        if(window.Gear.unequip(app.g,slot)) afterGear("Equipamento guardado.");
+        else log("Mochila cheia.");
+      });}
+      wrap.appendChild(b);
+    });
+    $("btn-potion").disabled=app.inv.gold<20;
+  }
+  function afterGear(message) {
+    GC.refreshStats(app.g);renderInventory();renderGame();autosave();log(message);
+  }
   function renderDetail() {
     var s = app.inv.slots[app.selected];
     var detail = $("inv-detail");
-    var drop = $("btn-drop");
+    var drop = $("btn-drop"), d = window.Gear.describe(app.table,s);
+    $("btn-equip").disabled=!d||!d.slot||d.min>Math.max(1,app.character.tree.counters.etapas);
+    $("btn-use").disabled=!d||!d.heal;
+    $("btn-sell").disabled=!d;
     if (!s) {
       detail.textContent = "Selecione um item.";
       drop.disabled = true;
       return;
     }
     detail.textContent = itemName(s.sid) + " • " + s.rarity + " • x" + s.count;
+    if(d) {
+      var equipped = d.slot && window.Gear.describe(app.table,window.Gear.init(app.inv)[d.slot]);
+      var change = function(k){return equipped ? " (" + (d[k]-equipped[k]>=0?"+":"") + (d[k]-equipped[k]) + ")" : "";};
+      if(d.slot) detail.textContent += " | ATQ +" + d.atk + change("atk") + " • Vida +" + d.hp + change("hp") + " • Defesa " + d.defense + "%" + change("defense");
+      if(d.min>Math.max(1,app.character.tree.counters.etapas)) detail.textContent += " | Exige etapa "+d.min;
+      if(d.heal) detail.textContent += " | Cura "+Math.round(d.heal*100)+"%";
+      detail.textContent += " | Venda: " + d.price + " ouro";
+    }
     drop.disabled = false;
   }
 
@@ -814,9 +853,10 @@
       menu.appendChild(el);
       return el;
     }
-    function add(el, label, action) {
+    function add(el, label, action, resource) {
       var option = new Option(label, String(menu.options.length));
       option.visit = action;
+      option.resource = resource || null;
       el.appendChild(option);
     }
     var main = group("Konoha");
@@ -834,7 +874,7 @@
         var key = p.name + " • " + p.floor.toUpperCase();
         if (seen.has(key)) return;
         seen.add(key);
-        add(areas, key, function () { return route.hunt(p.id, p.floor); });
+        add(areas, key, function () { return route.hunt(p.id, p.floor); }, {id:p.id,floor:p.floor});
       });
     var story = group("NPCs de missão"), other = group("Outros NPCs");
     route.npcs.slice().sort(function (a,b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
@@ -859,6 +899,7 @@
       if (option && option.visit) {
         if (option.visit()) {
           GC.setHunt(app.g, false);
+          app.g.resource=option.resource || null;
           $("floor").value = app.g.world.floorId;
           log("Viagem: " + option.text + ". Caça automática pausada.");
           renderGame();
@@ -872,6 +913,32 @@
       GC.setHunt(app.g, false);
       travel(this.value);
       this.blur();
+    });
+    $("export-save").addEventListener("click",function(){
+      if(!app.g)return;
+      var url=URL.createObjectURL(new Blob([progress.snapshot(app.g)],{type:"application/json"}));
+      var a=document.createElement("a");a.href=url;a.download="narutibia-save.json";a.click();
+      setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    });
+    $("import-save").addEventListener("click",function(){$("save-file").click();});
+    $("save-file").addEventListener("change",async function(){
+      var file=this.files && this.files[0];this.value="";
+      if(!file)return;
+      if(file.size>2000000){log("Arquivo de save grande demais.");return;}
+      try{
+        var saved=progress.decode(await file.text());
+        if(!saved)throw new Error("save inválido");
+        var next=GC.createGame({character:saved.character,inv:saved.inv,region:app.regions.z7,spawn:KONOHA_SPAWN,table:app.table,rng:Math.random});
+        WC.connectKonoha(next.world,app.regions);window.Wonsr.attach(next,app.spawns);
+        progress.restore(next,saved,MC,WC);
+        if(!confirm("Substituir a partida atual por "+saved.character.name+"?"))return;
+        app.g=next;app.character=next.character;app.inv=next.inv;app.selected=-1;
+        buildDestinations(next.wonsr);$("floor").value=next.world.floorId;
+        app.last=Date.now();playing=true;renderMain();openGame();autosave();log("Save importado.");
+      }catch(err){log("Não foi possível importar: "+err.message);}
+    });
+    [["move-up",0,-1],["move-left",-1,0],["move-down",0,1],["move-right",1,0]].forEach(function(v){
+      $(v[0]).addEventListener("click",function(){walk(v[1],v[2]);});
     });
     $("new-game").addEventListener("click", function () {
       if (!confirm("Criar outro shinobi? Ao confirmar o novo personagem, a partida atual será substituída.")) return;
@@ -911,6 +978,12 @@
 
     $("btn-respec").addEventListener("click", doRespec);
     $("btn-drop").addEventListener("click", dropSelected);
+    $("btn-equip").addEventListener("click",function(){if(window.Gear.equip(app.g,app.selected)) afterGear("Equipado.");else log("Não foi possível equipar.");});
+    $("btn-use").addEventListener("click",function(){if(window.Gear.use(app.g,app.selected)) afterGear("Item usado.");else log("Vida cheia ou item indisponível.");});
+    $("btn-sell").addEventListener("click",function(){var n=window.Gear.sell(app.g,app.selected);if(n)afterGear("Venda: +"+n+" ouro.");});
+    $("btn-potion").addEventListener("click",function(){if(window.Gear.buyPotion(app.g))afterGear("Poção comprada.");else log("Ouro insuficiente ou mochila cheia.");});
+    $("hunt-mode").addEventListener("click",function(){app.g.resource=null;renderGame();autosave();});
+    $("offline-close").addEventListener("click",function(){$("offline-dialog").close();});
 
     $("btn-hunt").addEventListener("click", toggleHunt);
     $("btn-talk").addEventListener("click", talkNearest);
@@ -1028,12 +1101,26 @@
         enterKonoha();
         progress.restore(app.g, saved, MC, WC);
         $("floor").value = app.g.world.floorId;
+        var duration = window.OfflineIdle.duration(saved.time,Date.now(),app.g.hunt);
+        if(duration){
+          var dialog=$("offline-dialog");
+          $("offline-close").disabled=true;$("offline-text").textContent="Recuperando caça...";
+          dialog.showModal();
+          dialog.oncancel=function(e){if($("offline-close").disabled)e.preventDefault();};
+          var summary=await window.OfflineIdle.recover(app.g,duration,GC.tick,function(p){
+            $("offline-text").textContent="Recuperando caça • "+Math.round(p*100)+"%";
+          });
+          $("offline-text").textContent=Math.floor(summary.elapsed/60000)+" min • "+summary.kills+" abates • "+summary.etapas+" etapas • "+summary.gold+" ouro • "+summary.items+" itens • "+summary.levels+" níveis";
+          $("offline-close").disabled=false;
+          $("floor").value=app.g.world.floorId;
+        }
         app.last = Date.now();
         renderMain();
         openGame();
         log("Partida retomada neste navegador.");
         app.timer = setInterval(tick, TICK_MS);
         playing = true;
+        autosave();
       }
       $("confirm-create").disabled = false;
       setInterval(autosave, 5000);

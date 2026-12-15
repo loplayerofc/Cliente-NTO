@@ -78,15 +78,16 @@
 
     function route() {
       var mission = IE.missionAt(g.run);
+      if (g.resource) mission = {type:"kill",monsters:[g.resource.id]};
       if (mission.type === "talk") {
         var npc = npcs.find(function (n) { return n.id === mission.npc; });
         if (npc && (npc.floor !== w.floorId || CC.dist(w.player,npc) > 2)) visit(npc);
         return;
       }
       if (w.monsters.some(function (m) {
-        return mission.monsters.includes(m.id) && CC.dist(w.player,m) <= 5 && WC.nextStep(w,w.player,m.x,m.y);
+        return (!g.resource || w.floorId===g.resource.floor) && mission.monsters.includes(m.id) && CC.dist(w.player,m) <= 5 && WC.nextStep(w,w.player,m.x,m.y);
       })) return;
-      var candidates = points.filter(function (p) { return mission.monsters.includes(p.id) && available(p); });
+      var candidates = points.filter(function (p) { return mission.monsters.includes(p.id) && available(p) && (!g.resource || p.floor===g.resource.floor); });
       candidates.sort(function (a,b) { return distance(a) - distance(b); });
       candidates.some(visit);
     }

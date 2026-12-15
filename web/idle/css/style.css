@@ -980,3 +980,25 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
   #screen-create .stage-panel {max-width:400px}
   .hunt-status {max-width:210px}
 }
+
+.xp-bar > div {background:linear-gradient(90deg,#366e96,#73c4de)}
+.gear-heading {font-size:10px;letter-spacing:.11em;color:#b7c9bd;text-transform:uppercase;margin:8px 0 5px}
+.gear-slots {display:grid;gap:4px}
+.gear-slot {text-align:left;padding:6px;font-size:11px;background:#192c2c;color:#e1d4b2;border:1px solid #4b6157;border-radius:4px}
+.inventory-actions {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.inventory-actions button,#btn-potion {font-size:11px;padding:6px}
+#btn-potion {width:100%;margin-top:6px;background:#2b4238;color:#e6ddbb;border:1px solid #67906f}
+#hunt-mode {font-size:11px;background:#263b36;border:1px solid #5f7c6d;color:#e7dfc7;padding:6px 10px;border-radius:5px}
+#hunt-mode:disabled {opacity:.75}
+#offline-dialog {max-width:min(480px,90vw);border:1px solid #647c6d;border-radius:12px;background:#1b2a2a;color:#fae8c2;padding:24px;box-shadow:0 18px 70px #0008}
+#offline-dialog::backdrop {background:#071011d9}
+#offline-dialog button {margin-top:12px;width:100%;background:#b89467;color:#182821;font-weight:bold;padding:10px;border-radius:6px}
+#offline-text {line-height:1.7;color:#bdcfc5}
+.hud-inv {max-height:calc(100vh - 235px);overflow:auto}
+
+.touch-moves {display:none;position:absolute;z-index:3;left:14px;bottom:84px;text-align:center}
+.touch-moves button {width:44px;height:40px;border:1px solid #819684;background:#20342de0;color:#f1d8a3;border-radius:6px;font-size:18px;touch-action:manipulation}
+@media(pointer:coarse),(max-width:700px) {
+  .touch-moves {display:block}
+  .hud-chat {bottom:174px;height:100px}
+}

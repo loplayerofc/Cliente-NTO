@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
+  <main><dialog id="offline-dialog"><h2>Enquanto você esteve fora</h2><p id="offline-text"></p><button id="offline-close">Continuar</button></dialog>
     <p id="save-warning" role="alert" hidden></p>
     <p class="banner">Versão teste (alpha) • salvamento local automático • dados e visuais são provisórios</p>
 
@@ -110,6 +110,7 @@
           <h2 id="char-name"></h2>
           <p id="char-info"></p>
         </div>
+        <button id="export-save" class="icon-btn">Exportar save</button><button id="import-save" class="icon-btn">Importar save</button><input id="save-file" type="file" accept="application/json,.json" hidden>
         <button id="new-game" class="icon-btn">Nova partida</button>
         <button id="btn-map" class="icon-btn"><img src="assets/tibia/topbuttons/minimap.png" alt="">Jogo</button>
         <button id="btn-tree" class="icon-btn"><img src="assets/tibia/topbuttons/spelllist.png" alt="">Árvore shuriken</button>
@@ -166,7 +167,7 @@
         <img id="game-portrait" class="hud-portrait" alt="">
         <div class="hud-char-info">
           <div id="game-name" class="hud-name"></div>
-          <div id="game-info" class="hud-sub"></div>
+          <div id="game-info" class="hud-sub"></div><div class="hud-bar xp-bar"><div id="xp-bar"></div><span id="xp-label">XP</span></div>
           <div class="hud-bar hud-bar-etapa"><div id="game-bar-etapa"></div><span id="game-etapa-label">Etapa</span></div>
           <div class="hud-bar hud-bar-saga"><div id="game-bar-saga"></div><span>Saga</span></div>
           <div class="hud-bar hud-bar-rank"><div id="game-bar-rank"></div><span>Rank</span></div>
@@ -186,6 +187,7 @@
           <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><img src="assets/tibia/topbuttons/logout.png" alt="Sair"></button>
         </div>
         <select id="destination" aria-label="Viajar para área de caça ou NPC" title="Viagem rápida • pausa a caça automática"></select>
+        <button type="button" id="hunt-mode" title="Voltar à missão">Modo: missões</button>
         <div class="hunt-status" id="hunt-status" aria-live="polite"><strong id="hunt-state">Caça pausada</strong><span id="hunt-objective"></span></div>
         <div class="hud-location"><span class="hud-loc-name">Konoha</span> <select id="floor" aria-label="Andar de Konoha" title="Viajar entre andares de Konoha"></select> <span id="map-info"></span></div>
       </div>
@@ -203,9 +205,13 @@
       <div id="hud-inv" class="hud-inv">
         <h3>Mochila <span id="inv-count" class="note"></span></h3>
         <p class="hud-sub">Ouro: <img src="assets/tibia/game/slots/coins.png" class="mini-ico" alt=""> <strong id="inv-gold">0</strong></p>
+        <div class="gear-heading">Equipamento</div>
+        <div id="gear-slots" class="gear-slots"></div>
+        <div class="gear-heading">Mochila</div>
         <div id="inv-grid" class="inv-grid"></div>
         <div id="inv-detail" class="note">Selecione um item.</div>
-        <button id="btn-drop" disabled>Descartar</button>
+        <div class="inventory-actions"><button id="btn-equip" disabled>Equipar</button><button id="btn-use" disabled>Usar</button><button id="btn-sell" disabled>Vender</button><button id="btn-drop" disabled>Descartar</button></div>
+        <button id="btn-potion">Comprar poção • 20 ouro</button>
       </div>
 
       <!-- Barra de ação (base) -->
@@ -219,6 +225,7 @@
         <div class="hud-level">Nv <strong id="hud-level">1</strong></div>
       </div>
 
+      <div class="touch-moves" aria-label="Movimento"><button id="move-up" aria-label="Subir">▲</button><div><button id="move-left" aria-label="Esquerda">◀</button><button id="move-down" aria-label="Descer">▼</button><button id="move-right" aria-label="Direita">▶</button></div></div>
       <p class="hud-hint">WASD ou setas: andar • H: caça • T: falar com NPC • F1/F2: fusões ativas • 1–0: mochila • + / −: zoom</p>
     </section>
   </main>
@@ -231,6 +238,8 @@
   <script src="js/idle-engine.js"></script>
   <script src="js/inventory-core.js"></script>
   <script src="js/drop-core.js"></script>
+  <script src="js/gear.js"></script>
+  <script src="js/offline.js"></script>
   <script src="js/game-core.js"></script>
   <script src="js/personagem-core.js"></script>
   <script src="js/personagem-render.js"></script>

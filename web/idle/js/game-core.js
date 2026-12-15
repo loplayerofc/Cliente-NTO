@@ -14,13 +14,13 @@
       require("./idle-engine.js"),
       require("./inventory-core.js"),
       require("./drop-core.js"),
-      require("./map-core.js")
+      require("./map-core.js"), require("./gear.js")
     );
   } else {
     root.GameCore = factory(root.ShinobiSystem, root.CombatCore, root.WorldCore,
-      root.IdleEngine, root.InventoryCore, root.DropCore, root.MapCore);
+      root.IdleEngine, root.InventoryCore, root.DropCore, root.MapCore, root.Gear);
   }
-})(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC) {
+})(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC, Gear) {
   "use strict";
 
   // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
@@ -52,6 +52,7 @@
       hpMax: 0,
       atk: 0,
       hunt: false,
+      resource: null,
       nextAttackAt: 0,
       nextMoveAt: 0,
       nextSpawnAt: 0,
@@ -61,6 +62,8 @@
       kills: 0,
       deaths: 0
     };
+    g.character.level = Number.isSafeInteger(g.character.level) && g.character.level >= 8 ? g.character.level : 8;
+    g.character.xp = Number.isSafeInteger(g.character.xp) && g.character.xp >= 0 ? g.character.xp : 0;
     refreshStats(g);
     g.hp = g.hpMax;
     return g;
@@ -68,8 +71,11 @@
 
   function refreshStats(g) {
     var st = CC.playerStats(g.character);
-    g.hpMax = st.hpMax;
-    g.atk = st.atk * st.passiveMult;
+    var gear = Gear.bonuses(g);
+    var level = Math.max(8, g.character.level || 8) - 8;
+    g.hpMax = st.hpMax + gear.hp + level * 3;
+    g.atk = (st.atk + gear.atk + level * .25) * st.passiveMult;
+    g.defense = gear.defense;
     g.attackSpeed = st.attackSpeed;
     g.moveSpeed = st.moveSpeed;
     g.regen = st.regen;
@@ -170,6 +176,24 @@
     if (g.wonsr && m.origin !== undefined) g.wonsr.cooldown[m.origin] = g.now + m.respawnMs;
     WC.removeMonster(g.world, m);
     g.kills += 1;
+    var c = g.character;
+    c.xp = (c.xp || 0) + Math.max(4, Math.round(CC.monsterDef(m.id).hp / 3));
+    while (c.xp >= 100 + (c.level - 8) * 35) {
+      c.xp -= 100 + (c.level - 8) * 35;
+      c.level += 1;
+      events.push({type:"level", level:c.level});
+    }
+    if (g.resource && g.hunt) {
+      var coins = Math.max(1, Math.floor(CC.monsterDef(m.id).hp / 20));
+      IC.addGold(g.inv, coins);
+      events.push({type:"ouro", amount:coins});
+      if (g.rng() < .12) {
+        var loot = DC.sortearSaque(g.table, etapaAtual(g), rankIdx(g), g.rng);
+        if (loot && IC.addItem(g.inv,loot.itemId,1,loot.rarity).added)
+          events.push({type:"drop",itemId:loot.itemId,name:loot.name,rarity:loot.rarity});
+      }
+      return events;
+    }
     var mission = IE.onKill(g.character, g.run, m.id).map(function (e) {
       e.source = "missao";
       return e;
@@ -209,8 +233,9 @@
       if (d <= 1) {
         if (g.now >= m.nextAttackAt) {
           m.nextAttackAt = g.now + def.cooldownMs;
-          g.hp = Math.max(0, g.hp - def.atk);
-          events.push({ type: "dano", monster: def.name, dmg: def.atk, x: p.x, y: p.y, floor: g.world.floorId });
+          var damage = Math.max(1, Math.round(def.atk * (1 - Math.min(75,g.defense)/100)));
+          g.hp = Math.max(0, g.hp - damage);
+          events.push({ type: "dano", monster: def.name, dmg: damage, x: p.x, y: p.y, floor: g.world.floorId });
         }
       } else if (d <= def.sight) {
         if (g.now >= m.nextMoveAt) {
@@ -238,7 +263,7 @@
 
   // Com a caça ligada, a missão de conversa leva o jogador até o NPC e ele conversa sozinho.
   function autoTalk(g) {
-    if (!g.hunt) return [];
+    if (!g.hunt || g.resource) return [];
     var m = IE.missionAt(g.run);
     if (m.type !== "talk") return [];
     var npc = WC.npcById(g.world, m.npc);
@@ -289,7 +314,7 @@
     refreshStats(g);
 
     if (g.wonsr) g.wonsr.tick(); else trySpawn(g);
-    if (g.hunt && (!g.wonsr || IE.missionAt(g.run).type !== "talk")) huntMove(g);
+    if (g.hunt && (!g.wonsr || g.resource || IE.missionAt(g.run).type !== "talk")) huntMove(g);
     events = events.concat(autoTalk(g));
     events = events.concat(playerAttacks(g));
     events = events.concat(monstersAct(g));

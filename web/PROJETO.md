@@ -42,3 +42,9 @@ O jogo é um RPG idle de navegador centrado em um ninja personalizável. A persp
 5. Registre falhas com resolução de tela, navegador e passos para reproduzir.
 
 Os valores iniciais de afinidade são propostas de balanceamento da alpha. Os sprites atuais de personagem são mantidos até a etapa de arte. Os pisos da WONSR ainda exigem validação visual de camadas e as escadas originais permanecem pendentes.
+
+## Entrega V3
+
+Implementados: caça por recursos, experiência e níveis, três slots de equipamento, comparação de atributos, consumíveis, compra/venda, recuperação offline limitada a duas horas, exportação/importação de saves, controles de toque, padrões de chão ancorados ao mundo e correção da ordem dos quadrantes de objetos. Entidades sem arte final ganharam silhuetas originais em pixel art.
+
+Pendências para fechar a beta: inspeção visual do mundo real com o atlas local, transições verticais originais, sprites direcionais específicos e efeitos de habilidade, chefes e regiões adicionais, testes completos em Chrome/Edge e celular e balanceamento longo. Nenhum teste unitário substitui um teste de jogabilidade em navegador real.

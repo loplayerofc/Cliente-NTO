@@ -12,7 +12,7 @@
   function snapshot(g) {
     var w = g.world;
     var data = { version: 1, time: Date.now(), character: g.character, inv: g.inv,
-      floor: w.floorId, positions: {}, game: {} };
+      floor: w.floorId, resource:g.resource || null, positions: {}, game: {} };
     Object.keys(w.floors).forEach(function (id) {
       data.positions[id] = (id === w.floorId ? w : w.floors[id]).player;
     });
@@ -47,6 +47,7 @@
   function restore(g, s, MC, WC) {
     fields.forEach(function (key) { g[key] = s.game[key]; });
     g.hp = Math.max(1, Math.min(g.hpMax, g.hp));
+    if (s.resource && g.wonsr && g.wonsr.points.some(function(p){return p.id===s.resource.id && p.floor===s.resource.floor;})) g.resource = s.resource;
     var w = g.world;
     if (g.wonsr && s.cooldown) {
       g.wonsr.points.forEach(function (point) {

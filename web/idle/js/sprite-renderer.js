@@ -69,6 +69,16 @@
       if (!spriteId) spriteId = def.sprites.find(function (id) { return Number(id) > 0; });
       return drawSprite(ctx, spriteId, x, y, tileSize);
     }
+    // Os padrões DAT do chão são alinhados à posição global do mapa.
+    function groundIndex(def, worldX, worldY) {
+      var px=Math.max(1,Number(def.patternX)||1),py=Math.max(1,Number(def.patternY)||1);
+      return ((worldY%py+py)%py)*px + (worldX%px+px)%px;
+    }
+    function drawGround(ctx,clientId,worldX,worldY,x,y,tileSize) {
+      var def=definitionFor(clientId);
+      if(!def||!Array.isArray(def.sprites))return false;
+      return drawSprite(ctx,def.sprites[groundIndex(def,worldX,worldY)]||def.sprites.find(function(id){return id>0;}),x,y,tileSize);
+    }
     function drawTile(ctx, clientId, x, y, tileSize) {
       var def = definitionFor(clientId);
       if (!def) return false;
@@ -97,16 +107,16 @@
       var height = Math.max(1, Number(def.height) || 1);
       var layers = Math.max(1, Number(def.layers) || 1);
       var drawn = false;
-      var originX = x - (width - 1) * tileSize;
-      var originY = y - (height - 1) * tileSize;
+      // A célula (0,0) do DAT está na âncora inferior direita.
+      var originX = x, originY = y;
       // A primeira combinação de padrão/fase é a representação estática do item.
       // Cada célula 32x32 ocupa seu próprio sprite no DAT, não uma imagem ampliada.
       for (var layer = 0; layer < layers; layer++) {
         for (var row = 0; row < height; row++) {
           for (var col = 0; col < width; col++) {
             var spriteId = def.sprites[layer * width * height + row * width + col];
-            if (drawSprite(ctx, spriteId, originX + col * tileSize,
-                originY + row * tileSize, tileSize)) drawn = true;
+            if (drawSprite(ctx, spriteId, originX - col * tileSize,
+                originY - row * tileSize, tileSize)) drawn = true;
           }
         }
       }
@@ -120,7 +130,7 @@
       return max;
     }
     return {
-      drawTile: drawTile, drawAutotile: drawAutotile, drawObject: drawObject,
+      drawTile: drawTile, drawGround: drawGround, groundIndex: groundIndex, drawAutotile: drawAutotile, drawObject: drawObject,
       patternIndex: patternIndex, definitionFor: definitionFor,
       objectDefinitionFor: objectDefinitionFor,
       maxObjectWidth: function () { return maxObjectDimension("width"); },
