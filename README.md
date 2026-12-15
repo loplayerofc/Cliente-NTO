@@ -1,7 +1,14 @@
 # Narutibia — versão web (idle)
 
-Projeto: versão idle do Narutibia que roda só no navegador. Sem servidor, sem
-banco e sem conta. O progresso fica na memória do navegador.
+Projeto: versão idle do Narutibia que roda só no navegador. Dispensa servidor de jogo e conta. Há uma partida por navegador, perfil e endereço do site.
+O jogo salva a cada cinco segundos, ao criar o personagem, trocar de andar, ocultar ou sair da página.
+Usa IndexedDB e uma cópia em localStorage. Limpar os dados do site apaga a partida.
+Use uma aba por vez. O modo de desenvolvimento (?dev=1) fica separado.
+O botão Nova partida no painel substitui o progresso ao confirmar o novo personagem.
+
+Em Konoha, use o seletor Z4–Z8 para viajar. Cada andar guarda a última posição válida.
+A caça retorna ao Z7 para conversar com NPCs. O seletor ainda não reproduz as escadas originais.
+Os monstros são recriados ao reabrir o jogo. Não há avanço offline.
 
 ## Estrutura
 
@@ -28,7 +35,7 @@ python3 -m http.server 8090 --directory web/idle
 ## Testes
 
 ```bash
-node --test web/tests/shinobi-system.test.js web/tests/idle-engine.test.js
+node --test web/tests/*.test.js
 ```
 
 ## Publicar

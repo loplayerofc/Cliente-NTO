@@ -91,16 +91,11 @@
   function changeFloor(world, id) {
     if (!world || !world.floors || id === world.floorId) return false;
 
-    var target = world.floors[id];if (!target || !MC.isWalkable(target.region, target.spawn.x, target.spawn.y)) {
-  return false;
-}
-
-var nextComp = MC.componentAt(
-  target.region, target.spawn.x, target.spawn.y
-);
-if (nextComp < 0) return false;
-
-target.comp = nextComp;
+    var target = world.floors[id];
+    if (!target || !MC.isWalkable(target.region, target.spawn.x, target.spawn.y)) return false;
+    var nextComp = MC.componentAt(target.region, target.spawn.x, target.spawn.y);
+    if (nextComp < 0) return false;
+    target.comp = nextComp;
 
     // Salva o piso atual antes de ativar o destino.
     world.floors[world.floorId] = floorState(world);
@@ -144,6 +139,16 @@ target.comp = nextComp;
     world.floors.default = floorState(world);
 
     return world;
+  }
+
+  function connectKonoha(world, regions) {
+    world.floorId = "z7";
+    world.floors.z7 = floorState(world);
+    delete world.floors.default;
+    // A proteção do depot pertence apenas ao piso principal.
+    Object.keys(regions).forEach(function (id) {
+      if (id !== "z7") registerFloor(world, id, regions[id], world.spawn);
+    });
   }
 
   function npcById(world, id) {
@@ -303,6 +308,7 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
     SPAWN_MAX: TUNE.SPAWN_MAX,
     LEASH: TUNE.LEASH,
     createWorld: createWorld,
+    connectKonoha: connectKonoha,
     registerFloor: registerFloor,
     changeFloor: changeFloor,
     npcById: npcById,
@@ -320,3 +326,4 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
     wander: wander
   };
 });
+

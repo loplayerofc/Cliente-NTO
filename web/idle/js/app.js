@@ -13,6 +13,8 @@
   var CC = window.CombatCore;
   var WC = window.WorldCore;
   var DevPanel = window.DevPanel;
+  var progress = window.IdleProgress;
+  var playing = false;
   var PC = window.PersonagemCore;
 
   // Estilos de cabelo, cores e addons vêm de data/personagem/catalogo.json (preenchido em loadData).
@@ -173,7 +175,9 @@
 
   // Pré-carrega as imagens do personagem. Falha de uma imagem não derruba o jogo.
   function loadPersonagemImages(catalog) {
-    var PC = window.PersonagemCore;
+    var progress = window.IdleProgress;
+  var playing = false;
+  var PC = window.PersonagemCore;
     var files = PC.arquivos(catalog);
     return Promise.all(files.map(function (f) {
       return new Promise(function (resolve) {
@@ -198,7 +202,7 @@
       getJson("data/items-catalog.json"),
       getJson("data/drop-table.json"),
       getJson("data/palette.json"),
-          // Carrega os cinco pisos e seus respectivos objetos.
+      // Carrega os cinco pisos e seus respectivos objetos.
       Promise.all(WORLD_FLOORS.map(function (floorId) {
         var file = "data/world/" + floorId + ".bin";
 
@@ -218,6 +222,10 @@
                 objects: objectsBuffer
               };
             });
+        }).catch(function (err) {
+          if (floorId === "z7") throw err;
+          log("Andar indisponível: " + floorId);
+          return null;
         });
       }))
     ]).then(function (res) {
@@ -230,12 +238,17 @@
       res[1].items.forEach(function (it) { app.byId[it.id] = it; });
       app.table = res[2];
       app.palette = res[3];
-         app.regions = {};
+      app.regions = {};
 
       res[4].forEach(function (floorData) {
-        var region = MC.parseRegion(
-          new Uint8Array(floorData.map)
-        );
+        if (!floorData) return;
+        try {
+          var region = MC.parseRegion(new Uint8Array(floorData.map));
+        } catch (err) {
+          if (floorData.id === "z7") throw err;
+          log("Mapa inválido: " + floorData.id);
+          return;
+        }
 
         region.objects = null;
 
@@ -258,7 +271,7 @@
       app.region = app.regions.z7;
       app.dataOk = true;
       initView();
-      startDev();
+      startSession();
       // As imagens do personagem entram quando carregarem; o jogo não espera por elas.
       loadPersonagemImages(personagem).then(function (imgs) {
         app.personagemImgs = imgs;
@@ -266,6 +279,7 @@
         if (window.CreateUI) window.CreateUI.setImagens(imgs);
       });
     }).catch(function (err) {
+      $("create-error").textContent = "Erro ao carregar o jogo: " + err.message;
       log("Dados indisponíveis: " + err.message);
     });
   }
@@ -278,6 +292,7 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (!app.dataOk || $("confirm-create").disabled) return;
       var f = e.target;
       var input = {
         name: field(f, "name").value,
@@ -314,6 +329,8 @@
         return;
       }
       openGame();
+      playing = true;
+      autosave();
       if (!app.timer) app.timer = setInterval(tick, TICK_MS);
     });
   }
@@ -334,6 +351,14 @@
       inv: app.inv,
       rng: Math.random
     });
+    var w = app.g.world;
+    WC.connectKonoha(w, app.regions);
+    $("floor").options.length = 0;
+    WORLD_FLOORS.forEach(function (id) {
+      if (!w.floors[id]) return;
+      $("floor").add(new Option("Z" + id.slice(1), id));
+    });
+    $("floor").value = w.floorId;
     log("Você chegou a Konoha.");
     return true;
   }
@@ -350,6 +375,10 @@
       GC.refreshStats(app.g);
       var events = GC.tick(app.g, dt);
       events.forEach(handleEvent);
+      if (app.g.hunt && app.g.world.floorId !== "z7" && IE.missionAt(app.g.run).type === "talk") {
+        travel("z7");
+        log("Retorno ao Z7 para conversar com o NPC da missão.");
+      }
     }
 
     renderMain();
@@ -762,7 +791,28 @@
     renderInventory();
   }
 
+  function travel(id) {
+    var w = app.g.world;
+    if (WC.changeFloor(w, id)) {
+      log("Konoha • " + id.toUpperCase());
+      autosave();
+    }
+    $("floor").value = w.floorId;
+  }
+
   function initNav() {
+    $("floor").addEventListener("change", function () {
+      travel(this.value);
+      this.blur();
+    });
+    $("new-game").addEventListener("click", function () {
+      if (!confirm("Criar outro shinobi? Ao confirmar o novo personagem, a partida atual será substituída.")) return;
+      autosave();
+      playing = false;
+      clearInterval(app.timer);
+      app.timer = null;
+      showScreen("screen-create");
+    });
     $("btn-map").addEventListener("click", openGame);
 
     $("btn-konoha").addEventListener("click", function () {
@@ -815,7 +865,7 @@
 
   function onKey(e) {
     if (!isVisible("screen-map")) return;
-    if (e.target && e.target.tagName === "INPUT") return;
+    if (e.target && /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
 
     if (MOVES[e.key]) {
       e.preventDefault();
@@ -885,6 +935,48 @@
     showScreen(snap.screen && snap.screen !== "screen-create" ? snap.screen : "screen-main");
     if (!app.timer) app.timer = setInterval(tick, TICK_MS);
     return true;
+  }
+
+  function autosave() {
+    if (!playing || !app.g || DevPanel.isDevUrl()) return;
+    progress.save(app.g, function () {
+      $("save-warning").hidden = false;
+      $("save-warning").textContent = "Não foi possível salvar. Confira o armazenamento do navegador.";
+    });
+  }
+
+  async function startSession() {
+    if (DevPanel.isDevUrl()) {
+      $("confirm-create").disabled = false;
+      startDev();
+      return;
+    }
+    try {
+      var saved = await progress.load();
+      if (saved) {
+        app.character = saved.character;
+        app.inv = saved.inv;
+        app.selected = -1;
+        enterKonoha();
+        progress.restore(app.g, saved, MC, WC);
+        $("floor").value = app.g.world.floorId;
+        app.last = Date.now();
+        renderMain();
+        openGame();
+        log("Partida retomada neste navegador.");
+        app.timer = setInterval(tick, TICK_MS);
+        playing = true;
+      }
+      $("confirm-create").disabled = false;
+      setInterval(autosave, 5000);
+      window.addEventListener("pagehide", autosave);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) autosave();
+      });
+    } catch (err) {
+      $("create-error").textContent = "Erro ao retomar a partida: " + err.message;
+      showScreen("screen-create");
+    }
   }
 
   // Entrada do painel de desenvolvimento (só com ?dev=1).

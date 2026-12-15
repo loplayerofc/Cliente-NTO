@@ -8,7 +8,8 @@
 </head>
 <body>
   <main>
-    <p class="banner">Versão teste (alpha) • progresso não é salvo • dados e visuais são provisórios</p>
+    <p id="save-warning" role="alert" hidden></p>
+    <p class="banner">Versão teste (alpha) • salvamento local automático • dados e visuais são provisórios</p>
 
     <section id="screen-create" class="screen hidden">
       <header class="create-head">
@@ -83,7 +84,7 @@
         <div class="bottombar">
           <p class="descr" id="create-desc"></p>
           <button type="button" id="btn-restaurar" class="ghost">Restaurar</button>
-          <button type="submit" class="primary">Confirmar</button>
+          <button disabled id="confirm-create" type="submit" class="primary">Confirmar</button>
         </div>
         <p id="create-error" class="error"></p>
 
@@ -104,6 +105,7 @@
           <h2 id="char-name"></h2>
           <p id="char-info"></p>
         </div>
+        <button id="new-game" class="icon-btn">Nova partida</button>
         <button id="btn-map" class="icon-btn"><img src="assets/tibia/topbuttons/minimap.png" alt="">Jogo</button>
         <button id="btn-tree" class="icon-btn"><img src="assets/tibia/topbuttons/spelllist.png" alt="">Árvore shuriken</button>
       </header>
@@ -178,7 +180,7 @@
           <button id="btn-zoom-out" class="hud-btn" title="Afastar"><img src="assets/tibia/topbuttons/zoomout.png" alt="Afastar"></button>
           <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><img src="assets/tibia/topbuttons/logout.png" alt="Sair"></button>
         </div>
-        <div class="hud-location"><span class="hud-loc-name">Konoha</span> <span id="map-info"></span></div>
+        <div class="hud-location"><span class="hud-loc-name">Konoha</span> <select id="floor" aria-label="Andar de Konoha" title="Viajar entre andares de Konoha"></select> <span id="map-info"></span></div>
       </div>
 
       <!-- Minimapa (canto superior direito) -->
@@ -233,6 +235,7 @@
   <script src="js/sim-core.js"></script>
   <script src="js/dev-panel.js"></script>
   <script src="js/create-ui.js"></script>
+  <script src="js/progress.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

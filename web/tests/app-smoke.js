@@ -78,15 +78,14 @@ function sleep(ms) {
   form.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true }));
   await sleep(20);
   check(!$("create-error").textContent, "erro na criação: " + $("create-error").textContent);
-  check(!$("screen-main").classList.contains("hidden"), "tela principal não apareceu após criar");
-  check(app.state.character.townId === 12, "personagem deveria nascer no tutorial (town 12)");
-  check(!$("btn-konoha").classList.contains("hidden"), "botão 'Ir para Konoha' deveria aparecer no tutorial");
-
-  // ---------- Konoha ----------
-  click($("btn-konoha"));
-  check(app.state.character.townId === 1, "após 'Ir para Konoha', town deveria ser 1");
+  check(!$("screen-map").classList.contains("hidden"), "mapa não abriu após criar");
+  check(app.state.character.townId === 1, "a partida começa em Konoha");
   check(!!app.state.g, "partida não foi criada ao entrar em Konoha");
-  check($("btn-konoha").classList.contains("hidden"), "botão de Konoha deveria sumir em Konoha");
+  for (const id of ["z4", "z5", "z6", "z8", "z7"]) {
+    $("floor").value = id;
+    $("floor").dispatchEvent(new w.Event("change"));
+    check(app.state.g.world.floorId === id, "falha ao viajar para " + id);
+  }
 
   // Caça automática por 150 s de jogo (tempo simulado; tick a cada 200 ms).
   click($("btn-hunt"));
@@ -182,4 +181,5 @@ function sleep(ms) {
   console.error("FALHA:", e);
   process.exit(1);
 });
+
 
