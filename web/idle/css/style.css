@@ -1004,10 +1004,12 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
 }
 
 /* HUD compacto: o mapa permanece visível; a mochila vira painel sob demanda. */
+.hud-header {display:contents}
 #btn-inv-close {float:right;padding:2px 7px;font-size:11px;background:#29352f;color:#f2ddba;border:1px solid #657363;border-radius:4px}
 @media(max-width:1100px) {
-  .hud-char {left:8px;top:8px;width:245px;transform:none}
-  .hud-top {top:8px;left:265px;right:8px;transform:none;align-items:stretch}
+  .hud-header {position:absolute;z-index:2;left:8px;right:8px;top:8px;display:grid;grid-template-columns:245px minmax(0,1fr);align-items:start;gap:8px}
+  .hud-char,.hud-top {position:static;transform:none;width:auto;min-width:0}
+  .hud-top {align-items:stretch}
   .hud-toolbar {max-width:none;flex-wrap:nowrap;justify-content:space-between}
   #destination {width:100%;min-width:0}
   .hunt-status {width:100%;max-width:none}
@@ -1020,14 +1022,15 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
   .hud-bottom .hud-level {flex:none;min-width:44px}
 }
 @media(max-width:700px) {
-  .hud-char {left:8px;right:8px;top:8px;width:auto;min-height:104px;padding:6px;gap:8px}
+  .hud-header {grid-template-columns:minmax(0,1fr);gap:5px}
+  .hud-char {padding:6px;gap:8px}
   .hud-portrait {width:54px;height:54px}
   .hud-char .hud-bar {height:13px;margin:2px 0}
   .hud-char .hud-bar>span {line-height:11px;font-size:10px}
   .hud-char .hud-bar-saga,.hud-char .hud-bar-rank {display:none}
   .hud-char .hud-sub {font-size:11px;margin:1px 0}
   .hud-char .preview-affinities {font-size:10px}
-  .hud-top {top:126px;left:8px;right:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch}
+  .hud-top {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch}
   .hud-toolbar,.hunt-status {grid-column:1/-1}
   .hud-toolbar {padding:3px;justify-content:space-between}
   .hud-btn {width:38px;height:36px}

@@ -82,10 +82,10 @@ async function checkPassage(page, edge) {
   await phone.locator("#confirm-create").tap();
   await phone.locator("#screen-map").waitFor({state:"visible"});
   assert.equal(await phone.locator("#hud-inv").isVisible(),false,"mochila fechada por padrão");
-  const charBox=await phone.locator(".hud-char").boundingBox(),topBox=await phone.locator(".hud-top").boundingBox();
-  assert.ok(charBox.y+charBox.height<=topBox.y,"perfil não pode sobrepor navegação");
-  assert.equal(await phone.evaluate(()=>document.elementFromPoint(innerWidth/2,innerHeight/2)?.id),"map-canvas","centro do mapa livre");
   await phone.screenshot({path:"depot-mobile.png"});
+  const charBox=await phone.locator(".hud-char").boundingBox(),topBox=await phone.locator(".hud-top").boundingBox();
+  assert.ok(charBox.y+charBox.height<=topBox.y, "perfil não pode sobrepor navegação: "+JSON.stringify({charBox,topBox}));
+  assert.equal(await phone.evaluate(()=>document.elementFromPoint(innerWidth/2,innerHeight/2)?.id),"map-canvas","centro do mapa livre");
   await phone.locator("#btn-inv-toggle").tap();
   assert.equal(await phone.locator("#hud-inv").isVisible(),true);
   assert.equal(await phone.locator("#btn-inv-toggle").getAttribute("aria-expanded"),"true");
