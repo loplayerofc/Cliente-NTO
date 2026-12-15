@@ -421,7 +421,15 @@
       });
     });
     $("btn-restaurar").addEventListener("click", restaurar);
-    form.addEventListener("change", changed);
+    form.addEventListener("change", function (e) {
+      // O change do nome acontece durante a perda do foco. Se recriarmos
+      // os botões aqui, o primeiro clique/toque em uma afinidade se perde.
+      if (e.target === ctrl("name") || e.target === ctrl("village")) {
+        nomePrevia();
+        salvar();
+        quadro(performance.now());
+      } else changed();
+    });
     form.addEventListener("input", function () { nomePrevia(); salvar(); quadro(performance.now()); });
     if (!st.running) {
       st.running = true;

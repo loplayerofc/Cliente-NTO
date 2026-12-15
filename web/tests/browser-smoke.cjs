@@ -37,8 +37,10 @@ async function checkPassage(page, edge) {
   await page.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
   await page.locator("[name=name]").fill("Teste Ninja");
   await page.locator("#affinity-grid button").filter({hasText:"Fogo"}).click();
+  assert.equal(await page.locator("#affinity-count").textContent(),"1 / 2","primeiro clique após preencher nome");
   await page.locator("#affinity-grid button").filter({hasText:"Terra"}).click();
   assert.equal(await page.locator("#affinity-count").textContent(),"2 / 2");
+  assert.deepEqual(await page.evaluate(()=>CreateUI.affinities()),["terra","raio"]);
   await page.screenshot({path:"creation.png",fullPage:true});
   await page.locator("#confirm-create").click();
   await page.locator("#screen-map").waitFor({state:"visible"});
@@ -71,6 +73,10 @@ async function checkPassage(page, edge) {
   await phone.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
   await phone.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
   await phone.locator("[name=name]").fill("Ninja Mobile");
+  await phone.locator("#affinity-grid button").filter({hasText:"Fogo"}).tap();
+  assert.equal(await phone.locator("#affinity-count").textContent(),"1 / 2");
+  await phone.locator("#affinity-grid button").filter({hasText:"Água"}).tap();
+  assert.deepEqual(await phone.evaluate(()=>CreateUI.affinities()),["agua","raio"]);
   await phone.screenshot({path:"creation-mobile.png",fullPage:true});
   await phone.locator("#confirm-create").tap();
   await phone.locator("#screen-map").waitFor({state:"visible"});
