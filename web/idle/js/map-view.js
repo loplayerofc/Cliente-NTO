@@ -236,6 +236,7 @@
 
         if (entry.kind === "monster") {
           var def = CC.monsterDef(entity.id);
+          label(ctx, def.name, cx, cy - T * 0.56, "#ffd4bb");
           ctx.beginPath();
           ctx.arc(cx, cy, T * 0.33, 0, Math.PI * 2);
           ctx.fillStyle = def.color;

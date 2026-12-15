@@ -17,6 +17,12 @@
       data.positions[id] = (id === w.floorId ? w : w.floors[id]).player;
     });
     fields.forEach(function (key) { data.game[key] = g[key]; });
+    if (g.wonsr) {
+      data.cooldown = {};
+      Object.keys(g.wonsr.cooldown).forEach(function (key) {
+        if (g.wonsr.cooldown[key] > g.now) data.cooldown[key] = g.wonsr.cooldown[key];
+      });
+    }
     return JSON.stringify(data);
   }
 
@@ -42,12 +48,21 @@
     fields.forEach(function (key) { g[key] = s.game[key]; });
     g.hp = Math.max(1, Math.min(g.hpMax, g.hp));
     var w = g.world;
+    if (g.wonsr && s.cooldown) {
+      g.wonsr.points.forEach(function (point) {
+        var until = s.cooldown[point.key];
+        if (Number.isFinite(until) && until > g.now) g.wonsr.cooldown[point.key] = until;
+      });
+    }
     Object.keys(w.floors).forEach(function (id) {
       var f = id === w.floorId ? w : w.floors[id];
       var p = s.positions[id];
       if (p && Number.isInteger(p.x) && Number.isInteger(p.y) &&
-          MC.isWalkable(f.region, p.x, p.y) && MC.componentAt(f.region, p.x, p.y) === f.comp &&
-          !WC.occupied(f, p.x, p.y)) f.player = { x: p.x, y: p.y };
+          MC.isWalkable(f.region, p.x, p.y) && (g.wonsr || MC.componentAt(f.region, p.x, p.y) === f.comp) &&
+          !WC.occupied(f, p.x, p.y)) {
+        f.player = { x: p.x, y: p.y };
+        f.comp = MC.componentAt(f.region, p.x, p.y);
+      }
     });
     if (Object.prototype.hasOwnProperty.call(w.floors, s.floor)) WC.changeFloor(w, s.floor);
   }

@@ -7,7 +7,7 @@ Use uma aba por vez. O modo de desenvolvimento (?dev=1) fica separado.
 O botão Nova partida no painel substitui o progresso ao confirmar o novo personagem.
 
 Em Konoha, use o seletor Z4–Z8 para viajar. Cada andar guarda a última posição válida.
-A caça retorna ao Z7 para conversar com NPCs. O seletor ainda não reproduz as escadas originais.
+A caça viaja até o andar de cada NPC de missão. O seletor ainda não reproduz as escadas originais.
 Os monstros são recriados ao reabrir o jogo. Não há avanço offline.
 
 ## Estrutura
@@ -31,6 +31,22 @@ Os monstros são recriados ao reabrir o jogo. Não há avanço offline.
 python3 -m http.server 8090 --directory web/idle
 # abra http://localhost:8090
 ```
+
+## Konoha e spawns da WONSR
+
+Execute `python web/tools/play_local.py` com Python 3 para abrir o jogo em http://localhost:8090/.
+Para um arquivo portátil, execute `python web/tools/build_portable.py` e abra `Narutibia-Idle.html` em Chrome ou Edge atualizado.
+A edição portátil usa a paleta do mapa sem o atlas externo. O armazenamento local depende do navegador e do caminho do arquivo.
+
+- Use **Viajar** para visitar o depot, caçadas por espécie e andar, ou NPCs. Viagem manual pausa a caça.
+- **H** alterna a caça automática de missão. **T** conversa com o NPC próximo.
+- As viagens são instantâneas. As áreas são agrupamentos dos pontos originais por espécie e piso.
+- O XML fornece nomes, posições e tempos de renascimento. As seis espécies de missão mantêm os atributos idle. As demais usam provisoriamente os atributos do Boxer. Os outros NPCs permitem conversa simples, sem os scripts Lua.
+- O cliente mantém até seis monstros ativos por piso e grava o tempo restante para renascer. O relógio avança durante a partida.
+
+Fonte: [nowo-spawn.xml](https://github.com/loplayerofc/Cliente-NTO/blob/9c5a5156ec8abeac8cadb38cb3bb9d940346506a/serv/data/world/nowo-spawn.xml).
+Para regenerar o recorte, execute `python web/tools/extract_spawns.py caminho/nowo-spawn.xml`.
+Cada linha contém tipo, nome, X, Y, Z e intervalo em segundos. Dos 2.272 registros do recorte, três ficam em tiles bloqueados.
 
 ## Testes
 

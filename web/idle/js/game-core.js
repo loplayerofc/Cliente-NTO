@@ -3,7 +3,7 @@
  *
  *  Junta mundo, combate, missões, saque e mochila. A cada tick
  *  (tempo em ms) devolve os eventos ocorridos, para a tela mostrar
- *  no registro. Sem persistência: a partida some ao recarregar.
+ *  no registro. A persistência fica em progress.js.
  * ============================================================ */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -164,6 +164,7 @@
 
   function kill(g, m) {
     var events = [{ type: "morte_monstro", monster: m.id, name: CC.monsterDef(m.id).name }];
+    if (g.wonsr && m.origin !== undefined) g.wonsr.cooldown[m.origin] = g.now + m.respawnMs;
     WC.removeMonster(g.world, m);
     g.kills += 1;
     var mission = IE.onKill(g.character, g.run, m.id).map(function (e) {
@@ -272,6 +273,7 @@
     g.deaths += 1;
     g.hp = g.hpMax;
     var sp = g.world.spawn;
+    g.world.comp = MC.componentAt(g.world.region, sp.x, sp.y);
     g.world.player = MC.findWalkableNear(g.world.region, sp.x, sp.y, 20, g.world.comp) || { x: sp.x, y: sp.y };
     return [{ type: "morte_jogador" }];
   }
@@ -283,8 +285,8 @@
     g.now += dtMs;
     refreshStats(g);
 
-    trySpawn(g);
-    if (g.hunt) huntMove(g);
+    if (g.wonsr) g.wonsr.tick(); else trySpawn(g);
+    if (g.hunt && (!g.wonsr || IE.missionAt(g.run).type !== "talk")) huntMove(g);
     events = events.concat(autoTalk(g));
     events = events.concat(playerAttacks(g));
     events = events.concat(monstersAct(g));
@@ -310,3 +312,4 @@
     tick: tick
   };
 });
+

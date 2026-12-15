@@ -859,7 +859,7 @@ button.mode-btn.on { border-color:#e7b86b;box-shadow:inset 0 0 0 1px #e7b86b; }
 body:has(#screen-map:not(.hidden)) .banner { display: none; }
 body:has(#screen-map:not(.hidden)) { overflow: hidden; }
 
-#floor {
+#floor, #destination {
   background: #241914;
   color: #ffe1a0;
   border: 1px solid #b78b4a;
@@ -876,4 +876,10 @@ body:has(#screen-map:not(.hidden)) { overflow: hidden; }
   background: #742620;
   color: white;
   padding: 10px;
+}
+
+#destination {
+  width: min(250px, 70vw);
+  padding: 5px 8px;
+  font-size: 13px;
 }

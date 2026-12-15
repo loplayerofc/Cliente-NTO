@@ -92,8 +92,8 @@
     if (!world || !world.floors || id === world.floorId) return false;
 
     var target = world.floors[id];
-    if (!target || !MC.isWalkable(target.region, target.spawn.x, target.spawn.y)) return false;
-    var nextComp = MC.componentAt(target.region, target.spawn.x, target.spawn.y);
+    if (!target || !MC.isWalkable(target.region, target.player.x, target.player.y)) return false;
+    var nextComp = MC.componentAt(target.region, target.player.x, target.player.y);
     if (nextComp < 0) return false;
     target.comp = nextComp;
 

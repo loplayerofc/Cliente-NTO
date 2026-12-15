@@ -39,7 +39,11 @@
     layoutBonus: 0.02       // cada nó do layout desbloqueado: +2% de ataque
   };
 
+  // As espécies sem ficha de combate própria usam os atributos idle do Boxer.
   function monsterDef(id) {
+    if (typeof id === "string" && id.indexOf("wonsr:") === 0) {
+      return Object.assign({}, MONSTERS.boxer, { name: id.slice(6) });
+    }
     if (!Object.prototype.hasOwnProperty.call(MONSTERS, id)) {
       throw new Error("monstro desconhecido: " + id);
     }
@@ -110,3 +114,4 @@
     hit: hit
   };
 });
+

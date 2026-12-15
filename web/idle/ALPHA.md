@@ -16,7 +16,7 @@ rodarem, acumular etapas, sagas e ranks, e gastar os pontos na árvore shuriken.
 | Progresso | missões → etapas → sagas → ranks (idle, sem penalidade de morte) | pronto |
 | Recompensa | ouro e 35% de saque por etapa concluída (não por abate) | pronto |
 | Mapa | Konoha (Z4 a Z8, seletor de andar), tile de 64 px, minimapa, zoom | pronto (sem sprites reais) |
-| Combate | caça automática, monstros (6 tipos), morte e regeneração; a conversa da saga é automática com a caça ligada | protótipo, números não equilibrados |
+| Combate | caça automática, spawns WONSR (78 espécies e 69 NPCs), morte e regeneração; a caça viaja até o NPC de missão | protótipo, números não equilibrados |
 | Árvore shuriken | maestria dos 5 elementos, 10 fusões, layout, equipar 2 ativas e 1 passiva, respec com PP | pronto |
 | Mochila | 20 slots, ícones do site, descarte, atalhos 1–0 | pronto |
 | HUD | HP, etapa/saga/rank, chat, minimapa, botões de caça, falar e fusões | pronto |

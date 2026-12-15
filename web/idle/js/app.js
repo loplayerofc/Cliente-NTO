@@ -175,9 +175,6 @@
 
   // Pré-carrega as imagens do personagem. Falha de uma imagem não derruba o jogo.
   function loadPersonagemImages(catalog) {
-    var progress = window.IdleProgress;
-  var playing = false;
-  var PC = window.PersonagemCore;
     var files = PC.arquivos(catalog);
     return Promise.all(files.map(function (f) {
       return new Promise(function (resolve) {
@@ -227,7 +224,8 @@
           log("Andar indisponível: " + floorId);
           return null;
         });
-      }))
+      })),
+      getJson("data/world/spawns.json")
     ]).then(function (res) {
       var personagem = res[0];
       PC.validarCatalogo(personagem);
@@ -238,6 +236,7 @@
       res[1].items.forEach(function (it) { app.byId[it.id] = it; });
       app.table = res[2];
       app.palette = res[3];
+      app.spawns = res[5];
       app.regions = {};
 
       res[4].forEach(function (floorData) {
@@ -353,6 +352,7 @@
     });
     var w = app.g.world;
     WC.connectKonoha(w, app.regions);
+    buildDestinations(window.Wonsr.attach(app.g, app.spawns));
     $("floor").options.length = 0;
     WORLD_FLOORS.forEach(function (id) {
       if (!w.floors[id]) return;
@@ -375,9 +375,9 @@
       GC.refreshStats(app.g);
       var events = GC.tick(app.g, dt);
       events.forEach(handleEvent);
-      if (app.g.hunt && app.g.world.floorId !== "z7" && IE.missionAt(app.g.run).type === "talk") {
-        travel("z7");
-        log("Retorno ao Z7 para conversar com o NPC da missão.");
+      if ($("floor").value !== app.g.world.floorId) {
+        $("floor").value = app.g.world.floorId;
+        log("Viagem automática • " + app.g.world.floorId.toUpperCase());
       }
     }
 
@@ -434,7 +434,7 @@
   function missionDescription(run) {
     var m = IE.missionAt(run);
     if (m.type === "talk") {
-      var npc = app.g ? WC.npcById(app.g.world, m.npc) : null;
+      var npc = app.g && app.g.wonsr ? app.g.wonsr.npcs.find(function (n) { return n.id === m.npc; }) : null;
       return "Fale com " + (npc ? npc.name : m.npc) + " (missão " + m.number + " da saga " + m.saga + ").";
     }
     var names = m.monsters.map(function (id) { return CC.monsterDef(id).name; }).join(" ou ");
@@ -791,6 +791,46 @@
     renderInventory();
   }
 
+  function buildDestinations(route) {
+    var menu = $("destination");
+    menu.innerHTML = "";
+    menu.add(new Option("Viajar • Caçadas e NPCs", ""));
+    function group(title) {
+      var el = document.createElement("optgroup");
+      el.label = title;
+      menu.appendChild(el);
+      return el;
+    }
+    function add(el, label, action) {
+      var option = new Option(label, String(menu.options.length));
+      option.visit = action;
+      el.appendChild(option);
+    }
+    var main = group("Konoha");
+    add(main, "Depot • Z7", function () {
+      var w = app.g.world;
+      if (w.floorId !== "z7" && !WC.changeFloor(w, "z7")) return false;
+      w.player = { x: w.spawn.x, y: w.spawn.y };
+      w.comp = MC.componentAt(w.region, w.player.x, w.player.y);
+      return true;
+    });
+    var areas = group("Áreas de caça");
+    var seen = new Set();
+    route.points.slice().sort(function (a,b) { return a.name.localeCompare(b.name) || a.floor.localeCompare(b.floor); })
+      .forEach(function (p) {
+        var key = p.name + " • " + p.floor.toUpperCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        add(areas, key, function () { return route.hunt(p.id, p.floor); });
+      });
+    var story = group("NPCs de missão"), other = group("Outros NPCs");
+    route.npcs.slice().sort(function (a,b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
+      add(p.id.indexOf("npc-") === 0 ? other : story,
+        p.name + " • " + p.floor.toUpperCase() + " (" + p.x + ", " + p.y + ")",
+        function () { return route.visit(p); });
+    });
+  }
+
   function travel(id) {
     var w = app.g.world;
     if (WC.changeFloor(w, id)) {
@@ -801,7 +841,22 @@
   }
 
   function initNav() {
+    $("destination").addEventListener("change", function () {
+      var option = this.options[this.selectedIndex];
+      if (option && option.visit) {
+        if (option.visit()) {
+          GC.setHunt(app.g, false);
+          $("floor").value = app.g.world.floorId;
+          log("Viagem: " + option.text + ". Caça automática pausada.");
+          renderGame();
+          autosave();
+        } else log("Destino indisponível. Aguarde o renascimento ou escolha outra área.");
+      }
+      this.selectedIndex = 0;
+      this.blur();
+    });
     $("floor").addEventListener("change", function () {
+      GC.setHunt(app.g, false);
       travel(this.value);
       this.blur();
     });
