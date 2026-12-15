@@ -65,4 +65,18 @@ As [capturas da CI](https://github.com/loplayerofc/Cliente-NTO/actions/runs/4966
 
 - Corrigidos os painéis compactos: mochila fechada inicialmente e aberta sob demanda, cabeçalho separado da navegação, barra de itens rolável, controles de movimento e registro separados. O teste móvel verifica área central livre, não sobreposição, abertura/fechamento e travessia.
 - Arte provisória original de bloqueios: objetos sólidos sem PNG disponível agora têm geometria genérica visível, sem alterar as colisões nem inventar objetos/portas. O atlas local, se presente, tem prioridade. Não é uma reconstrução visual da WONSR; objetos não bloqueadores sem PNG ainda carecem de arte.
-- Pendência de validação: CI atualizada com capturas do depot e mochila, 164 testes Node passaram na [execução 49663933097](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49663933097); o teste móvel apontou que posições fixas ainda sobrepunham o perfil. Cabeçalho e navegação foram agrupados em grid de fluxo, a validar em nova execução. Depois: arte original por categoria e animações direcionais.
+- **Validado no código `7c92d856fc5e96904c4121068b064e83fa6d732b`:** [workflow 49664242609](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49664242609) passou com 164/164 testes Node, reprodução de 696 passagens e integração Chromium real com teclado e toque em contexto emulado de celular. A [captura do depot, mochila e travessia](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49664242609/artifacts/16938086974) foi inspecionada: perfil e navegação não se sobrepõem, o mapa central está livre, a mochila abre e fecha e os bloqueios provisórios estão visíveis. Não houve teste em celular físico/Edge.
+
+### Estado verificável da beta (15/12/2026)
+
+| Entrega | Estado / próximo critério |
+|---|---|
+| Criação, cinco elementos, HUD, save | Fluxo inicial e escolha verificadas em Chromium; manter schema de save v1 compatível. |
+| Passagens entre pisos | Subconjunto com flags e destino caminhável concluído; 26 candidatos rejeitados conservadoramente; teleporte/portas com estado dependem de dados disponíveis. |
+| Mundo visual | **Pendente:** o depot ainda apresenta chão genérico e blocos de colisão em vez de arquitetura, vegetação e mobiliário. Usar metadados de mapa/itens para identificar categorias e produzir arte própria coerente, sem copiar atlas de outros jogos; capturar depot e áreas de caça para confirmar. |
+| Entidades | **Pendente:** sprites próprios por espécie/NPC, direção e animações de caminhada/ataque do ninja; preservar customização e posição lógica. |
+| Jutsus e chefes | **Pendente:** efeitos/regras de cinco elementos, chefes originais com mecânicas e recompensas próprias; testes de cooldown e persistência. |
+| Idle / balanceamento longo | **Pendente:** curvas de ganho por sessão e rank, riscos, drops e ouro, regiões adicionais com dados reais. |
+| Testes finais | **Pendente:** repetir integração com todas as entregas, físico/Edge quando disponível, verificar estabilidade longa e abrir pacote jogável gerado sem publicação externa. |
+
+A beta não está concluída. Para a próxima rodada, priorizar a arte sem dependência de PNGs ausentes (classificação por dados, feedback de terreno/objetos e atlas original), seguida de animações direcionais. Não confundir as passagens verificadas com a conclusão de toda a arte do mapa.
