@@ -179,7 +179,7 @@
       <!-- Barra superior: botões e local -->
       <div class="hud-top">
         <div class="hud-toolbar">
-          <button id="btn-inv-toggle" class="hud-btn" title="Mochila"><img src="assets/tibia/topbuttons/inventory.png" alt="Mochila"></button>
+          <button id="btn-inv-toggle" class="hud-btn" title="Mochila" aria-controls="hud-inv" aria-expanded="true"><img src="assets/tibia/topbuttons/inventory.png" alt="Mochila"></button>
           <button id="btn-game-tree" class="hud-btn" title="Árvore shuriken"><img src="assets/tibia/topbuttons/spelllist.png" alt="Árvore"></button>
           <button class="hud-btn" title="Missões (em breve)" disabled><img src="assets/tibia/topbuttons/questlog.png" alt="Missões"></button>
           <button id="btn-zoom-in" class="hud-btn" title="Aproximar"><img src="assets/tibia/topbuttons/zoomin.png" alt="Aproximar"></button>
@@ -203,7 +203,7 @@
 
       <!-- Mochila (lateral direita, alternável) -->
       <div id="hud-inv" class="hud-inv">
-        <h3>Mochila <span id="inv-count" class="note"></span></h3>
+        <h3>Mochila <span id="inv-count" class="note"></span> <button type="button" id="btn-inv-close" aria-label="Fechar mochila">Fechar</button></h3>
         <p class="hud-sub">Ouro: <img src="assets/tibia/game/slots/coins.png" class="mini-ico" alt=""> <strong id="inv-gold">0</strong></p>
         <div class="gear-heading">Equipamento</div>
         <div id="gear-slots" class="gear-slots"></div>

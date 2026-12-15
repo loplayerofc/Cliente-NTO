@@ -25,6 +25,22 @@
       (a.order || 0) - (b.order || 0) || a.sequence - b.sequence;
   }
 
+  // Geometria original, genérica e explicitamente provisória. Não tenta
+  // identificar o objeto sem a sprite correspondente, mas sinaliza colisão.
+  function drawBlockingPlaceholder(ctx, x, y, T) {
+    var e = Math.max(1, Math.round(T / 16));
+    ctx.fillStyle = "#1c2b29";
+    ctx.fillRect(x + e, y + e * 2, T - e * 2, T - e * 2);
+    ctx.fillStyle = "#53635a";
+    ctx.fillRect(x + e * 2, y + e, T - e * 4, T - e * 5);
+    ctx.fillStyle = "#869484";
+    ctx.fillRect(x + e * 2, y + e, T - e * 4, e * 2);
+    ctx.fillStyle = "#34453c";
+    ctx.fillRect(x + e * 2, y + T - e * 5, T - e * 4, e * 3);
+    ctx.fillStyle = "#2a3a31";
+    ctx.fillRect(x + Math.floor(T / 2), y + e * 4, e, T - e * 9);
+  }
+
   // PLACEHOLDER: cor do personagem por rank.
   var RANK_COLOR = {
     aluno: "#9aa0a6",
@@ -109,11 +125,10 @@
             var tileObjects = game.world.region.objects
               ? MC.objectsAt(game.world.region.objects, game.world.region, worldX, worldY)
               : [];
-            var hasMappedObject = spriteRenderer && spriteRenderer.objectDefinitionFor &&
-              tileObjects.some(function (obj) {
-                return !!spriteRenderer.objectDefinitionFor(obj.clientId);
-              });
-            if (!hasMappedObject) {
+            var hasBlockingObject = tileObjects.some(function (obj) {
+              return !!(obj.flags & MC.FLAG_BLOCK);
+            });
+            if (!hasBlockingObject && t.cid) {
               var e = Math.max(2, Math.round(T * 0.08));
               ctx.fillStyle = "rgba(0,0,0,0.30)";
               ctx.fillRect(cx * T, cy * T, T, T);
@@ -128,15 +143,16 @@
 
       // Passagem 2: objetos ancorados no tile. A margem positiva é necessária
       // porque sprites multi-tile crescem para cima e para a esquerda da âncora.
-      if (spriteRenderer && spriteRenderer.drawObject && game.world.region.objects) {
+      if (game.world.region.objects) {
         for (var oy = 0; oy < rows + padY; oy++) {
           for (var ox = 0; ox < cols + padX; ox++) {
             var anchorX = left + ox;
             var anchorY = top + oy;
             MC.objectsAt(game.world.region.objects, game.world.region, anchorX, anchorY)
               .forEach(function (object, stackIndex) {
-                if (!spriteRenderer.objectDefinitionFor ||
-                    !spriteRenderer.objectDefinitionFor(object.clientId)) return;
+                // Mesmo sem o atlas, um bloqueio precisa ser visível.
+                if (!(object.flags & MC.FLAG_BLOCK) &&
+                    !(spriteRenderer && spriteRenderer.objectDefinitionFor(object.clientId))) return;
                 objects.push({
                   kind: "object",
                   depth: anchorY,
@@ -250,7 +266,10 @@
       commands.sort(compareDepth);
       commands.forEach(function (entry) {
         if (entry.kind === "object") {
-          spriteRenderer.drawObject(ctx, entry.object, entry.screenX, entry.screenY, T);
+          var drawn = spriteRenderer && spriteRenderer.drawObject(ctx, entry.object, entry.screenX, entry.screenY, T);
+          if (!drawn && (entry.object.flags & MC.FLAG_BLOCK)) {
+            drawBlockingPlaceholder(ctx, entry.screenX, entry.screenY, T);
+          }
           return;
         }
         var entity = entry.entity;
@@ -445,6 +464,6 @@
     TILE_MAX: TILE_MAX,
     TILE_STEP: TILE_STEP,
     RANK_COLOR: RANK_COLOR,
-    compareDepth: compareDepth
+    compareDepth: compareDepth, drawBlockingPlaceholder: drawBlockingPlaceholder
   };
 });

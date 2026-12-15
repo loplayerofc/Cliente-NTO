@@ -32,3 +32,16 @@ test("painter mantém a ordem original entre objetos empilhados na mesma âncora
   entries.sort(MapView.compareDepth);
   assert.deepEqual(entries.map((entry) => entry.id), ["base", "top"]);
 });
+
+
+test("arte genérica de bloqueio fica contida no tile em todos os zooms",()=>{
+  for(const T of [32,64,96]){
+    const calls=[],ctx={fillRect:(...v)=>calls.push(v)};
+    MapView.drawBlockingPlaceholder(ctx,100,200,T);
+    assert.equal(calls.length,5);
+    for(const [x,y,w,h] of calls) {
+      assert.ok(w>0&&h>0);
+      assert.ok(x>=100&&y>=200&&x+w<=100+T&&y+h<=200+T);
+    }
+  }
+});

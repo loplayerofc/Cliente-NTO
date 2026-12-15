@@ -999,8 +999,23 @@
     $("btn-hunt").addEventListener("click", toggleHunt);
     $("btn-talk").addEventListener("click", talkNearest);
 
+    function setInventoryOpen(open) {
+      $("hud-inv").classList.toggle("closed", !open);
+      $("btn-inv-toggle").setAttribute("aria-expanded", String(open));
+    }
+    var compact = window.matchMedia && window.matchMedia("(max-width: 1100px)");
+    if (compact) {
+      setInventoryOpen(!compact.matches);
+      if (compact.addEventListener) compact.addEventListener("change", function () {
+        setInventoryOpen(!compact.matches);
+      });
+    }
     $("btn-inv-toggle").addEventListener("click", function () {
-      $("hud-inv").classList.toggle("closed");
+      setInventoryOpen($("hud-inv").classList.contains("closed"));
+    });
+    $("btn-inv-close").addEventListener("click", function () {
+      setInventoryOpen(false);
+      $("btn-inv-toggle").focus();
     });
     $("btn-zoom-in").addEventListener("click", function () { if (app.view) app.view.zoom(1); });
     $("btn-zoom-out").addEventListener("click", function () { if (app.view) app.view.zoom(-1); });

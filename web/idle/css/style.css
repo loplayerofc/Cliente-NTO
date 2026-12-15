@@ -1002,3 +1002,49 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
   .touch-moves {display:block}
   .hud-chat {bottom:174px;height:100px}
 }
+
+/* HUD compacto: o mapa permanece visível; a mochila vira painel sob demanda. */
+#btn-inv-close {float:right;padding:2px 7px;font-size:11px;background:#29352f;color:#f2ddba;border:1px solid #657363;border-radius:4px}
+@media(max-width:1100px) {
+  .hud-char {left:8px;top:8px;width:245px;transform:none}
+  .hud-top {top:8px;left:265px;right:8px;transform:none;align-items:stretch}
+  .hud-toolbar {max-width:none;flex-wrap:nowrap;justify-content:space-between}
+  #destination {width:100%;min-width:0}
+  .hunt-status {width:100%;max-width:none}
+  .hud-inv {top:230px;right:8px;z-index:5;max-height:calc(100dvh - 312px);width: min(310px,calc(100vw - 16px))}
+  .hud-inv .inv-grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .hud-inv .slot {width:100%;height:auto;aspect-ratio:1}
+  .hud-bottom {left:8px;right:8px;bottom:8px;max-width:none;transform:none;overflow:visible;justify-content:flex-start}
+  .hud-bottom .hotbar {min-width:0;overflow-x:auto;flex:1;scrollbar-width:thin}
+  .hud-bottom .hotbar .slot {flex:none}
+  .hud-bottom .hud-level {flex:none;min-width:44px}
+}
+@media(max-width:700px) {
+  .hud-char {left:8px;right:8px;top:8px;width:auto;min-height:104px;padding:6px;gap:8px}
+  .hud-portrait {width:54px;height:54px}
+  .hud-char .hud-bar {height:13px;margin:2px 0}
+  .hud-char .hud-bar>span {line-height:11px;font-size:10px}
+  .hud-char .hud-bar-saga,.hud-char .hud-bar-rank {display:none}
+  .hud-char .hud-sub {font-size:11px;margin:1px 0}
+  .hud-char .preview-affinities {font-size:10px}
+  .hud-top {top:126px;left:8px;right:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch}
+  .hud-toolbar,.hunt-status {grid-column:1/-1}
+  .hud-toolbar {padding:3px;justify-content:space-between}
+  .hud-btn {width:38px;height:36px}
+  #destination {font-size:12px;padding:5px;max-width:100%}
+  #hunt-mode {font-size:10px;max-width:125px;padding:4px 6px}
+  .hunt-status {font-size:11px;padding:5px 8px;gap:2px}
+  .hunt-status strong {font-size:12px}
+  .hud-location {grid-column:1/-1;justify-self:start;padding:3px 8px}
+  .hud-chat {left:auto;right:8px;bottom:80px;width:calc(100% - 164px);height:88px}
+  .hud-chat-head {font-size:10px;letter-spacing:0;padding:3px 5px}
+  .hud-chat-log {font-size:10px;padding:4px}
+  .touch-moves {left:8px;bottom:80px}
+  .hud-bottom {gap:4px;padding:5px}
+  .hud-modes {flex:none;gap:3px}
+  .hud-modes .mode-btn {width:40px;height:44px;font-size:10px}
+  .hud-level {padding:6px 4px;font-size:10px}
+  .hud-level strong {font-size:14px}
+  .hud-inv {top:170px;bottom:75px;left:8px;right:8px;width:auto;max-height:none;padding:10px}
+  #affinity-count {white-space:nowrap}
+}
