@@ -1,0 +1,51 @@
+name: WONSR WebAssembly compile proof
+on:
+  push:
+    paths: ['client/web/**', '.github/workflows/wonsr-wasm.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s client/web/tests -v
+      - name: Checkout pinned MIT upstream source (no game assets)
+        uses: actions/checkout@v4
+        with:
+          repository: opentibiabr/otclient
+          ref: c689da87cece0d582bf45f6691a6b11c134ba5cb
+          path: upstream
+          persist-credentials: false
+          lfs: false
+          sparse-checkout: |
+            src
+            cmake
+            browser
+            modules/game_features
+      - name: Prepare local-only WONSR profile
+        run: python client/web/prepare_redemption.py upstream
+      - name: Compile using upstream Emscripten Dockerfile
+        run: |
+          docker build --progress=plain --file upstream/Dockerfile.browser --target web-artifacts --output type=local,dest="$RUNNER_TEMP/wonsr-wasm-proof" upstream
+      - name: Verify actual WebAssembly output (not a playable build)
+        run: |
+          python - "$RUNNER_TEMP/wonsr-wasm-proof" <<'PY'
+          import sys
+          from pathlib import Path
+          files = list(Path(sys.argv[1]).rglob("*.wasm"))
+          assert files, "No WebAssembly output"
+          for path in files:
+              with path.open("rb") as f:
+                  assert f.read(8) == b"\x00asm\x01\x00\x00\x00", path
+              print(path.name, path.stat().st_size, "bytes; WASM header OK")
+          PY
+          echo "Compile proof only. No game assets, no deployment, no login."

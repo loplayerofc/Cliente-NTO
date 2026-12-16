@@ -43,3 +43,11 @@ executado anteriormente pelo usuário; o startup com este banco e login ainda
 não estão confirmados. A pedido do usuário, foi autorizada a antecipação da
 prova de transporte navegador–OTX (ver [gateway](../gateway/README.md)),
 sem considerar a Fase 1 concluída nem iniciar a interface/bot.
+
+### Evidência local 16/12
+
+O usuário mostrou o console Windows com OTX online, mapa 4092×4092, finalização de
+save e challenge válido na sonda web. O erro em `addjin.lua:5` e aviso da casa 328
+não impediram startup. Não foi confirmado qual banco está configurado; login,
+personagem, gameplay e persistência continuam pendentes. A próxima prioridade
+autorizada é a prova de compilação WebAssembly, sem declarar esta fase aceita.

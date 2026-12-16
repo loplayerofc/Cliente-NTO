@@ -122,6 +122,9 @@ def server(gateway, port, origins, host="localhost"):
     return serve(
         gateway.handle, host, port,
         origins=origins,
+        subprotocols=["binary"],
+        # The original probe requests no subprotocol; Redemption requests binary.
+        select_subprotocol=lambda connection, offered: "binary" if "binary" in offered else None,
         process_request=gateway.http_request,
         compression=None,
         max_size=MAX_MESSAGE,

@@ -81,6 +81,14 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(out,a)
         await asyncio.wait_for(self.closed.wait(),2)
         self.assertEqual(self.events,["login"])
+    async def test_redemption_binary_subprotocol(self):
+        async with connect(self.base+"/login", origin=ORIGIN, subprotocols=["binary"]) as ws:
+            self.assertEqual(ws.subprotocol, "binary")
+            await ws.send(b"protocol")
+            self.assertEqual(await ws.recv(), b"protocol")
+        async with connect(self.base+"/login", origin=ORIGIN) as ws:
+            self.assertIsNone(ws.subprotocol)
+
     async def test_game_first_and_fragmented(self):
         async with connect(self.base+"/game", origin=ORIGIN) as ws:
             data=bytearray()
