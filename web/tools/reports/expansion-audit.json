@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "source": {
+    "otbmSha256": "be3cc5c1e5902298f4155dbc3fd8298681d682400427c9a70a722f3879e3f8f1",
+    "spawnXmlSha256": "2246fed097ba7d09126ab1f8b347720b70efb7774b2803e9f0c985ab99c89ef8",
+    "spawnCommit": "9c5a5156ec8abeac8cadb38cb3bb9d940346506a"
+  },
+  "study": {
+    "floors": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      11
+    ],
+    "x0": 1250,
+    "y0": 1600,
+    "w": 1601,
+    "h": 1601,
+    "rawBytes": 53852792,
+    "sizes": {
+      "4": {
+        "ground": 7689619,
+        "objects": 269448,
+        "tiles": 2563201
+      },
+      "5": {
+        "ground": 7689619,
+        "objects": 537168,
+        "tiles": 2563201
+      },
+      "6": {
+        "ground": 7689619,
+        "objects": 1253838,
+        "tiles": 2563201
+      },
+      "7": {
+        "ground": 7689619,
+        "objects": 4006718,
+        "tiles": 2563201
+      },
+      "8": {
+        "ground": 7689619,
+        "objects": 1335128,
+        "tiles": 2563201
+      },
+      "11": {
+        "ground": 7689619,
+        "objects": 312778,
+        "tiles": 2563201
+      }
+    },
+    "stairs": 1592,
+    "portals": 73
+  },
+  "legacySpawns": {
+    "current": 2272,
+    "historicalCrop": 2272,
+    "identical": true
+  },
+  "westernZ8": {
+    "x0": 1550,
+    "y0": 1638,
+    "w": 100,
+    "h": 801,
+    "tiles": 80100,
+    "groundBytes": 240300,
+    "objectRecords": 7629,
+    "objectBytes": 76290,
+    "spawns": {
+      "monsters": 41,
+      "npcs": 0,
+      "names": [
+        "Dark Snake",
+        "Mutation Creature",
+        "Vampire Mutated"
+      ]
+    },
+    "walkToCropFrom1628": true,
+    "walkToReturnPortalFrom1566": true,
+    "returnPortal": [
+      8,
+      1570,
+      2062,
+      8,
+      2014,
+      2350,
+      1387
+    ]
+  },
+  "targets": [
+    {
+      "from": [
+        6,
+        2179,
+        1797
+      ],
+      "to": [
+        7,
+        2409,
+        3151
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": true,
+      "returnLinks": [
+        {
+          "kind": "portal",
+          "from": [
+            7,
+            2412,
+            3151
+          ],
+          "to": [
+            6,
+            2181,
+            1798
+          ]
+        }
+      ],
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    },
+    {
+      "from": [
+        6,
+        2179,
+        1798
+      ],
+      "to": [
+        7,
+        2409,
+        3152
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": true,
+      "returnLinks": [
+        {
+          "kind": "portal",
+          "from": [
+            7,
+            2412,
+            3151
+          ],
+          "to": [
+            6,
+            2181,
+            1798
+          ]
+        }
+      ],
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    },
+    {
+      "from": [
+        7,
+        2089,
+        2007
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "sid": 1387,
+      "walkable": false,
+      "verifiedInStudy": false,
+      "returnToCrop": false,
+      "returnLinks": null,
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    },
+    {
+      "from": [
+        8,
+        1700,
+        1927
+      ],
+      "to": [
+        6,
+        1500,
+        1818
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": true,
+      "returnLinks": [
+        {
+          "kind": "stairs",
+          "from": [
+            6,
+            1499,
+            1814
+          ],
+          "to": [
+            5,
+            1499,
+            1813
+          ]
+        },
+        {
+          "kind": "stairs",
+          "from": [
+            5,
+            1500,
+            1808
+          ],
+          "to": [
+            6,
+            1500,
+            1807
+          ]
+        },
+        {
+          "kind": "stairs",
+          "from": [
+            6,
+            1464,
+            1790
+          ],
+          "to": [
+            7,
+            1463,
+            1790
+          ]
+        }
+      ],
+      "nearbySpawns": {
+        "monsters": 5,
+        "npcs": 0,
+        "names": [
+          "Gerotora"
+        ]
+      }
+    },
+    {
+      "from": [
+        8,
+        1732,
+        2265
+      ],
+      "to": [
+        8,
+        1628,
+        2075
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": true,
+      "returnLinks": [],
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    },
+    {
+      "from": [
+        8,
+        1732,
+        2266
+      ],
+      "to": [
+        8,
+        1628,
+        2075
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": true,
+      "returnLinks": [],
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    },
+    {
+      "from": [
+        8,
+        1885,
+        2034
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "sid": 1387,
+      "walkable": false,
+      "verifiedInStudy": false,
+      "returnToCrop": false,
+      "returnLinks": null,
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    },
+    {
+      "from": [
+        8,
+        1967,
+        2187
+      ],
+      "to": [
+        11,
+        1912,
+        2108
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": false,
+      "returnLinks": null,
+      "nearbySpawns": {
+        "monsters": 2,
+        "npcs": 0,
+        "names": [
+          "Sasuke",
+          "Shinobi Skys"
+        ]
+      }
+    },
+    {
+      "from": [
+        8,
+        2012,
+        2350
+      ],
+      "to": [
+        8,
+        1566,
+        2065
+      ],
+      "sid": 1387,
+      "walkable": true,
+      "verifiedInStudy": true,
+      "returnToCrop": true,
+      "returnLinks": [
+        {
+          "kind": "portal",
+          "from": [
+            8,
+            1570,
+            2062
+          ],
+          "to": [
+            8,
+            2014,
+            2350
+          ]
+        }
+      ],
+      "nearbySpawns": {
+        "monsters": 0,
+        "npcs": 0,
+        "names": []
+      }
+    }
+  ]
+}

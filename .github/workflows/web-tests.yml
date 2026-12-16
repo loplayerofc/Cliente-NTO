@@ -31,6 +31,12 @@ jobs:
           git diff --exit-code -- web/idle/data/world/transitions.json
           python3 web/tools/build_world_art.py
           git diff --exit-code -- web/idle/data/world/art-catalog.json
+      - name: Reproduzir auditoria de expansão WONSR
+        run: |
+          git fetch --depth=1 origin 9c5a5156ec8abeac8cadb38cb3bb9d940346506a
+          git show FETCH_HEAD:serv/data/world/nowo-spawn.xml > "$RUNNER_TEMP/nowo-spawn.xml"
+          python3 web/tools/audit_expansion.py --map serv/data/world/nowo.otbm --spawn-xml "$RUNNER_TEMP/nowo-spawn.xml" --out "$RUNNER_TEMP/expansion-audit.json"
+          cmp web/tools/reports/expansion-audit.json "$RUNNER_TEMP/expansion-audit.json"
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - name: Run browser integration test
