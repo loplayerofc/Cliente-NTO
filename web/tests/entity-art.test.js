@@ -47,3 +47,15 @@ test("animações reagem aos passos/golpes e não alteram estado ou atravessam p
  p.x+=20;assert.equal(m.pose(p,330).action,"idle");
  m.reset("z8");assert.equal(m.pose(p,340).direction,"south");
 });
+test("NPCs históricos por função e novas famílias têm aparência própria",()=>{
+ const roles=[["Iruka Sensei","teacher"],["Shizune missao","healer"],["Cidada Maila","villager"],["anbu scout","guard"],["[Konoha]Cadastro","clerk"]];
+ for(const [name,role] of roles)assert.equal(EA.creatureAppearance(name,true).role,role);
+ assert.equal(new Set(roles.map(([name])=>JSON.stringify(raster(EA.creatureAppearance(name,true))))).size,roles.length);
+ for(const [id,kind] of [["wonsr:Bat","winged"],["wonsr:Karasu","winged"],["wonsr:Salamander","amphibian"],["wonsr:Gerotora","amphibian"]]){
+  const look=EA.creatureAppearance(id,false);assert.equal(look.kind,kind);
+  assert.notDeepEqual(raster(look,"south","walk",0),raster(look,"south","walk",1));
+  for(const d of EA.directions) for(const action of ["idle","walk","attack"]) for(const frame of [0,1,2]){
+   for(const [x,y,w,h] of raster(look,d,action,frame))assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=48&&y+h<=48);
+  }
+ }
+});

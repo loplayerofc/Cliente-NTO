@@ -69,6 +69,8 @@
       else if(/snake|hebi|kyodaijya|worm/.test(name))kind="snake";
       else if(/spider|insect|kuroari|kabutomushi|beezer/.test(name))kind="insect";
       else if(/fish/.test(name))kind="fish";
+      else if(/bat|karasu/.test(name))kind="winged";
+      else if(/salamander|gerotora/.test(name))kind="amphibian";
       else if(/dragon|sanshuuo/.test(name))kind="dragon";
       else if(/zombie|mutated|mutation|vampire|demon/.test(name))kind="mutant";
     }
@@ -79,7 +81,7 @@
     if(kind==="bear")color="#88634e";
     if(kind==="tiger")color="#c7924a";
     if(kind==="snake")color=/water|ice/.test(name)?"#71a8bf":"#80a061";
-    var role=npc?(/cadastro/.test(name)?"clerk":/cidada|farmer/.test(name)?"villager":/anbu|captain/.test(name)?"guard":"traveler")
+    var role=npc?(/cadastro/.test(name)?"clerk":/cidada|farmer/.test(name)?"villager":/anbu|captain/.test(name)?"guard":/sensei|iruka|tutor/.test(name)?"teacher":/shizune|healer|medic/.test(name)?"healer":/merchant|shop|vendedor/.test(name)?"merchant":"traveler")
       :/sword|samurai|assassin/.test(name)?"sword":/boxer|trainer/.test(name)?"fighter":/farmer/.test(name)?"villager":"guard";
     return {kind:kind,color:color,light:shade(color,1.28),dark:shade(color,.62),role:role,
       hair:["#302b2b","#6e4c39","#bba783","#364052"][n%4],hairstyle:["curto","longo","espetado"][Math.floor(n/4)%3],
@@ -102,58 +104,102 @@
       if(hi&&w>4)r(px+2,py+1,w-4,1,hi);
     }
     function human(){
-      var cx=side?25+lunge:24,top=7+bob-(attack&&back?1:0);
-      r(13,43,22,3,"#18252a65");r(16,42,16,1,"#18252a65");
-      // Long hair behind coat and satchel.
-      if(a.hairstyle==="longo")block(cx-8,top+6,16,19,shade(a.hair,.75),a.hair);
-      // Two boots, leg stride changes silhouette without changing tile.
-      block(cx-7,31+(side?stride:0),7,12-(side?stride:0),a.dark);
-      block(cx+1,31-(side?stride:0),7,12+(side?stride:0),a.dark);
-      block(cx-8,40+(walking?Math.min(0,stride):0),8,4,INK,"#62737a");
-      block(cx+1,40+(walking?Math.min(0,-stride):0),8,4,INK,"#62737a");
-      // Coat with split hem, contrasting collar and belt.
-      block(cx-8,top+16,16,14,a.color,a.light);
-      r(cx-6,top+25,12,3,a.dark);r(cx-1,top+25,3,3,"#d8b77c");
-      if(back){r(cx-5,top+18,10,7,a.dark);r(cx-3,top+19,6,1,a.light);}
-      else if(!side){r(cx-5,top+17,4,2,a.light);r(cx+1,top+19,4,2,a.light);r(cx-1,top+19,2,7,a.dark);}
-      else {r(cx+3,top+17,3,8,a.light);}
-      var reach=attack?4+lunge:0;
-      block(cx-11,top+18+(walking?stride:0),5,11,a.dark,a.light);
-      block(cx+6+(side?reach:0),top+18+(walking?-stride:0)-(attack?3:0),5,11-(attack?3:0),a.color,a.light);
-      r(cx-10,top+26+(walking?stride:0),3,3,SKIN);
-      r(cx+7+(side?reach:0),top+26+(walking?-stride:0)-(attack?6:0),3,3,SKIN_LIGHT);
-      if(a.role==="sword"||attack){
-        if(side){r(cx+10+reach,top+20,5,2,"#d9e5df");r(cx+9+reach,top+18,2,6,"#d5b477");}
-        else {r(cx+11,top+12,2,13,"#d9e5df");r(cx+9,top+24,6,2,"#d5b477");}
+      var cx=side?24+lunge:24,top=4+bob, hair=a.hair, cloth=a.color, dark=a.dark, light=a.light;
+      var hairHi=shade(hair,1.45), hairLow=shade(hair,.70), skin=a.kind==="mutant"?"#9ba78a":SKIN;
+      // Pixel-built silhouette: tapered boots, folded fabric, asymmetric tunic and layered hair.
+      function q(dx,dy,w,h,c){r(cx+dx,top+dy,w,h,c);}
+      r(14,43,20,3,"#18252a65");r(17,42,14,1,"#18252a65");
+      if(a.hairstyle==="longo"){q(-7,7,14,17,INK);q(-6,8,12,15,hairLow);q(-7,12,3,9,hair);q(4,10,3,13,hairHi);}
+      var left=walking?stride:0,right=-left;
+      function leg(dx,step){
+        var footY=36+Math.min(0,step)-bob;
+        q(dx,26,7,footY-25,INK);q(dx+1,27,5,footY-26,dark);
+        q(dx+1,28,2,6,cloth);q(dx+3,32,2,3,shade(dark,.78));
+        q(dx,footY,8,4,INK);q(dx+1,footY+1,6,2,"#49585c");
+        q(dx+2,footY+1,3,1,"#8c9a98");q(dx+1,footY+3,6,1,"#263438");
       }
-      block(cx-7,top+3,14,14,back?a.hair:SKIN,back?shade(a.hair,1.3):SKIN_LIGHT);
+      leg(side?-5:-7,left);leg(side?0:1,right);
+      // Shoulder contour and long jacket, with individual folds.
+      q(-5,15,10,2,INK);q(-8,17,16,11,INK);q(-7,18,14,12,cloth);
+      q(-6,17,12,3,light);q(-6,21,2,7,shade(cloth,1.12));q(5,20,2,10,dark);
+      q(-6,29,12,2,INK);q(-6,27,12,2,dark);
+      if(back){q(-4,18,8,7,dark);q(-3,19,6,1,light);q(-2,21,4,3,cloth);}
+      else if(side){q(1,18,4,7,light);q(3,21,2,5,dark);}
+      else {
+        q(-5,18,3,3,dark);q(-3,20,3,3,dark);q(-1,22,3,3,dark);
+        q(-4,18,2,3,light);q(-2,21,2,2,light);q(1,24,2,3,light);
+        q(-2,27,4,2,"#b5a078");q(-1,27,2,1,"#f1d3a0");
+      }
+      function arm(dx,dy,front){
+        q(dx,dy,5,8,INK);q(dx+1,dy+1,3,5,front?cloth:dark);
+        q(dx+1,dy+1,2,1,light);q(dx,dy+6,5,2,dark);
+        q(dx+1,dy+7,3,3,skin);q(dx+1,dy+7,1,2,SKIN_LIGHT);
+        q(dx+1,dy+9,3,1,SHADOW);
+      }
+      var reach=attack&&frame===1?3:0;
+      arm(-10,18+(walking?left:0),false);
+      arm(6+(side?reach:0),18+(walking?right:0)-(attack?4:0),true);
+      // Distinct occupations without reproducing any existing character designs.
+      if(a.role==="villager"||a.role==="clerk"||a.role==="merchant"){
+        q(-5,21,10,8,a.role==="clerk"?"#c7b07f":"#aa9976");q(-4,22,8,1,"#e8d3a3");q(-2,24,4,3,dark);
+      }
+      if(a.role==="healer"){q(-3,20,6,6,"#d5dac5");q(-1,21,2,4,"#8b524c");q(-2,22,4,2,"#8b524c");}
+      if(a.role==="teacher"){q(-5,19,10,2,"#d8be8c");q(-3,21,3,5,"#b08a55");}
+      if(a.role==="traveler"||a.role==="merchant"){q(-8,25,5,6,INK);q(-7,26,3,4,"#af8457");q(-7,26,3,1,"#e4bc7a");}
+      if(a.role==="sword"||attack){
+        if(side){q(10+reach,17,6,2,"#e0e5d6");q(9+reach,15,2,6,"#b49355");}
+        else {q(11,10,2,13,"#d6ddd2");q(10,10,1,12,"#81918f");q(9,22,5,2,"#d5b477");}
+      }
+      // Head: native 1-pixel steps rather than a square face, shaded jaw and ears.
+      q(-5,1,10,1,INK);q(-7,2,14,10,INK);q(-6,12,12,3,INK);q(-4,15,8,1,INK);
+      q(-6,4,12,8,back?hairLow:skin);q(-5,12,10,2,back?hairLow:SHADOW);q(-3,14,6,1,back?hairLow:skin);
       if(!back){
-        r(cx-6,top+13,12,2,SHADOW);
-        if(side){r(cx+6,top+10,2,4,SKIN_LIGHT);r(cx+3,top+9,2,2,a.eye);}
-        else {
-          r(cx-5,top+9,4,2,"#f9e1bf");r(cx+1,top+9,4,2,"#f9e1bf");
-          r(cx-3,top+9,2,2,a.eye);r(cx+2,top+9,2,2,a.eye);
-          if(a.eyes==="afiado"){r(cx-5,top+8,3,1,INK);r(cx+2,top+8,3,1,INK);}
-          r(cx-1,top+14,3,1,"#89534b");
+        q(-5,5,10,5,SKIN_LIGHT);q(-5,10,2,2,skin);q(3,10,2,2,skin);
+        q(-7,8,2,3,skin);q(5,8,2,3,skin);
+        if(side){q(4,8,3,2,SKIN_LIGHT);q(2,8,3,1,INK);q(3,9,2,2,a.eye);q(5,12,2,1,SHADOW);}
+        else{
+          q(-5,8,4,1,INK);q(1,8,4,1,INK);q(-5,9,4,2,"#f8e7cc");q(1,9,4,2,"#f8e7cc");
+          q(-3,9,2,2,a.eye);q(2,9,2,2,a.eye);q(-1,11,2,1,skin);q(-1,13,2,1,"#945d50");
+          if(a.eyes==="afiado"){q(-5,8,2,2,INK);q(3,8,2,2,INK);}
         }
       }
-      block(cx-8,top+1,16,7,a.hair,shade(a.hair,1.4));
-      if(a.hairstyle==="espetado"){r(cx-7,top-2,4,5,a.hair);r(cx-1,top-3,4,5,a.hair);r(cx+5,top-1,3,5,a.hair);}
-      else if(a.hairstyle==="longo"){r(cx-8,top+5,3,16,a.hair);r(cx+5,top+5,3,15,a.hair);}
-      else r(cx-6,top+2,9,1,shade(a.hair,1.48));
-      if(a.band){r(cx-7,top+6,14,3,INK);if(!back){r(cx+(side?1:-4),top+6,7,3,"#b5c7c9");r(cx+(side?3:-2),top+7,2,1,"#4b606a");}}
-      if(a.mask&&!back){r(cx-6,top+12,12,4,"#34464d");r(cx-5,top+12,10,1,"#627782");}
-      if(a.npc&&a.role==="traveler"){r(cx-8,top+24,4,7,"#b68f61");r(cx-7,top+25,2,3,"#e5bc86");}
-      if(a.npc&&a.role==="villager"){r(cx-5,top+20,10,5,a.light);r(cx-4,top+22,8,2,a.dark);}
-      if(a.role==="clerk"){r(cx-6,top+21,12,8,"#c7b07f");r(cx-2,top+23,4,3,"#75684f");}
-      if(a.kind==="mutant"){r(cx-7,top+11,3,5,"#7f915e");r(cx+4,top+9,2,2,"#cf6a57");}
-      if(a.rank&&a.rank!=="aluno")r(cx-6,top+19,2,3,"#e7c78a");
+      q(-5,0,10,2,hairLow);q(-7,2,14,4,hair);q(-6,2,9,1,hairHi);
+      q(-6,5,3,3,hairLow);q(-3,5,3,2,hair);q(3,5,3,3,hair);
+      if(back){q(-5,7,10,6,hair);q(-4,8,2,4,hairHi);q(2,9,2,4,hairLow);}
+      if(a.hairstyle==="espetado"){q(-6,-1,3,4,hair);q(-1,-2,3,5,hair);q(4,0,3,4,hairLow);q(-1,-2,1,3,hairHi);}
+      else if(a.hairstyle==="longo"){q(-7,5,2,11,hair);q(5,5,2,12,hairLow);q(-7,7,1,8,hairHi);}
+      else {q(-4,3,4,2,hairHi);q(1,4,5,2,hairLow);}
+      if(a.band){q(-7,6,14,2,INK);if(!back){q(side?1:-4,6,7,2,"#b5c7c9");q(side?4:-1,7,2,1,"#4b606a");}}
+      if(a.mask&&!back){q(-5,11,10,3,"#34464d");q(-4,11,8,1,"#627782");}
+      if(a.kind==="mutant"){q(-5,11,2,2,"#7f915e");q(3,9,2,2,"#cf6a57");}
+      if(a.rank&&a.rank!=="aluno")q(-6,20,2,3,"#e7c78a");
     }
     function animal(){
       var k=a.kind,small=k==="mouse",thick=k==="bear",cx=24+(side?lunge:0);
       var bodyW=small?14:thick?25:22,bodyH=small?9:thick?16:12,yy=44-bodyH-7;
       var headW=small?8:thick?14:12,headH=small?8:12;
       r(8,42,32,4,"#18252a65");
+      if(k==="winged"){
+        var flap=frame%2?5:0;
+        for(var wing=-1;wing<=1;wing+=2){
+          var edge=wing<0?7:31;
+          r(edge,22+flap,10,3,INK);r(edge+(wing<0?1:0),23+flap,9,6,a.dark);
+          r(edge+(wing<0?0:3),20+flap,5,3,a.color);
+          r(edge+(wing<0?4:0),28+flap,6,3,a.light);
+        }
+        block(19,24-bob,10,14,a.color,a.light);r(20,20-bob,3,5,INK);r(25,20-bob,3,5,INK);
+        if(!back){r(side?25:21,26-bob,2,2,"#e9af7a");if(!side)r(25,26-bob,2,2,"#e9af7a");}
+        return;
+      }
+      if(k==="amphibian"){
+        block(12,32,24,9,a.dark,a.light);block(16,26-bob,17,12,a.color,a.light);
+        var ax=side?27+lunge:18;
+        block(ax,24-bob,12,10,a.color,a.light);
+        r(ax+1,22-bob,3,4,a.light);r(ax+8,22-bob,3,4,a.light);
+        r(10,38+Math.min(0,stride),9,4,a.color);r(30,38+Math.min(0,-stride),9,4,a.color);
+        if(!back){r(ax+2,25-bob,2,2,"#e7cb79");r(ax+8,25-bob,2,2,"#e7cb79");r(ax+3,31-bob,7,1,INK);}
+        return;
+      }
       if(k==="snake"){
         block(12,35,24,8,a.dark,a.light);block(17,30+(walking?stride:0),19,9,a.color,a.light);
         block(side?29+lunge:18,24-bob,13,12,a.color,a.light);
@@ -182,19 +228,31 @@
       // Quadruped tails, bodies, paws, and directional heads.
       if(side){r(cx-Math.floor(bodyW/2)-6,yy+4,8,3,a.dark);r(cx-Math.floor(bodyW/2)-6,yy+1,3,4,a.dark);}
       else if(back)r(cx-2,yy+bodyH-2,4,8,a.dark);
-      block(cx-Math.floor(bodyW/2),yy,bodyW,bodyH,a.color,a.light);
+      var bx=cx-Math.floor(bodyW/2);
+      r(bx+3,yy,bodyW-6,bodyH,INK);r(bx,yy+3,bodyW,bodyH-6,INK);
+      r(bx+2,yy+2,bodyW-4,bodyH-4,a.color);r(bx+1,yy+4,bodyW-2,bodyH-8,a.color);
+      // Dorsal highlight and flank texture, varying by species.
+      r(cx-Math.floor(bodyW/2)+3,yy+2,bodyW-6,2,a.light);
+      r(cx-Math.floor(bodyW/2)+4,yy+bodyH-4,bodyW-8,2,shade(a.color,.80));
       for(var j=0;j<2;j++){
         var foot=cx-Math.floor(bodyW/2)+2+j*(bodyW-8);
-        block(foot,yy+bodyH-2,5,8-(walking?(j?stride:-stride):0),a.dark);
+        var legH=7-(walking?(j?stride:-stride):0);
+        r(foot,yy+bodyH-3,5,legH,INK);r(foot+1,yy+bodyH-3,3,legH-1,a.dark);
+        r(foot,yy+bodyH+legH-5,6,2,INK);r(foot+1,yy+bodyH+legH-5,4,1,a.light);
       }
       if(k==="tiger")for(var t=0;t<3;t++)r(cx-7+t*6,yy+2,2,bodyH-3,INK);
       if(k==="dragon"){r(cx-14,yy-11,10,13,a.dark);r(cx-17,yy-8,5,7,a.light);r(cx+4,yy-11,10,13,a.dark);r(cx+12,yy-8,5,7,a.light);}
       var hx=side?cx+5:cx-Math.floor(headW/2),hy=back?yy-7:yy-4-bob;
-      block(hx,hy,headW,headH,a.color,a.light);
-      var ear=small||thick?4:3;r(hx,hy-3,ear,4,a.dark);r(hx+headW-ear,hy-3,ear,4,a.dark);
+      r(hx+2,hy,headW-4,headH,INK);r(hx,hy+2,headW,headH-4,INK);
+      r(hx+1,hy+2,headW-2,headH-4,a.color);r(hx+2,hy+1,headW-4,2,a.light);
+      r(hx+2,hy+headH-4,headW-4,3,a.dark);
+      var ear=small||thick?4:3;r(hx,hy-3,ear,4,a.dark);r(hx+headW-ear,hy-3,ear,4,a.dark);r(hx+1,hy-2,1,2,a.light);r(hx+headW-2,hy-2,1,2,a.light);
       if(k==="dragon"){r(hx+1,hy-5,2,4,"#ead3a4");r(hx+headW-3,hy-5,2,4,"#ead3a4");r(hx+2,hy+1,headW-4,2,a.light);}
       if(!back){r(hx+headW-4,hy+4,2,2,"#f6d28c");if(!side)r(hx+2,hy+4,2,2,"#f6d28c");
-        block(side?hx+headW-3:hx+2,hy+headH-4,side?5:headW-4,4,a.light);r(side?hx+headW: hx+Math.floor(headW/2)-1,hy+headH-3,2,2,INK);}
+        var muzzleX=side?hx+headW-3:hx+2,muzzleW=side?5:headW-4;
+        r(muzzleX,hy+headH-4,muzzleW,4,INK);r(muzzleX+1,hy+headH-4,muzzleW-2,3,a.light);
+        r(side?hx+headW: hx+Math.floor(headW/2)-1,hy+headH-3,2,1,INK);
+        if(!small){r(hx+3,hy+headH-2,1,1,"#e6cfb4");r(hx+headW-4,hy+headH-2,1,1,"#e6cfb4");}}
     }
     function bossArt(){
       var cx=24+(side?lunge:0),t=4+bob;

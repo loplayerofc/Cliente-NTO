@@ -38,6 +38,21 @@ async function checkCircularRadar(page){
  assert.equal(await page.locator("#floor").count(),0,"sem viagem direta de piso");
  assert.ok(await page.locator("#floor-label").isVisible());
  assert.ok(await page.locator("#minimap-canvas").isVisible());
+ // Readable, unclipped toolbar text and generated portrait on both layouts.
+ const hud=await page.evaluate(()=>{
+  const toolbar=document.querySelector(".hud-toolbar"),bounds=toolbar.getBoundingClientRect();
+  const buttons=[...toolbar.querySelectorAll("button")].map(b=>{
+   const r=b.getBoundingClientRect();
+   return {text:b.innerText,left:r.left,right:r.right,scroll:b.scrollWidth,width:b.clientWidth};
+  });
+  const portrait=document.getElementById("game-portrait");
+  return {buttons,left:bounds.left,right:bounds.right,viewport:innerWidth,portrait:portrait.complete&&portrait.naturalWidth>0&&portrait.src.startsWith("data:image/png")};
+ });
+ assert.deepEqual(hud.buttons.map(b=>b.text),["Mochila","Jutsus","Chefes","+","−","Painel"]);
+ assert.ok(hud.portrait,"retrato renderizado da aparência atual");
+ assert.ok(hud.left>=0&&hud.right<=hud.viewport+1);
+ assert.ok(hud.buttons.every(b=>b.left>=hud.left&&b.right<=hud.right+1&&b.scroll<=b.width+1),"ações do HUD legíveis e dentro da barra");
+
  const result=await page.evaluate(()=>{
   const c=document.getElementById("minimap-canvas"),g=c.getContext("2d"),r=c.getBoundingClientRect();
   return {w:r.width,h:r.height,alpha:g.getImageData(0,0,1,1).data[3],

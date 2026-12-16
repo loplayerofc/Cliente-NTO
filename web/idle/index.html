@@ -158,11 +158,12 @@
         <img id="game-portrait" class="hud-portrait" alt="">
         <div class="hud-char-info">
           <div id="game-name" class="hud-name"></div>
-          <div id="game-info" class="hud-sub"></div><div class="hud-bar xp-bar"><div id="xp-bar"></div><span id="xp-label">XP</span></div>
+          <div id="game-info" class="hud-sub"></div>
+          <div class="hud-bar hud-bar-hp"><div id="hp-bar"></div><span id="hp-text"></span></div>
+          <div class="hud-bar xp-bar"><div id="xp-bar"></div><span id="xp-label">XP</span></div>
           <div class="hud-bar hud-bar-etapa"><div id="game-bar-etapa"></div><span id="game-etapa-label">Etapa</span></div>
           <div class="hud-bar hud-bar-saga"><div id="game-bar-saga"></div><span>Saga</span></div>
           <div class="hud-bar hud-bar-rank"><div id="game-bar-rank"></div><span>Rank</span></div>
-          <div class="hud-bar hud-bar-hp"><div id="hp-bar"></div><span id="hp-text"></span></div>
           <div class="hud-sub">Pontos: <strong id="game-points">0</strong></div><div id="game-affinities" class="preview-affinities"></div>
         </div>
       </div>
@@ -170,12 +171,12 @@
       <!-- Barra superior: botões e local -->
       <div class="hud-top">
         <div class="hud-toolbar">
-          <button id="btn-inv-toggle" class="hud-btn" title="Mochila" aria-controls="hud-inv" aria-expanded="true"><img src="assets/tibia/topbuttons/inventory.png" alt="Mochila"></button>
-          <button id="btn-game-tree" class="hud-btn" title="Árvore shuriken"><img src="assets/tibia/topbuttons/spelllist.png" alt="Árvore"></button>
-          <button class="hud-btn" id="btn-bosses" title="Provas de chefes" aria-label="Provas de chefes">◆</button>
-          <button id="btn-zoom-in" class="hud-btn" title="Aproximar"><img src="assets/tibia/topbuttons/zoomin.png" alt="Aproximar"></button>
-          <button id="btn-zoom-out" class="hud-btn" title="Afastar"><img src="assets/tibia/topbuttons/zoomout.png" alt="Afastar"></button>
-          <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><img src="assets/tibia/topbuttons/logout.png" alt="Sair"></button>
+          <button id="btn-inv-toggle" class="hud-btn" title="Mochila" aria-controls="hud-inv" aria-expanded="true"><span class="hud-action-label">Mochila</span></button>
+          <button id="btn-game-tree" class="hud-btn" title="Árvore shuriken"><span class="hud-action-label">Jutsus</span></button>
+          <button class="hud-btn" id="btn-bosses" title="Provas de chefes" aria-label="Provas de chefes"><span class="hud-action-label">Chefes</span></button>
+          <button id="btn-zoom-in" class="hud-btn" title="Aproximar" aria-label="Aproximar"><span aria-hidden="true" class="hud-action-symbol">+</span></button>
+          <button id="btn-zoom-out" class="hud-btn" title="Afastar" aria-label="Afastar"><span aria-hidden="true" class="hud-action-symbol">−</span></button>
+          <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><span class="hud-action-label">Painel</span></button>
         </div>
         <select id="destination" aria-label="Viajar para área de caça ou NPC" title="Viagem rápida • pausa a caça automática"></select>
         <button type="button" id="hunt-mode" title="Voltar à missão">Modo: missões</button>
