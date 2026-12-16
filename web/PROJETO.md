@@ -319,3 +319,25 @@ O respawn local limita o resultado a 104 abates nos perfis com árvore treinada,
 
 Após o diagnóstico da base WONSR 8.60 estendida, o usuário autorizou reconstruir o banco de dados e testar o servidor com o cliente desktop primeiro. O idle estático permanece preservado, sem alteração dos saves. A automação de desenvolvimento anterior foi pausada.
 O banco candidato, testes e roteiro de execução estão em [server/FASE-1.md](../server/FASE-1.md). O arquivo original RAR forneceu SPR completo, servidor, código e dados, mas nenhum dump SQL. Testes estruturais locais aprovados; MariaDB CI pendente e login desktop bloqueado por ausência das dependências/ambiente Windows. Não considerar a Fase 1 concluída, nem iniciar Fase 2 sem o aceite e a autorização do usuário.
+
+## Prioridade revisada — prova de conexão navegador–OTX
+
+O usuário confirmou que já executou a WONSR original e pediu priorizar a versão
+web. Autorizado antecipar a prova de transporte, sem declarar a Fase 1 concluída
+nem reconstruir as regras dentro do navegador. O banco candidato passou pela
+[CI MariaDB real](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49831003162);
+o usuário mostrou importação no phpMyAdmin. Inicialização com esse banco e
+login ainda não foram confirmados.
+
+- Implementado [gateway local](../gateway/README.md) binário WebSocket/TCP, com
+  rotas fixas, origem autorizada, limites e sonda sem credenciais. Análise do
+  [protocolo 860 estendido](../client/web/PROTOCOL-WONSR.md) registra framing,
+  challenge e diferenças de largura dos IDs. Sem alteração no idle/saves.
+- Aceite pré-commit: 7 testes Python de TCP/WebSocket com servidor sintético e
+  2 testes Node de estrutura/checksum do challenge. A CI inclui teste real
+  Chromium desktop e móvel emulado, contra fixture, inclusive backend ausente.
+  O navegador local não possui binário funcional; a CI ainda não foi executada
+  neste commit. Não equivale a login real.
+- **Próxima pendência:** abrir a sonda com OTX local real; obter upstream do
+  Redemption com TLS válido, compilar WASM e adaptar o perfil. Build WASM e
+  login real ainda não verificados. Interface, bot e publicação não iniciados.

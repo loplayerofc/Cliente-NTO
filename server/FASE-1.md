@@ -34,3 +34,12 @@ Se o login ou mapa falhar, não declare a fase concluída; envie o trecho do con
 - `python -m unittest discover -s server/tests -v`: 4 testes estruturais/relacionais aprovados no ambiente de desenvolvimento, usando uma tradução deliberada e limitada da DDL para SQLite, incluindo criação da conta sintética, 7 skills (equivalente do trigger OTX), recarga do banco após gravação, items/depot, storage, rejeição de duplicação e vazamento de senha. Não é validação de protocolo, OTX ou MariaDB.
 - `bash -n server/tests/mariadb-smoke.sh`: sintaxe validada. Workflow `wonsr-schema.yml` preparado para importar a DDL em MariaDB real isolada, criar fixture, reiniciar e validar constraints. Resultado da CI ainda pendente. Não há Docker, servidor MariaDB ou Wine neste ambiente, nem toolchain completa para compilar OTX nativo. O login desktop **não foi realizado**.
 - Nenhuma modificação em `web/idle`, nenhum save aberto, nenhum asset gráfico redistribuído, nenhuma publicação externa.
+
+## Atualização — prioridade solicitada pelo usuário
+
+A [CI MariaDB real](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49831003162)
+passou e o usuário mostrou a importação no phpMyAdmin. O OTX original já foi
+executado anteriormente pelo usuário; o startup com este banco e login ainda
+não estão confirmados. A pedido do usuário, foi autorizada a antecipação da
+prova de transporte navegador–OTX (ver [gateway](../gateway/README.md)),
+sem considerar a Fase 1 concluída nem iniciar a interface/bot.

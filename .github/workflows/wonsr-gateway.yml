@@ -1,0 +1,38 @@
+name: WONSR local gateway
+on:
+  push:
+    paths: ['gateway/**', 'client/web/**', '.github/workflows/wonsr-gateway.yml']
+  pull_request:
+    paths: ['gateway/**', 'client/web/**', '.github/workflows/wonsr-gateway.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r gateway/requirements.txt
+      - run: python -m unittest discover -s gateway/tests -v
+      - run: node --test gateway/tests/probe.test.cjs
+      - run: npm install --no-save --prefix gateway playwright@1.58.2
+      - run: gateway/node_modules/.bin/playwright install --with-deps chromium
+      - name: Chromium desktop and mobile emulation (synthetic OTX)
+        run: |
+          python gateway/tests/fake_otx.py &
+          fixture=$!
+          python gateway/bridge.py --game-port 17172 --login-port 17171 &
+          bridge=$!
+          python gateway/bridge.py --port 8766 --game-port 17174 --login-port 17173 &
+          negative=$!
+          trap 'kill "$fixture" "$bridge" "$negative" 2>/dev/null || true' EXIT
+          curl --fail --retry 10 --retry-connrefused http://localhost:8765/
+          curl --fail --retry 10 --retry-connrefused http://localhost:8766/
+          node gateway/tests/browser-smoke.cjs

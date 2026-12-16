@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WONSR · Diagnóstico de conexão</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#eee6d2;background:#151e23}
+body{margin:0;display:grid;min-height:100dvh;place-items:center;padding:16px;box-sizing:border-box}
+main{max-width:520px;width:100%;background:#202e33;border:1px solid #4f645c;border-radius:14px;padding:24px;box-sizing:border-box}
+h1{font-size:25px;color:#efcca0;margin:0 0 12px}p{line-height:1.5;color:#c9d7d0}
+button{display:block;width:100%;padding:12px;border-radius:7px;border:1px solid #b4a17d;background:#e1c58e;color:#182126;font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}output{display:block;min-height:3em;margin-top:16px;padding:12px;background:#132026;border-radius:7px;line-height:1.5}
+small{display:block;margin-top:16px;color:#b4c5c0}
+</style></head>
+<body><main>
+<h1>Conexão WONSR</h1>
+<p>Verifica se o navegador recebe o primeiro pacote do servidor OTX 8.60 pelo gateway local.</p>
+<button type="button" id="connect">Testar conexão com o servidor</button>
+<output id="status" aria-live="polite">Aguardando teste.</output>
+<small>Não faz login, não solicita senha e não altera personagens ou banco de dados.</small>
+</main><script src="/probe.js" defer></script></body></html>
