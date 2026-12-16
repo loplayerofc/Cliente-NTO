@@ -25,6 +25,28 @@
       (a.order || 0) - (b.order || 0) || a.sequence - b.sequence;
   }
 
+  // Rótulos têm uma passagem própria: não pintar em cima de atores, barras
+  // de HP ou outros nomes. O alvo de combate tem prioridade. Se não couber,
+  // mantém o sprite/barra de HP e omite somente o nome secundário.
+  function intersects(a,b){
+    return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  }
+  function placeLabels(requests, reserved, width, height) {
+    var placed=[],occupied=reserved.slice(),margin=2;
+    requests.slice().sort(function(a,b){return a.priority-b.priority||a.distance-b.distance||a.cy-b.cy||a.cx-b.cx;}).forEach(function(r){
+      if(r.cx<0||r.cx>width||r.cy<0||r.cy>height||r.w>width-2*margin)return;
+      // Move apenas para cima e poucos pixels na horizontal: associação
+      // visual ao ator permanece clara mesmo com vários inimigos adjacentes.
+      for(var dy=0;dy<=36;dy+=18){
+        var box={x:Math.round(Math.max(margin,Math.min(width-r.w-margin,r.cx-r.w/2))),
+          y:Math.round(r.top-dy),w:r.w,h:r.h};
+        if(box.y<margin||box.y+box.h>height-margin||occupied.some(function(o){return intersects(box,o);}))continue;
+        occupied.push(box);placed.push(Object.assign({},r,box));break;
+      }
+    });
+    return placed;
+  }
+
   // Geometria original, genérica e explicitamente provisória. Não tenta
   // identificar o objeto sem a sprite correspondente, mas sinaliza colisão.
   function drawBlockingPlaceholder(ctx, x, y, T) {
@@ -161,18 +183,19 @@
       return objects;
     }
 
-    function label(ctx, text, x, y, color) {
-      ctx.font = "bold 12px Verdana, Tahoma, sans-serif";
-      ctx.textAlign = "center";
-      var w = ctx.measureText(text).width + 10;
-      ctx.fillStyle = "rgba(0,0,0,0.55)";
-      ctx.fillRect(x - w / 2, y - 14, w, 16);
-      ctx.fillStyle = color;
-      ctx.fillText(text, x, y - 2);
+    var labelFont = "bold 12px Verdana, Tahoma, sans-serif";
+    function renderLabels(ctx, labels){
+      ctx.save();ctx.font=labelFont;ctx.textAlign="center";ctx.textBaseline="alphabetic";
+      labels.forEach(function(r){
+        ctx.fillStyle="rgba(15,21,24,.88)";
+        ctx.fillRect(r.x,r.y,r.w,r.h);
+        ctx.fillStyle=r.color;ctx.fillText(r.text,r.x+r.w/2,r.y+r.h-4);
+      });
+      ctx.restore();
     }
 
     var pers = null, motion = EA.createMotion();
-    var lastEntities = {player:null, monsters:[], npcs:[]}, portraitCache = null;
+    var lastEntities = {player:null, monsters:[], npcs:[], labels:[]}, portraitCache = null;
     function drawActor(ctx, appearance, pose, cx, cy, T) {
       var size=T*(appearance.glow?2.0:1.5);
       EA.draw(ctx,appearance,pose,Math.round(cx-size/2),Math.round(cy+T/2-size*44/48),size);
@@ -185,7 +208,33 @@
       var commands = (objects || []).slice();
       var sequence = commands.length;
       var now=performance.now();motion.reset(game.world);
-      lastEntities={player:null,monsters:[],npcs:[]};
+      lastEntities={player:null,monsters:[],npcs:[],labels:[]};
+      var requests=[],reserved=[],bars=[];
+      var preferred=game.resource?[game.resource.id]:null;
+      var p=game.world.player;
+      function annotate(entity,appearance,cx,cy,text,color,priority,hp){
+        var offset=appearance.glow?1.5:1.05;
+        // Reserva a silhueta central e a barra de HP, não toda a margem
+        // transparente do canvas 48x48.
+        reserved.push({x:cx-T*.34,y:cy-T*(offset-.10),w:T*.68,h:T*(offset+.40)});
+        var by=Math.round(cy-T*(offset-.06)),bw=Math.round(T*.72);
+        if(hp!==undefined){
+          var bar={x:Math.round(cx-bw/2),y:by,w:bw,h:3,hp:hp};
+          bars.push(bar);reserved.push(bar);
+        }
+        if(!text)return;
+        ctx.font=labelFont;
+        var w=Math.ceil(ctx.measureText(text).width+10);
+        // Mesmo um nome muito longo escolhido pelo usuário não transborda.
+        var maxW=Math.min(180,st.canvas.width-4);
+        if(maxW<20)return;
+        if(w>maxW){
+          while(text.length>1&&ctx.measureText(text+"…").width+10>maxW)text=text.slice(0,-1);
+          text+="…";w=Math.ceil(ctx.measureText(text).width+10);
+        }
+        requests.push({id:entity.id||"player",text:text,cx:cx,cy:cy,top:by-17,w:w,h:16,color:color,
+          priority:priority,distance:CC.dist(p,entity)});
+      }
 
       game.world.npcs.forEach(function (n) {
         commands.push({ kind: "npc", entity: n, depth: n.y, x: n.x,
@@ -195,7 +244,6 @@
         commands.push({ kind: "monster", entity: m, depth: m.y, x: m.x,
           order: 1, sequence: sequence++ });
       });
-      var p = game.world.player;
       commands.push({ kind: "player", entity: p, depth: p.y, x: p.x,
         order: 2, sequence: sequence++ });
 
@@ -215,20 +263,23 @@
           var pose=motion.pose(entity,now), appearance=EA.creatureAppearance(npc?entity.name:entity.id,npc);
           drawActor(ctx,appearance,pose,cx,cy,T);
           lastEntities[npc?"npcs":"monsters"].push({id:entity.id,kind:appearance.kind,pose:pose});
-          var offset=appearance.glow?1.5:1.05;
-          label(ctx,def.name,cx,cy-T*offset,npc?"#f6d55c":"#ffd4bb");
-          if(!npc){
-            var bw=T*.72;
-            ctx.fillStyle="#321e20";ctx.fillRect(cx-bw/2,cy-T*(offset-.06),bw,3);
-            ctx.fillStyle="#80d9a2";ctx.fillRect(cx-bw/2,cy-T*(offset-.06),bw*Math.max(0,Math.min(1,entity.hp/entity.hpMax)),3);
-          }
+          var priority=npc?3:appearance.glow?0:preferred&&preferred.includes(entity.id)?0:CC.dist(p,entity)<=1?0:2;
+          annotate(entity,appearance,cx,cy,def.name,npc?"#f6d55c":"#ffd4bb",priority,npc?undefined:Math.max(0,Math.min(1,entity.hp/entity.hpMax)));
           return;
         }
         var playerPose=motion.pose(entity,now);
-        drawActor(ctx,EA.playerAppearance(game.character,pers),playerPose,cx,cy,T);
+        var playerArt=EA.playerAppearance(game.character,pers);
+        drawActor(ctx,playerArt,playerPose,cx,cy,T);
         lastEntities.player=playerPose;
-        if(!game.world.bounds)label(ctx,game.character.name,cx,cy-T*1.05,"#f6d55c");
+        annotate(entity,playerArt,cx,cy,game.world.bounds?null:game.character.name,"#f6d55c",1);
       });
+      bars.forEach(function(b){
+        ctx.fillStyle="#321e20";ctx.fillRect(b.x,b.y,b.w,b.h);
+        ctx.fillStyle="#80d9a2";ctx.fillRect(b.x,b.y,b.w*b.hp,b.h);
+      });
+      var labels=placeLabels(requests,reserved,st.canvas.width,st.canvas.height);
+      renderLabels(ctx,labels);
+      lastEntities.labels=labels.map(function(r){return {id:r.id,text:r.text,x:r.x,y:r.y,w:r.w,h:r.h};});
     }
 
     var hits = [], effects=[];
@@ -440,6 +491,6 @@
     TILE_MAX: TILE_MAX,
     TILE_STEP: TILE_STEP,
     RANK_COLOR: RANK_COLOR,
-    compareDepth: compareDepth, drawBlockingPlaceholder: drawBlockingPlaceholder
+    compareDepth: compareDepth, drawBlockingPlaceholder: drawBlockingPlaceholder, placeLabels:placeLabels
   };
 });

@@ -15,7 +15,7 @@
     ice:"#b0cfd2", lava:"#bf5734", roof:"#695663", unknown:"#727d64", void:"#151a1c"
   };
   const WALLS=new Set(["barrier","wall","woodwall","fence","door"]);
-  const OVERLAYS=new Set(["carpet","grass","flower","rubble","water","ice","stairs"]);
+  const OVERLAYS=new Set(["carpet","grass","flower","rubble","water","ice","stairs","fitting"]);
   const VARIANTS=8;
   function ground(catalog,t){
     if(!t||!t.cid)return ["void","base","empty"];
@@ -246,6 +246,29 @@
       p(9,27,14,4,"#4d493c");p(14,11,4,18,"#69513a");
       p(10,3,12,12,"#514333");p(12,5,8,8,"#f2c477");p(14,6,4,5,"#ffebae");
       p(8,2,16,3,"#76614c");
+    }else if(kind==="roof"){
+      // A named roof gets a small eave/roof panel at its verified anchor.
+      // Passable anchors remain visibly open, never painted like solid walls.
+      const h=blocked?28:8,y=blocked?2:0;
+      p(1,y,30,h,"#503d3b");
+      for(let yy=y;yy<y+h-1;yy+=7){
+        p(2,yy,28,5,"#946c56");p(2,yy,28,1,"#bd9978");
+        for(let x=4+(yy%2)*5;x<28;x+=9)p(x,yy+1,1,4,"#684b44");
+      }
+      p(1,y+h-2,30,2,"#463b35");
+    }else if(kind==="hanging"){
+      p(6,1,20,3,"#634f36");p(8,4,16,15,"#503e39");
+      p(9,5,14,13,"#ad9369");p(11,7,10,9,"#4d7060");
+      p(13,10,6,5,"#c5ad78");p(7,19,18,2,"#7d6549");
+    }else if(kind==="awning"){
+      const h=blocked?22:10;
+      p(0,0,32,h,"#564c42");
+      for(let x=1;x<31;x+=6){p(x,1,5,h-3,x%12===1?"#a55243":"#d6ba86");p(x,1,5,2,"#dfc596");}
+      p(0,h-2,32,2,"#74604d");
+      if(blocked){p(3,h,3,30-h,"#604a39");p(26,h,3,30-h,"#604a39");}
+    }else if(kind==="fitting"){
+      p(9,11,14,10,"#3b4446");p(10,12,12,7,"#a8aca0");
+      p(11,13,2,2,"#dbdad0");p(19,16,2,2,"#59625f");
     }else if(kind==="stairs"){
       for(let i=0;i<4;i++){p(3,3+i*7,26,6,"#9c8973");p(3,3+i*7,26,1,"#c6b698");p(3,8+i*7,26,1,"#514c42");}
     }else if(kind==="flower"||kind==="grass"){

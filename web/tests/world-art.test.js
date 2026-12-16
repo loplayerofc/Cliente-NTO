@@ -103,3 +103,14 @@ test("todo objeto classificado desenha dentro da margem do painter; desconhecido
   assert.equal(WA.isOverlay(carpet,{flags:1}),false);
   assert.equal(WA.isOverlay(catalog.objects[16140],{flags:1}),false);
 });
+
+test("nomes XML adicionais têm motivos originais, sem promover SIDs sem nome",()=>{
+  for(const [sid,category] of [[3353,"roof"],[921,"roof"],[2707,"tree"],[2708,"tree"],[4153,"flower"],[5773,"fitting"],[5166,"awning"],[1878,"hanging"]]){
+    assert.equal(catalog.objects[sid][0],category);assert.equal(catalog.objects[sid][2],"xml");
+  }
+  assert.equal(catalog.objects[12972][0],"unknown");
+  assert.ok(catalog.counts.objects.unknown<27000);
+  // Um beiral andável não pinta o centro da passagem.
+  const roof=commands(c=>WA.drawObject(c,["roof","base"],0,false,0)).out;
+  assert.ok(roof.every(([x,y,w,h])=>y+h<=9));
+});

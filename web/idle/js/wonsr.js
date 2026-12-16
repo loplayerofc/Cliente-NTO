@@ -54,16 +54,19 @@
 
     function visit(p) {
       if (!p) return false;
-      var f = current(p.floor), target = living(p) || p;
+      var f = current(p.floor), m = living(p), target = m || p, monster=points.includes(p);
+      // Um ponto livre de cooldown ainda pode estar ocupado por uma entidade
+      // de outro spawn. Não selecionar uma viagem que não produziria um alvo.
+      if(monster&&!m&&(!available(p)||f.monsters.concat(f.npcs).some(function(e){return e.x===p.x&&e.y===p.y;})))return false;
       for (var dy = -1; dy <= 1; dy++) {
         for (var dx = -1; dx <= 1; dx++) {
           var x = target.x + dx, y = target.y + dy;
           if (!MC.canStep(f.region, target.x, target.y, x, y) || WC.occupied(f, x, y)) continue;
-          if (points.includes(p) && WC.isSafeZone(f, x, y)) continue;
+          if (monster && WC.isSafeZone(f, x, y)) continue;
           if (w.floorId !== p.floor && !WC.changeFloor(w, p.floor)) return false;
           w.player = { x: x, y: y };
           w.comp = p.comp;
-          if (points.includes(p)) {
+          if (monster) {
             if (w.monsters.length >= WC.TUNE.MAX_MONSTERS && !living(p)) {
               w.monsters.sort(function (a,b) { return CC.dist(a,w.player) - CC.dist(b,w.player); }).pop();
             }
@@ -76,7 +79,7 @@
       return false;
     }
 
-    function route() {
+    function route(range) {
       var mission = IE.missionAt(g.run);
       if (g.resource) mission = {type:"kill",monsters:[g.resource.id]};
       if (mission.type === "talk") {
@@ -84,10 +87,10 @@
         if (npc && (npc.floor !== w.floorId || CC.dist(w.player,npc) > 2)) visit(npc);
         return;
       }
-      if (w.monsters.some(function (m) {
-        return (!g.resource || w.floorId===g.resource.floor) && mission.monsters.includes(m.id) && CC.dist(w.player,m) <= 10 && WC.nextStep(w,w.player,m.x,m.y);
+      if ((!g.resource || w.floorId===g.resource.floor) && WC.nearestPath(w,w.player,range,function(m){
+        return mission.monsters.includes(m.id);
       })) return;
-      if((!g.resource||g.resource.floor===w.floorId)&&w.monsters.some(function(m){
+      if((!g.resource||g.resource.floor===w.floorId)&&!WC.isSafeZone(w,w.player.x,w.player.y)&&w.monsters.some(function(m){
         return CC.dist(w.player,m)<=1&&MC.canStep(w.region,w.player.x,w.player.y,m.x,m.y);
       }))return;
       var candidates = points.filter(function (p) { return mission.monsters.includes(p.id) && available(p) && (!g.resource || p.floor===g.resource.floor); });
@@ -102,10 +105,10 @@
       hunt: function (id, floor) {
         return points.filter(function (p) { return p.id === id && p.floor === floor && available(p); }).some(visit);
       },
-      tick: function () {
+      tick: function (range) {
         if (g.recoveryUntil || g.now < g.nextSpawnAt) return;
         g.nextSpawnAt = g.now + 1000;
-        if (g.hunt) route();
+        if (g.hunt) route(range||10);
         populate();
       }
     };

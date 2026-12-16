@@ -50,23 +50,28 @@ GROUND = [
 ]
 OBJECT = [
     (r"carpet|rug|tapete", "carpet"),
+    (r"wooden roof|flat roof|roof tiles", "roof"),
+    (r"tapestry|^picture$", "hanging"),
+    (r"striped marquee", "awning"),
+    (r"^metal fittings$", "fitting"),
+    (r"^dustbin$", "barrel"),
     (r"stairs|staircase|ladder|trapdoor|escada", "stairs"),
     (r"door|gate|porta|portao", "door"),
     (r"wooden wall|wood wall|wooden fence", "woodwall"),
     (r"fence|railing|palisade|cerca", "fence"),
     (r"wall|parede", "wall"), (r"mountain|stalagmit|boulder|large rock|cliff", "rock"),
-    (r"tree|arvore|pine|sycamore|palm|fir|cedar|cypress|oak|willow|bamboo", "tree"),
+    (r"tree|arvore|pine|sycamore|palm|fir|cedar|cypress|oak|willow|bamboo|\bbeech\b|\bpoplar\b", "tree"),
     (r"bush|shrub|hedge|arbusto|fern|cactus", "bush"),
     (r"flower pot|flowerpot|vase|planter|vaso", "plantpot"),
-    (r"flower|mushroom|flores", "flower"), (r"grass|moss|grama", "grass"),
+    (r"flower|mushroom|flores|meadow star|tulip|blossom|lill[yi]|lily", "flower"), (r"grass|moss|grama|\balgae\b", "grass"),
     (r"table|counter|desk|mesa|balcao", "table"),
     (r"bookcase|bookshelf|shelf|estante", "shelf"),
     (r"bed|cama", "bed"), (r"chair|bench|stool|banco", "chair"),
-    (r"crate|chest|box|caixa|depot", "crate"), (r"barrel|barril", "barrel"),
+    (r"crate|chest|box|caixa|depot|\blocker\b", "crate"), (r"barrel|barril", "barrel"),
     (r"torch|lantern|lamp|candel|tocha|lampiao", "lamp"),
     (r"statue|pillar|column|estatua|pilar", "pillar"),
     (r"water|agua", "water"), (r"snow|ice|gelo", "ice"),
-    (r"debris|rubble|loose stone|rocks|pebbles", "rubble"),
+    (r"debris|rubble|loose stone|rocks|pebbles|^stones$", "rubble"),
 ]
 
 def classify(value, rules):

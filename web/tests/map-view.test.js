@@ -69,3 +69,23 @@ test("efeito do novo piso não é descartado se a ação anteceder o primeiro fr
     assert.deepEqual(view.effectStats().map(x=>x.element),["raio"]);
   } finally {if(old===undefined)delete global.document;else global.document=old;}
 });
+
+test("nomes adjacentes priorizam inimigo e respeitam atores, HP, bordas e outros nomes",()=>{
+  const reserved=[{x:96,y:85,w:22,h:35},{x:128,y:85,w:22,h:35},{x:128,y:79,w:22,h:3}];
+  const requests=[
+    {id:"player",cx:107,cy:100,top:62,w:128,h:16,priority:1,distance:0},
+    {id:"target",cx:139,cy:100,top:62,w:140,h:16,priority:0,distance:1},
+    {id:"npc",cx:171,cy:100,top:62,w:135,h:16,priority:3,distance:2},
+    {id:"too-wide",cx:0,cy:10,top:0,w:300,h:16,priority:0,distance:2}
+  ];
+  const labels=MapView.placeLabels(requests,reserved,200,140);
+  assert.equal(labels[0].id,"target");
+  assert.ok(!labels.some(l=>l.id==="too-wide"));assert.ok(labels.length>=2);
+  const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  for(let i=0;i<labels.length;i++){
+    const l=labels[i];
+    assert.ok(l.x>=2&&l.y>=2&&l.x+l.w<=198&&l.y+l.h<=138);
+    assert.ok(!reserved.concat(labels.slice(0,i)).some(o=>overlaps(l,o)));
+  }
+  assert.deepEqual(MapView.placeLabels(requests,reserved,200,140),labels);
+});

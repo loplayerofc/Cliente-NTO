@@ -8,7 +8,7 @@ o histórico continua no Git.
 | `idle/` | **Versão teste (alpha)**, roda só no navegador. Ver `idle/ALPHA.md`. |
 | `idle/js/shinobi-system.js` | Regras de pontos, árvore shuriken, criação e rank (lógica pura). |
 | `idle/js/idle-engine.js` | Motor de progresso: missões, etapas, sagas e ranks. |
-| `idle/assets/` | Retratos provisórios, HUD e ícones reaproveitados do cliente Tibia e do site, e `manifest.json`. |
+| `idle/assets/` | Arquivos históricos do cliente fornecido e ícones; mapa e entidades usam o renderer original em código. |
 | `data/` | Dados do mundo: `items.json`, `palette.json` e `world/` (recorte de Konoha). |
 | `tools/` | Extratores que geram `data/` e o manifesto de assets. |
 | `tests/` | Testes da lógica (`node --test`). |
@@ -23,9 +23,9 @@ python3 -m http.server 8090 --directory web/idle
 
 Acesse **◆ Provas de chefes** no HUD para desafiar três adversários próprios, desbloqueados nos níveis 8, 15 e 25. H alterna combate/esquiva automática; a prova retorna ao local anterior ao terminar. Os selos, cooldowns e progresso são salvos localmente. Veja critérios e pendências em [PROJETO.md](PROJETO.md).
 
-Para gerar uma cópia portátil local: `python3 web/tools/build_portable.py Narutibia-Idle.html`.
+Para gerar uma cópia portátil local: `python3 web/tools/build_portable.py Narutibia-Idle.html`. Abra o arquivo em Chromium. A CI de teste também guarda esse HTML e seu SHA-256 no artefato `browser-screenshots`; não é uma publicação do jogo. As partidas ficam locais ao navegador/endereço; use exportação/importação para transferi-las entre versões ou origens.
 
-No depot Z7, a mochila oferece a **Loja de equipamento** (três suprimentos iniciais e três da etapa 6). A caça automática retorna ao depot para recuperar HP crítico e depois retoma o alvo escolhido. O menu de destinos exibe o nível recomendado e o HUD informa a eficiência dos ganhos da caça de recursos.
+No depot Z7, a mochila oferece a **Loja de equipamento** (três suprimentos iniciais e três da etapa 6). A caça automática retorna ao depot para recuperar HP crítico e depois retoma o alvo escolhido. O menu de destinos exibe o nível recomendado e o HUD informa a eficiência dos ganhos da caça de recursos. A caça escolhe o menor caminho real local e prioriza a missão/recurso; rótulos de inimigos no mapa deixam de disputar o mesmo espaço.
 
 ## Testes
 

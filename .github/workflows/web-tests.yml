@@ -35,14 +35,17 @@ jobs:
         run: |
           python3 -m http.server 8090 --bind 127.0.0.1 --directory web/idle >server.log 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8090/ >/dev/null
-          python3 web/tools/build_portable.py /tmp/Narutibia-Idle-test.html
-          PORTABLE_HTML=/tmp/Narutibia-Idle-test.html node web/tests/browser-smoke.cjs
+          python3 web/tools/build_portable.py Narutibia-Idle.html
+          sha256sum Narutibia-Idle.html > Narutibia-Idle.sha256
+          PORTABLE_HTML=Narutibia-Idle.html node web/tests/browser-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-screenshots
           path: |
             balance-report.json
+            Narutibia-Idle.html
+            Narutibia-Idle.sha256
             shop-desktop.png
             shop-mobile.png
             recovery-desktop.png
@@ -55,6 +58,7 @@ jobs:
             jutsu-mobile.png
             entity-sprites.png
             attack-desktop.png
+            attack-mobile.png
             creation.png
             gameplay.png
             depot-desktop.png

@@ -334,11 +334,11 @@
     var adjacent = elementalTargets(g).length>0;
     if (adjacent || g.now < g.nextMoveAt) return [];
     var preferred=g.resource?[g.resource.id]:IE.missionAt(g.run).monsters||[];
-    var target=WC.nearestReachable(g.world,p,TUNE.HUNT_RANGE,function(m){return preferred.includes(m.id);})||
-      WC.nearestReachable(g.world,p,TUNE.HUNT_RANGE);
-    if (!target) return [];
+    var route=WC.nearestPath(g.world,p,TUNE.HUNT_RANGE,function(m){return preferred.includes(m.id);})||
+      WC.nearestPath(g.world,p,TUNE.HUNT_RANGE);
+    if (!route) return [];
     g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS / g.moveSpeed;
-    WC.pursue(g.world, p, target.x, target.y);
+    WC.moveBy(g.world,p,route.first.dx,route.first.dy);
     return [];
   }
 
@@ -437,7 +437,7 @@
       if(g.now<g.recoveryUntil||g.hp<g.hpMax*.85)return events;
       g.recoveryUntil=0;events.push({type:"recovery_end"});
     }else g.recoveryUntil=0;
-    if (g.wonsr) g.wonsr.tick(); else trySpawn(g);
+    if (g.wonsr) g.wonsr.tick(TUNE.HUNT_RANGE); else trySpawn(g);
     if (g.hunt && (!g.wonsr || g.resource || IE.missionAt(g.run).type !== "talk")) huntMove(g);
     events = events.concat(autoTalk(g));
     events = events.concat(autoElement(g));

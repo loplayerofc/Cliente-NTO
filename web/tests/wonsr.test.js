@@ -92,3 +92,16 @@ test("cada combinação de espécie e piso e cada NPC tem chegada livre", () => 
   }
   for (const p of route.npcs) assert.ok(route.visit(p),p.name);
 });
+
+test("viagem rejeita ponto ocupado por outra entidade, sem saltar nem gastar renascimento",()=>{
+  const g=game(),w=g.world;
+  const p=g.wonsr.points.find(p=>p.floor==="z8"&&p.id==="mouse");
+  const f=w.floors.z8, before={...w.player};
+  f.npcs.push({id:"fixture-ocupado",x:p.x,y:p.y});
+  assert.equal(g.wonsr.visit(p),false);
+  assert.equal(w.floorId,"z7");assert.deepEqual(w.player,before);
+  assert.equal(g.wonsr.cooldown[p.key],undefined);
+  f.npcs.pop();
+  assert.ok(g.wonsr.visit(p));
+  assert.ok(w.monsters.some(m=>m.origin===p.key));
+});

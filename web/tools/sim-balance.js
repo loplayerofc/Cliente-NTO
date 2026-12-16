@@ -111,6 +111,7 @@ async function main(){
  assert.equal(g.character.level,reference.level);assert.equal(g.character.rank,reference.endRank);
  if(!quick){
   assert.ok(rows.filter(r=>r.target==="missões").every(r=>r.endRank==="jounin"));
+  assert.ok(rows.filter(r=>r.target==="missões").every(r=>r.maxGapSec<=45),"caça de missão não deve ficar presa em rota por mais de 45s");
   assert.ok(rows.filter(r=>r.target!=="missões").every(r=>r.matched>0&&r.etapas===0));
   for(const seed of [19,43])for(const pair of pairs){
    const p=rows.filter(r=>r.seed===seed&&r.pair===pair.join("+")&&r.rank==="jounin");

@@ -295,15 +295,42 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
     return best;
   }
 
-  // Monstro mais próximo (até maxDist) que tem caminho até `from`. Null se nenhum.
-  function nearestReachable(world, from, maxDist, predicate) {
-    var list = world.monsters
-      .filter(function (m) { return CC.dist(from, m) <= maxDist && (!predicate || predicate(m)); })
-      .sort(function (a, b) { return CC.dist(from, a) - CC.dist(from, b); });
-    for (var i = 0; i < list.length; i++) {
-      if (nextStep(world, from, list[i].x, list[i].y)) return list[i];
+  // Escolha local pelo comprimento real do caminho, não pela distância
+  // geométrica. Uma única BFS encontra primeiro o alvo alcançável mais
+  // próximo; a fronteira limita o raio em passos, inclusive o último golpe.
+  // O jogador não escolhe dois alvos em lados opostos de uma parede a cada tick.
+  function nearestPath(world, from, maxDist, predicate) {
+    var goals = new Map();
+    world.monsters.forEach(function(m){
+      if(CC.dist(from,m)<=maxDist&&(!predicate||predicate(m)))goals.set(m.x+","+m.y,m);
+    });
+    if(!goals.size)return null;
+    var seen=new Set([from.x+","+from.y]);
+    var queue=[{x:from.x,y:from.y,first:null,steps:0}],head=0;
+    while(head<queue.length&&head<PATH_NODES){
+      var cur=queue[head++];
+      if(cur.steps>=maxDist)continue;
+      for(var i=0;i<DIRS8.length;i++){
+        var dx=DIRS8[i][0],dy=DIRS8[i][1],x=cur.x+dx,y=cur.y+dy,key=x+","+y;
+        if(seen.has(key)||!inArena(world,x,y)||!MC.canStep(world.region,cur.x,cur.y,x,y))continue;
+        var first=cur.first||{dx:dx,dy:dy},goal=goals.get(key);
+        if(goal){
+          // Um golpe feito do lado protegido do depot não seria válido.
+          if(!isSafeZone(world,cur.x,cur.y)&&!isSafeZone(world,x,y))
+            return {target:goal,first:first,steps:cur.steps+1};
+          continue;
+        }
+        if(!canEnter(world,x,y,from))continue;
+        seen.add(key);
+        queue.push({x:x,y:y,first:first,steps:cur.steps+1});
+      }
     }
     return null;
+  }
+
+  function nearestReachable(world, from, maxDist, predicate) {
+    var path=nearestPath(world,from,maxDist,predicate);
+    return path?path.target:null;
   }
 
   function removeMonster(world, monster) {
@@ -376,7 +403,7 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
     nextStep: nextStep,
     pursue: pursue,
     nearestMonster: nearestMonster,
-    nearestReachable: nearestReachable,
+    nearestReachable: nearestReachable, nearestPath: nearestPath,
     MIN_COMPONENT: MIN_COMPONENT,
     isSafeZone: isSafeZone,
     removeMonster: removeMonster,

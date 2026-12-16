@@ -42,6 +42,22 @@ async function checkDepotArt(page, requireFurniture=true) {
  if(requireFurniture)assert.ok(stats.ground.earth>0&&stats.ground.grass>0&&stats.ground.wood>0);
  console.log("Arte do depot:",JSON.stringify(stats));
 }
+// Rótulos desenhados de um frame real não podem sobrepor-se.
+async function checkLabels(page, monster){
+ await page.waitForFunction(id=>NarutibiaApp.state.view.entityStats().labels.some(l=>l.id===id),monster,{timeout:5000});
+ const data=await page.evaluate(()=>{
+   const c=document.querySelector("#map-canvas");
+   return {labels:NarutibiaApp.state.view.entityStats().labels,w:c.width,h:c.height};
+ });
+ const {labels,w,h}=data;
+ assert.ok(labels.length>0);
+ for(let i=0;i<labels.length;i++){
+   const a=labels[i];
+   assert.ok(a.x>=0&&a.y>=0&&a.x+a.w<=w&&a.y+a.h<=h,"rótulo fora do canvas");
+   for(const b of labels.slice(0,i))assert.ok(!(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y),"rótulos sobrepostos");
+ }
+ console.log("Rótulos no canvas:",JSON.stringify(data));
+}
 // Test actual successful keyboard/touch movement and the real animation state.
 async function checkWalk(page,touch=false){
  const step=await page.evaluate(()=>{
@@ -241,6 +257,7 @@ async function captureActors(page){
   assert.equal(await page.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
   await page.locator("#btn-hunt").click();
   await page.waitForFunction(()=>NarutibiaApp.state.view.entityStats().player?.action==="attack",{},{timeout:30000});
+  await checkLabels(page,"mouse");
   await page.screenshot({path:"attack-desktop.png"});
   await page.waitForFunction(n=>NarutibiaApp.state.g.kills>n,killsBeforeHunt,{timeout:30000});
   const before=await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.inv.gold=200;
@@ -306,6 +323,13 @@ async function captureActors(page){
   await phone.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(phone,touchEdge);
   assert.equal(await phone.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
+  const mouseMobile=await phone.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
+  await phone.locator("#destination").selectOption(mouseMobile);
+  const phoneKills=await phone.evaluate(()=>NarutibiaApp.state.g.kills);
+  await phone.locator("#btn-hunt").tap();
+  await phone.waitForFunction(n=>NarutibiaApp.state.g.kills>n,phoneKills,{timeout:30000});
+  await checkLabels(phone,"mouse");
+  await phone.screenshot({path:"attack-mobile.png"});
   await mobile.close();
   // The distributable file is also exercised in a real browser, without
   // a server or external map asset requests. Keep it local to the CI runner.

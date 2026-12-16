@@ -136,3 +136,32 @@ test("nearestReachable ignora monstro em bolsão separado, mesmo mais perto", ()
   assert.equal(WC.nearestReachable(world, world.player, 20), open);
   assert.ok(CC.MONSTERS.mouse);
 });
+
+test("caça seleciona distância por caminho real, evitando a parede em vez de alternar alvos",()=>{
+  const rows=Array.from({length:20},(_,y)=>y<13?".......#............":"....................");
+  const w=WC.createWorld(buildRegion(0,0,rows),{x:6,y:5});
+  w.player={x:6,y:5};w.npcs=[];
+  const behind=CC.createMonster("mouse",8,5),open=CC.createMonster("wolf",1,5);
+  w.monsters=[behind,open];
+  assert.equal(WC.nearestMonster(w,w.player,10),behind);
+  assert.equal(WC.nearestPath(w,w.player,10,m=>m.id==="mouse"),null);
+  let route=WC.nearestPath(w,w.player,10);
+  assert.equal(route.target,open);assert.equal(route.steps,5);
+  for(let n=5;n>1;n--){
+    route=WC.nearestPath(w,w.player,10);
+    assert.equal(route.target,open);assert.equal(route.steps,n);
+    assert.ok(WC.moveBy(w,w.player,route.first.dx,route.first.dy));
+  }
+  assert.ok(MC.canStep(w.region,w.player.x,w.player.y,open.x,open.y));
+});
+
+test("caça na borda do depot exige posição válida fora da proteção para atacar",()=>{
+  const w=WC.createWorld(buildRegion(0,0,Array(12).fill("............")),{x:4,y:4,safeRadius:1});
+  w.player={x:5,y:4};w.npcs=[];
+  const m=CC.createMonster("mouse",6,4);w.monsters=[m];
+  const route=WC.nearestPath(w,w.player,10);
+  assert.equal(route.target,m);assert.ok(route.steps>1);
+  assert.ok(WC.moveBy(w,w.player,route.first.dx,route.first.dy));
+  const next=WC.nearestPath(w,w.player,10);
+  assert.equal(next.target,m);assert.equal(next.steps,route.steps-1);
+});
