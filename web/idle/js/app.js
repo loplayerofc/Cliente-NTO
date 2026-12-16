@@ -15,6 +15,7 @@
   var DevPanel = window.DevPanel;
   var progress = window.IdleProgress;
   var EL = window.Elemental;
+  var BC = window.BossCore;
   var playing = false;
   var PC = window.PersonagemCore;
 
@@ -376,6 +377,18 @@
       app.view.hit(ev, app.g.world.floorId, app.g.world);
     }
     switch (ev.type) {
+      case "boss_start":
+        $("floor").value=app.g.world.floorId;
+        log("Prova iniciada: "+ev.name+". Desvie das marcas!");
+        autosave();break;
+      case "boss_warning":
+        log(ev.name+" • saia da área marcada!");break;
+      case "boss_strike":
+        log(ev.hit?ev.name+" atingiu você.":"Esquivou de "+ev.name+".");break;
+      case "boss_end":
+        $("floor").value=app.g.world.floorId;
+        log(ev.outcome==="win"?ev.name+" derrotado! +"+ev.gold+" ouro, +"+ev.xp+" XP"+(ev.first?" • "+ev.trophy:"")+".":ev.outcome==="defeat"?"Você caiu na prova.":"Você deixou a prova.");
+        renderInventory();autosave();break;
       case "level": log("Nível " + ev.level + " alcançado!"); break;
       case "morte_monstro":
         log(ev.name + " derrotado.");
@@ -467,6 +480,31 @@
 
   // ---------- Jogo (HUD em estilo Tibia) ----------
 
+  function updateBossList(){
+    $("boss-list").querySelectorAll("button[data-id]").forEach(function(btn){
+      var a=BC.availability(app.g,btn.dataset.id);
+      btn.disabled=!a.ok;btn.textContent=a.text;
+    });
+  }
+  function openBossList(){
+    if(!app.g)return;
+    var list=$("boss-list");list.replaceChildren();
+    BC.ids.forEach(function(id){
+      var d=BC.defs[id],r=BC.record(app.g,id),row=document.createElement("section");
+      row.className="boss-card";row.style.setProperty("--boss-color",d.color);
+      function line(tag,body){var e=document.createElement(tag);e.textContent=body;row.appendChild(e);}
+      line("h3",d.name);line("p","Nível "+d.level+" • "+d.floor.toUpperCase()+" • "+d.special);
+      line("p","1ª vitória: "+d.reward+" ouro • "+d.xp+" XP • "+d.trophy);
+      line("p",r.wins?"✓ "+d.trophy+" • "+r.wins+" vitória(s) • "+(r.bestMs/1000).toFixed(1)+"s":"Selo ainda não conquistado");
+      var btn=document.createElement("button");btn.dataset.id=id;
+      btn.addEventListener("click",function(){
+        GC.startBoss(app.g,id).forEach(handleEvent);
+        if(BC.active(app.g))$("boss-dialog").close();
+        renderGame();renderMain();
+      });row.appendChild(btn);list.appendChild(row);
+    });
+    updateBossList();$("boss-dialog").showModal();
+  }
   function renderGame() {
     var c = app.character;
     var counters = c.tree.counters;
@@ -485,6 +523,19 @@
       : missionDescription(run);
     $("hunt-mode").textContent = app.g && app.g.resource ? "Modo: recursos • voltar à missão" : "Modo: missões";
     $("hunt-mode").disabled = !app.g || !app.g.resource;
+    var challenge=app.g&&BC.active(app.g);
+    $("destination").disabled=!!challenge;
+    $("floor").disabled=!!challenge;
+    if(challenge){
+      var m=BC.boss(app.g);
+      $("hunt-state").textContent=BC.defs[challenge.id].name+" • "+m.hp+"/"+m.hpMax;
+      $("hunt-objective").textContent=challenge.warning
+        ?"⚠ "+BC.defs[challenge.id].special+" • "+(Math.max(0,challenge.warning.at-app.g.now)/1000).toFixed(1)+"s"
+        :"Fase "+BC.phase(m)+" • "+(app.g.hunt?"Auto ativo":"Manual");
+      $("hunt-mode").textContent="Desistir da prova";
+      $("hunt-mode").disabled=false;
+    }
+    if($("boss-dialog").open)updateBossList();
     var needXp = 100 + (c.level - 8)*35;
     $("xp-bar").style.width = pct((c.xp||0)/needXp);
     $("xp-label").textContent = "XP " + (c.xp||0) + "/" + needXp;
@@ -922,6 +973,7 @@
       log(app.g.elemental.auto?"Jutsus automáticos ligados durante a caça.":"Jutsus automáticos desligados.");
     });
     $("destination").addEventListener("change", function () {
+      if(BC.active(app.g)){this.selectedIndex=0;return;}
       var option = this.options[this.selectedIndex];
       if (option && option.visit) {
         if (option.visit()) {
@@ -937,6 +989,7 @@
       this.blur();
     });
     $("floor").addEventListener("change", function () {
+      if(BC.active(app.g)){this.value=app.g.world.floorId;return;}
       GC.setHunt(app.g, false);
       travel(this.value);
       this.blur();
@@ -1011,7 +1064,9 @@
     $("btn-use").addEventListener("click",function(){if(window.Gear.use(app.g,app.selected)) afterGear("Item usado.");else log("Vida cheia ou item indisponível.");});
     $("btn-sell").addEventListener("click",function(){var n=window.Gear.sell(app.g,app.selected);if(n)afterGear("Venda: +"+n+" ouro.");});
     $("btn-potion").addEventListener("click",function(){if(window.Gear.buyPotion(app.g))afterGear("Poção comprada.");else log("Ouro insuficiente ou mochila cheia.");});
-    $("hunt-mode").addEventListener("click",function(){app.g.resource=null;renderGame();autosave();});
+    $("hunt-mode").addEventListener("click",function(){if(BC.active(app.g)){GC.exitBoss(app.g).forEach(handleEvent);}else app.g.resource=null;renderGame();autosave();});
+    $("btn-bosses").addEventListener("click",openBossList);
+    $("boss-close").addEventListener("click",function(){$("boss-dialog").close();});
     $("offline-close").addEventListener("click",function(){$("offline-dialog").close();});
 
     $("btn-hunt").addEventListener("click", toggleHunt);
@@ -1049,7 +1104,7 @@
   };
 
   function onKey(e) {
-    if (!isVisible("screen-map")) return;
+    if (!isVisible("screen-map")||$("boss-dialog").open) return;
     if (e.target && /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
 
     if (MOVES[e.key]) {

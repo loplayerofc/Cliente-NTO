@@ -1,8 +1,8 @@
 // Um slot por origem. O espelho síncrono cobre o fechamento antes do commit do IndexedDB.
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./elemental.js"));
-  else root.IdleProgress = factory(root.Elemental);
-})(typeof self !== "undefined" ? self : this, function (EL) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./elemental.js"),require("./boss-core.js"));
+  else root.IdleProgress = factory(root.Elemental,root.BossCore);
+})(typeof self !== "undefined" ? self : this, function (EL, BC) {
   "use strict";
 
   var KEY = "narutibia.idle.v1";
@@ -10,7 +10,7 @@
     "nextMoveAt", "nextSpawnAt", "nextRegenAt", "skillReadyAt", "buffPending"];
 
   function snapshot(g) {
-    var w = g.world;
+    var w = g.adventureWorld || g.world;
     var data = { version: 1, time: Date.now(), character: g.character, inv: g.inv,
       floor: w.floorId, resource:g.resource || null, positions: {}, game: {} };
     Object.keys(w.floors).forEach(function (id) {
@@ -18,6 +18,7 @@
     });
     fields.forEach(function (key) { data.game[key] = g[key]; });
     data.game.elemental = g.elemental;
+    if(BC&&g.boss)data.game.boss=BC.snapshot(g);
     if (g.wonsr) {
       data.cooldown = {};
       Object.keys(g.wonsr.cooldown).forEach(function (key) {
@@ -69,6 +70,7 @@
       }
     });
     if (Object.prototype.hasOwnProperty.call(w.floors, s.floor)) WC.changeFloor(w, s.floor);
+    if(BC)BC.restore(g,s.game.boss);
   }
 
   var db;

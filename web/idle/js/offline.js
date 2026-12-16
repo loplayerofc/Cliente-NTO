@@ -14,7 +14,7 @@
     var total=Math.max(0,Math.min(MAX_MS,Number(elapsed)||0));
     var start={gold:g.inv.gold,kills:g.kills,deaths:g.deaths,etapas:g.character.tree.counters.etapas,level:g.character.level};
     var done=0,items=0;
-    if(!g.hunt)total=0;
+    if(!g.hunt||(g.boss&&g.boss.active))total=0;
     while(done<total){
       var wall=Date.now();
       do{

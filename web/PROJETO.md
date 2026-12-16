@@ -26,7 +26,7 @@ O jogo é um RPG idle de navegador centrado em um ninja personalizável. A persp
 
 - `web/idle/js/affinity.js` define as cinco naturezas, escolhas e bônus iniciais.
 - `create-ui.js` e `personagem-*.js` cuidam da criação e da prévia.
-- `game-core.js`, `combat-core.js`, `idle-engine.js` executam a lógica sem DOM.
+- `game-core.js`, `combat-core.js`, `idle-engine.js`, `boss-core.js` executam a lógica sem DOM.
 - `wonsr.js`, `world-core.js`, `map-core.js` adaptam dados do mundo.
 - `map-view.js` desenha o mapa e efeitos; `app.js` liga UI à partida.
 - `progress.js` guarda a partida; o rascunho de aparência é separado.
@@ -75,11 +75,11 @@ As [capturas da CI](https://github.com/loplayerofc/Cliente-NTO/actions/runs/4966
 | Passagens entre pisos | Subconjunto com flags e destino caminhável concluído; 26 candidatos rejeitados conservadoramente; teleporte/portas com estado dependem de dados disponíveis. |
 | Mundo visual | **V5 validada:** materiais, arquitetura e objetos de arte própria por metadados; capturas reais de depot, caça e celular. Ainda há chão/objetos sem categoria e barreiras genéricas; refinar leitura de ambientes e passagens conforme dados confiáveis, sem copiar atlas. |
 | Entidades | **V6 validada em lógica e Chromium:** arte original, quatro direções, passos/golpes e customização consistente. Refinar tipos sem descrição específica. |
-| Jutsus e chefes | **V7 validada em lógica e Chromium:** cinco efeitos, recargas, modo automático opt-in e save compatível; **chefes pendentes** com mecânicas/recompensas próprias. |
+| Jutsus e chefes | **V7 validada em lógica e Chromium:** cinco efeitos, recargas, modo automático opt-in e save compatível; **V8 implementada e verificada em lógica:** três chefes originais com fases, marcas, selos e save; validação em Chromium pendente. |
 | Idle / balanceamento longo | **Pendente:** curvas de ganho por sessão e rank, riscos, drops e ouro, regiões adicionais com dados reais. |
 | Testes finais | **Pendente:** repetir integração com todas as entregas, físico/Edge quando disponível, verificar estabilidade longa e abrir pacote jogável gerado sem publicação externa. |
 
-A beta não está concluída. A V5 avançou a arte sem dependência de PNGs ausentes; a V6 valida sprites próprios e animações direcionais em Chromium; a V7 valida o combate elemental; a próxima etapa são chefes originais. Não confundir as passagens verificadas com a conclusão de toda a arte do mapa.
+A beta não está concluída. A V5 avançou a arte sem dependência de PNGs ausentes; a V6 valida sprites próprios e animações direcionais em Chromium; a V7 valida o combate elemental; a V8 adiciona provas de chefe e aguarda aceite em navegador; a próxima etapa é balanceamento longo e acabamento. Não confundir as passagens verificadas com a conclusão de toda a arte do mapa.
 
 
 ## Entrega V5 — materiais e arquitetura originais
@@ -115,3 +115,20 @@ A beta não está concluída. A V5 avançou a arte sem dependência de PNGs ause
 
 - **Validação real (commit `a47c2006cd91b8e6036a5be9dd20d65b39df5b3e`):** [workflow 49707245439](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49707245439) concluído com sucesso. 186/186 testes Node, reprodução das 696 passagens e catálogo de arte. Chromium desktop 1440×900 usou Pulso Estático com B após viagem real ao Mouse Z8; celular emulado 390×844 com toque usou Fonte Serena após preparação de HP perdido. Asserções verificaram recarga visível, efeito em canvas, cura, disponibilidade por maestria, preferência automática restaurada ao recarregar, ausência de sobreposição móvel, navegação, caça, save e HTML portátil via `file://` sem HTTP. Não houve teste em aparelho físico/Edge.
 - **Capturas revisadas:** [efeitos originais, jutsu desktop e celular](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49707245439/artifacts/16958207416). A fileira de elementos mostra os cinco estados e recargas sem ocupar o centro do mapa; raio e cura foram capturados em uso real. A folha de efeitos confirma desenho distinto de cada elemento. A arte é ainda compacta e os jutsus de dano são de alcance adjacente; expansão/balanceamento será avaliado junto aos chefes. A beta não está concluída.
+
+## Entrega V8 — provas de chefe
+
+Três adversários de design próprio, sem alterar os spawns da WONSR nem adicionar classes. O botão ◆ Provas de chefes no HUD abre uma lista de desafios, níveis, prêmios e registros de vitória. A prova usa uma instância de 7×7 tiles caminháveis do piso real (49 células verificadas em cada recorte); mantém a posição, os monstros, NPCs, missões e recurso do mundo normal em memória. Ao sair, volta ao ponto de origem com caça pausada. Não se trata de chefes ou arenas originais da WONSR.
+
+| Prova | Nível | Recorte WONSR | Ataque sinalizado | Primeiro prêmio | Repetição |
+|---|---:|---|---|---|---|
+| Guardião do Granito | 8 | Z8 (2095,2056) | Impacto sísmico, quadrado 3×3 | 75 ouro, 50 XP, Selo de Granito | 20 ouro, 5 min |
+| Fera da Brasa | 15 | Z6 (2113,2131) | Cruz incandescente, cruz de raio 2 | 160 ouro, 120 XP, Selo de Brasa | 45 ouro, 8 min |
+| Vigia da Tempestade | 25 | Z5 (2185,2117) | Ruptura elétrica, diagonais de raio 2 | 360 ouro, 240 XP, Selo de Tempestade | 90 ouro, 12 min |
+
+- Os recortes partem de coordenadas com spawns reais Mouse, Boxer e Master Shinobi, sem modificar seus dados. Na fase 2 (50% de HP) o aviso fica 300 ms mais curto, os intervalos diminuem e o especial causa 25% mais dano. H liga combate e esquiva automáticos; no modo manual o jogador usa movimento e jutsus para evitar as áreas marcadas. A desistência ou derrota tem recarga de 30 s. Recargas seguem o relógio do jogo.
+- O selo é um troféu persistente no registro de provas, não um item de mochila; só é concedido pela primeira vitória. XP vale também em repetições. A prova não concede progresso de missão, não gera loot normal nem altera a tabela de renascimento. O dano especial respeita escudo e defesa.
+- O save v1 recebe o campo opcional `game.boss` (registro, melhor tempo, recarga, posição/HP do chefe e aviso ativo). O save continua guardando o mundo normal e o recurso de caça. Reabrir retoma a luta em modo manual, sem recuperação offline de chefe; a prova inválida é descartada sem apagar o progresso normal. A arte de golem, fera e vigia é procedural original em quatro direções; borda da arena e áreas perigosas são desenhadas em canvas.
+- **Aceite de lógica pré-commit:** 195 testes Node, incluindo 9 novos para acesso, todos os recortes, isolamento, recompensa, recarga, fase, esquiva, derrota, save legado e retorno de prova, mais cobertura estendida de sprites. Reprodução das passagens e do catálogo sem diff; HTML portátil de 3,4 MB gerado. O Chromium local não possui executável funcional; o teste de navegador rodará na CI, cobrindo desktop (vitória, reload, selo), toque (desistência), marcações em canvas e arquivo portátil. A validação em navegador permanece pendente até resultado real.
+- **Prévia de balanceamento:** sem equipamento, Aluno no nível de acesso e jutsus em auto, 9 simulações (três pares de afinidades): Granito 9,2–15,8 s; Brasa 16,4–29,2 s; Tempestade 20,9–33,9 s. Todas venceram e evitaram os especiais. São parâmetros preliminares para a próxima etapa, não a curva final da beta.
+- **Próximo aceite:** balanceamento longo por rank, regiões/espécies, sessões idle, economia e risco dos chefes; refinar legibilidade/arte residual de mapa e completar regressões em navegador e pacote jogável. A beta continua incompleta; não publicar externamente.

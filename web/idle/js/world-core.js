@@ -89,7 +89,7 @@
   }
 
   function changeFloor(world, id) {
-    if (!world || !world.floors || id === world.floorId) return false;
+    if (!world || world.bounds || !world.floors || id === world.floorId) return false;
 
     var target = world.floors[id];
     if (!target || !MC.isWalkable(target.region, target.player.x, target.player.y)) return false;
@@ -219,7 +219,11 @@
     return false;
   }
 
+  function inArena(world,x,y){
+    var b=world.bounds;return !b||(x>=b.x-3&&x<=b.x+3&&y>=b.y-3&&y<=b.y+3);
+  }
   function canEnter(world, x, y, ent) {
+    if(!inArena(world,x,y))return false;
     if (!MC.isWalkable(world.region, x, y) || occupied(world, x, y)) return false;
     // Entidades com home são monstros; não podem invadir o perímetro seguro.
     if (ent && ent.home && isSafeZone(world, x, y)) return false;
@@ -257,7 +261,7 @@
         var ny = cur.y + dy;
         var key = nx + "," + ny;
         if (seen[key]) continue;
-if (!MC.canStep(world.region, cur.x, cur.y, nx, ny)) continue;
+if (!inArena(world,nx,ny)||!MC.canStep(world.region, cur.x, cur.y, nx, ny)) continue;
 
 var isGoal = nx === tx && ny === ty;
 if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
@@ -368,6 +372,7 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
     occupied: occupied,
     canEnter: canEnter,
     moveBy: moveBy,
+    inArena:inArena,
     nextStep: nextStep,
     pursue: pursue,
     nearestMonster: nearestMonster,

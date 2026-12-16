@@ -58,6 +58,9 @@
   }
   function creatureAppearance(id,npc){
     var name=String(id||"").replace(/^wonsr:/,"").toLowerCase(),n=hash(name),kind="human";
+    if(!npc&&name==="boss:granito")return {kind:"golem",color:"#927d68",light:"#e2cfa5",dark:"#544d46",glow:"#e8bc69"};
+    if(!npc&&name==="boss:brasa")return {kind:"ember",color:"#a45736",light:"#ffc66e",dark:"#632831",glow:"#ffb758"};
+    if(!npc&&name==="boss:tempestade")return {kind:"storm",color:"#596492",light:"#afcbeb",dark:"#303954",glow:"#ceeeff"};
     if(!npc){
       if(/mouse/.test(name))kind="mouse";
       else if(/wolf/.test(name))kind="wolf";
@@ -193,7 +196,43 @@
       if(!back){r(hx+headW-4,hy+4,2,2,"#f6d28c");if(!side)r(hx+2,hy+4,2,2,"#f6d28c");
         block(side?hx+headW-3:hx+2,hy+headH-4,side?5:headW-4,4,a.light);r(side?hx+headW: hx+Math.floor(headW/2)-1,hy+headH-3,2,2,INK);}
     }
-    if(a.kind==="human"||a.kind==="mutant")human();else animal();
+    function bossArt(){
+      var cx=24+(side?lunge:0),t=4+bob;
+      r(5,42,38,4,"#18252a85");
+      if(a.kind==="golem"){
+        block(cx-12,31+Math.min(0,stride),11,13,a.dark,a.light);
+        block(cx+2,31+Math.min(0,-stride),11,13,a.dark,a.light);
+        block(cx-16,t+12,32,20,a.color,a.light);
+        block(cx-20,t+15,9,14,a.dark,a.light);
+        block(cx+11,t+14-(attack?4:0),10,16,a.color,a.light);
+        block(cx-9,t+2,18,14,a.dark,a.light);
+        r(cx-6,t+6,12,2,a.light);
+        if(!back){r(cx+(side?2:-5),t+10,3,2,a.glow);if(!side)r(cx+3,t+10,3,2,a.glow);}
+        block(cx-5,t+18,10,9,a.dark,a.light);r(cx-2,t+20,4,4,a.glow);
+        r(cx-13,t+21,5,1,a.dark);r(cx+9,t+26,5,1,a.dark);
+      }else if(a.kind==="ember"){
+        block(cx-14,25,27,13,a.color,a.light);
+        block(cx-12,35+Math.min(0,stride),8,9,a.dark,a.light);
+        block(cx+5,35+Math.min(0,-stride),8,9,a.dark,a.light);
+        r(cx-18,22,6,14,a.dark);r(cx-19,18,4,7,a.glow);
+        var hx=side?cx+1:cx-9,hy=15-bob;
+        block(hx-3,hy-3,23,19,a.dark,a.light);
+        for(var i=0;i<5;i++)r(hx-2+i*4,hy-5-(i%2)*3,3,8,a.glow);
+        block(hx,hy,17,14,a.color,a.light);
+        if(!back){r(hx+3,hy+4,3,2,a.glow);if(!side)r(hx+11,hy+4,3,2,a.glow);block(hx+5,hy+8,10,6,a.dark,a.light);}
+      }else{
+        block(cx-9,t+4,18,14,a.dark,a.light);
+        block(cx-15,t+17,30,14,a.color,a.light);
+        block(cx-8,t+27,16,9,a.dark,a.light);
+        r(cx-6,t+35,12,3,a.glow);r(cx-3,t+38,6,3,a.light);
+        block(cx-20,t+20,8,13,a.dark,a.light);
+        block(cx+12,t+18-(attack?4:0),8,13,a.dark,a.light);
+        r(cx-2,t+19,4,8,a.glow);r(cx-5,t+22,10,2,a.glow);
+        if(!back){r(cx-6+(side?6:0),t+10,side?5:12,2,a.glow);}
+        r(cx-10,t+1,4,8,a.light);r(cx+6,t+1,4,8,a.light);
+      }
+    }
+    if(a.glow)bossArt();else if(a.kind==="human"||a.kind==="mutant")human();else animal();
   }
   return {directions:DIRECTIONS,direction:direction,poseAt:poseAt,createMotion:createMotion,
     playerAppearance:playerAppearance,creatureAppearance:creatureAppearance,draw:draw};

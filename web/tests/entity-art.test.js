@@ -10,7 +10,7 @@ function raster(look,direction="south",action="idle",frame=0){
  return calls;
 }
 test("cada sprite dos spawns e do ninja cabe no quadro em direções e ações",()=>{
- const looks=[...new Map(spawns.map(r=>[r[0]+r[1],EA.creatureAppearance(r[1],r[0]==="npc")])).values(),
+ const looks=[...["boss:granito","boss:brasa","boss:tempestade"].map(id=>EA.creatureAppearance(id,false)),...new Map(spawns.map(r=>[r[0]+r[1],EA.creatureAppearance(r[1],r[0]==="npc")])).values(),
   ...Object.keys(catalog.corpos).flatMap(rank=>catalog.cabelos.map(h=>EA.playerAppearance({...defaultChar,rank,hairStyle:h.id,addons:[1,2]},catalog)))];
  for(const look of looks)for(const dir of EA.directions)for(const action of ["idle","walk","attack"])for(const frame of [0,1,2]){
   for(const [x,y,w,h] of raster(look,dir,action,frame))assert.ok([x,y,w,h].every(Number.isInteger)&&w>0&&h>0&&x>=0&&y>=0&&x+w<=48&&y+h<=48,JSON.stringify({look,dir,action,frame,x,y,w,h}));

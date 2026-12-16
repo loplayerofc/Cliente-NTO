@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main><dialog id="offline-dialog"><h2>Enquanto você esteve fora</h2><p id="offline-text"></p><button id="offline-close">Continuar</button></dialog>
+  <main><dialog id="boss-dialog"><h2>Provas ninja</h2><p>Entre em uma arena no mapa WONSR, evite as marcas de ataque e conquiste selos únicos. H ativa combate e esquiva automáticos.</p><div id="boss-list"></div><button id="boss-close">Fechar</button></dialog><dialog id="offline-dialog"><h2>Enquanto você esteve fora</h2><p id="offline-text"></p><button id="offline-close">Continuar</button></dialog>
     <p id="save-warning" role="alert" hidden></p>
     <p class="banner">Versão teste (alpha) • salvamento local automático • dados e visuais são provisórios</p>
 
@@ -182,7 +182,7 @@
         <div class="hud-toolbar">
           <button id="btn-inv-toggle" class="hud-btn" title="Mochila" aria-controls="hud-inv" aria-expanded="true"><img src="assets/tibia/topbuttons/inventory.png" alt="Mochila"></button>
           <button id="btn-game-tree" class="hud-btn" title="Árvore shuriken"><img src="assets/tibia/topbuttons/spelllist.png" alt="Árvore"></button>
-          <button class="hud-btn" title="Missões (em breve)" disabled><img src="assets/tibia/topbuttons/questlog.png" alt="Missões"></button>
+          <button class="hud-btn" id="btn-bosses" title="Provas de chefes" aria-label="Provas de chefes">◆</button>
           <button id="btn-zoom-in" class="hud-btn" title="Aproximar"><img src="assets/tibia/topbuttons/zoomin.png" alt="Aproximar"></button>
           <button id="btn-zoom-out" class="hud-btn" title="Afastar"><img src="assets/tibia/topbuttons/zoomout.png" alt="Afastar"></button>
           <button id="btn-map-back" class="hud-btn" title="Sair para o painel"><img src="assets/tibia/topbuttons/logout.png" alt="Sair"></button>
@@ -248,6 +248,7 @@
   <script src="js/gear.js"></script>
   <script src="js/offline.js"></script>
   <script src="js/elemental.js"></script>
+  <script src="js/boss-core.js"></script>
   <script src="js/game-core.js"></script>
   <script src="js/personagem-core.js"></script>
   <script src="js/personagem-render.js"></script>

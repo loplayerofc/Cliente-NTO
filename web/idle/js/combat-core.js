@@ -25,6 +25,20 @@
     samurai: { name: "Samurai",      hp: 80, atk: 5, cooldownMs: 1400, sight: 7, color: "#a33b3b" }
   };
 
+  // Provas originais, isoladas em recortes 7×7 andáveis da WONSR.
+  // Não entram na lista de espécies para spawns comuns.
+  var BOSSES = {
+    "boss:granito": {name:"Guardião do Granito", trophy:"Selo de Granito", level:8, hp:126, atk:4, cooldownMs:1500, sight:8,
+      floor:"z8", x:2095,y:2056, color:"#d3b88a", pattern:"square", special:"Impacto sísmico", specialDamage:18, interval:5200, warn:1500,
+      reward:75,repeat:20,xp:50,retry:300000,art:"golem"},
+    "boss:brasa": {name:"Fera da Brasa", trophy:"Selo de Brasa", level:15, hp:260, atk:7, cooldownMs:1400,sight:8,
+      floor:"z6", x:2113,y:2131,color:"#ef9259",pattern:"cross",special:"Cruz incandescente",specialDamage:27,interval:4700,warn:1450,
+      reward:160,repeat:45,xp:120,retry:480000,art:"ember"},
+    "boss:tempestade": {name:"Vigia da Tempestade", trophy:"Selo de Tempestade", level:25,hp:420,atk:10,cooldownMs:1250,sight:8,
+      floor:"z5",x:2185,y:2117,color:"#a9b7ff",pattern:"diagonal",special:"Ruptura elétrica",specialDamage:38,interval:4200,warn:1350,
+      reward:360,repeat:90,xp:240,retry:720000,art:"storm"}
+  };
+
   // PLACEHOLDER: atributos do jogador. Cada rank soma o bônus abaixo.
   var PLAYER = {
     hpBase: 150,
@@ -41,6 +55,7 @@
 
   // As espécies sem ficha de combate própria usam os atributos idle do Boxer.
   function monsterDef(id) {
+    if(Object.prototype.hasOwnProperty.call(BOSSES,id))return BOSSES[id];
     if (typeof id === "string" && id.indexOf("wonsr:") === 0) {
       return Object.assign({}, MONSTERS.boxer, { name: id.slice(6) });
     }
@@ -108,6 +123,7 @@
 
   return {
     MONSTERS: MONSTERS,
+    BOSSES:BOSSES,
     PLAYER: PLAYER,
     monsterDef: monsterDef,
     playerStats: playerStats,

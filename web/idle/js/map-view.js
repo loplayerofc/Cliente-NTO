@@ -6,11 +6,11 @@
  * Entidades originais usam a mesma ordenação de profundidade dos objetos. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"), require("./entity-art.js"), require("./elemental.js"), require("./element-fx.js"));
+    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"), require("./entity-art.js"), require("./elemental.js"), require("./element-fx.js"),require("./boss-core.js"));
   } else {
-    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt, root.EntityArt, root.Elemental, root.ElementFX);
+    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt, root.EntityArt, root.Elemental, root.ElementFX, root.BossCore);
   }
-})(typeof self !== "undefined" ? self : this, function (MC, CC, WA, EA, EL, FX) {
+})(typeof self !== "undefined" ? self : this, function (MC, CC, WA, EA, EL, FX, BC) {
   "use strict";
 
   var TILE_DEFAULT = 32;   // 1 tile = 32 px (escala 1:1 da arte de tile)
@@ -174,7 +174,7 @@
     var pers = null, motion = EA.createMotion();
     var lastEntities = {player:null, monsters:[], npcs:[]}, portraitCache = null;
     function drawActor(ctx, appearance, pose, cx, cy, T) {
-      var size=T*1.5;
+      var size=T*(appearance.glow?2.0:1.5);
       EA.draw(ctx,appearance,pose,Math.round(cx-size/2),Math.round(cy+T/2-size*44/48),size);
     }
 
@@ -184,7 +184,7 @@
       var py = function (y) { return (y - top) * T + T / 2; };
       var commands = (objects || []).slice();
       var sequence = commands.length;
-      var now=performance.now();motion.reset(game.world.floorId);
+      var now=performance.now();motion.reset(game.world);
       lastEntities={player:null,monsters:[],npcs:[]};
 
       game.world.npcs.forEach(function (n) {
@@ -215,11 +215,12 @@
           var pose=motion.pose(entity,now), appearance=EA.creatureAppearance(npc?entity.name:entity.id,npc);
           drawActor(ctx,appearance,pose,cx,cy,T);
           lastEntities[npc?"npcs":"monsters"].push({id:entity.id,kind:appearance.kind,pose:pose});
-          label(ctx,def.name,cx,cy-T*1.05,npc?"#f6d55c":"#ffd4bb");
+          var offset=appearance.glow?1.5:1.05;
+          label(ctx,def.name,cx,cy-T*offset,npc?"#f6d55c":"#ffd4bb");
           if(!npc){
             var bw=T*.72;
-            ctx.fillStyle="#321e20";ctx.fillRect(cx-bw/2,cy-T*.99,bw,3);
-            ctx.fillStyle="#80d9a2";ctx.fillRect(cx-bw/2,cy-T*.99,bw*Math.max(0,Math.min(1,entity.hp/entity.hpMax)),3);
+            ctx.fillStyle="#321e20";ctx.fillRect(cx-bw/2,cy-T*(offset-.06),bw,3);
+            ctx.fillStyle="#80d9a2";ctx.fillRect(cx-bw/2,cy-T*(offset-.06),bw*Math.max(0,Math.min(1,entity.hp/entity.hpMax)),3);
           }
           return;
         }
@@ -281,7 +282,30 @@
       ctx.restore();
     }
 
+    var arenaStats=null,previousWorld=null,previousFloor=null;
+    function drawArena(game,T,left,top){
+      arenaStats=null;
+      var a=BC&&BC.active(game);if(!a)return;
+      var ctx=st.ctx,b=game.world.bounds,x=(b.x-3-left)*T,y=(b.y-3-top)*T,w=7*T,c=st.canvas;
+      ctx.fillStyle="rgba(8,13,20,.68)";
+      ctx.fillRect(0,0,c.width,Math.max(0,y));ctx.fillRect(0,y+w,c.width,Math.max(0,c.height-y-w));
+      ctx.fillRect(0,y,Math.max(0,x),w);ctx.fillRect(x+w,y,Math.max(0,c.width-x-w),w);
+      ctx.strokeStyle=BC.defs[a.id].color;ctx.lineWidth=3;ctx.strokeRect(x+1,y+1,w-2,w-2);
+      var tiles=BC.warningTiles(game);
+      tiles.forEach(function(p){
+        var px=(p.x-left)*T,py=(p.y-top)*T;
+        ctx.fillStyle=a.warning.phase===2?"rgba(246,82,52,.62)":"rgba(231,139,55,.55)";
+        ctx.fillRect(px+1,py+1,T-2,T-2);
+        ctx.strokeStyle="#ffe098";ctx.lineWidth=2;ctx.strokeRect(px+2,py+2,T-4,T-4);
+        ctx.fillStyle="#ffe098";ctx.fillRect(px+T/2-1,py+T/2-5,3,7);ctx.fillRect(px+T/2-1,py+T/2+4,3,3);
+      });
+      arenaStats={id:a.id,tiles:tiles,phase:BC.phase(BC.boss(game))};
+    }
     function drawMain(game) {
+      if(previousWorld!==game.world||previousFloor!==game.world.floorId){
+        previousWorld=game.world;previousFloor=game.world.floorId;hits=[];effects=[];
+        motion.reset(null);motion.reset(game.world);
+      }
       fit(st.canvas);
       var c = st.canvas;
       var ctx = st.ctx;
@@ -295,6 +319,7 @@
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
       var objectCommands = drawTiles(game, T, cols, rows, left, top);
+      drawArena(game,T,left,top);
       drawEntities(game, T, left, top, objectCommands);
       drawPassages(game,T,cols,rows,left,top);
       drawEffects(game,T,left,top);
@@ -363,7 +388,7 @@
           var time=performance.now(),f=ev.floor||floor,color=EL.definitions[ev.element].color;
           var targets=ev.targets&&ev.targets.length?ev.targets:[{x:ev.x,y:ev.y}];
           if(world&&f===world.floorId&&ev.targets&&ev.targets.length){
-            motion.reset(f);motion.attack(world.player,targets[0].x,targets[0].y,time);
+            motion.reset(world);motion.attack(world.player,targets[0].x,targets[0].y,time);
           }
           targets.forEach(function(v){
             effects.push({element:ev.element,x:v.x,y:v.y,time:time,floor:f});
@@ -372,7 +397,7 @@
           effects=effects.slice(-24);hits=hits.slice(-32);return;
         }
         if(world&&(!ev.floor||ev.floor===world.floorId)){
-          motion.reset(world.floorId);
+          motion.reset(world);
           if(ev.type==="golpe")motion.attack(world.player,ev.x,ev.y,performance.now());
           else if(ev.type==="dano"){
             var attacker=world.monsters.find(function(m){return m.x===ev.attackerX&&m.y===ev.attackerY;});
@@ -395,6 +420,7 @@
         return st.tile;
       },
       tile: function () { return st.tile; },
+      arenaStats: function(){return arenaStats;},
       artStats: function () { return JSON.parse(JSON.stringify(lastArt)); },
       entityStats: function () { return JSON.parse(JSON.stringify(lastEntities)); },
       effectStats: function () {return effects.map(function(e){return {element:e.element,floor:e.floor,x:e.x,y:e.y};});}

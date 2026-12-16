@@ -21,10 +21,14 @@ python3 -m http.server 8090 --directory web/idle
 # abra http://localhost:8090
 ```
 
+Acesse **◆ Provas de chefes** no HUD para desafiar três adversários próprios, desbloqueados nos níveis 8, 15 e 25. H alterna combate/esquiva automática; a prova retorna ao local anterior ao terminar. Os selos, cooldowns e progresso são salvos localmente. Veja critérios e pendências em [PROJETO.md](PROJETO.md).
+
+Para gerar uma cópia portátil local: `python3 web/tools/build_portable.py Narutibia-Idle.html`.
+
 ## Testes
 
 ```bash
-node --test web/tests/shinobi-system.test.js web/tests/idle-engine.test.js
+node --test web/tests/*.test.js
 ```
 
 ## Publicar

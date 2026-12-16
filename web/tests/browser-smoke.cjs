@@ -59,6 +59,50 @@ async function checkWalk(page,touch=false){
    return w.player.x===s.x&&w.player.y===s.y&&p?.direction===s.dir&&p.action==="walk";
  },step,{timeout:2000});
 }
+async function challenge(page,touch=false){
+ const act=async locator=>touch?locator.tap():locator.click();
+ const returnTo=await page.evaluate(()=>{const g=NarutibiaApp.state.g;return {floor:g.world.floorId,player:{...g.world.player},gold:g.inv.gold};});
+ await act(page.locator("#btn-bosses"));
+ await page.locator("#boss-dialog").waitFor({state:"visible"});
+ const choices=page.locator("#boss-list button");
+ assert.equal(await choices.count(),3);
+ assert.equal(await choices.nth(0).isEnabled(),true);
+ assert.equal(await choices.nth(1).isDisabled(),true);
+ assert.equal(await choices.nth(2).isDisabled(),true);
+ await page.screenshot({path:touch?"boss-list-mobile.png":"boss-list-desktop.png"});
+ await act(choices.nth(0));
+ await page.waitForFunction(()=>BossCore.active(NarutibiaApp.state.g)?.id==="boss:granito");
+ assert.equal(await page.locator("#destination").isDisabled(),true);
+ assert.equal(await page.locator("#floor").inputValue(),"z8");
+ assert.equal(await page.locator("#floor").isDisabled(),true);
+ // Ative por teclado ou toque; a IA precisa andar, lutar e esquivar.
+ if(touch)await act(page.locator("#btn-hunt"));else await page.keyboard.press("h");
+ await page.waitForFunction(()=>NarutibiaApp.state.view.arenaStats()?.tiles.length>0,null,{timeout:10000});
+ await page.screenshot({path:touch?"boss-mobile.png":"boss-desktop.png"});
+ if(touch){
+   await act(page.locator("#hunt-mode"));
+   assert.equal(await page.evaluate(()=>BossCore.active(NarutibiaApp.state.g)),null);
+ }else{
+   // Save real antes de recarregar; reload nunca deve simular a prova offline.
+   await page.evaluate(()=>{window.dispatchEvent(new Event("pagehide"));});
+   await page.reload();
+   await page.locator("#screen-map").waitFor({state:"visible"});
+   assert.equal(await page.evaluate(()=>BossCore.active(NarutibiaApp.state.g)?.id),"boss:granito");
+   assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.hunt),false);
+   await page.keyboard.press("h");
+   await page.waitForFunction(()=>!BossCore.active(NarutibiaApp.state.g),null,{timeout:90000});
+   assert.equal(await page.evaluate(()=>BossCore.record(NarutibiaApp.state.g,"boss:granito").wins),1);
+   assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gold),returnTo.gold+75);
+   await act(page.locator("#btn-bosses"));
+   assert.ok((await page.locator("#boss-list").textContent()).includes("✓ Selo de Granito"));
+   assert.equal(await page.locator("#boss-list button").first().isDisabled(),true);
+   await act(page.locator("#boss-close"));
+ }
+ assert.equal(await page.locator("#floor").inputValue(),returnTo.floor);
+ assert.equal(await page.locator("#destination").isDisabled(),false);
+ assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),returnTo.player);
+ console.log("Prova "+(touch?"toque e desistência":"teclado, marcador, recarga do save, vitória e selo")+": OK");
+}
 async function checkElementBar(page,unlocked){
  const bar=page.locator("#elemental-bar");
  await bar.locator("button").first().waitFor();
@@ -130,6 +174,7 @@ async function captureActors(page){
   await captureActors(page);
   await checkWalk(page);
   await page.screenshot({path:"depot-desktop.png"});
+  await challenge(page);
   const edge=await stagePassage(page);
   await page.keyboard.press(edge.key);
   await checkPassage(page,edge);
@@ -137,6 +182,7 @@ async function captureActors(page){
   await page.reload();
   await page.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(page,edge);
+  const killsBeforeHunt=await page.evaluate(()=>NarutibiaApp.state.g.kills);
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
   assert.equal(await page.locator("#floor").inputValue(),"z8");
@@ -152,7 +198,7 @@ async function captureActors(page){
   await page.locator("#btn-hunt").click();
   await page.waitForFunction(()=>NarutibiaApp.state.view.entityStats().player?.action==="attack",{},{timeout:30000});
   await page.screenshot({path:"attack-desktop.png"});
-  await page.waitForFunction(()=>NarutibiaApp.state.g.kills>0,{},{timeout:30000});
+  await page.waitForFunction(n=>NarutibiaApp.state.g.kills>n,killsBeforeHunt,{timeout:30000});
   const before=await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.inv.gold=200;
     return {name:g.character.name,kills:g.kills}});
   await page.waitForTimeout(5500);
@@ -205,6 +251,7 @@ async function captureActors(page){
   await phone.screenshot({path:"inventory-mobile.png"});
   await phone.locator("#btn-inv-close").tap();
   assert.equal(await phone.locator("#hud-inv").isVisible(),false);
+  await challenge(phone,true);
   const touchEdge=await stagePassage(phone);
   await phone.locator("#"+touchEdge.id).tap();
   await checkPassage(phone,touchEdge);
@@ -232,6 +279,11 @@ async function captureActors(page){
    await local.locator("#elemental-auto").click();
    await checkWalk(local);
    await local.screenshot({path:"portable-depot.png"});
+   await local.locator("#btn-bosses").click();
+   assert.equal(await local.locator("#boss-list button").first().isEnabled(),true);
+   await local.locator("#boss-list button").first().click();
+   await local.waitForFunction(()=>NarutibiaApp.state.view.arenaStats()?.id==="boss:granito");
+   await local.locator("#hunt-mode").click();
    await local.reload();
    await local.locator("#screen-map").waitFor({state:"visible"});
    assert.equal(await local.locator("#game-name").textContent(),"Ninja Portatil");

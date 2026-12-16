@@ -14,13 +14,13 @@
       require("./idle-engine.js"),
       require("./inventory-core.js"),
       require("./drop-core.js"),
-      require("./map-core.js"), require("./gear.js"), require("./elemental.js")
+      require("./map-core.js"), require("./gear.js"), require("./elemental.js"), require("./boss-core.js")
     );
   } else {
     root.GameCore = factory(root.ShinobiSystem, root.CombatCore, root.WorldCore,
-      root.IdleEngine, root.InventoryCore, root.DropCore, root.MapCore, root.Gear, root.Elemental);
+      root.IdleEngine, root.InventoryCore, root.DropCore, root.MapCore, root.Gear, root.Elemental, root.BossCore);
   }
-})(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC, Gear, EL) {
+})(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC, Gear, EL, BC) {
   "use strict";
 
   // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
@@ -60,6 +60,7 @@
       skillReadyAt: {},
       buffPending: false,
       elemental: EL.create(),
+      boss: BC.create(),
       kills: 0,
       deaths: 0
     };
@@ -177,18 +178,27 @@
     return out;
   }
 
+  function addXp(g, amount) {
+    var events=[], c=g.character;
+    c.xp=(c.xp||0)+amount;
+    while(c.xp>=100+(c.level-8)*35){
+      c.xp-=100+(c.level-8)*35;c.level++;
+      events.push({type:"level",level:c.level});
+    }
+    return events;
+  }
   function kill(g, m) {
+    if (BC.active(g)) {
+      var result=BC.finish(g,"win"), reward=result[0];
+      g.kills++;
+      IC.addGold(g.inv,reward.gold);
+      return result.concat(addXp(g,reward.xp));
+    }
     var events = [{ type: "morte_monstro", monster: m.id, name: CC.monsterDef(m.id).name }];
     if (g.wonsr && m.origin !== undefined) g.wonsr.cooldown[m.origin] = g.now + m.respawnMs;
     WC.removeMonster(g.world, m);
     g.kills += 1;
-    var c = g.character;
-    c.xp = (c.xp || 0) + Math.max(4, Math.round(CC.monsterDef(m.id).hp / 3));
-    while (c.xp >= 100 + (c.level - 8) * 35) {
-      c.xp -= 100 + (c.level - 8) * 35;
-      c.level += 1;
-      events.push({type:"level", level:c.level});
-    }
+    events=events.concat(addXp(g,Math.max(4,Math.round(CC.monsterDef(m.id).hp/3))));
     if (g.resource && g.hunt) {
       var coins = Math.max(1, Math.floor(CC.monsterDef(m.id).hp / 20));
       IC.addGold(g.inv, coins);
@@ -379,6 +389,17 @@
     g.now += dtMs;
     refreshStats(g);
 
+    if(BC.active(g)){
+      BC.autoMove(g,TUNE.HUNT_STEP_MS/g.moveSpeed);
+      events=events.concat(autoElement(g));
+      if(BC.active(g))events=events.concat(playerAttacks(g));
+      if(BC.active(g)){
+        events=events.concat(BC.special(g));
+        if(g.hp>0&&!BC.active(g).warning)events=events.concat(monstersAct(g));
+        if(g.hp<=0){g.deaths++;g.hp=g.hpMax;events=events.concat(BC.finish(g,"defeat"));}
+      }
+      return events;
+    }
     if (g.wonsr) g.wonsr.tick(); else trySpawn(g);
     if (g.hunt && (!g.wonsr || g.resource || IE.missionAt(g.run).type !== "talk")) huntMove(g);
     events = events.concat(autoTalk(g));
@@ -391,6 +412,7 @@
   }
 
   return {
+    startBoss:BC.start, exitBoss:function(g){return BC.finish(g,"exit");},
     TUNE: TUNE,
     PLAYER_STEP_MS: TUNE.PLAYER_STEP_MS,
     HUNT_RANGE: TUNE.HUNT_RANGE,

@@ -40,6 +40,10 @@ jobs:
         with:
           name: browser-screenshots
           path: |
+            boss-list-desktop.png
+            boss-list-mobile.png
+            boss-desktop.png
+            boss-mobile.png
             element-effects.png
             jutsu-desktop.png
             jutsu-mobile.png
