@@ -1017,6 +1017,15 @@
         seen.add(key);
         add(areas, key+" • Nv "+CC.monsterDef(p.id).level, function () { return route.hunt(p.id, p.floor); }, {id:p.id,floor:p.floor});
       });
+    // Explicit arrival choices for the western extension. Resource hunting
+    // still targets the species across Z8, so existing saves need no new field.
+    var west = group("Z8 oeste • chegada");
+    var westernPoints=route.points.filter(function(p){return p.floor==="z8"&&p.x>=1550&&p.x<1650;});
+    Array.from(new Set(westernPoints.map(function(p){return p.id;}))).sort().forEach(function(id){
+      var points=westernPoints.filter(function(p){return p.id===id;});
+      add(west,points[0].name+" • Oeste • Nv "+CC.monsterDef(id).level,
+        function(){return route.huntWest(id);},{id:id,floor:"z8"});
+    });
     var story = group("NPCs de missão"), other = group("Outros NPCs");
     route.npcs.slice().sort(function (a,b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
       add(p.id.indexOf("npc-") === 0 ? other : story,

@@ -105,6 +105,12 @@ async function testWest(page,touch){
  }
  await checkPassage(page,{floor:"z8",x:2014,y:2350});
  assert.ok(await page.locator("#destination option").filter({hasText:"Mutation Creature"}).count()>0);
+ for(const name of ["Dark Snake","Mutation Creature","Vampire Mutated"]){
+  const opt=page.locator('#destination optgroup[label="Z8 oeste • chegada"] option').filter({hasText:name});
+  assert.equal(await opt.count(),1);
+  await page.locator("#destination").selectOption(await opt.getAttribute("value"));
+  await page.waitForFunction(name=>{const g=NarutibiaApp.state.g;return g.resource?.id==="wonsr:"+name&&g.resource.floor==="z8"&&g.world.floorId==="z8"&&g.world.player.x<1650&&!g.hunt;},name);
+ }
  console.log("Z8 oeste: portal original, reload e caminhada de retorno "+(touch?"toque":"teclado")+": OK");
 }
 // Wait for a real canvas frame, then verify the depot uses the original
@@ -350,7 +356,7 @@ async function captureActors(page){
  require("node:fs").writeFileSync("entity-sprites.png",Buffer.from(png,"base64"));
 }
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
  try {
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage(), errors=[], atlasRequests=[];

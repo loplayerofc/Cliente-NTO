@@ -105,6 +105,11 @@
       hunt: function (id, floor) {
         return points.filter(function (p) { return p.id === id && p.floor === floor && available(p); }).some(visit);
       },
+      // Choose an original western spawn for arrival; the saved resource
+      // target remains a species/floor, not a new save schema.
+      huntWest: function (id) {
+        return points.filter(function(p){return p.id===id&&p.floor==="z8"&&p.x>=1550&&p.x<1650;}).some(visit);
+      },
       tick: function (range) {
         if (g.recoveryUntil || g.now < g.nextSpawnAt) return;
         g.nextSpawnAt = g.now + 1000;

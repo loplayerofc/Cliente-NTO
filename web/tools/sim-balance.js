@@ -10,7 +10,15 @@ for(let z=4;z<=8;z++){
  const id="z"+z,dir=path.join(root,"data/world"),r=MC.parseRegion(fs.readFileSync(path.join(dir,id+".bin")));
  r.objects=MC.parseObjects(fs.readFileSync(path.join(dir,id+".objects.bin")),r);regions[id]=r;
 }
-const spawns=require(path.join(root,"data/world/spawns.json")),table=require(path.join(root,"data/drop-table.json"));
+// Same additive extension and historical spawn order as app.js.
+const west=require(path.join(root,"data/world/west-z8.json")),zlib=require("node:zlib");
+const patch=MC.parseRegion(zlib.gunzipSync(Buffer.from(west.groundGzip,"base64")));
+patch.objects=MC.parseObjects(zlib.gunzipSync(Buffer.from(west.objectsGzip,"base64")),patch);
+regions.z8=MC.mergeWest(regions.z8,patch);
+const baseSpawns=require(path.join(root,"data/world/spawns.json")),spawns=baseSpawns.concat(west.spawns);
+const baseTransitions=require(path.join(root,"data/world/transitions.json"));
+const transitions={...baseTransitions,transitions:baseTransitions.transitions.concat(west.stairs),portals:baseTransitions.portals.concat(west.portals)};
+const table=require(path.join(root,"data/drop-table.json"));
 const profiles=[{rank:"aluno",level:8,etapas:0},{rank:"genin",level:15,etapas:15},
  {rank:"chunin",level:25,etapas:30},{rank:"jounin",level:35,etapas:45}];
 const pairs=[["fogo","raio"],["agua","terra"]];
@@ -24,7 +32,7 @@ function fixture(profile=profiles[0],pair=pairs[0],seed=19){
  for(let i=0;i<Math.floor(profile.etapas/15);i++)S.addRank(tree);
  const g=G.createGame({character:{rank:profile.rank,level:profile.level,name:"Sim",addons:[],tree},
    region:regions.z7,spawn:{x:2051,y:2038,safeRadius:28},table,rng});
- WC.connectKonoha(g.world,regions);WC.attachTransitions(g.world,require(path.join(root,"data/world/transitions.json")));
+ WC.connectKonoha(g.world,regions);WC.attachTransitions(g.world,transitions);
  W.attach(g,spawns);g.run.sagaIndex=Math.floor(profile.etapas/5);
  return g;
 }
@@ -38,15 +46,15 @@ function check(g){
  assert.equal(new Set([w.player,...w.monsters].map(m=>m.x+","+m.y)).size,w.monsters.length+1);
  assert.ok(g.inv.slots.every(s=>!s||(Number.isSafeInteger(s.count)&&s.count>0&&s.count<=100)));
 }
-function session({profile=profiles[0],pair=pairs[0],seed=19,minutes=30,target=null,auto=true}={}){
+function session({profile=profiles[0],pair=pairs[0],seed=19,minutes=30,target=null,auto=true,startWest=false}={}){
  const g=fixture(profile,pair,seed);
  if(target){
   g.resource={id:target[0],floor:target[1]};
-  assert.ok(g.wonsr.hunt(...target),"destino indisponível: "+target.join("/"));
+  assert.ok(startWest?g.wonsr.huntWest(target[0]):g.wonsr.hunt(...target),"destino indisponível: "+target.join("/"));
  }
  G.setHunt(g,true);G.setElementalAuto(g,auto);
  const rankAt={},levelsAt={},byFloor={},bySpecies={};
- let drops=0,rest=0,casts=0,other=0,matched=0,minHp=1,lastKill=0,maxGap=0,full=0;
+ let drops=0,rest=0,casts=0,other=0,matched=0,minHp=1,lastKill=0,maxGap=0,full=0,westTicks=0,westKills=0;
  for(let i=0;i<Math.round(minutes*300);i++){
   const events=G.tick(g,200);
   for(const e of events){
@@ -56,6 +64,7 @@ function session({profile=profiles[0],pair=pairs[0],seed=19,minutes=30,target=nu
    if(e.type==="jutsu")casts++;
    if(e.type==="aviso"&&/Mochila cheia/.test(e.text))full++;
    if(e.type==="morte_monstro"){
+     if(e.origin>=baseSpawns.length)westKills++;
      byFloor[g.world.floorId]=(byFloor[g.world.floorId]||0)+1;
      bySpecies[e.monster]=(bySpecies[e.monster]||0)+1;
      if(target){if(e.monster===target[0]&&g.world.floorId===target[1])matched++;else other++;}
@@ -63,12 +72,13 @@ function session({profile=profiles[0],pair=pairs[0],seed=19,minutes=30,target=nu
    }
   }
   if(G.recovering?G.recovering(g):g.recoveryUntil>g.now)rest+=200;
+  if(g.world.floorId==="z8"&&g.world.player.x<1650)westTicks++;
   minHp=Math.min(minHp,g.hp/g.hpMax);
   check(g);
  }
  maxGap=Math.max(maxGap,g.now-lastKill);
  return {rank:profile.rank,levelStart:profile.level,pair:pair.join("+"),seed,minutes,target:target?.join("/")||"missões",
-   kills:g.kills,matched,other,deaths:g.deaths,restSec:rest/1000,level:g.character.level,xp:g.character.xp,
+   kills:g.kills,matched,other,westKills,westPct:Math.round(westTicks/(minutes*300)*100),deaths:g.deaths,restSec:rest/1000,level:g.character.level,xp:g.character.xp,
    endRank:g.character.rank,etapas:g.character.tree.counters.etapas-profile.etapas,gold:g.inv.gold,drops,full,
    filled:g.inv.slots.filter(Boolean).length,casts,minHpPct:Math.round(minHp*100),maxGapSec:Math.round(maxGap/1000),rankAt,levelsAt,byFloor,bySpecies};
 }

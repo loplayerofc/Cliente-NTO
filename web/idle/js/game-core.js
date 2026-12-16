@@ -199,7 +199,7 @@
       IC.addGold(g.inv,reward.gold);
       return result.concat(addXp(g,reward.xp));
     }
-    var events = [{ type: "morte_monstro", monster: m.id, name: CC.monsterDef(m.id).name }];
+    var events = [{ type: "morte_monstro", monster: m.id, origin: m.origin, name: CC.monsterDef(m.id).name }];
     if (g.wonsr && m.origin !== undefined) g.wonsr.cooldown[m.origin] = g.now + m.respawnMs;
     WC.removeMonster(g.world, m);
     g.kills += 1;

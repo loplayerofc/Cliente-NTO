@@ -46,3 +46,19 @@ test("portal oeste usa destino original, save v1, retorno e 41 spawns histórico
  assert.equal(g.wonsr.points.filter(p=>p.key<rows.length).length,2200);
  console.log("Spawns oeste válidos:",newPoints.length);
 });
+
+test("viagem explícita ao oeste escolhe spawn histórico sem mudar recurso persistido",async()=>{
+ const g=await game(),w=g.world;
+ for(const name of ["Dark Snake","Mutation Creature","Vampire Mutated"]){
+  const id="wonsr:"+name;
+  assert.ok(g.wonsr.huntWest(id),name);
+  assert.equal(w.floorId,"z8");assert.ok(w.player.x>=1550&&w.player.x<1650);
+  const m=w.monsters.find(m=>m.id===id&&m.origin>=rows.length);
+  assert.ok(m,name);
+  g.resource={id,floor:"z8"};
+  const restored=await game(P.decode(P.snapshot(g)));
+  assert.deepEqual(restored.resource,g.resource);
+  assert.deepEqual(restored.world.player,w.player);
+ }
+ assert.equal(g.wonsr.huntWest("mouse"),false);
+});
