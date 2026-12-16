@@ -27,11 +27,14 @@ Para gerar uma cópia portátil local: `python3 web/tools/build_portable.py Naru
 
 No depot Z7, a mochila oferece a **Loja de equipamento** (três suprimentos iniciais e três da etapa 6). A caça automática retorna ao depot para recuperar HP crítico e depois retoma o alvo escolhido. O menu de destinos exibe o nível recomendado e o HUD informa a eficiência dos ganhos da caça de recursos. A caça escolhe o menor caminho real local e prioriza a missão/recurso; rótulos de inimigos no mapa deixam de disputar o mesmo espaço.
 
+A árvore permite gastar pontos em maestria, layout e fusões. F1/F2 ou toque preparam uma fusão ativa por vez; com **Auto ON**, a fusão equipada é usada quando o próximo golpe é válido e o ataque normal não basta.
+
 ## Testes
 
 ```bash
 node --test web/tests/*.test.js
 node web/tools/sim-balance.js --json  # 44 sessões de 30/120 min, chefes e equivalência offline
+node web/tools/sim-builds.js          # 10 afinidades, árvore, compras, equipamentos, chefes e offline
 ```
 
 ## Publicar

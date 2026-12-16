@@ -22,7 +22,9 @@ jobs:
           python-version: '3.12'
       - run: node --test web/tests/*.test.js
       - name: Simular sessões e economia WONSR
-        run: node web/tools/sim-balance.js --json > balance-report.json
+        run: |
+          node web/tools/sim-balance.js --json > balance-report.json
+          node web/tools/sim-builds.js > build-report.json
       - name: Reproduzir passagens da WONSR
         run: |
           python3 web/tools/build_transitions.py
@@ -44,6 +46,13 @@ jobs:
           name: browser-screenshots
           path: |
             balance-report.json
+            build-report.json
+            tree-desktop.png
+            tree-mobile.png
+            fusion-desktop.png
+            fusion-mobile.png
+            brasa-desktop.png
+            tempestade-mobile.png
             Narutibia-Idle.html
             Narutibia-Idle.sha256
             shop-desktop.png

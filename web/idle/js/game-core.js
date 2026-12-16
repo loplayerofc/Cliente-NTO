@@ -112,6 +112,7 @@
   function useSkill(g, id) {
     if (activeSkills(g).indexOf(id) < 0) return [{ type: "aviso", text: "Fusão não equipada" }];
     if (skillCooldownMs(g, id) > 0) return [{ type: "aviso", text: "Fusão em recarga" }];
+    if (g.buffPending) return [{type:"aviso",text:"Já há uma fusão preparada para o próximo golpe"}];
     g.skillReadyAt[id] = g.now + CC.PLAYER.activeCooldownMs;
     g.buffPending = true;
     return [{ type: "habilidade", id: id, label: S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id }];
@@ -290,6 +291,12 @@
     if (!target) return events;
 
     g.nextAttackAt = g.now + CC.PLAYER.attackMs / g.attackSpeed;
+    // O mesmo opt-in de jutsus rege fusões equipadas. Só prepara quando
+    // haverá golpe válido agora e o dano normal não bastaria para matar.
+    if(g.hunt&&g.elemental.auto&&!g.buffPending&&target.hp>CC.damage(g.atk,1)){
+      var ready=activeSkills(g).find(function(id){return skillCooldownMs(g,id)===0;});
+      if(ready)events=events.concat(useSkill(g,ready));
+    }
     var mult = g.buffPending ? CC.PLAYER.activeMult : 1;
     g.buffPending = false;
     var dmg = CC.damage(g.atk, mult);

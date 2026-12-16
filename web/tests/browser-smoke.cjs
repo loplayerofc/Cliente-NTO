@@ -143,6 +143,75 @@ async function buySupply(page,touch=false){
  if(touch)await act(page.locator("#btn-inv-close"));
  console.log("Compra e equipamento "+(touch?"toque":"desktop")+": OK");
 }
+// Fixture concede somente pontos de teste; compra, equipar, viagem, teclado/toque
+// e golpe são operações reais da UI/motor, sem conceder fusões diretamente.
+async function testFusions(page,touch=false){
+ const act=async l=>touch?l.tap():l.click();
+ const depot=await page.locator("#destination option").filter({hasText:"Depot • Z7"}).getAttribute("value");
+ await page.locator("#destination").selectOption(depot);
+ if(await page.locator("#elemental-auto").getAttribute("aria-pressed")==="true")await act(page.locator("#elemental-auto"));
+ await page.evaluate(()=>{const t=NarutibiaApp.state.character.tree;for(let i=0;i<18;i++)ShinobiSystem.addStep(t);});
+ await act(page.locator("#btn-game-tree"));
+ await page.locator("#screen-tree").waitFor({state:"visible"});
+ const initial=Number(await page.locator("#t-points").textContent());
+ let bought=0;
+ for(const element of ["fogo","agua","terra"])for(let l=1;l<=4;l++){
+  const node=page.locator('[data-node="m:'+element+':'+l+'"]');
+  if(await node.isEnabled()){await act(node);assert.equal(await node.isDisabled(),true);bought++;}
+ }
+ const ids=["f:fogo+agua","f:fogo+terra"];
+ for(const id of ids){
+  const card=page.locator('[data-fusion="'+id+'"]');
+  await act(card.locator("[data-node]"));bought++;
+  await act(card.getByRole("button",{name:"Equipar",exact:true}));
+  assert.ok(await card.getByRole("button",{name:"Desequipar",exact:true}).isVisible());
+ }
+ assert.equal(Number(await page.locator("#t-points").textContent()),initial-bought);
+ await page.screenshot({path:touch?"tree-mobile.png":"tree-desktop.png"});
+ await act(page.locator("#btn-back"));
+ await page.locator("#screen-map").waitFor({state:"visible"});
+ const first=page.locator('[data-skill="'+ids[0]+'"]'),second=page.locator('[data-skill="'+ids[1]+'"]');
+ await first.waitFor();assert.equal(await second.isEnabled(),true);
+ if(touch)await act(first);else await page.keyboard.press("F1");
+ await page.waitForFunction(()=>NarutibiaApp.state.g.buffPending);
+ assert.equal(await second.isDisabled(),true);
+ await page.reload();await page.locator("#screen-map").waitFor({state:"visible"});
+ assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.buffPending),true);
+ assert.deepEqual(await page.evaluate(()=>GameCore.activeSkills(NarutibiaApp.state.g)),ids);
+ assert.equal(await second.isDisabled(),true);
+ // Isola a fusão automática numa janela em que os jutsus estão em recarga.
+ await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.hp=g.hpMax;g.elemental.globalAt=g.now+20000;});
+ const boxer=await page.locator("#destination option").filter({hasText:"Boxer • Z6"}).getAttribute("value");
+ await page.locator("#destination").selectOption(boxer);
+ await page.waitForFunction(()=>!NarutibiaApp.state.g.buffPending,null,{timeout:10000});
+ await act(page.locator("#elemental-auto"));await act(page.locator("#btn-hunt"));
+ await page.waitForFunction(id=>GameCore.skillCooldownMs(NarutibiaApp.state.g,id)>0,ids[1],{timeout:20000});
+ await page.screenshot({path:touch?"fusion-mobile.png":"fusion-desktop.png"});
+ await page.locator("#destination").selectOption(depot);
+ console.log("Árvore, fusão manual, save e fusão automática "+(touch?"toque":"desktop")+": OK");
+}
+async function laterBoss(page,touch,id,level){
+ const act=async l=>touch?l.tap():l.click();
+ // Prepara nível de acesso, não pontos de vitória/HP do chefe.
+ const before=await page.evaluate(level=>{
+  const g=NarutibiaApp.state.g;g.character.level=level;GameCore.refreshStats(g);g.hp=g.hpMax;
+  return {gold:g.inv.gold,floor:g.world.floorId,player:{...g.world.player}};
+ },level);
+ await act(page.locator("#btn-bosses"));
+ const choice=page.locator('#boss-list button[data-id="'+id+'"]');
+ assert.equal(await choice.isEnabled(),true);await act(choice);
+ await page.waitForFunction(id=>BossCore.active(NarutibiaApp.state.g)?.id===id,id);
+ await act(page.locator("#btn-hunt"));
+ await page.waitForFunction(()=>NarutibiaApp.state.view.arenaStats()?.tiles.length>0||!BossCore.active(NarutibiaApp.state.g),null,{timeout:15000});
+ await page.screenshot({path:touch?"tempestade-mobile.png":"brasa-desktop.png"});
+ await page.waitForFunction(()=>!BossCore.active(NarutibiaApp.state.g),null,{timeout:90000});
+ const final=await page.evaluate(id=>{const g=NarutibiaApp.state.g;return {wins:BossCore.record(g,id).wins,gold:g.inv.gold,reward:BossCore.defs[id].reward,floor:g.world.floorId,player:g.world.player};},id);
+ assert.equal(final.wins,1);assert.equal(final.gold,before.gold+final.reward);
+ assert.equal(final.floor,before.floor);assert.deepEqual(final.player,before.player);
+ await page.reload();await page.locator("#screen-map").waitFor({state:"visible"});
+ assert.equal(await page.evaluate(id=>BossCore.record(NarutibiaApp.state.g,id).wins,id),1);
+ console.log("Vitória e selo persistente "+id+" "+(touch?"toque":"desktop")+": OK");
+}
 async function checkRecovery(page){
  // Prepara HP crítico na caça de verdade. Não chama recuperação pelo teste.
  await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.hp=Math.floor(g.hpMax*.18);g.nextRegenAt=g.now+1000;});
@@ -272,6 +341,7 @@ async function captureActors(page){
   await checkRecovery(page);
   await page.locator("#btn-hunt").click();
   await page.screenshot({path:"gameplay.png"});
+  await testFusions(page);await laterBoss(page,false,"boss:brasa",15);
   const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   const phone=await mobile.newPage();
   phone.on("pageerror",e=>errors.push(e.message));
@@ -330,6 +400,7 @@ async function captureActors(page){
   await phone.waitForFunction(n=>NarutibiaApp.state.g.kills>n,phoneKills,{timeout:30000});
   await checkLabels(phone,"mouse");
   await phone.screenshot({path:"attack-mobile.png"});
+  await testFusions(phone,true);await laterBoss(phone,true,"boss:tempestade",25);
   await mobile.close();
   // The distributable file is also exercised in a real browser, without
   // a server or external map asset requests. Keep it local to the CI runner.

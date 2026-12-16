@@ -5,7 +5,11 @@
 })(typeof self!=="undefined"?self:this,function(IC){
   "use strict";
   var slots=["arma","armadura","acessorio"];
-  var rarity={normal:1,comum:1,incomum:1.3,raro:1.7,rare:1.7,epico:2.2,epic:2.2,lendario:3,legendary:3};
+  // Curva de combate moderada por etapa/raridade; revenda mantém o valor
+  // anterior para não desvalorizar inventários existentes.
+  var rarity={normal:1,comum:1,incomum:1.3,uncommon:1.3,raro:1.6,rare:1.6,epico:1.9,epic:1.9,lendario:2.2,legendary:2.2};
+  var resaleRarity={normal:1,comum:1,incomum:1.3,raro:1.7,rare:1.7,epico:2.2,epic:2.2,lendario:3,legendary:3};
+  var advanced={7900:true,2486:true,11198:true};
   var healing={10541:.20,10364:.40,7588:.65,8472:.85,7242:.70,14258:1,2689:.12,12382:.15,6278:.30,9141:1};
   function init(inv){if(!inv.gear||typeof inv.gear!=="object")inv.gear={};return inv.gear;}
   function describe(table,item){
@@ -13,19 +17,21 @@
     var d=table.pool.find(function(p){return p.itemId===item.sid;});
     if(!d)return null;
     var slot=d.group==="ferramenta"?"arma":d.group;
-    var strength=(1+Math.floor((d.etapaMin||1)/4))*(rarity[item.rarity]||1);
+    var stage=Math.max(d.etapaMin||1,advanced[item.sid]?6:1);
+    var strength=Math.min(8,(1+.45*Math.floor((stage-1)/5))*(rarity[item.rarity]||1));
+    var sale=(1+Math.floor((d.etapaMin||1)/4))*(resaleRarity[item.rarity]||1);
     return {slot:slots.includes(slot)?slot:null,name:d.name,heal:healing[item.sid]||0,
       atk:slot==="arma"?Math.round(strength*2):slot==="acessorio"?Math.round(strength):0,
       hp:slot==="armadura"?Math.round(strength*12):slot==="acessorio"?Math.round(strength*5):0,
       defense:slot==="armadura"?Math.min(40,Math.round(strength*4)):0,
-      price:Math.max(1,Math.round(strength*4)),min:d.etapaMin||1};
+      price:Math.max(1,Math.round(sale*4)),min:d.etapaMin||1};
   }
   function equip(g,index){
     var inv=g.inv, item=inv.slots[index], d=describe(g.table,item);
     if(!d||!d.slot||d.min>Math.max(1,g.character.tree.counters.etapas))return false;
     var gear=init(inv), old=gear[d.slot], next=Object.assign({},item,{count:1});
     // Full backpack: replace single stack in place, or refuse without mutating.
-    if(old&&item.count>1&&inv.slots.every(Boolean)&&!inv.slots.some(function(s){return s.sid===old.sid&&s.rarity===old.rarity&&s.count<IC.TUNE.MAX_STACK;}))return false;
+    if(old&&item.count>1&&inv.slots.every(Boolean)&&!inv.slots.some(function(s){return s.sid===old.sid&&s.rarity===old.rarity&&(s===item||s.count<IC.TUNE.MAX_STACK);}))return false;
     IC.removeAt(inv,index,1);
     if(old)IC.addItem(inv,old.sid,1,old.rarity);
     gear[d.slot]=next;return true;

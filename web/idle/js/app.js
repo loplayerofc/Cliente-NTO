@@ -356,10 +356,12 @@
     var now = Date.now();
     var dt = Math.min(MAX_DT_MS, now - app.last);
     app.last = now;
+    var treeChanged=false;
 
     if (app.g && app.character.townId === KONOHA) {
       GC.refreshStats(app.g);
       var events = GC.tick(app.g, dt);
+      treeChanged=events.some(function(e){return e.type==="etapa"||e.type==="saga"||e.type==="rank";});
       events.forEach(handleEvent);
       if ($("floor").value !== app.g.world.floorId) {
         $("floor").value = app.g.world.floorId;
@@ -369,7 +371,7 @@
 
     renderMain();
     if (isVisible("screen-map")) renderGame();
-    if (isVisible("screen-tree")) renderTree();
+    if (treeChanged&&isVisible("screen-tree")) renderTree();
   }
 
   function handleEvent(ev) {
@@ -605,15 +607,15 @@
         var label = (S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id).slice(0, 8);
         b.textContent = label;
         b.setAttribute("data-label", label);
-        b.title = (S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id) + " (F" + (i + 1) + ")";
+        b.title = (S.NODE_BY_ID[id] ? S.NODE_BY_ID[id].label : id) + " (F" + (i + 1) + ") • próximo golpe ×" + CC.PLAYER.activeMult;
         b.addEventListener("click", function () { useSkill(id); });
         bar.appendChild(b);
       });
     }
     Array.prototype.forEach.call(bar.children, function (b) {
       var cd = GC.skillCooldownMs(app.g, b.getAttribute("data-skill"));
-      b.disabled = cd > 0;
-      b.textContent = cd > 0 ? Math.ceil(cd / 1000) + "s" : b.getAttribute("data-label");
+      b.disabled = cd > 0 || app.g.buffPending;
+      b.textContent = cd > 0 ? Math.ceil(cd / 1000) + "s" : app.g.buffPending ? "Preparada" : b.getAttribute("data-label");
     });
   }
 
@@ -648,8 +650,9 @@
 
   function useSkill(id) {
     if (!app.g) return;
-    GC.useSkill(app.g, id).forEach(handleEvent);
-    renderGame();
+    var events=GC.useSkill(app.g,id);
+    events.forEach(handleEvent);
+    renderGame();if(events[0]&&events[0].type==="habilidade")autosave();
   }
 
   function talkNearest() {
@@ -846,6 +849,7 @@
     var btn = document.createElement("button");
     var done = !!tree.unlocked[node.id];
     btn.textContent = label;
+    btn.dataset.node = node.id;
     btn.disabled = done;
     btn.className = done ? "node done" : "node";
     btn.title = done ? "Desbloqueado" : (S.canBuy(tree, node.id).reason || "Disponível");
@@ -858,6 +862,7 @@
       }
       renderTree();
       renderMain();
+      if(app.g){GC.refreshStats(app.g);autosave();}
     });
     return btn;
   }
@@ -904,7 +909,11 @@
       card.className = "card";
       var title = document.createElement("strong");
       title.textContent = n.label + " (" + (n.type === "ativa" ? "ativa" : "passiva") + ")";
+      card.dataset.fusion=n.id;
       card.appendChild(title);
+      var detail=document.createElement("span");detail.className="note";
+      detail.textContent=n.type==="ativa"?"Próximo golpe ×"+CC.PLAYER.activeMult+" • "+CC.PLAYER.activeCooldownMs/1000+"s de recarga":"+"+Math.round(CC.PLAYER.passiveBonus*100)+"% de ataque (bônus da árvore)";
+      card.appendChild(detail);
       card.appendChild(nodeButton(n, tree.unlocked[n.id] ? "Desbloqueada" : "Desbloquear"));
       if (tree.unlocked[n.id]) {
         var equipped = tree.equipped[n.type].indexOf(n.id) >= 0;
@@ -918,6 +927,7 @@
             flash(err.message);
           }
           renderTree();
+          if(app.g){GC.refreshStats(app.g);autosave();}
         });
         card.appendChild(eq);
       }
@@ -947,6 +957,7 @@
     }
     renderTree();
     renderMain();
+    if(app.g){GC.refreshStats(app.g);autosave();}
   }
 
   // ---------- Navegação ----------
@@ -1014,7 +1025,7 @@
       if(!app.g)return;
       GC.setElementalAuto(app.g,!app.g.elemental.auto);
       renderElemental();autosave();
-      log(app.g.elemental.auto?"Jutsus automáticos ligados durante a caça.":"Jutsus automáticos desligados.");
+      log(app.g.elemental.auto?"Jutsus e fusões automáticos ligados durante a caça.":"Jutsus e fusões automáticos desligados.");
     });
     $("destination").addEventListener("change", function () {
       if(BC.active(app.g)){this.selectedIndex=0;return;}

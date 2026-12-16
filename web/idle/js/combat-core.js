@@ -48,8 +48,8 @@
     activeMult: 2,          // fusão ativa: dano em dobro no próximo golpe
     activeCooldownMs: 6000,
     passiveBonus: 0.1,      // cada fusão passiva equipada: +10% de ataque
-    masteryBonus: 0.03,     // cada nível de maestria somado: +3% de ataque
-    layoutBonus: 0.02       // cada nó do layout desbloqueado: +2% de ataque
+    masteryBonus: 0.03,     // primeiros 10 níveis +3%; demais ganham metade
+    layoutBonus: 0.02       // primeiros 6 nós +2%; demais ganham metade
   };
 
   // Perfis web próprios para os nomes presentes nos spawns WONSR.
@@ -111,7 +111,7 @@
       attackSpeed: bonus.speed,
       moveSpeed: bonus.move,
       regen: bonus.regen,
-      passiveMult: 1 + PLAYER.passiveBonus * passives + PLAYER.masteryBonus * mastery + PLAYER.layoutBonus * layout
+      passiveMult: 1 + PLAYER.passiveBonus * passives + PLAYER.masteryBonus * (Math.min(10,mastery)+Math.max(0,mastery-10)/2) + PLAYER.layoutBonus * (Math.min(6,layout)+Math.max(0,layout-6)/2)
     };
   }
 
