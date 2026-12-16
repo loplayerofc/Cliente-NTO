@@ -70,7 +70,7 @@
       else if(/spider|insect|kuroari|kabutomushi|beezer/.test(name))kind="insect";
       else if(/fish/.test(name))kind="fish";
       else if(/dragon|sanshuuo/.test(name))kind="dragon";
-      else if(/zombie|mutated|vampire|demon/.test(name))kind="mutant";
+      else if(/zombie|mutated|mutation|vampire|demon/.test(name))kind="mutant";
     }
     var palette=["#ac7051","#647a89","#78916b","#817399","#aa8b52","#a05f64","#517f83","#a48b76"];
     var color=palette[n%palette.length];

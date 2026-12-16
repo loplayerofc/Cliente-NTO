@@ -58,7 +58,7 @@
     {level:10,hp:30,atk:2,cooldownMs:1800,sight:5,color:"#9c8f7a",names:["Farmer","Fish","Snake","Insect","Human","Trainer","Sword Farmer","Unknow","Karasu"]},
     {level:14,hp:55,atk:3,cooldownMs:1600,sight:6,color:"#8a9c72",names:["Bear","Black Wolf","Hebi","Water Snake","Kabutomushi","Beezer","Wamu","Zombie Cidada","Black Spider","Kuroari","Huntsman","Sound Shinobi","Demi","Yoth","Rukongai"]},
     {level:20,hp:90,atk:5,cooldownMs:1500,sight:6,color:"#937b60",names:["Tiger","Kyodaijya","Ningen Hebi","Nukenin","Renegade","Black Shinobi","Fire Shinobi","Shinobi Skys","Kamon","Human Mutated","Human Icy","Dark Snake","Sanshuuo","Ice Worm","Ice Renegade","Spy Akatsuki","Yoth Furie","Kaishan","Anbu","Dosu"]},
-    {level:28,hp:138,atk:8,cooldownMs:1400,sight:7,color:"#ac7559",names:["Assassin Fuuton","Senjuu Kyodaijya","Master Shinobi","Giant Fear","Dashou Kaishan","Anbu Trainer","Tutor Anbu","Capitao Anbu","Vampire Mutated","Sai","Zetsu Negro","Haku","Kankuro","Temari","Riki","Raiden","Kiba Boss"]},
+    {level:28,hp:138,atk:8,cooldownMs:1400,sight:7,color:"#ac7559",names:["Assassin Fuuton","Senjuu Kyodaijya","Master Shinobi","Giant Fear","Dashou Kaishan","Anbu Trainer","Tutor Anbu","Capitao Anbu","Vampire Mutated","Mutation Creature","Sai","Zetsu Negro","Haku","Kankuro","Temari","Riki","Raiden","Kiba Boss"]},
     {level:36,hp:205,atk:11,cooldownMs:1300,sight:7,color:"#9576a4",names:["Frost Dragon","Demon Dragon Lord","Choumei","Gaara","Zabuza Momochi","Uchiha Sasuke","Kabuto","Orochimaru","Kakashi","Indra","Madara"]}
   ];
   var WONS_R = Object.create(null);

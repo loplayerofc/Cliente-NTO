@@ -86,6 +86,38 @@
     };
   }
 
+  // Additive patch: absolute coordinates and all original tile/object records
+  // remain unchanged. New arrays invalidate component caches deliberately.
+  function mergeWest(region, patch){
+    if(!region||!patch||!region.objects||!patch.objects||patch.x0+patch.w!==region.x0||
+      patch.y0!==region.y0||patch.h!==region.h||patch.w!==100)throw new Error("Recorte oeste incompatível");
+    var w=region.w+patch.w,h=region.h,n=w*h;
+    var out={x0:patch.x0,y0:region.y0,w:w,h:h,cid:new Uint16Array(n),flags:new Uint8Array(n)};
+    var byTile=new Array(n);
+    for(var y=0;y<h;y++){
+      var start=y*w,p=y*patch.w,r=y*region.w;
+      out.cid.set(patch.cid.subarray(p,p+patch.w),start);out.cid.set(region.cid.subarray(r,r+region.w),start+patch.w);
+      out.flags.set(patch.flags.subarray(p,p+patch.w),start);out.flags.set(region.flags.subarray(r,r+region.w),start+patch.w);
+      for(var x=0;x<patch.w;x++)if(patch.objects.byTile[p+x])byTile[start+x]=patch.objects.byTile[p+x];
+      for(var x=0;x<region.w;x++)if(region.objects.byTile[r+x])byTile[start+patch.w+x]=region.objects.byTile[r+x];
+    }
+    out.objects={version:1,x0:out.x0,y0:out.y0,w:w,h:h,count:region.objects.count+patch.objects.count,byTile:byTile};
+    return out;
+  }
+  async function decodeWest(data){
+    if(!data||data.version!==1||data.floor!=="z8"||!Array.isArray(data.spawns)||!Array.isArray(data.portals)||!Array.isArray(data.stairs))throw new Error("Extensão Z8 inválida");
+    async function unpack(raw){
+      var b=Uint8Array.from(atob(raw),function(c){return c.charCodeAt(0);});
+      return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    }
+    var parts=await Promise.all([unpack(data.groundGzip),unpack(data.objectsGzip)]);
+    var r=parseRegion(parts[0]);
+    if(r.x0!==1550||r.y0!==1638||r.w!==100||r.h!==801)throw new Error("Coordenadas oeste inválidas");
+    r.objects=parseObjects(parts[1],r);
+    if(r.objects.count!==7629||data.spawns.length!==41)throw new Error("Extensão Z8 incompleta");
+    return r;
+  }
+
   function objectsAt(objects, region, x, y) {
     if (!objects || !region || x < region.x0 || y < region.y0 ||
         x >= region.x0 + region.w || y >= region.y0 + region.h) return [];
@@ -246,6 +278,8 @@ function canStep(r, fromX, fromY, toX, toY) {
     FLAG_BLOCK: FLAG_BLOCK,
     FLAG_LIQUID: FLAG_LIQUID,
     parseRegion: parseRegion,
+    mergeWest: mergeWest,
+    decodeWest: decodeWest,
     parseObjects: parseObjects,
     objectsAt: objectsAt,
     inBounds: inBounds,

@@ -57,6 +57,56 @@ async function testPortal(page,touch){
  await checkPassage(page,edge);
  console.log("Portal WONSR "+(touch?"toque entre pisos":"teclado no mesmo piso")+" e save: OK");
 }
+async function testWest(page,touch){
+ const step=await page.evaluate(()=>{
+  const g=NarutibiaApp.state.g,w=g.world;
+  GameCore.setHunt(g,false);if(w.floorId!=="z8")WorldCore.changeFloor(w,"z8");
+  if(w.region.x0!==1550||w.region.w!==901)throw Error("Recorte oeste ausente");
+  const e=w.transitions.z8.get("2012,2350");
+  if(!e||e.x!==1566||e.y!==2065)throw Error("Portal original ausente");
+  for(const [dx,dy,key,id] of [[1,0,"ArrowRight","move-right"],[-1,0,"ArrowLeft","move-left"],[0,1,"ArrowDown","move-down"],[0,-1,"ArrowUp","move-up"]]){
+   const x=2012-dx,y=2350-dy;
+   if(!MapCore.isWalkable(w.region,x,y)||WorldCore.occupied(w,x,y)||WorldCore.transitionAt(w,x,y))continue;
+   w.player={x,y};w.comp=MapCore.componentAt(w.region,x,y);g.nextMoveAt=g.now;
+   return {key,id};
+  }
+  throw Error("Sem aproximação");
+ });
+ const act=async s=>touch?page.locator("#"+s.id).tap():page.keyboard.press(s.key);
+ await act(step);
+ const west={floor:"z8",x:1566,y:2065};
+ await page.waitForFunction(()=>NarutibiaApp.state.g.world.player.x===1566&&NarutibiaApp.state.g.world.player.y===2065);
+ await checkPassage(page,west);
+ await page.reload();await page.locator("#screen-map").waitFor({state:"visible"});await checkPassage(page,west);
+ await page.waitForFunction(()=>NarutibiaApp.state.view.passageStats().some(p=>p.kind==="portal"&&p.x===1570&&p.y===2062));
+ await page.screenshot({path:touch?"west-mobile.png":"west-desktop.png"});
+ // Find a path, but perform every movement using the actual controls.
+ for(let i=0;i<30;i++){
+  const move=await page.evaluate(()=>{
+   const g=NarutibiaApp.state.g,w=g.world,p=w.player;
+   if(p.x===2014&&p.y===2350)return null;
+   const moves=[[1,0,"ArrowRight","move-right"],[-1,0,"ArrowLeft","move-left"],[0,1,"ArrowDown","move-down"],[0,-1,"ArrowUp","move-up"]];
+   const q=[{x:p.x,y:p.y,first:null}],seen=new Set([p.x+","+p.y]);
+   for(let j=0;j<q.length&&j<2000;j++){
+    const t=q[j];
+    for(const m of moves){
+     const x=t.x+m[0],y=t.y+m[1],k=x+","+y,first=t.first||{key:m[2],id:m[3]};
+     if(seen.has(k)||!MapCore.canStep(w.region,t.x,t.y,x,y)||WorldCore.occupied(w,x,y))continue;
+     if(x===1570&&y===2062)return first;
+     if(WorldCore.transitionAt(w,x,y))continue;
+     seen.add(k);q.push({x,y,first});
+    }
+   }
+   throw Error("Sem rota de retorno original");
+  });
+  if(!move)break;
+  await page.waitForFunction(()=>NarutibiaApp.state.g.now>=NarutibiaApp.state.g.nextMoveAt);
+  await act(move);
+ }
+ await checkPassage(page,{floor:"z8",x:2014,y:2350});
+ assert.ok(await page.locator("#destination option").filter({hasText:"Mutation Creature"}).count()>0);
+ console.log("Z8 oeste: portal original, reload e caminhada de retorno "+(touch?"toque":"teclado")+": OK");
+}
 // Wait for a real canvas frame, then verify the depot uses the original
 // material/prop catalog and not just a solid-color fallback.
 async function checkDepotArt(page, requireFurniture=true) {
@@ -341,6 +391,7 @@ async function captureActors(page){
   await checkPassage(page,edge);
   assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gear.armadura.sid),2485);
   await testPortal(page,false);
+  await testWest(page,false);
   const killsBeforeHunt=await page.evaluate(()=>NarutibiaApp.state.g.kills);
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
@@ -424,6 +475,7 @@ async function captureActors(page){
   await checkPassage(phone,touchEdge);
   assert.equal(await phone.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
   await testPortal(phone,true);
+  await testWest(phone,true);
   const mouseMobile=await phone.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await phone.locator("#destination").selectOption(mouseMobile);
   const phoneKills=await phone.evaluate(()=>NarutibiaApp.state.g.kills);

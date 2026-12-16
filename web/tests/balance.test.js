@@ -7,7 +7,7 @@ const {fixture,session,profiles,pairs,targets}=require("../tools/sim-balance");
 const rows=require("../idle/data/world/spawns.json");
 test("cada nome de monstro nos spawns reais tem perfil próprio web ou ficha de missão, sem inventar spawns",()=>{
  const names=new Set(rows.filter(r=>r[0]==="monster").map(r=>r[1]));
- assert.equal(names.size,78);assert.equal(Object.keys(CC.WONS_R).length,72);
+ assert.equal(names.size,78);assert.equal(Object.keys(CC.WONS_R).length,73);
  for(const name of names){
   const id=Object.keys(CC.MONSTERS).find(k=>CC.MONSTERS[k].name===name)||"wonsr:"+name;
   const d=CC.monsterDef(id);

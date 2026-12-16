@@ -28,7 +28,7 @@ def embed(match):
 asset = re.compile(r"assets/[\w./-]+\.(?:png|gif|webp)")
 html = asset.sub(embed, html)
 data = {}
-for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns", "world/transitions", "world/art-catalog"]:
+for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns", "world/transitions", "world/art-catalog", "world/west-z8"]:
     path = "data/" + name + ".json"
     raw = (root / path).read_text(encoding="utf8")
     # Os arquivos antigos do catálogo de personagem ficam como metadados, sem embutir PNGs.

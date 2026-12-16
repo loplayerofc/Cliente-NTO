@@ -210,7 +210,8 @@
       })),
       getJson("data/world/spawns.json"),
       getJson("data/world/transitions.json"),
-      getJson("data/world/art-catalog.json").catch(function () { return null; })
+      getJson("data/world/art-catalog.json").catch(function () { return null; }),
+      getJson("data/world/west-z8.json").then(async function(data){return {data:data,region:await MC.decodeWest(data)};})
     ]).then(function (res) {
       var personagem = res[0];
       PC.validarCatalogo(personagem);
@@ -253,6 +254,19 @@
         app.regions[floorData.id] = region;
       });
 
+      var west=res[8].data;
+      app.regions.z8=MC.mergeWest(app.regions.z8,res[8].region);
+      app.spawns=app.spawns.concat(west.spawns); // índices antigos de cooldown não mudam
+      app.transitions=Object.assign({},app.transitions,{
+        transitions:app.transitions.transitions.concat(west.stairs),
+        portals:app.transitions.portals.concat(west.portals)
+      });
+      if(app.artCatalog){
+        app.artCatalog=Object.assign({},app.artCatalog,{
+          ground:Object.assign({},west.art.ground,app.artCatalog.ground),
+          objects:Object.assign({},west.art.objects,app.artCatalog.objects)
+        });
+      }
       // Konoha continua começando no andar 7.
       app.region = app.regions.z7;
       app.dataOk = true;
