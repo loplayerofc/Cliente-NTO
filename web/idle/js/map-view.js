@@ -227,7 +227,7 @@
         var playerPose=motion.pose(entity,now);
         drawActor(ctx,EA.playerAppearance(game.character,pers),playerPose,cx,cy,T);
         lastEntities.player=playerPose;
-        label(ctx,game.character.name,cx,cy-T*1.05,"#f6d55c");
+        if(!game.world.bounds)label(ctx,game.character.name,cx,cy-T*1.05,"#f6d55c");
       });
     }
 
@@ -301,11 +301,16 @@
       });
       arenaStats={id:a.id,tiles:tiles,phase:BC.phase(BC.boss(game))};
     }
-    function drawMain(game) {
-      if(previousWorld!==game.world||previousFloor!==game.world.floorId){
-        previousWorld=game.world;previousFloor=game.world.floorId;hits=[];effects=[];
-        motion.reset(null);motion.reset(game.world);
+    // A entrada de evento também pode anteceder o primeiro frame do novo piso.
+    // Limpa efeitos antigos ANTES de enfileirar eventos da nova cena.
+    function syncWorld(world){
+      if(previousWorld!==world||previousFloor!==world.floorId){
+        previousWorld=world;previousFloor=world.floorId;hits=[];effects=[];
+        motion.reset(null);motion.reset(world);
       }
+    }
+    function drawMain(game) {
+      syncWorld(game.world);
       fit(st.canvas);
       var c = st.canvas;
       var ctx = st.ctx;
@@ -384,6 +389,7 @@
         pers=catalog;portraitCache=null;
       },
       hit: function (ev, floor, world) {
+        if(world){syncWorld(world);if(ev.floor&&ev.floor!==world.floorId)return;}
         if(ev.type==="jutsu"&&EL.known(ev.element)){
           var time=performance.now(),f=ev.floor||floor,color=EL.definitions[ev.element].color;
           var targets=ev.targets&&ev.targets.length?ev.targets:[{x:ev.x,y:ev.y}];

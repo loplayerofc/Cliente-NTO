@@ -45,3 +45,27 @@ test("arte genérica de bloqueio fica contida no tile em todos os zooms",()=>{
     }
   }
 });
+
+test("efeito do novo piso não é descartado se a ação anteceder o primeiro frame",()=>{
+  const MC=require("../idle/js/map-core"),EL=require("../idle/js/elemental");
+  const noop=()=>{},ctx=new Proxy({},{
+    get(o,k){if(k in o)return o[k];if(k==="measureText")return ()=>({width:24});
+      if(k==="createRadialGradient")return ()=>({addColorStop:noop});
+      return noop;},
+    set(o,k,v){o[k]=v;return true;}
+  });
+  function canvas(){return {width:96,height:96,clientWidth:96,clientHeight:96,getContext:()=>ctx};}
+  const old=global.document;global.document={createElement:canvas};
+  try {
+    const b=new Uint8Array(16+16*16*3),v=new DataView(b.buffer);
+    v.setUint32(8,16,true);v.setUint32(12,16,true);for(let i=0;i<256;i++)b[16+i*3]=1;
+    const w={floorId:"z7",region:MC.parseRegion(b),player:{x:8,y:8},npcs:[],monsters:[]},
+     g={world:w,character:{name:"Teste",rank:"aluno"},elemental:EL.create(),now:0};
+    const view=MapView.create(canvas());
+    view.draw(g);
+    const cast=(element)=>view.hit({type:"jutsu",element,x:8,y:8,floor:w.floorId,heal:2},w.floorId,w);
+    cast("agua");assert.equal(view.effectStats().length,1);
+    w.floorId="z8";cast("raio");view.draw(g);
+    assert.deepEqual(view.effectStats().map(x=>x.element),["raio"]);
+  } finally {if(old===undefined)delete global.document;else global.document=old;}
+});
