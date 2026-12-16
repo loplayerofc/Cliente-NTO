@@ -217,6 +217,10 @@
         <button id="btn-potion">Comprar poção • 20 ouro</button>
       </div>
 
+      <section class="elemental-hud" aria-label="Jutsus elementais">
+        <div id="elemental-bar" class="elemental-bar"></div>
+        <button id="elemental-auto" type="button" aria-pressed="false" title="Usar jutsus automaticamente durante a caça">Auto<span>OFF</span></button>
+      </section>
       <!-- Barra de ação (base) -->
       <div class="hud-bottom">
         <div class="hud-modes">
@@ -229,7 +233,7 @@
       </div>
 
       <div class="touch-moves" aria-label="Movimento"><button id="move-up" aria-label="Subir">▲</button><div><button id="move-left" aria-label="Esquerda">◀</button><button id="move-down" aria-label="Descer">▼</button><button id="move-right" aria-label="Direita">▶</button></div></div>
-      <p class="hud-hint">WASD ou setas: andar • H: caça • T: falar com NPC • F1/F2: fusões ativas • 1–0: mochila • + / −: zoom</p>
+      <p class="hud-hint">WASD ou setas: andar • H: caça • T: falar com NPC • Z/X/C/V/B: jutsus • F1/F2: fusões • 1–0: mochila • + / −: zoom</p>
     </section>
   </main>
 
@@ -243,6 +247,7 @@
   <script src="js/drop-core.js"></script>
   <script src="js/gear.js"></script>
   <script src="js/offline.js"></script>
+  <script src="js/elemental.js"></script>
   <script src="js/game-core.js"></script>
   <script src="js/personagem-core.js"></script>
   <script src="js/personagem-render.js"></script>
@@ -250,6 +255,7 @@
   <script src="js/sprite-renderer.js"></script>
   <script src="js/world-art.js"></script>
   <script src="js/entity-art.js"></script>
+  <script src="js/element-fx.js"></script>
   <script src="js/map-view.js"></script>
   <script src="js/tuning-params.js"></script>
   <script src="js/sim-core.js"></script>

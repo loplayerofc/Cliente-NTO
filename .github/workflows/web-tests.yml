@@ -40,6 +40,9 @@ jobs:
         with:
           name: browser-screenshots
           path: |
+            element-effects.png
+            jutsu-desktop.png
+            jutsu-mobile.png
             entity-sprites.png
             attack-desktop.png
             creation.png

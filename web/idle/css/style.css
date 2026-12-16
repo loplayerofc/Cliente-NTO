@@ -1051,3 +1051,26 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
   .hud-inv {top:170px;bottom:75px;left:8px;right:8px;width:auto;max-height:none;padding:10px}
   #affinity-count {white-space:nowrap}
 }
+
+/* Jutsus: fileira independente, não reduz o espaço rolável da mochila. */
+.elemental-hud {position:absolute;z-index:3;bottom:70px;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;gap:4px;padding:5px;background:#11191de8;border:1px solid #60706d;border-radius:5px;box-shadow:0 2px 6px #0008}
+.elemental-bar {display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:4px}
+.elemental-bar button,#elemental-auto {min-width:62px;min-height:44px;padding:3px 6px;border:1px solid #566566;border-radius:4px;background:#222d31;color:#e9efea;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 10px Verdana,sans-serif;touch-action:manipulation}
+.elemental-bar button {border-color:var(--element);gap:1px}
+.elemental-bar .element-icon {font-size:16px;color:var(--element);line-height:1}
+.elemental-bar .element-state {font-size:9px;color:#c4d1ce}
+.elemental-bar button:disabled {opacity:.63;cursor:default}
+.elemental-bar button[data-locked="true"] {border-color:#50605c;opacity:.48}
+#elemental-auto {min-width:48px}
+#elemental-auto[aria-pressed="true"] {background:#284d39;border-color:#8dc397;color:#c6efd4}
+#elemental-auto span {font-size:9px;color:#b8c9c3}
+@media(max-width:700px) {
+  .elemental-hud {bottom:69px;left:8px;right:8px;transform:none;justify-content:stretch;padding:4px;gap:3px}
+  .elemental-bar {flex:1;gap:3px}
+  .elemental-bar button,#elemental-auto {min-width:0;padding:3px 1px;min-height:48px}
+  #elemental-auto {flex:0 0 43px}
+  .hud-chat,.touch-moves {bottom:134px}
+}
+@media(pointer:coarse) and (min-width:701px) {
+  .touch-moves {bottom:136px}
+}

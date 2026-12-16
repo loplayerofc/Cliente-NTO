@@ -59,6 +59,26 @@ async function checkWalk(page,touch=false){
    return w.player.x===s.x&&w.player.y===s.y&&p?.direction===s.dir&&p.action==="walk";
  },step,{timeout:2000});
 }
+async function checkElementBar(page,unlocked){
+ const bar=page.locator("#elemental-bar");
+ await bar.locator("button").first().waitFor();
+ assert.equal(await bar.locator("button").count(),5);
+ assert.deepEqual(await bar.locator('button[data-locked="false"]').evaluateAll(e=>e.map(b=>b.dataset.element)),unlocked);
+ assert.equal(await page.locator("#elemental-auto").getAttribute("aria-pressed"),"false");
+}
+async function captureEffects(page){
+ const png=await page.evaluate(()=>{
+   const c=document.createElement("canvas");c.width=720;c.height=250;
+   const g=c.getContext("2d");g.fillStyle="#202d31";g.fillRect(0,0,c.width,c.height);
+   Elemental.ids.forEach((id,i)=>{
+     const x=72+i*144;
+     ElementFX.draw(g,id,x,64,70,.25);ElementFX.draw(g,id,x,180,70,.55);
+     g.fillStyle="#dbe7e3";g.font="14px Verdana";g.textAlign="center";
+     g.fillText(Elemental.definitions[id].short,x,118);
+   });return c.toDataURL("image/png").split(",")[1];
+ });
+ require("node:fs").writeFileSync("element-effects.png",Buffer.from(png,"base64"));
+}
 async function captureActors(page){
  const png=await page.evaluate(()=>{
    const c=document.createElement("canvas");c.width=768;c.height=768;
@@ -103,6 +123,8 @@ async function captureActors(page){
   await page.locator("#screen-map").waitFor({state:"visible"});
   assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.character.tree.elements),["terra","raio"]);
   await checkDepotArt(page);
+  await checkElementBar(page,["terra","raio"]);
+  await captureEffects(page);
   assert.equal(await page.evaluate(()=>NarutibiaApp.state.character.hairStyle),"longo");
   assert.equal(await page.evaluate(()=>NarutibiaApp.state.character.hairColor),3);
   await captureActors(page);
@@ -118,6 +140,15 @@ async function captureActors(page){
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
   assert.equal(await page.locator("#floor").inputValue(),"z8");
+  // A viagem real coloca o ninja ao lado do spawn; não alteramos o dano/alvos.
+  await page.waitForFunction(()=>GameCore.elementalTargets(NarutibiaApp.state.g).length>0,{},{timeout:5000});
+  await page.keyboard.press("b");
+  await page.waitForFunction(()=>NarutibiaApp.state.view.effectStats().some(e=>e.element==="raio"),{},{timeout:2000});
+  assert.ok(await page.evaluate(()=>Elemental.cool(NarutibiaApp.state.g,"raio"))>0);
+  assert.equal(await page.locator('[data-element="raio"]').isDisabled(),true);
+  await page.screenshot({path:"jutsu-desktop.png"});
+  await page.locator("#elemental-auto").click();
+  assert.equal(await page.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
   await page.locator("#btn-hunt").click();
   await page.waitForFunction(()=>NarutibiaApp.state.view.entityStats().player?.action==="attack",{},{timeout:30000});
   await page.screenshot({path:"attack-desktop.png"});
@@ -130,6 +161,7 @@ async function captureActors(page){
   assert.equal(await page.locator("#game-name").textContent(),before.name);
   assert.ok(await page.evaluate(()=>NarutibiaApp.state.g.kills)>=before.kills);
   assert.ok((await page.locator("#hunt-mode").textContent()).includes("recursos"));
+  assert.equal(await page.locator("#elemental-auto").getAttribute("aria-pressed"),"true","auto elemental persistido");
   await page.locator("#btn-hunt").click();
   await page.screenshot({path:"gameplay.png"});
   const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
@@ -148,6 +180,19 @@ async function captureActors(page){
   await phone.locator("#screen-map").waitFor({state:"visible"});
   assert.equal(await phone.locator("#hud-inv").isVisible(),false,"mochila fechada por padrão");
   await checkDepotArt(phone,false);
+  await checkElementBar(phone,["agua","raio"]);
+  // Prepara vida perdida na área segura; a cura e o cooldown são executados pelo toque.
+  await phone.evaluate(()=>{const g=NarutibiaApp.state.g;g.hp=g.hpMax-50;g.nextRegenAt=g.now+30000;});
+  const hpBefore=await phone.evaluate(()=>NarutibiaApp.state.g.hp);
+  await phone.locator('[data-element="agua"]').tap();
+  await phone.waitForFunction(()=>NarutibiaApp.state.view.effectStats().some(e=>e.element==="agua"),{},{timeout:2000});
+  assert.ok(await phone.evaluate(()=>NarutibiaApp.state.g.hp)>hpBefore);
+  assert.equal(await phone.locator('[data-element="agua"]').isDisabled(),true);
+  await phone.screenshot({path:"jutsu-mobile.png"});
+  await phone.locator("#elemental-auto").tap();
+  assert.equal(await phone.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
+  const elementalBox=await phone.locator(".elemental-hud").boundingBox(),bottomBox=await phone.locator(".hud-bottom").boundingBox();
+  assert.ok(elementalBox.y+elementalBox.height<=bottomBox.y,"fileiras de ação não sobrepostas");
   await checkWalk(phone,true);
   await phone.screenshot({path:"depot-mobile.png"});
   const charBox=await phone.locator(".hud-char").boundingBox(),topBox=await phone.locator(".hud-top").boundingBox();
@@ -167,6 +212,7 @@ async function captureActors(page){
   await phone.reload();
   await phone.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(phone,touchEdge);
+  assert.equal(await phone.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
   await mobile.close();
   // The distributable file is also exercised in a real browser, without
   // a server or external map asset requests. Keep it local to the CI runner.
@@ -182,11 +228,14 @@ async function captureActors(page){
    await local.locator("#confirm-create").click();
    await local.locator("#screen-map").waitFor({state:"visible"});
    await checkDepotArt(local);
+   await checkElementBar(local,["fogo","raio"]);
+   await local.locator("#elemental-auto").click();
    await checkWalk(local);
    await local.screenshot({path:"portable-depot.png"});
    await local.reload();
    await local.locator("#screen-map").waitFor({state:"visible"});
    assert.equal(await local.locator("#game-name").textContent(),"Ninja Portatil");
+   assert.equal(await local.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
    assert.deepEqual(external,[],"arquivo portátil não consulta HTTP");
    await offline.close();
    console.log("HTML portátil aberto via file://, arte e save: OK");

@@ -14,13 +14,13 @@
       require("./idle-engine.js"),
       require("./inventory-core.js"),
       require("./drop-core.js"),
-      require("./map-core.js"), require("./gear.js")
+      require("./map-core.js"), require("./gear.js"), require("./elemental.js")
     );
   } else {
     root.GameCore = factory(root.ShinobiSystem, root.CombatCore, root.WorldCore,
-      root.IdleEngine, root.InventoryCore, root.DropCore, root.MapCore, root.Gear);
+      root.IdleEngine, root.InventoryCore, root.DropCore, root.MapCore, root.Gear, root.Elemental);
   }
-})(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC, Gear) {
+})(typeof self !== "undefined" ? self : this, function (S, CC, WC, IE, IC, DC, MC, Gear, EL) {
   "use strict";
 
   // Valores ajustáveis em tempo real (painel de desenvolvimento, ver tuning-params.js).
@@ -59,6 +59,7 @@
       nextRegenAt: 0,
       skillReadyAt: {},
       buffPending: false,
+      elemental: EL.create(),
       kills: 0,
       deaths: 0
     };
@@ -206,6 +207,64 @@
     return events.concat(withRewards(g, mission));
   }
 
+  // Somente alvos físicos no piso atual, sem atravessar canto ou área segura.
+  function elementalTargets(g) {
+    var w=g.world,p=w.player;
+    if(WC.isSafeZone(w,p.x,p.y))return [];
+    return w.monsters.filter(function(m){
+      return m.hp>0&&MC.canStep(w.region,p.x,p.y,m.x,m.y)&&!WC.isSafeZone(w,m.x,m.y);
+    }).sort(function(a,b){
+      // Prioriza o alvo da missão/recurso sem mudar os spawns.
+      var preferred=g.resource?[g.resource.id]:IE.missionAt(g.run).monsters||[];
+      return Number(preferred.includes(b.id))-Number(preferred.includes(a.id))||a.hp-b.hp||a.y-b.y||a.x-b.x;
+    });
+  }
+  function setElementalAuto(g,on){g.elemental.auto=!!on;}
+  function castElement(g,id) {
+    function reject(text){return [{type:"aviso",text:text}];}
+    if(!EL.known(id)||!EL.mastery(g,id))return reject("Maestria elemental não aprendida");
+    if(EL.cool(g,id)>0)return reject("Jutsu em recarga");
+    if(g.hp<=0)return reject("Ninja incapacitado");
+    var targets=elementalTargets(g),p=g.world.player,d=EL.definitions[id],v=EL.values(g,id);
+    if(id==="agua"&&g.hp>=g.hpMax)return reject("Vida já está cheia");
+    if(id==="terra"&&EL.shield(g)>0)return reject("Manto de Granito já ativo");
+    if(id!=="agua"&&!targets.length)return reject("Nenhum inimigo adjacente ao alcance");
+    EL.spend(g,id);
+    var ev={type:"jutsu",element:id,label:d.name,x:p.x,y:p.y,floor:g.world.floorId,targets:[]};
+    var events=[ev];
+    if(id==="agua"){
+      ev.heal=Math.min(v.heal,g.hpMax-g.hp);g.hp+=ev.heal;
+    }else if(id==="terra"){
+      g.elemental.shield=v.barrier;g.elemental.shieldUntil=g.now+EL.SHIELD_MS;ev.shield=v.barrier;
+    }else{
+      targets.slice(0,id==="vento"?3:1).forEach(function(m){
+        var dmg=CC.damage(g.atk,v.multiplier);
+        ev.targets.push({x:m.x,y:m.y,dmg:dmg});
+        if(id==="raio")m.nextAttackAt=Math.max(m.nextAttackAt,g.now+v.delay);
+        if(CC.hit(m,dmg))events=events.concat(kill(g,m));
+      });
+    }
+    return events;
+  }
+  function autoElement(g) {
+    if(!g.hunt||!g.elemental.auto||g.hp<=0)return [];
+    var targets=elementalTargets(g);
+    var order=[];
+    if(g.hp<=g.hpMax*.75)order.push("agua");
+    if(targets.length){
+      if(g.hp<=g.hpMax*.80||targets.length>=2)order.push("terra");
+      if(targets.length>=2)order.push("vento");
+      order.push("fogo","raio","vento");
+    }
+    for(var i=0;i<order.length;i++){
+      var id=order[i];
+      if(EL.mastery(g,id)&&EL.cool(g,id)===0&&(id!=="terra"||!EL.shield(g))){
+        var result=castElement(g,id);if(result[0].type==="jutsu")return result;
+      }
+    }
+    return [];
+  }
+
   function playerAttacks(g) {
     var events = [];
     var p = g.world.player;
@@ -239,8 +298,9 @@
         if (g.now >= m.nextAttackAt) {
           m.nextAttackAt = g.now + def.cooldownMs;
           var damage = Math.max(1, Math.round(def.atk * (1 - Math.min(75,g.defense)/100)));
-          g.hp = Math.max(0, g.hp - damage);
-          events.push({ type: "dano", monster: def.name, dmg: damage, x: p.x, y: p.y, attackerX:m.x, attackerY:m.y, floor: g.world.floorId });
+          var hit=EL.absorb(g,damage);
+          g.hp = Math.max(0, g.hp - hit.damage);
+          events.push({ type: "dano", monster: def.name, dmg: hit.damage, blocked:hit.blocked, x: p.x, y: p.y, attackerX:m.x, attackerY:m.y, floor: g.world.floorId });
         }
       } else if (d <= def.sight) {
         if (g.now >= m.nextMoveAt) {
@@ -305,6 +365,7 @@
     if (g.hp > 0) return [];
     g.deaths += 1;
     g.hp = g.hpMax;
+    g.elemental.shield=0;g.elemental.shieldUntil=0;
     var sp = g.world.spawn;
     g.world.comp = MC.componentAt(g.world.region, sp.x, sp.y);
     g.world.player = MC.findWalkableNear(g.world.region, sp.x, sp.y, 20, g.world.comp) || { x: sp.x, y: sp.y };
@@ -321,6 +382,7 @@
     if (g.wonsr) g.wonsr.tick(); else trySpawn(g);
     if (g.hunt && (!g.wonsr || g.resource || IE.missionAt(g.run).type !== "talk")) huntMove(g);
     events = events.concat(autoTalk(g));
+    events = events.concat(autoElement(g));
     events = events.concat(playerAttacks(g));
     events = events.concat(monstersAct(g));
     regen(g);
@@ -337,6 +399,7 @@
     refreshStats: refreshStats,
     activeSkills: activeSkills,
     skillCooldownMs: skillCooldownMs,
+    castElement:castElement, setElementalAuto:setElementalAuto, elementalTargets:elementalTargets,
     setHunt: setHunt,
     useSkill: useSkill,
     move: move,

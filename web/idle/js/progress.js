@@ -1,8 +1,8 @@
 // Um slot por origem. O espelho síncrono cobre o fechamento antes do commit do IndexedDB.
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.IdleProgress = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./elemental.js"));
+  else root.IdleProgress = factory(root.Elemental);
+})(typeof self !== "undefined" ? self : this, function (EL) {
   "use strict";
 
   var KEY = "narutibia.idle.v1";
@@ -17,6 +17,7 @@
       data.positions[id] = (id === w.floorId ? w : w.floors[id]).player;
     });
     fields.forEach(function (key) { data.game[key] = g[key]; });
+    data.game.elemental = g.elemental;
     if (g.wonsr) {
       data.cooldown = {};
       Object.keys(g.wonsr.cooldown).forEach(function (key) {
@@ -47,6 +48,8 @@
   function restore(g, s, MC, WC) {
     fields.forEach(function (key) { g[key] = s.game[key]; });
     g.hp = Math.max(1, Math.min(g.hpMax, g.hp));
+    // O campo é opcional: partidas v1 anteriores mantêm o comportamento original.
+    g.elemental=EL.restore(s.game.elemental,g.now,g.hpMax);
     if (s.resource && g.wonsr && g.wonsr.points.some(function(p){return p.id===s.resource.id && p.floor===s.resource.floor;})) g.resource = s.resource;
     var w = g.world;
     if (g.wonsr && s.cooldown) {

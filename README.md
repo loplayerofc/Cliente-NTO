@@ -40,6 +40,7 @@ Para um arquivo portátil, execute `python web/tools/build_portable.py` e abra `
 A edição portátil inclui os mesmos materiais e objetos procedurais originais do cliente web, sem depender de atlas externo. O armazenamento local depende do navegador e do caminho do arquivo.
 
 - Use **Viajar** para visitar o depot, caçadas por espécie e andar, ou NPCs. Viagem manual pausa a caça.
+- **Z/X/C/V/B** ou toque usam jutsus de Fogo/Água/Vento/Terra/Raio; aprenda a maestria correspondente. O botão Auto alterna jutsus durante a caça, com recarga persistida. **F1/F2** mantêm as fusões.
 - **H** alterna a caça automática. Viajar para uma espécie seleciona o modo recursos; o botão Modo retorna às missões. **T** conversa com o NPC próximo.
 - As viagens do seletor são instantâneas. As áreas são agrupamentos dos pontos originais por espécie e piso.
 - As passagens naturais dos pisos Z4–Z8 são geradas por `python web/tools/build_transitions.py` usando as definições originais e as camadas do recorte. Não incluem teleporte por script nem ligações a pisos fora desse recorte.

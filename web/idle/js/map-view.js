@@ -6,11 +6,11 @@
  * Entidades originais usam a mesma ordenação de profundidade dos objetos. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"), require("./entity-art.js"));
+    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"), require("./entity-art.js"), require("./elemental.js"), require("./element-fx.js"));
   } else {
-    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt, root.EntityArt);
+    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt, root.EntityArt, root.Elemental, root.ElementFX);
   }
-})(typeof self !== "undefined" ? self : this, function (MC, CC, WA, EA) {
+})(typeof self !== "undefined" ? self : this, function (MC, CC, WA, EA, EL, FX) {
   "use strict";
 
   var TILE_DEFAULT = 32;   // 1 tile = 32 px (escala 1:1 da arte de tile)
@@ -230,7 +230,17 @@
       });
     }
 
-    var hits = [];
+    var hits = [], effects=[];
+    function drawEffects(game,T,left,top){
+      var now=performance.now(),ctx=st.ctx,p=game.world.player;
+      effects=effects.filter(function(h){return now-h.time<FX.DURATION&&h.floor===game.world.floorId;});
+      FX.shield(ctx,(p.x-left+.5)*T,(p.y-top+.5)*T,T,EL.shield(game));
+      effects.forEach(function(h){
+        var t=(now-h.time)/FX.DURATION,x=(h.x-left+.5)*T,y=(h.y-top+.5)*T;
+        FX.draw(ctx,h.element,x,y,T,t);
+      });
+    }
+
     function drawHits(game,T,left,top) {
       var now = performance.now(), ctx = st.ctx;
       hits = hits.filter(function (h) { return now - h.time < 650 && h.floor === game.world.floorId; });
@@ -243,7 +253,7 @@
         ctx.beginPath(); ctx.arc(x,(h.y-top+.5)*T,T*(.12+t*.36),0,Math.PI*2);ctx.stroke();
         ctx.font = "bold " + Math.max(12, Math.min(22,T*.46)) + "px monospace";
         ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.strokeStyle = "#14191b";
-        var label = "-" + h.dmg;
+        var label = h.label || ("-" + h.dmg);
         ctx.strokeText(label,x,y);ctx.fillStyle=h.color;ctx.fillText(label,x,y);
         ctx.restore();
       });
@@ -287,6 +297,7 @@
       var objectCommands = drawTiles(game, T, cols, rows, left, top);
       drawEntities(game, T, left, top, objectCommands);
       drawPassages(game,T,cols,rows,left,top);
+      drawEffects(game,T,left,top);
       drawHits(game,T,left,top);
 
       // Luz de noite: vinheta leve.
@@ -348,6 +359,18 @@
         pers=catalog;portraitCache=null;
       },
       hit: function (ev, floor, world) {
+        if(ev.type==="jutsu"&&EL.known(ev.element)){
+          var time=performance.now(),f=ev.floor||floor,color=EL.definitions[ev.element].color;
+          var targets=ev.targets&&ev.targets.length?ev.targets:[{x:ev.x,y:ev.y}];
+          if(world&&f===world.floorId&&ev.targets&&ev.targets.length){
+            motion.reset(f);motion.attack(world.player,targets[0].x,targets[0].y,time);
+          }
+          targets.forEach(function(v){
+            effects.push({element:ev.element,x:v.x,y:v.y,time:time,floor:f});
+            hits.push({x:v.x,y:v.y,time:time,floor:f,color:color,label:v.dmg?"-"+v.dmg:ev.heal?"+"+ev.heal+" HP":"+"+ev.shield+" Escudo"});
+          });
+          effects=effects.slice(-24);hits=hits.slice(-32);return;
+        }
         if(world&&(!ev.floor||ev.floor===world.floorId)){
           motion.reset(world.floorId);
           if(ev.type==="golpe")motion.attack(world.player,ev.x,ev.y,performance.now());
@@ -358,6 +381,7 @@
         }
         if (!Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return;
         hits.push({ x:ev.x, y:ev.y, dmg:ev.dmg, floor:ev.floor || floor, time:performance.now(),
+          label:ev.blocked?((ev.dmg?"-"+ev.dmg+" • ":"")+"-"+ev.blocked+" Escudo"):null,
           color:ev.type === "dano" ? "#ff7b7b" : ev.strong ? "#f9d47c" : "#f2eee2" });
         if (hits.length > 32) hits.shift();
       },
@@ -372,7 +396,8 @@
       },
       tile: function () { return st.tile; },
       artStats: function () { return JSON.parse(JSON.stringify(lastArt)); },
-      entityStats: function () { return JSON.parse(JSON.stringify(lastEntities)); }
+      entityStats: function () { return JSON.parse(JSON.stringify(lastEntities)); },
+      effectStats: function () {return effects.map(function(e){return {element:e.element,floor:e.floor,x:e.x,y:e.y};});}
     };
   }
 

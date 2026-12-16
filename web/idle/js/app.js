@@ -14,6 +14,7 @@
   var WC = window.WorldCore;
   var DevPanel = window.DevPanel;
   var progress = window.IdleProgress;
+  var EL = window.Elemental;
   var playing = false;
   var PC = window.PersonagemCore;
 
@@ -371,7 +372,7 @@
   }
 
   function handleEvent(ev) {
-    if (app.view && app.g && isVisible("screen-map") && (ev.type === "golpe" || ev.type === "dano")) {
+    if (app.view && app.g && isVisible("screen-map") && (ev.type === "golpe" || ev.type === "dano" || ev.type === "jutsu")) {
       app.view.hit(ev, app.g.world.floorId, app.g.world);
     }
     switch (ev.type) {
@@ -399,6 +400,9 @@
         break;
       case "conversa":
         log("Você fala com " + ev.npc + ".");
+        break;
+      case "jutsu":
+        log(ev.label + (ev.heal ? " • +"+ev.heal+" HP" : ev.shield ? " • "+ev.shield+" escudo" : " • "+ev.targets.length+" alvo(s)") + ".");
         break;
       case "habilidade":
         log("Fusão ativada: " + ev.label + " (próximo golpe em dobro).");
@@ -494,11 +498,12 @@
     $("hud-level").textContent = c.level;
     $("inv-gold").textContent = app.inv.gold;
     $("hp-bar").style.width = app.g ? pct(app.g.hp / app.g.hpMax) : "100%";
-    $("hp-text").textContent = app.g ? app.g.hp + " / " + app.g.hpMax : "";
+    $("hp-text").textContent = app.g ? app.g.hp + " / " + app.g.hpMax + (EL.shield(app.g)>0?" • Escudo "+EL.shield(app.g):"") : "";
     $("btn-hunt").classList.toggle("on", !!(app.g && app.g.hunt));
     $("btn-hunt").setAttribute("aria-pressed", app.g && app.g.hunt ? "true" : "false");
     renderNpcAction();
     renderSkills();
+    renderElemental();
   }
 
   // Botão "Falar" aparece quando um NPC está ao alcance.
@@ -545,6 +550,35 @@
       b.disabled = cd > 0;
       b.textContent = cd > 0 ? Math.ceil(cd / 1000) + "s" : b.getAttribute("data-label");
     });
+  }
+
+  function renderElemental(){
+    var bar=$("elemental-bar"),g=app.g;if(!g)return;
+    if(!bar.children.length){
+      EL.ids.forEach(function(id){
+        var d=EL.definitions[id],b=document.createElement("button");b.type="button";
+        b.dataset.element=id;b.style.setProperty("--element",d.color);
+        var icon=document.createElement("span");icon.className="element-icon";icon.textContent=d.mark;
+        var label=document.createElement("span");label.textContent=d.short;
+        var state=document.createElement("span");state.className="element-state";
+        b.appendChild(icon);b.appendChild(label);b.appendChild(state);
+        b.addEventListener("click",function(){castElement(id);});bar.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(bar.children,function(b){
+      var id=b.dataset.element,d=EL.definitions[id],locked=!EL.mastery(g,id),cd=EL.cool(g,id);
+      b.dataset.locked=String(locked);b.disabled=locked||cd>0;
+      b.title=EL.describe(g,id);b.setAttribute("aria-label",b.title);
+      b.lastChild.textContent=locked?"Bloqueado":cd>0?Math.ceil(cd/1000)+"s":d.key+" • Pronto";
+    });
+    var auto=$("elemental-auto");
+    auto.setAttribute("aria-pressed",String(g.elemental.auto));auto.lastChild.textContent=g.elemental.auto?"ON":"OFF";
+  }
+  function castElement(id){
+    if(!app.g)return;
+    var events=GC.castElement(app.g,id);
+    events.forEach(handleEvent);renderGame();renderMain();
+    if(events[0]&&events[0].type==="jutsu")autosave();
   }
 
   function useSkill(id) {
@@ -881,6 +915,12 @@
   }
 
   function initNav() {
+    $("elemental-auto").addEventListener("click",function(){
+      if(!app.g)return;
+      GC.setElementalAuto(app.g,!app.g.elemental.auto);
+      renderElemental();autosave();
+      log(app.g.elemental.auto?"Jutsus automáticos ligados durante a caça.":"Jutsus automáticos desligados.");
+    });
     $("destination").addEventListener("change", function () {
       var option = this.options[this.selectedIndex];
       if (option && option.visit) {
@@ -1021,6 +1061,8 @@
     if (e.key === "t" || e.key === "T") { talkNearest(); return; }
     if (e.key === "+" || e.key === "=") { if (app.view) app.view.zoom(1); return; }
     if (e.key === "-" || e.key === "_") { if (app.view) app.view.zoom(-1); return; }
+    var element=EL.ids.find(function(id){return EL.definitions[id].key===e.key.toUpperCase();});
+    if(element){e.preventDefault();if(!e.repeat)castElement(element);return;}
     if (e.key === "F1" || e.key === "F2") {
       e.preventDefault();
       var ids = app.g ? GC.activeSkills(app.g) : [];
