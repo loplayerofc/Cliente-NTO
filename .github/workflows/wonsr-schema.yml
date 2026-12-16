@@ -1,0 +1,22 @@
+name: WONSR reconstructed schema
+on:
+  push:
+    paths: ['server/**', '.github/workflows/wonsr-schema.yml']
+  pull_request:
+    paths: ['server/**', '.github/workflows/wonsr-schema.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Structural tests
+        run: python -m unittest discover -s server/tests -v
+      - name: Disposable MariaDB integration
+        run: bash server/tests/mariadb-smoke.sh
