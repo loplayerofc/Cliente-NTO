@@ -312,7 +312,9 @@
     }
 
     // Marcadores discretos nos tiles com passagem realmente disponível.
+    var lastPassages=[];
     function drawPassages(game, T, cols, rows, left, top) {
+      lastPassages=[];
       var index = game.world.transitions && game.world.transitions[game.world.floorId];
       if (!index) return;
       var ctx = st.ctx;
@@ -323,6 +325,20 @@
         for (var cx = 0; cx < cols; cx++) {
           var edge = index.get((left + cx) + "," + (top + cy));
           if (!edge) continue;
+          lastPassages.push({kind:edge.kind||"stairs",x:left+cx,y:top+cy,floor:edge.floor});
+          if(edge.kind==="portal"){
+            // Motivo próprio: núcleo escuro, anel octogonal e quatro pontos de chakra.
+            var px=cx*T,py=cy*T,u=Math.max(1,Math.round(T/12)),mx=Math.round(px+T/2),my=Math.round(py+T/2);
+            ctx.fillStyle="rgba(29,22,61,.78)";ctx.fillRect(mx-4*u,my-3*u,8*u,6*u);
+            ctx.fillStyle="#6858a4";ctx.fillRect(mx-3*u,my-4*u,6*u,2*u);ctx.fillRect(mx-3*u,my+2*u,6*u,2*u);
+            ctx.fillRect(mx-4*u,my-2*u,2*u,4*u);ctx.fillRect(mx+2*u,my-2*u,2*u,4*u);
+            ctx.fillStyle="#bceffa";ctx.fillRect(mx-u,my-4*u,2*u,u);ctx.fillRect(mx-u,my+3*u,2*u,u);
+            ctx.fillRect(mx-4*u,my,u,u);ctx.fillRect(mx+3*u,my-u,u,u);
+            ctx.fillStyle="#a68ee9";ctx.fillRect(mx-u,my-u,2*u,2*u);
+            ctx.fillStyle="rgba(15,25,29,.90)";ctx.fillRect(px+1,py+1,Math.round(T*.44),Math.round(T*.48));
+            ctx.fillStyle="#c7f6ff";ctx.fillText("◇",px+2,py+Math.round(T*.44));
+            continue;
+          }
           var x = cx * T + 2, y = cy * T + Math.round(T * .44);
           ctx.fillStyle = "rgba(15,25,29,.85)";
           ctx.fillRect(x, cy * T + 1, Math.round(T * .44), Math.round(T * .48));
@@ -478,6 +494,7 @@
       },
       tile: function () { return st.tile; },
       arenaStats: function(){return arenaStats;},
+      passageStats: function(){return lastPassages.slice();},
       artStats: function () { return JSON.parse(JSON.stringify(lastArt)); },
       entityStats: function () { return JSON.parse(JSON.stringify(lastEntities)); },
       effectStats: function () {return effects.map(function(e){return {element:e.element,floor:e.floor,x:e.x,y:e.y};});}

@@ -5,13 +5,16 @@ The original server determines floor change through item flags, not visual names
 This mirrors the directional cases in src/tile.cpp::__queryDestination from the
 historical WONSR source (9c5a5156ec8abeac8cadb38cb3bb9d940346506a).
 The ground layer only contains client IDs, so ambiguous aliases are excluded.
-No Lua actions or teleports are inferred. The destination must be walkable in
+Teleports use explicit OTBM destinations only; no Lua actions are inferred. The destination must be walkable in
 the exact browser collision model, rather than bypassing collisions.
 """
 import argparse
 import collections
 import json
 import struct
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -165,14 +168,85 @@ def build(folder, xml_file, items_file, zs):
             "rejected": dict(rejected), "transitions": transitions}
 
 
+def portal_rows(folder, extracted, xml_file, items_file, zs, stairs):
+    """Only an unambiguous, unscripted teleport item with a real exact endpoint."""
+    sid_flags = read_flags(xml_file)
+    cid_flags = ground_flags(json.loads(items_file.read_text(encoding="utf8")), sid_flags)
+    floors = {z: load_floor(folder, z, sid_flags, cid_flags) for z in zs}
+    teleport_sids = set()
+    for el in ET.parse(xml_file).getroot().findall("item"):
+        if any(a.get("key", "").lower()=="type" and a.get("value", "").lower()=="teleport"
+               for a in el.findall("attribute")):
+            teleport_sids.update(range(int(el.get("id") or el.get("fromid")),
+                                       int(el.get("id") or el.get("toid"))+1))
+    # Ensure access attributes were extracted from the same exact geometry.
+    sidecars = {}
+    for z in zs:
+        for suffix in (".bin", ".objects.bin"):
+            name = f"z{z}{suffix}"
+            if (folder/name).read_bytes() != (extracted/name).read_bytes():
+                raise ValueError("Geometry differs from OTBM: "+name)
+        sidecars[z] = collections.defaultdict(set)
+        for idx, sid, cid, flags in struct.iter_unpack("<IHHH", (folder/f"z{z}.objects.bin").read_bytes()[28:]):
+            sidecars[z][idx].add(sid)
+    access = json.loads((extracted/"access-points.json").read_text(encoding="utf8"))["accessPoints"]
+    def pos(p):
+        return (p["z"],p["x"],p["y"])
+    def inside(p):
+        z,x,y=p
+        return z in floors and floors[z].index(x,y) is not None
+    stair_origins = {tuple(row[:3]) for row in stairs}
+    by_origin = collections.defaultdict(list)
+    for item in access:
+        by_origin[pos(item["origin"])].append(item)
+    rejected = collections.Counter()
+    portals = []
+    for origin, records in sorted(by_origin.items()):
+        if not inside(origin): continue
+        candidates = [r for r in records if r.get("teleportDestination") is not None]
+        if not candidates: continue
+        z,x,y=origin
+        if len(candidates)!=1:
+            rejected["ambiguousOrigin"]+=len(candidates);continue
+        r=candidates[0];dest=pos(r["teleportDestination"]);tz,tx,ty=dest
+        if not inside(dest):
+            rejected["outsideCrop"]+=1;continue
+        if any(i.get("actionId") is not None or i.get("uniqueId") is not None for i in records):
+            rejected["scriptedOrigin"]+=1;continue
+        if origin in stair_origins or floors[z].flags(x,y):
+            rejected["floorchangeConflict"]+=1;continue
+        sid=r["serverId"]
+        if sid not in teleport_sids or sid not in sidecars[z][floors[z].index(x,y)]:
+            rejected["unverifiedItem"]+=1;continue
+        if origin==dest or not floors[z].walkable(x,y) or not floors[tz].walkable(tx,ty):
+            rejected["blockedOrSelf"]+=1;continue
+        portals.append([z,x,y,tz,tx,ty,sid])
+    return portals, dict(rejected)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--world", type=Path, default=WORLD)
     ap.add_argument("--xml", type=Path, default=ROOT/"serv/data/items/items.xml")
     ap.add_argument("--items", type=Path, default=ROOT/"web/idle/data/items.json")
     ap.add_argument("--z", nargs="+", type=int, default=[4, 5, 6, 7, 8])
+    ap.add_argument("--map", type=Path, default=ROOT/"serv/data/world/nowo.otbm")
+    ap.add_argument("--extracted", type=Path, help="reuse a temporary extraction from the exact OTBM")
     args = ap.parse_args()
-    result = build(args.world, args.xml, args.items, sorted(set(args.z)))
+    zs=sorted(set(args.z))
+    result = build(args.world, args.xml, args.items, zs)
+    if args.extracted:
+        portals,rejected=portal_rows(args.world,args.extracted,args.xml,args.items,zs,result["transitions"])
+    else:
+        with tempfile.TemporaryDirectory() as temp:
+            folder=Path(temp)
+            subprocess.run([sys.executable,str(ROOT/"web/tools/extract_map.py"),"--map",str(args.map),
+                "--items",str(args.items),"--out",temp,"--z",*map(str,zs)],check=True)
+            portals,rejected=portal_rows(args.world,folder,args.xml,args.items,zs,result["transitions"])
+    result["portalSource"]="WONSR nowo.otbm explicit teleportDestination + items.xml + exact map layers"
+    result["portals"]=portals
+    result["portalRejected"]=rejected
+    print(f"{len(portals)} validated portals; excluded {rejected}")
     path = args.world/"transitions.json"
     path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf8")
     print(f"{len(result['transitions'])} validated floor transitions; excluded {result['rejected']}")

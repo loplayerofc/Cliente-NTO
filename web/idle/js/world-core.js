@@ -105,28 +105,33 @@
     return true;
   }
 
-  // Transições direcionadas extraídas das flags floorchange da WONSR.
+  // Escadas por flags floorchange e portais com destino explícito no OTBM.
   // Validação novamente no mundo carregado: pisos ausentes ou colisões
   // diferentes nunca levam a um destino aproximado.
   function attachTransitions(world, data) {
     world.transitions = Object.create(null);
     if (!data || data.version !== 1 || !Array.isArray(data.transitions)) return 0;
     var count = 0;
-    data.transitions.forEach(function (row) {
-      if (!Array.isArray(row) || row.length !== 6 || !row.every(Number.isSafeInteger)) return;
-      var z = row[0], x = row[1], y = row[2], tz = row[3], tx = row[4], ty = row[5];
-      if (Math.abs(z - tz) !== 1) return;
-      var id = "z" + z, to = "z" + tz;
-      var fromFloor = world.floors[id], toFloor = world.floors[to];
+    function attach(row,portal) {
+      if (!Array.isArray(row) || row.length !== (portal?7:6) || !row.every(Number.isSafeInteger)) return;
+      var z=row[0],x=row[1],y=row[2],tz=row[3],tx=row[4],ty=row[5],sid=row[6];
+      if (portal ? (z===tz&&x===tx&&y===ty) : Math.abs(z-tz)!==1) return;
+      var id="z"+z,to="z"+tz,fromFloor=world.floors[id],toFloor=world.floors[to];
       if (!fromFloor || !toFloor ||
-          !MC.isWalkable(fromFloor.region, x, y) ||
-          !MC.isWalkable(toFloor.region, tx, ty)) return;
-      var index = world.transitions[id] || (world.transitions[id] = new Map());
-      var key = x + "," + y;
-      if (index.has(key)) return;
-      index.set(key, { from: id, floor: to, x: tx, y: ty, up: tz < z });
-      count++;
-    });
+          !MC.isWalkable(fromFloor.region,x,y) ||
+          !MC.isWalkable(toFloor.region,tx,ty)) return;
+      // A instalação nunca faz de um tile qualquer um portal: o objeto real
+      // validado pelo extrator precisa existir na camada carregada.
+      if(portal&&(![1387,5023,5024].includes(sid)||
+        !MC.objectsAt(fromFloor.region.objects,fromFloor.region,x,y).some(function(obj){return obj.serverId===sid;})))return;
+      var index=world.transitions[id]||(world.transitions[id]=new Map()),key=x+","+y;
+      if(index.has(key))return;
+      var edge={from:id,floor:to,x:tx,y:ty,up:tz<z};
+      if(portal){edge.kind="portal";edge.sid=sid;}
+      index.set(key,edge);count++;
+    }
+    data.transitions.forEach(function(row){attach(row,false);});
+    if(Array.isArray(data.portals))data.portals.forEach(function(row){attach(row,true);});
     return count;
   }
 
@@ -135,18 +140,23 @@
     return index && index.get(x + "," + y) || null;
   }
 
-  // Só é chamado após um passo manual. Não encadeia escadas, não vale
+  // Só é chamado após um passo manual. Não encadeia passagens, não vale
   // para spawns/viagens e não considera o jogador estacionado no outro piso.
   function followTransition(world) {
     var edge = transitionAt(world, world.player.x, world.player.y);
     if (!edge) return null;
-    var target = world.floors[edge.floor];
-    if (!target || !MC.isWalkable(target.region, edge.x, edge.y) ||
+    var sameFloor=edge.floor===world.floorId;
+    var target=sameFloor?world:world.floors[edge.floor];
+    if (world.bounds || !target || !MC.isWalkable(target.region, edge.x, edge.y) ||
         target.npcs.concat(target.monsters).some(function (ent) {
           return ent.x === edge.x && ent.y === edge.y;
         })) return { blocked: true };
     var comp = MC.componentAt(target.region, edge.x, edge.y);
     if (comp < 0) return { blocked: true };
+    if(sameFloor){
+      world.player={x:edge.x,y:edge.y};world.comp=comp;
+      return edge;
+    }
     world.floors[world.floorId] = floorState(world);
     target.player = { x: edge.x, y: edge.y };
     target.comp = comp;

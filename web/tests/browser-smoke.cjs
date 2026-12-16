@@ -9,6 +9,7 @@ async function stagePassage(page) {
  return page.evaluate(()=>{
   const g=NarutibiaApp.state.g,w=g.world;
   for(const [key,edge] of w.transitions[w.floorId]||[]) {
+   if(edge.kind==="portal")continue;
    const [x,y]=key.split(",").map(Number);
    if(WorldCore.occupied(w,x,y))continue;
    const target=w.floors[edge.floor];
@@ -27,6 +28,34 @@ async function checkPassage(page, edge) {
  await page.waitForFunction(f=>NarutibiaApp.state.g.world.floorId===f,edge.floor);
  assert.equal(await page.locator("#floor").inputValue(),edge.floor);
  assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),{x:edge.x,y:edge.y});
+}
+// Position a test ninja beside an actual portal; the step and rendering are real.
+async function testPortal(page,touch){
+ const edge=await page.evaluate(touch=>{
+  const g=NarutibiaApp.state.g,w=g.world;
+  GameCore.setHunt(g,false);
+  if(w.floorId!=="z7"&&!WorldCore.changeFloor(w,"z7"))throw Error("Z7 unavailable");
+  for(const [key,edge] of w.transitions.z7){
+   if(edge.kind!=="portal"||(edge.floor!=="z7")!==touch)continue;
+   const [x,y]=key.split(",").map(Number),target=edge.floor==="z7"?w:w.floors[edge.floor];
+   if(WorldCore.occupied(w,x,y)||target.npcs.concat(target.monsters).some(e=>e.x===edge.x&&e.y===edge.y))continue;
+   for(const [dx,dy,key,id] of [[1,0,"ArrowRight","move-right"],[-1,0,"ArrowLeft","move-left"],[0,1,"ArrowDown","move-down"],[0,-1,"ArrowUp","move-up"]]){
+    if(!MapCore.isWalkable(w.region,x-dx,y-dy)||!MapCore.canStep(w.region,x-dx,y-dy,x,y)||WorldCore.occupied(w,x-dx,y-dy)||WorldCore.transitionAt(w,x-dx,y-dy))continue;
+    w.player={x:x-dx,y:y-dy};w.comp=MapCore.componentAt(w.region,w.player.x,w.player.y);
+    g.nextMoveAt=g.now;
+    return {key,id,floor:edge.floor,x:edge.x,y:edge.y,ox:x,oy:y};
+   }
+  }
+  throw Error("Portal indisponível");
+ },touch);
+ await page.waitForFunction(e=>NarutibiaApp.state.view.passageStats().some(p=>p.kind==="portal"&&p.x===e.ox&&p.y===e.oy),edge);
+ await page.screenshot({path:touch?"portal-mobile.png":"portal-desktop.png"});
+ if(touch)await page.locator("#"+edge.id).tap();else await page.keyboard.press(edge.key);
+ await page.waitForFunction(e=>{const w=NarutibiaApp.state.g.world;return w.floorId===e.floor&&w.player.x===e.x&&w.player.y===e.y;},edge);
+ await checkPassage(page,edge);
+ await page.reload();await page.locator("#screen-map").waitFor({state:"visible"});
+ await checkPassage(page,edge);
+ console.log("Portal WONSR "+(touch?"toque entre pisos":"teclado no mesmo piso")+" e save: OK");
 }
 // Wait for a real canvas frame, then verify the depot uses the original
 // material/prop catalog and not just a solid-color fallback.
@@ -311,6 +340,7 @@ async function captureActors(page){
   await page.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(page,edge);
   assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gear.armadura.sid),2485);
+  await testPortal(page,false);
   const killsBeforeHunt=await page.evaluate(()=>NarutibiaApp.state.g.kills);
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
@@ -393,6 +423,7 @@ async function captureActors(page){
   await phone.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(phone,touchEdge);
   assert.equal(await phone.locator("#elemental-auto").getAttribute("aria-pressed"),"true");
+  await testPortal(phone,true);
   const mouseMobile=await phone.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await phone.locator("#destination").selectOption(mouseMobile);
   const phoneKills=await phone.evaluate(()=>NarutibiaApp.state.g.kills);

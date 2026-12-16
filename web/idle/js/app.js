@@ -414,7 +414,7 @@
         break;
       case "andar":
         $("floor").value = app.g.world.floorId;
-        log("Passagem: " + ev.from.toUpperCase() + " → " + ev.to.toUpperCase() + ".");
+        log(ev.kind==="portal" ? "Portal: "+ev.to.toUpperCase()+" ("+ev.x+", "+ev.y+")." : "Passagem: "+ev.from.toUpperCase()+" → "+ev.to.toUpperCase()+".");
         renderGame();
         autosave();
         break;

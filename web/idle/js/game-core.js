@@ -130,7 +130,9 @@
     var events = g.hunt ? setHunt(g, false) : [];
     // Evita que a caça retome outra região enquanto o jogador explora.
     if (edge.blocked) return events.concat({ type: "aviso", text: "Passagem ocupada ou indisponível. Saia do tile e tente novamente" });
-    return events.concat({ type: "andar", from: edge.from, to: edge.floor, x: edge.x, y: edge.y });
+    var event={type:"andar",from:edge.from,to:edge.floor,x:edge.x,y:edge.y};
+    if(edge.kind==="portal")event.kind="portal";
+    return events.concat(event);
   }
 
   // Falar com NPC. Só conta se estiver perto.

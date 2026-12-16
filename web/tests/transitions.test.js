@@ -32,7 +32,7 @@ function game(saved) {
 function stage(g, direction) {
   const w = g.world;
   for (const [key, edge] of w.transitions.z7) {
-    if (edge.up !== direction) continue;
+    if (edge.kind==="portal" || edge.up !== direction) continue;
     const [x,y] = key.split(",").map(Number);
     if (WC.occupied(w,x,y)) continue;
     const dest = w.floors[edge.floor];
@@ -51,7 +51,7 @@ function stage(g, direction) {
 test("todas as 696 passagens têm origem e destino caminháveis nas camadas reais", () => {
   const w=game().world;
   assert.equal(dataset.transitions.length,696);
-  assert.equal(Object.values(w.transitions).reduce((n,index)=>n+index.size,0),696);
+  assert.equal(Object.values(w.transitions).reduce((n,index)=>n+index.size,0),719);
   for (const [z,x,y,tz,tx,ty] of dataset.transitions) {
     assert.equal(Math.abs(z-tz),1);
     assert.ok(MC.isWalkable(regions["z"+z],x,y));
@@ -107,4 +107,72 @@ test("dados inválidos, pisos ausentes, destinos fora do mapa e duplicatas são 
   assert.equal(w.transitions.z7.size,1);
   assert.equal(WC.attachTransitions(w,{version:2,transitions:[row]}),0);
   assert.equal(Object.keys(w.transitions).length,0);
+});
+
+
+test("23 portais do OTBM: objetos verificados, sem conflitos nem encadeamento",()=>{
+  const w=game().world;
+  assert.equal(dataset.portals.length,23);
+  assert.equal(dataset.portals.filter(r=>r[0]===r[3]).length,13);
+  assert.deepEqual(dataset.portalRejected,{outsideCrop:9});
+  for(const [z,x,y,tz,tx,ty,sid] of dataset.portals){
+    const from=regions["z"+z],to=regions["z"+tz];
+    assert.ok(MC.objectsAt(from.objects,from,x,y).some(o=>o.serverId===sid));
+    assert.ok(MC.isWalkable(from,x,y)&&MC.isWalkable(to,tx,ty));
+    assert.ok([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>MC.isWalkable(from,x+dx,y+dy)&&MC.canStep(from,x+dx,y+dy,x,y)));
+    assert.deepEqual(w.transitions["z"+z].get(x+","+y),{from:"z"+z,floor:"z"+tz,x:tx,y:ty,up:tz<z,kind:"portal",sid});
+    assert.equal(w.transitions["z"+tz].has(tx+","+ty),false,"nenhuma chegada em outra passagem");
+  }
+});
+function stagePortal(g,same){
+  const w=g.world;
+  for(const [key,edge] of w.transitions.z7){
+    if(edge.kind!=="portal"||(edge.floor==="z7")!==same)continue;
+    const [x,y]=key.split(",").map(Number);
+    const to=edge.floor==="z7"?w:w.floors[edge.floor];
+    if(WC.occupied(w,x,y)||to.npcs.concat(to.monsters).some(e=>e.x===edge.x&&e.y===edge.y))continue;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const px=x-dx,py=y-dy;
+      if(!MC.isWalkable(w.region,px,py)||!MC.canStep(w.region,px,py,x,y)||WC.occupied(w,px,py)||WC.transitionAt(w,px,py))continue;
+      w.player={x:px,y:py};w.comp=MC.componentAt(w.region,px,py);
+      return {x,y,dx,dy,edge,to};
+    }
+  }
+  throw Error("portal sem acesso");
+}
+for(const same of [true,false])test("portal "+(same?"no mesmo piso":"entre pisos")+" conserva mundo, progresso e save",()=>{
+  const g=game(),w=g.world,{x,y,dx,dy,edge}=stagePortal(g,same);
+  const npcs=w.npcs,monsters=w.monsters,run={...g.run};g.inv.gold=321;g.hunt=true;
+  assert.deepEqual(WC.moveBy(w,w.player,dx,dy),true);
+  assert.equal(w.floorId,"z7");assert.deepEqual(w.player,{x,y}); // IA não atravessa
+  w.player={x:x-dx,y:y-dy};
+  const events=GC.move(g,dx,dy);
+  assert.equal(events.at(-1).kind,"portal");assert.equal(g.hunt,false);
+  assert.equal(w.floorId,edge.floor);assert.deepEqual(w.player,{x:edge.x,y:edge.y});
+  assert.equal(w.comp,MC.componentAt(w.region,edge.x,edge.y));
+  assert.equal(same?w.npcs:w.floors.z7.npcs,npcs);
+  assert.equal(same?w.monsters:w.floors.z7.monsters,monsters);
+  assert.deepEqual(g.run,run);assert.equal(g.inv.gold,321);
+  if(!same)assert.deepEqual(w.floors.z7.player,{x,y});
+  const restored=game(P.decode(P.snapshot(g)));
+  assert.equal(restored.world.floorId,edge.floor);assert.deepEqual(restored.world.player,w.player);
+  assert.equal(restored.inv.gold,321);assert.equal(WC.followTransition(restored.world),null);
+});
+test("portal bloqueado por entidade mantém piso, não remove NPC e permite tentar novamente",()=>{
+  const g=game(),w=g.world,{x,y,dx,dy,edge,to}=stagePortal(g,true);
+  const npc={id:"teste",x:edge.x,y:edge.y};to.npcs.push(npc);g.hunt=true;
+  const events=GC.move(g,dx,dy);
+  assert.equal(events.at(-1).type,"aviso");assert.deepEqual(w.player,{x,y});
+  assert.equal(w.floorId,"z7");assert.ok(w.npcs.includes(npc));assert.equal(g.hunt,false);
+  to.npcs.pop();g.now=g.nextMoveAt;
+  assert.ok(GC.move(g,-dx,-dy).length===0);
+  g.now=g.nextMoveAt;assert.equal(GC.move(g,dx,dy).at(-1).kind,"portal");
+});
+test("portais sem SID real, autodestino, inválidos ou duplicados não são instalados",()=>{
+  const w=game().world,row=dataset.portals[0];
+  const forged=dataset.transitions[0];
+  assert.equal(WC.attachTransitions(w,{version:1,transitions:[],portals:[
+    row,row,[...row.slice(0,6),1],[...row.slice(0,3),...row.slice(0,3),row[6]],
+    [...forged,1387],[...row.slice(0,3),99,1,1,row[6]],null
+  ]}),1);
 });
