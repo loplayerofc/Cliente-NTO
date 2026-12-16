@@ -40,6 +40,8 @@ jobs:
           cmp web/tools/reports/expansion-audit.json "$RUNNER_TEMP/expansion-audit.json"
           python3 web/tools/build_west.py --map serv/data/world/nowo.otbm --spawn-xml "$RUNNER_TEMP/nowo-spawn.xml" --out "$RUNNER_TEMP/west-z8.json"
           cmp web/idle/data/world/west-z8.json "$RUNNER_TEMP/west-z8.json"
+          python3 web/tools/audit_west_z6.py --map serv/data/world/nowo.otbm --spawn-xml "$RUNNER_TEMP/nowo-spawn.xml" --out "$RUNNER_TEMP/west-z6-audit.json"
+          cmp web/tools/reports/west-z6-audit.json "$RUNNER_TEMP/west-z6-audit.json"
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - name: Run browser integration test
