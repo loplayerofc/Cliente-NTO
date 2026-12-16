@@ -84,3 +84,52 @@ login descartável local, lista de personagens, RSA/XTEA/checksum, mapa,
 movimento e persistência. Atenção: o servidor transmite HP/chakra em
 percentual de 0–100 no pacote 0xA0; não exibir esses valores como HP absoluto.
 Não presumir que flags e compilação sozinhas garantem compatibilidade.
+
+## Runtime local e retentativa do build (16/12)
+
+- [Prova de compilação inicial](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49846815981):
+  checkout da revisão upstream e aplicação do perfil passaram. Docker falhou
+  antes de instalar o Emscripten, em `apt-get update` por tamanho divergente
+  do índice `noble-updates/main` (espelho Ubuntu em sincronização).
+  O preparador agora aplica retry limitado (quatro tentativas, pausa de
+  15 s e descarte de índices inválidos); nenhuma verificação de assinatura,
+  TLS ou hash foi desligada. Não houve resultado de compilação WASM.
+- [Gateway CI anterior](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49846816001)
+  aprovado: Chromium real desktop e celular emulado, challenge sintético
+  válido, caso backend ausente, 9 testes TCP/WS e 2 testes Node. Não equivale
+  a login real por WebAssembly.
+- `serve_client.py` prepara o host local do futuro pacote executável.
+  Requer `otclient.html/js/wasm/data` e opcional worker; verifica magic/version
+  WASM e, para o preload não comprimido previsto pelo CMake, busca ambos os
+  arquivos originais verificados por SHA-256 integral dentro de `otclient.data`.
+  Não extrai, modifica, baixa nem copia assets. Verifica presença dos dois
+  arquivos, **não** garante a origem de todos os demais recursos nem
+  compatibilidade de gameplay: a montagem auditada do runtime continua pendente.
+  Recusa pacote de compilação sem recursos. Só serve arquivos permitidos,
+  sem listagem, no loopback da máquina, com COOP/COEP, MIME WASM e política
+  de conexão local. A CI adiciona uma fixture claramente sintética com
+  shared memory, Worker/Atomics, carregamento WASM e subprotocolo binário
+  do gateway, em desktop e celular emulado. Não há conta real na CI.
+
+### Roteiro futuro, somente após obter o pacote runtime
+
+O build proof da CI **não** serve como pacote. Quando houver um runtime
+compilado com os módulos necessários e somente recursos autorizados, primeiro
+valide em PowerShell na raiz do repositório:
+
+```powershell
+python client/web/serve_client.py "C:\pasta\runtime" "C:\pasta\cliente\data\things\860" --check-only
+```
+
+Depois, com o OTX no ambiente de teste local, em terminais separados:
+
+```powershell
+python gateway/bridge.py --origin http://localhost:8765 --origin http://localhost:8767
+python client/web/serve_client.py "C:\pasta\runtime" "C:\pasta\cliente\data\things\860"
+```
+
+O host do cliente ficará em `http://localhost:8767/`, a sonda permanece em
+`http://localhost:8765/`. Use exatamente localhost para a origem autorizada.
+Sem abrir portas no firewall ou publicar. O comando ainda não pode ser
+completado nesta revisão: falta um runtime real. Login com conta descartável
+e protocolo estendido continuam pendentes.

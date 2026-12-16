@@ -26,6 +26,10 @@ const assert = require("node:assert/strict");
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true);
           console.log(name, "synthetic transport", expected, "OK");
         }
+        await page.goto("http://localhost:8767/");
+        await page.getByText("isolated runtime fixture OK", {exact:true}).waitFor({timeout:10000});
+        assert.equal(await page.evaluate(()=>crossOriginIsolated),true);
+        console.log(name, "isolated WASM/worker/gateway fixture OK");
         assert.deepEqual(errors,[]);
         assert.deepEqual(external,[]);
       } finally { await context.close(); }

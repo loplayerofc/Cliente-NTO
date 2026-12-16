@@ -14,6 +14,7 @@ class ProfileTests(unittest.TestCase):
         return {
             p.FEATURES: "before\n" + p.OLD_FEATURES + "\nafter",
             p.WEB_CONNECTION: "before\n" + p.OLD_URL + "\nafter",
+            p.DOCKERFILE: "FROM ubuntu:24.04\n" + p.DOCKER_UPDATE + "\nRUN apt-get -y full-upgrade",
             p.INIT: '-- updater\nServices = {clientAssets = {enabled=true}}\nServers_init = {}\ng_app.setName("OTClient - Redemption");\n',
         }
 
@@ -29,8 +30,16 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("httpLogin = false", out[p.INIT])
         self.assertNotIn("enabled=true", out[p.INIT])
 
+    def test_docker_retries_without_bypassing_integrity(self):
+        patched = p.transform(self.sources())[p.DOCKERFILE]
+        self.assertIn("Acquire::Retries=3", patched)
+        self.assertIn("for attempt in 1 2 3 4", patched)
+        self.assertIn("done; exit 1", patched)
+        self.assertNotIn("AllowInsecure", patched)
+        self.assertNotIn("allow-unauthenticated", patched)
+
     def test_refuses_changed_or_duplicate_anchor(self):
-        for path in (p.WEB_CONNECTION, p.FEATURES, p.INIT):
+        for path in (p.WEB_CONNECTION, p.FEATURES, p.INIT, p.DOCKERFILE):
             sources = self.sources()
             sources[path] = "unexpected upstream revision"
             with self.assertRaises(ValueError):

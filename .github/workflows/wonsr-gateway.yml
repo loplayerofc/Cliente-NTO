@@ -22,17 +22,21 @@ jobs:
       - run: pip install -r gateway/requirements.txt
       - run: python -m unittest discover -s gateway/tests -v
       - run: node --test gateway/tests/probe.test.cjs
+      - run: python -m unittest discover -s client/web/tests -v
       - run: npm install --no-save --prefix gateway playwright@1.58.2
       - run: gateway/node_modules/.bin/playwright install --with-deps chromium
       - name: Chromium desktop and mobile emulation (synthetic OTX)
         run: |
           python gateway/tests/fake_otx.py &
           fixture=$!
-          python gateway/bridge.py --game-port 17172 --login-port 17171 &
+          python gateway/bridge.py --game-port 17172 --login-port 17171 --origin http://localhost:8765 --origin http://localhost:8767 &
           bridge=$!
           python gateway/bridge.py --port 8766 --game-port 17174 --login-port 17173 &
           negative=$!
-          trap 'kill "$fixture" "$bridge" "$negative" 2>/dev/null || true' EXIT
+          python client/web/tests/browser_fixture.py &
+          runtime=$!
+          trap 'kill "$fixture" "$bridge" "$negative" "$runtime" 2>/dev/null || true' EXIT
           curl --fail --retry 10 --retry-connrefused http://localhost:8765/
           curl --fail --retry 10 --retry-connrefused http://localhost:8766/
+          curl --fail --retry 10 --retry-connrefused http://localhost:8767/
           node gateway/tests/browser-smoke.cjs

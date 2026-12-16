@@ -12,6 +12,13 @@ UPSTREAM = "https://github.com/opentibiabr/otclient"
 FEATURES = "modules/game_features/features.lua"
 WEB_CONNECTION = "src/framework/net/webconnection.cpp"
 INIT = "init.lua"
+DOCKERFILE = "Dockerfile.browser"
+DOCKER_UPDATE = "RUN apt-get update -y"
+DOCKER_RETRY = (
+    "RUN set -e; for attempt in 1 2 3 4; do "
+    "apt-get update -y -o Acquire::Retries=3 && exit 0; "
+    "rm -rf /var/lib/apt/lists/*; sleep 15; done; exit 1"
+)
 
 OLD_URL = '''    std::string ip = std::string(host);
     ip.length() == 0 ? ip = "localhost" : ip;
@@ -69,6 +76,7 @@ def transform(sources):
         FEATURES: replace_once(sources[FEATURES], OLD_FEATURES, NEW_FEATURES, FEATURES),
         WEB_CONNECTION: replace_once(sources[WEB_CONNECTION], OLD_URL, NEW_URL, WEB_CONNECTION),
         INIT: init[:start] + INIT_PROFILE + init[end:],
+        DOCKERFILE: replace_once(sources[DOCKERFILE], DOCKER_UPDATE, DOCKER_RETRY, DOCKERFILE),
     }
 
 
@@ -78,7 +86,7 @@ def prepare(root):
         raise ValueError(f"Expected pinned upstream commit {REVISION}, got {actual}")
     if subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"], text=True).strip():
         raise ValueError("Use a clean, disposable upstream checkout")
-    sources = {p: (root / p).read_text(encoding="utf-8") for p in (FEATURES, WEB_CONNECTION, INIT)}
+    sources = {p: (root / p).read_text(encoding="utf-8") for p in (FEATURES, WEB_CONNECTION, INIT, DOCKERFILE)}
     updates = transform(sources)
     # The compile-only proof doesn't load game resources. Sparse checkout omits
     # data/mods and all other modules. Refuse accidental inclusion of assets.
