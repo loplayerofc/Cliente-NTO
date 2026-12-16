@@ -337,8 +337,9 @@
     $("create-resume").classList.add("hidden");
     buildDestinations(g.wonsr);
     $("floor").options.length=0;
+    var normalWorld=g.adventureWorld||g.world;
     WORLD_FLOORS.forEach(function(id){
-      if(g.world.floors[id])$("floor").add(new Option("Z"+id.slice(1),id));
+      if(normalWorld.floors[id])$("floor").add(new Option("Z"+id.slice(1),id));
     });
     $("floor").value=g.world.floorId;
   }

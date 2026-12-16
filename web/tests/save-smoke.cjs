@@ -67,6 +67,21 @@ async function run(browser,label,url,phone=false){
   await page.locator("#btn-map-back")[phone?"tap":"click"]();
   const saved=JSON.parse(await download(page,"#backup-save"));
   assert.equal(saved.character.name,"Ninja Importado");assert.equal(saved.inv.gold,349);
+  // Import an active boss without losing the normal world's floor controls.
+  await page.locator("#btn-map").click();
+  await page.locator("#btn-bosses").click();
+  await page.locator("#boss-list button").first().click();
+  await page.waitForFunction(()=>BossCore.active(NarutibiaApp.state.g)?.id==="boss:granito");
+  await page.locator("#btn-map-back").click();
+  const active=await download(page,"#export-save");
+  await upload(page,active,"accept");
+  await page.locator("#screen-map").waitFor({state:"visible"});
+  assert.equal(await page.evaluate(()=>BossCore.active(NarutibiaApp.state.g)?.id),"boss:granito");
+  assert.equal(await page.locator("#floor option").count(),5);
+  assert.equal(await page.locator("#floor").inputValue(),"z8");
+  await page.locator("#hunt-mode").click();
+  assert.equal(await page.locator("#floor").inputValue(),"z7");
+  assert.equal(await page.locator("#floor").isDisabled(),false);
   // Inject two damaged primary copies into this test-only origin before load.
   await page.addInitScript(({key})=>{
     if(sessionStorage.getItem("corrupt-test")==="1")return;
