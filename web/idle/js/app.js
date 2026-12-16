@@ -271,9 +271,9 @@
     var form = $("create-form");
     fillSelect(field(form, "village"), S.VILLAGES, LABELS.village);
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      if (!app.dataOk || $("confirm-create").disabled) return;
+      if (!app.dataOk || app.switching || $("confirm-create").disabled) return;
       if (!window.Affinity.valid(window.CreateUI.affinities())) {
         $("create-error").textContent = "Escolha duas afinidades elementais diferentes.";
         return;
@@ -292,30 +292,24 @@
         }).map(function (a) { return a.slot; }),
         elements: window.CreateUI.affinities()
       };
+      var character;
       try {
-        app.character = S.createCharacter(input, CFG);
+        character = S.createCharacter(input, CFG);
       } catch (err) {
         $("create-error").textContent = (err.details || [err.message]).join(" • ");
         return;
       }
-      $("create-error").textContent = "";
-      app.g = null;
-      app.inv = IC.createInventory();
-      app.selected = -1;
-      app.last = Date.now();
-      $("log").innerHTML = "";
-      $("game-log").innerHTML = "";
-      log("Shinobi criado. Bem-vindo a Konoha.");
-      // O fluxo normal começa diretamente no mundo jogável; o painel de treinamento
-      // deixa de ser uma etapa obrigatória entre a criação e o mapa.
-      if (!enterKonoha()) {
-        $("create-error").textContent = "Não foi possível carregar Konoha. Verifique se o mapa terminou de carregar e tente novamente.";
-        return;
-      }
-      openGame();
-      playing = true;
-      autosave();
-      if (!app.timer) app.timer = setInterval(tick, TICK_MS);
+      $("create-error").textContent="";
+      app.switching=true;
+      try{
+        var next=buildGame(character,IC.createInventory());
+        if(app.g&&!DevPanel.isDevUrl())await progress.replace(next,app.g);
+        activateGame(next);
+        $("log").innerHTML="";$("game-log").innerHTML="";
+        log("Shinobi criado. Bem-vindo a Konoha.");
+        resumeGame();
+      }catch(err){$("create-error").textContent=err.message;}
+      finally{app.switching=false;autosave();}
     });
   }
 
@@ -326,33 +320,38 @@
       log("Mapa ainda não carregou. Recarregue a página.");
       return false;
     }
-    app.character.townId = KONOHA;
-    app.g = GC.createGame({
-      character: app.character,
-      region: app.region,
-      spawn: KONOHA_SPAWN,
-      table: app.table,
-      inv: app.inv,
-      rng: Math.random
-    });
-    var w = app.g.world;
-    WC.connectKonoha(w, app.regions);
-    WC.attachTransitions(w, app.transitions);
-    buildDestinations(window.Wonsr.attach(app.g, app.spawns));
-    $("floor").options.length = 0;
-    WORLD_FLOORS.forEach(function (id) {
-      if (!w.floors[id]) return;
-      $("floor").add(new Option("Z" + id.slice(1), id));
-    });
-    $("floor").value = w.floorId;
+    activateGame(buildGame(app.character,app.inv));
     log("Você chegou a Konoha.");
     return true;
+  }
+  function buildGame(character,inv){
+    character.townId=KONOHA;
+    var g=GC.createGame({character:character,region:app.region,spawn:KONOHA_SPAWN,table:app.table,inv:inv,rng:Math.random});
+    WC.connectKonoha(g.world,app.regions);
+    WC.attachTransitions(g.world,app.transitions);
+    window.Wonsr.attach(g,app.spawns);
+    return g;
+  }
+  function activateGame(g){
+    app.g=g;app.character=g.character;app.inv=g.inv;app.selected=-1;
+    $("create-resume").classList.add("hidden");
+    buildDestinations(g.wonsr);
+    $("floor").options.length=0;
+    WORLD_FLOORS.forEach(function(id){
+      if(g.world.floors[id])$("floor").add(new Option("Z"+id.slice(1),id));
+    });
+    $("floor").value=g.world.floorId;
+  }
+  function resumeGame(){
+    app.last=Date.now();playing=true;
+    renderMain();openGame();
+    if(!app.timer)app.timer=setInterval(tick,TICK_MS);
   }
 
   // ---------- Loop ----------
 
   function tick() {
-    if (!app.character) return;
+    if (!app.character || app.switching) return;
     var now = Date.now();
     var dt = Math.min(MAX_DT_MS, now - app.last);
     app.last = now;
@@ -1049,40 +1048,63 @@
       travel(this.value);
       this.blur();
     });
-    $("export-save").addEventListener("click",function(){
-      if(!app.g)return;
-      var url=URL.createObjectURL(new Blob([progress.snapshot(app.g)],{type:"application/json"}));
-      var a=document.createElement("a");a.href=url;a.download="narutibia-save.json";a.click();
+    function downloadSave(raw,name){
+      var url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));
+      var a=document.createElement("a");a.href=url;a.download=name;a.click();
       setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    }
+    function saveStatus(message){
+      $("save-status").textContent=message;$("create-save-status").textContent=message;
+      if(app.g)log(message);
+    }
+    $("export-save").addEventListener("click",function(){
+      if(app.g&&!app.switching)downloadSave(progress.snapshot(app.g),"narutibia-save.json");
     });
-    $("import-save").addEventListener("click",function(){$("save-file").click();});
+    ["backup-save","create-backup"].forEach(function(id){
+      $(id).addEventListener("click",async function(){
+        if(app.switching||!app.sessionReady)return;
+        var raw=await progress.latestBackup();
+        if(raw)downloadSave(raw,"narutibia-backup.json");
+        else saveStatus("Nenhum backup anterior neste navegador.");
+      });
+    });
+    ["import-save","create-import"].forEach(function(id){
+      $(id).addEventListener("click",function(){if(app.sessionReady&&!app.switching)$("save-file").click();});
+    });
     $("save-file").addEventListener("change",async function(){
-      var file=this.files && this.files[0];this.value="";
-      if(!file)return;
-      if(file.size>2000000){log("Arquivo de save grande demais.");return;}
+      var file=this.files&&this.files[0];this.value="";
+      if(!file||app.switching||!app.sessionReady||!app.dataOk)return;
+      if(file.size>2000000){saveStatus("Arquivo de save grande demais.");return;}
+      app.switching=true;
       try{
         var saved=progress.decode(await file.text());
-        if(!saved)throw new Error("save inválido");
-        var next=GC.createGame({character:saved.character,inv:saved.inv,region:app.regions.z7,spawn:KONOHA_SPAWN,table:app.table,rng:Math.random});
-        WC.connectKonoha(next.world,app.regions);
-        WC.attachTransitions(next.world,app.transitions);
-        window.Wonsr.attach(next,app.spawns);
+        if(!saved)throw new Error("save inválido ou versão incompatível");
+        var next=buildGame(saved.character,saved.inv);
         progress.restore(next,saved,MC,WC);
-        if(!confirm("Substituir a partida atual por "+saved.character.name+"?"))return;
-        app.g=next;app.character=next.character;app.inv=next.inv;app.selected=-1;
-        buildDestinations(next.wonsr);$("floor").value=next.world.floorId;
-        app.last=Date.now();playing=true;renderMain();openGame();autosave();log("Save importado.");
-      }catch(err){log("Não foi possível importar: "+err.message);}
+        if(!confirm("Importar a partida de "+saved.character.name+"? As cópias anteriores serão preservadas em backup.")){
+          saveStatus("Importação cancelada.");return;
+        }
+        if(!DevPanel.isDevUrl())await progress.replace(next,app.g);
+        activateGame(next);
+        $("confirm-create").disabled=false;$("create-error").textContent="";$("save-warning").hidden=true;
+        resumeGame();
+        saveStatus("Save importado. Backup anterior disponível se havia uma partida salva.");
+      }catch(err){saveStatus("Não foi possível importar: "+err.message);}
+      finally{app.switching=false;app.last=Date.now();}
     });
     [["move-up",0,-1],["move-left",-1,0],["move-down",0,1],["move-right",1,0]].forEach(function(v){
       $(v[0]).addEventListener("click",function(){walk(v[1],v[2]);});
     });
+    $("create-resume").addEventListener("click",function(){
+      if(app.g&&!app.switching){$("create-resume").classList.add("hidden");resumeGame();}
+    });
     $("new-game").addEventListener("click", function () {
-      if (!confirm("Criar outro shinobi? Ao confirmar o novo personagem, a partida atual será substituída.")) return;
+      if(app.switching||!confirm("Criar outro shinobi? A partida anterior será preservada em backup ao confirmar a criação."))return;
       autosave();
       playing = false;
       clearInterval(app.timer);
       app.timer = null;
+      $("create-resume").classList.remove("hidden");
       showScreen("screen-create");
     });
     $("btn-map").addEventListener("click", openGame);
@@ -1237,7 +1259,7 @@
   }
 
   function autosave() {
-    if (!playing || !app.g || DevPanel.isDevUrl()) return;
+    if (!playing || !app.g || app.switching || DevPanel.isDevUrl()) return;
     progress.save(app.g, function () {
       $("save-warning").hidden = false;
       $("save-warning").textContent = "Não foi possível salvar. Confira o armazenamento do navegador.";
@@ -1280,15 +1302,15 @@
         playing = true;
         autosave();
       }
-      $("confirm-create").disabled = false;
-      setInterval(autosave, 5000);
-      window.addEventListener("pagehide", autosave);
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) autosave();
-      });
-    } catch (err) {
-      $("create-error").textContent = "Erro ao retomar a partida: " + err.message;
-      showScreen("screen-create");
+      $("confirm-create").disabled=false;
+    }catch(err){
+      $("create-error").textContent="Erro ao retomar a partida: "+err.message+" Importe um save válido para recuperar sem apagar o original.";
+      playing=false;showScreen("screen-create");
+    }finally{
+      app.sessionReady=true;$("create-import").disabled=false;$("create-backup").disabled=false;
+      setInterval(autosave,5000);
+      window.addEventListener("pagehide",autosave);
+      document.addEventListener("visibilitychange",function(){if(document.hidden)autosave();});
     }
   }
 

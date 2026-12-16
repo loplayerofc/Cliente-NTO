@@ -83,12 +83,18 @@ test("IndexedDB e espelho local recuperam a partida após reiniciar o módulo", 
     queueMicrotask(() => req.onsuccess());
     return req;
   }
-  const db = {transaction: () => ({objectStore: () => ({
-    put: (raw, key) => records.set(key, raw), get: key => request(records.get(key))
-  })})};
+  let blocked=false;
+  const db={transaction: (_,mode)=>{
+    const tx={objectStore:()=>({
+      put:(raw,key)=>{if(blocked)throw Error("quota");records.set(key,raw);},
+      get:key=>request(records.get(key))
+    })};
+    if(mode==="readwrite")queueMicrotask(()=>tx.oncomplete?.());
+    return tx;
+  }};
   function boot() {
-    const ctx = { indexedDB: {open: () => request(db)},
-      localStorage: {getItem: key => local.get(key), setItem: (key, raw) => local.set(key, raw)} };
+    const ctx = { ShinobiSystem:S, indexedDB: {open: () => request(db)},
+      localStorage: {getItem: key => local.get(key), setItem: (key, raw) => {if(blocked)throw Error("quota");local.set(key, raw);}} };
     vm.runInNewContext(code, ctx);
     return ctx.IdleProgress;
   }
@@ -106,4 +112,49 @@ test("IndexedDB e espelho local recuperam a partida após reiniciar o módulo", 
   local.set("narutibia.idle.v1", "{");
   await assert.rejects(boot().load(), /preservado/);
   assert.equal(local.get("narutibia.idle.v1"), "{");
+  const replacement=boot();await assert.rejects(replacement.load(),/preservado/);
+  const next=game();next.character.name="Novo Ninja";next.inv.gold=77;
+  await replacement.replace(next);
+  assert.equal(await replacement.latestBackup(),"{");
+  assert.equal((await boot().load()).inv.gold,77);
+  next.inv.gold=89;
+  await replacement.replace(g,next);
+  assert.equal(P.decode(await replacement.latestBackup()).inv.gold,89);
+  assert.equal((await boot().load()).inv.gold,71);
+  const key="narutibia.idle.v1", original=local.get(key);
+  blocked=true;
+  await assert.rejects(replacement.replace(next,g),/preservar/);
+  assert.equal(local.get(key),original);assert.equal(records.get(key),original);
+  blocked=false;
+  local.set(key,"{broken");
+  const recovered=boot();assert.equal((await recovered.load()).inv.gold,71);
+  const histories=[...records].filter(([key])=>key.startsWith("narutibia.idle.v1.backup."));
+  assert.ok(histories.some(([,raw])=>JSON.parse(raw).copies.includes("{broken")));
+  assert.ok(histories.some(([,raw])=>JSON.parse(raw).copies.includes("{")));
+});
+
+
+test("importação rejeita estados malformados mantendo compatibilidade v1",()=>{
+  const raw=P.snapshot(game());
+  for(const mutate of [
+    s=>s.character.tree.counters.etapas=-1,
+    s=>s.character.tree.elements=["fogo","fogo"],
+    s=>s.character.tree.equipped.ativa=["__proto__"],
+    s=>s.character.tree.unlocked.constructor=true,
+    s=>s.character.xp=1e12,
+    s=>s.character.rank="admin",
+    s=>s.inv.slots[0]={sid:101,count:-1,rarity:"comum"},
+    s=>s.inv.slots[0]={sid:101,count:1,rarity:"__proto__"},
+    s=>s.inv.gear={arma:{sid:101,count:2,rarity:"comum"}},
+    s=>s.game.skillReadyAt=[],
+    s=>s.game.nextAttackAt=-1,
+    s=>s.game.run.missionIndex=99
+  ]){
+    const s=JSON.parse(raw);mutate(s);assert.equal(P.decode(JSON.stringify(s)),null);
+  }
+  const legacy=JSON.parse(raw);
+  delete legacy.character.level;delete legacy.character.xp;
+  delete legacy.inv.gear;delete legacy.game.elemental;delete legacy.game.boss;
+  assert.ok(P.decode(JSON.stringify(legacy)));
+  assert.equal(P.decode(" ".repeat(2000001)),null);
 });

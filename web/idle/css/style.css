@@ -1101,3 +1101,7 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
 .shop-row button,#shop-close {background:#c6a56a;color:#152723;border:1px solid #ddb67e;border-radius:5px;padding:9px;font-weight:bold}
 .shop-row button:disabled {background:#293b38;color:#a6b4ae;border-color:#465b55}
 #shop-close {width:100%;margin-top:12px}
+
+.save-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+#save-status:empty,#create-save-status:empty {display:none}
+#save-status,#create-save-status {color:#efd4a0;overflow-wrap:anywhere;margin:.5rem 0}

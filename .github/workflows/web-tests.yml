@@ -40,6 +40,18 @@ jobs:
           python3 web/tools/build_portable.py Narutibia-Idle.html
           sha256sum Narutibia-Idle.html > Narutibia-Idle.sha256
           PORTABLE_HTML=Narutibia-Idle.html node web/tests/browser-smoke.cjs
+          PORTABLE_HTML=Narutibia-Idle.html node web/tests/save-smoke.cjs
+      - name: Install Edge when available
+        id: edge
+        timeout-minutes: 2
+        continue-on-error: true
+        run: npx playwright install msedge
+      - name: Edge desktop save regression
+        if: steps.edge.outcome == 'success'
+        run: |
+          python3 -m http.server 8091 --bind 127.0.0.1 --directory web/idle >edge-server.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8091/ >/dev/null
+          EDGE=1 GAME_URL=http://127.0.0.1:8091 node web/tests/save-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -77,4 +89,6 @@ jobs:
             creation-mobile.png
             mobile.png
             portable-depot.png
+            save-*.png
+            edge-server.log
             server.log

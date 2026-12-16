@@ -9,6 +9,7 @@
 <body>
   <main><dialog id="shop-dialog"><h2>Suprimentos do depot</h2><p>Compre equipamento com ouro e equipe pela mochila.</p><div id="shop-list"></div><button id="shop-close">Fechar</button></dialog><dialog id="boss-dialog"><h2>Provas ninja</h2><p>Entre em uma arena no mapa WONSR, evite as marcas de ataque e conquiste selos únicos. H ativa combate e esquiva automáticos.</p><div id="boss-list"></div><button id="boss-close">Fechar</button></dialog><dialog id="offline-dialog"><h2>Enquanto você esteve fora</h2><p id="offline-text"></p><button id="offline-close">Continuar</button></dialog>
     <p id="save-warning" role="alert" hidden></p>
+    <input id="save-file" type="file" accept="application/json,.json" hidden>
     <p class="banner">Versão teste (alpha) • salvamento local automático • dados e visuais são provisórios</p>
 
     <section id="screen-create" class="screen hidden">
@@ -92,6 +93,12 @@
           <button disabled id="confirm-create" type="submit" class="primary">Iniciar jornada <span aria-hidden="true">→</span></button>
         </div>
         <p id="create-error" class="error"></p>
+        <div class="save-actions">
+          <button type="button" id="create-resume" class="ghost hidden">Retomar partida</button>
+          <button type="button" id="create-import" class="ghost" disabled>Importar save</button>
+          <button type="button" id="create-backup" class="ghost" disabled>Baixar backup anterior</button>
+        </div>
+        <p id="create-save-status" role="status"></p>
 
         <div class="hidden-controls" aria-hidden="true">
           <select name="hairStyle"></select>
@@ -110,11 +117,12 @@
           <h2 id="char-name"></h2>
           <p id="char-info"></p>
         </div>
-        <button id="export-save" class="icon-btn">Exportar save</button><button id="import-save" class="icon-btn">Importar save</button><input id="save-file" type="file" accept="application/json,.json" hidden>
+        <button id="export-save" class="icon-btn">Exportar save</button><button id="import-save" class="icon-btn">Importar save</button><button id="backup-save" class="icon-btn">Baixar backup</button>
         <button id="new-game" class="icon-btn">Nova partida</button>
         <button id="btn-map" class="icon-btn"><img src="assets/tibia/topbuttons/minimap.png" alt="">Jogo</button>
         <button id="btn-tree" class="icon-btn"><img src="assets/tibia/topbuttons/spelllist.png" alt="">Árvore shuriken</button>
       </header>
+      <p id="save-status" role="status"></p>
 
       <div class="panel">
         <div class="bar"><div id="mission-bar"></div></div>
