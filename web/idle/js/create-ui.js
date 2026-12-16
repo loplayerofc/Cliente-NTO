@@ -24,9 +24,7 @@
     form: null,
     canvas: null,
     tab: "cabelo",
-    affinities: ["fogo", "raio"],
-    background: null,
-    running: false
+    affinities: ["fogo", "raio"]
   };
 
   function $(id) { return document.getElementById(id); }
@@ -63,7 +61,7 @@
   }
   function miniatura(size, look) {
     var c=document.createElement("canvas");c.width=c.height=size;c.className="thumb-img";
-    root.EntityArt.draw(c.getContext("2d"),look,{direction:"south",action:"idle",frame:0},0,0,size);
+    root.ShinobiPreview.draw(c.getContext("2d"),look,0,0,size,size,true);
     return c;
   }
 
@@ -73,6 +71,7 @@
     b.type = "button";
     b.className = "card" + (ativo ? " on" : "");
     b.dataset.value = valor;
+    b.setAttribute("aria-pressed",String(ativo));
     b.appendChild(miniatura(72, lista));
     var s = document.createElement("span");
     s.textContent = titulo;
@@ -141,7 +140,9 @@
   function marcarSwatches() {
     function marca(boxId, value) {
       Array.prototype.forEach.call($(boxId).children, function (el) {
-        el.classList.toggle("on", el.dataset.value === String(value));
+        var selected=el.dataset.value===String(value);
+        el.classList.toggle("on",selected);
+        el.setAttribute("aria-pressed",String(selected));
       });
     }
     marca("sw-hair", ctrl("hairColor").value);
@@ -201,110 +202,14 @@
     $("create-info").textContent = "Ninja aprendiz • Nível 8";
   }
 
-  // Cenário pixelado de Konoha atrás do personagem (montanhas, telhados e portão).
-  function poligono(g, pontos, cor) {
-    g.fillStyle = cor;
-    g.beginPath();
-    g.moveTo(pontos[0][0], pontos[0][1]);
-    for (var i = 1; i < pontos.length; i++) g.lineTo(pontos[i][0], pontos[i][1]);
-    g.closePath();
-    g.fill();
-  }
-
-  function palcoKonoha(g, W, H) {
-    g.imageSmoothingEnabled = false;
-    g.fillStyle = "#26364b";
-    g.fillRect(0, 0, W, H);
-    g.fillStyle = "#d8c58e";
-    g.fillRect(W * .73, H * .12, 13, 13);
-    g.fillStyle = "#26364b";
-    g.fillRect(W * .77, H * .105, 4, 4);
-    [[22,28],[54,18],[91,38],[145,22],[202,48],[230,25]].forEach(function(p) {
-      g.fillStyle = "#d9d0b6";
-      g.fillRect(p[0] * W / 256, p[1] * H / 256, 2, 2);
-    });
-
-    poligono(g, [[0,H*.60],[W*.16,H*.37],[W*.28,H*.55],[W*.43,H*.31],[W*.60,H*.57],[W*.78,H*.34],[W,H*.58],[W,H*.78],[0,H*.78]], "#35465a");
-    poligono(g, [[0,H*.70],[W*.20,H*.53],[W*.34,H*.68],[W*.55,H*.48],[W*.72,H*.67],[W*.88,H*.50],[W,H*.64],[W,H*.84],[0,H*.84]], "#202f40");
-
-    // Monumento rochoso ao fundo, inspirado no relevo da vila.
-    poligono(g, [[W*.57,H*.56],[W*.63,H*.43],[W*.67,H*.46],[W*.72,H*.38],[W*.77,H*.48],[W*.83,H*.44],[W*.88,H*.58]], "#566071");
-    poligono(g, [[W*.63,H*.50],[W*.67,H*.46],[W*.70,H*.50],[W*.74,H*.43],[W*.78,H*.51],[W*.82,H*.48],[W*.85,H*.58]], "#737783");
-
-    // Telhados e fachadas em camadas para sugerir a rua principal.
-    for (var b = 0; b < 7; b++) {
-      var x = b * W / 7 - 4;
-      var bw = W / 7 + 8;
-      var base = H * (.77 + (b % 2) * .035);
-      g.fillStyle = b % 2 ? "#6b4140" : "#775047";
-      g.fillRect(x + 5, base - 27, bw - 10, 34);
-      poligono(g, [[x,base-26],[x+bw/2,base-45],[x+bw,base-26]], b % 2 ? "#a75d49" : "#8d4b43");
-      g.fillStyle = "#d0a66d";
-      g.fillRect(x + bw*.24, base - 16, 5, 8);
-      g.fillRect(x + bw*.65, base - 16, 5, 8);
-    }
-
-    // Portão vermelho lateral e árvores em silhueta.
-    g.fillStyle = "#6f2634";
-    g.fillRect(W*.08,H*.53,5,H*.24);
-    g.fillRect(W*.28,H*.53,5,H*.24);
-    g.fillRect(W*.05,H*.52,W*.26,5);
-    g.fillRect(W*.035,H*.49,W*.29,4);
-    [[W*.02,H*.70],[W*.91,H*.70]].forEach(function(p) {
-      g.fillStyle = "#493c35"; g.fillRect(p[0]+9,p[1],5,22);
-      g.fillStyle = "#294c3b"; g.fillRect(p[0],p[1]-18,24,20);
-      g.fillStyle = "#37634a"; g.fillRect(p[0]+4,p[1]-24,16,10);
-    });
-    g.fillStyle = "#293329";
-    g.fillRect(0,H*.88,W,H*.12);
-    g.fillStyle = "#4c493d";
-    g.fillRect(0,H*.88,W,3);
-    g.fillStyle = "rgba(231,184,107,.22)";
-    g.fillRect(W*.15,H*.92,W*.70,2);
-    g.fillStyle = "rgba(0,0,0,.24)";
-    g.fillRect(0,0,W,4);
-  }
-
-  // Desenho da prévia: cenário de Konoha e personagem com leve respiração.
-  function quadro(t) {
-    var c = st.canvas;
-    if (!c) return;
-    var g = c.getContext("2d");
-    var W = c.width, H = c.height;
-    if (st.background && st.background.complete && st.background.naturalWidth) g.drawImage(st.background, 0, 0, W, H);
-    else palcoKonoha(g, W, H);
-    var glow = g.createRadialGradient(W/2,H*.68, 0, W/2,H*.68,W*.42);
-    glow.addColorStop(0, "rgba(255,204,130,.19)");
-    glow.addColorStop(1, "rgba(255,204,130,0)");
-    g.fillStyle = glow; g.fillRect(0,0,W,H);
-    var active = st.affinities;
-    for (var i = 0; i < 18; i++) {
-      if (!active.length) break;
-      var a = root.Affinity.data[active[i % active.length]];
-      var angle = t / 1800 + i * Math.PI * 2 / 18;
-      var rad = W * (.25 + (i % 4) * .025);
-      var x = W/2 + Math.cos(angle)*rad;
-      var y = H*.60 + Math.sin(angle)*rad*.52 - (i%3)*H*.10;
-      g.globalAlpha = .35 + .3*Math.sin(angle*2)**2;
-      g.fillStyle = a.color; g.fillRect(Math.round(x/3)*3, Math.round(y/3)*3, 3, 3);
-    }
-    g.globalAlpha = 1;
-    if (typeof g.ellipse === "function") {
-      g.fillStyle = "rgba(0,0,0,0.28)";
-      g.beginPath();
-      g.ellipse(W / 2, H * 0.93, W * 0.30, H * 0.045, 0, 0, Math.PI * 2);
-      g.fill();
-    }
-    var size=Math.floor(Math.min(W,H)*.91/48)*48;
-    root.EntityArt.draw(g,appearance(),{direction:"south",action:"idle",frame:Math.floor(t/700)%2},
-      Math.round((W-size)/2),Math.round(H*.93-size*44/48),size);
-
-  }
-
-  function loop(t) {
-    if (!st.running) return;
-    if (!$("screen-create").classList.contains("hidden")) quadro(t);
-    requestAnimationFrame(loop);
+  // The full-screen scene is CSS; the illustration is transparent and responds
+  // to just the cosmetic choices. Legacy accessories remain in saved characters.
+  function quadro() {
+    var c=st.canvas;
+    if(!c)return;
+    var g=c.getContext("2d");
+    g.clearRect(0,0,c.width,c.height);
+    root.ShinobiPreview.draw(g,appearance(),0,0,c.width,c.height,false);
   }
 
   // Salva a aparência (nome e vila incluídos) no navegador.
@@ -382,8 +287,6 @@
     st.catalog = catalog;
     st.form = form;
     st.canvas = canvas;
-    st.background = new Image();
-    st.background.src = "assets/personagem/dojo-background.webp";
     carregar();
     renderSwatches();
     renderFileiras();
@@ -411,10 +314,6 @@
       } else changed();
     });
     form.addEventListener("input", function () { nomePrevia(); salvar(); quadro(performance.now()); });
-    if (!st.running) {
-      st.running = true;
-      requestAnimationFrame(loop);
-    }
     changed();
   }
 

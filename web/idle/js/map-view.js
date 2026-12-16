@@ -388,6 +388,9 @@
       var left = p.x - Math.floor(cols / 2);
       var top = p.y - Math.floor(rows / 2);
 
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.save();
+      ctx.beginPath();ctx.arc(c.width/2,c.height/2,Math.min(c.width,c.height)/2,0,Math.PI*2);ctx.clip();
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
       var objectCommands = drawTiles(game, T, cols, rows, left, top);
@@ -416,6 +419,9 @@
       var left = p.x - Math.floor(cols / 2);
       var top = p.y - Math.floor(rows / 2);
 
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.save();
+      ctx.beginPath();ctx.arc(c.width/2,c.height/2,Math.min(c.width,c.height)/2,0,Math.PI*2);ctx.clip();
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.imageSmoothingEnabled = false;
@@ -437,8 +443,17 @@
       game.world.monsters.forEach(function (m) {
         ctx.fillRect((m.x - left) * MINI_TILE, (m.y - top) * MINI_TILE, MINI_TILE, MINI_TILE);
       });
+      // Passage symbols on the radar use the same real links as the world.
+      var passages=game.world.transitions&&game.world.transitions[game.world.floorId];
+      if(passages)passages.forEach(function(edge,key){
+        var xy=key.split(",").map(Number),mx=(xy[0]-left)*MINI_TILE,my=(xy[1]-top)*MINI_TILE;
+        if(mx<0||my<0||mx>=c.width||my>=c.height)return;
+        ctx.fillStyle=edge.kind==="portal"?"#c4a2ff":edge.up?"#91e6bc":"#f6d58b";
+        ctx.fillRect(mx-1,my-1,MINI_TILE+2,MINI_TILE+2);
+      });
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(Math.floor(cols / 2) * MINI_TILE - 1, Math.floor(rows / 2) * MINI_TILE - 1, MINI_TILE + 2, MINI_TILE + 2);
+      ctx.restore();
     }
 
     return {

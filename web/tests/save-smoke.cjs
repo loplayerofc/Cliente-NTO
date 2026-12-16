@@ -77,11 +77,11 @@ async function run(browser,label,url,phone=false){
   await upload(page,active,"accept");
   await page.locator("#screen-map").waitFor({state:"visible"});
   assert.equal(await page.evaluate(()=>BossCore.active(NarutibiaApp.state.g)?.id),"boss:granito");
-  assert.equal(await page.locator("#floor option").count(),5);
-  assert.equal(await page.locator("#floor").inputValue(),"z8");
+  assert.equal(await page.locator("#floor").count(),0);
+  assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),"z8");
   await page.locator("#hunt-mode").click();
-  assert.equal(await page.locator("#floor").inputValue(),"z7");
-  assert.equal(await page.locator("#floor").isDisabled(),false);
+  assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),"z7");
+  assert.equal(await page.locator("#destination").isDisabled(),false);
   // Inject two damaged primary copies into this test-only origin before load.
   await page.addInitScript(({key})=>{
     if(sessionStorage.getItem("corrupt-test")==="1")return;

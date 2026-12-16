@@ -21,22 +21,16 @@
       <form id="create-form" class="create-form">
         <div class="create-wrap">
           <aside class="stage-panel">
-            <div class="stage-frame"><div class="stage-tag"><span>●</span> PRÉVIA DO PERSONAGEM</div><canvas id="create-preview" width="384" height="384"></canvas>
+            <div class="stage-frame"><canvas id="create-preview" width="640" height="1040" aria-label="Prévia do shinobi personalizado"></canvas>
             <div class="stage-caption"><div class="stage-name" id="create-name-preview">Shinobi</div><div class="stage-info" id="create-info"></div><div id="preview-affinities" class="preview-affinities"></div></div></div>
-            <label class="fld">Nome do shinobi
-              <input name="name" maxlength="20" required placeholder="3 a 20 letras" class="text">
-            </label>
-            <div class="identity-summary"><span>Origem</span><strong>Vila inicial</strong><span>Classe</span><strong>Ninja</strong></div>
-            <select name="village" class="hidden" aria-label="Vila inicial"></select>
             <div class="preview-stats"><div><span>VIDA</span><strong id="preview-hp">150</strong></div><div><span>ATAQUE</span><strong id="preview-atk">8</strong></div></div>
           </aside>
 
-          <div class="creation-controls"><div class="wardrobe">
-            <header class="section-head"><div><h2>Aparência</h2><p>Cabelo, olhos e acessórios</p></div></header>
+          <div class="creation-controls"><div class="character-name-panel"><label class="fld">Nome do shinobi<input name="name" maxlength="20" required placeholder="3 a 20 letras" class="text"></label><select name="village" class="hidden" aria-label="Vila inicial"></select></div><div class="wardrobe">
+            <header class="section-head"><div><h2>Aparência</h2></div></header>
             <nav class="tabs" role="tablist">
               <button type="button" class="tab on" data-tab="cabelo">Cabelo</button>
               <button type="button" class="tab" data-tab="olhos">Olhos</button>
-              <button type="button" class="tab" data-tab="acessorios">Acessórios</button>
             </nav>
             <div class="wardrobe-body">
               <div class="rows">
@@ -56,14 +50,6 @@
                     <button type="button" class="arrow" data-dir="1" data-target="cards-eyes">›</button>
                   </div>
                 </section>
-                <section class="row-block" data-pane="acessorios">
-                  <h3>Acessórios (grátis, até 2)</h3>
-                  <div class="row">
-                    <button type="button" class="arrow" data-dir="-1" data-target="cards-acessorios">‹</button>
-                    <div class="thumbs" id="cards-acessorios"></div>
-                    <button type="button" class="arrow" data-dir="1" data-target="cards-acessorios">›</button>
-                  </div>
-                </section>
               </div>
               <aside class="colors">
                 <div class="color-block" data-pane="cabelo">
@@ -73,10 +59,6 @@
                 <div class="color-block" data-pane="olhos">
                   <h3>Cor dos olhos</h3>
                   <div class="swatches" id="sw-eyes"></div>
-                </div>
-                <div class="color-block" data-pane="acessorios">
-                  <h3>Acessórios</h3>
-                  <p class="note">Toque num acessório para usar ou tirar.</p>
                 </div>
               </aside>
             </div>
@@ -105,7 +87,7 @@
           <select name="hairColor"></select>
           <select name="eyeStyle"></select>
           <select name="eyeColor"></select>
-          <div id="addon-hidden"></div>
+          <div id="addon-hidden"></div><div id="cards-acessorios" hidden></div>
         </div>
       </form>
     </section>
@@ -198,13 +180,13 @@
         <select id="destination" aria-label="Viajar para área de caça ou NPC" title="Viagem rápida • pausa a caça automática"></select>
         <button type="button" id="hunt-mode" title="Voltar à missão">Modo: missões</button>
         <div class="hunt-status" id="hunt-status" aria-live="polite"><strong id="hunt-state">Caça pausada</strong><span id="hunt-objective"></span></div>
-        <div class="hud-location"><span class="hud-loc-name">Konoha</span> <select id="floor" aria-label="Andar de Konoha" title="Viajar entre andares de Konoha; caminhe sobre ↑ ou ↓ no mapa para usar passagens"></select> <span id="map-info"></span></div>
+        <div class="hud-location"><span class="hud-loc-name">Konoha</span> <span id="floor-label" title="Caminhe sobre as escadas ↑ ou ↓ para mudar de andar"></span> <span id="map-info"></span></div>
       </div>
 
       </div>
 
       <!-- Minimapa (canto superior direito) -->
-      <div class="hud-minimap"><canvas id="minimap-canvas" width="200" height="150"></canvas></div>
+      <div class="hud-minimap" aria-label="Minimapa"><canvas id="minimap-canvas" width="183" height="183"></canvas><span class="mini-north" aria-hidden="true">N</span></div>
 
       <!-- Chat / console (canto inferior esquerdo) -->
       <div class="hud-chat">
@@ -270,6 +252,7 @@
   <script src="js/tuning-params.js"></script>
   <script src="js/sim-core.js"></script>
   <script src="js/dev-panel.js"></script>
+  <script src="js/shinobi-preview.js"></script>
   <script src="js/create-ui.js"></script>
   <script src="js/wonsr.js"></script>
   <script src="js/progress.js"></script>

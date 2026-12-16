@@ -24,10 +24,48 @@ async function stagePassage(page) {
   throw Error("Passagem adjacente indisponível");
  });
 }
+async function checkCreationScene(page){
+ assert.equal(await page.locator('[data-tab="acessorios"]').count(),0);
+ assert.ok(await page.evaluate(()=>getComputedStyle(document.body).backgroundImage.includes("dojo-background")||getComputedStyle(document.body).backgroundImage.includes("data:image")));
+ const info=await page.evaluate(()=>{
+  const c=document.getElementById("create-preview"),g=c.getContext("2d"),r=c.getBoundingClientRect();
+  return {w:c.width,h:c.height,alpha:g.getImageData(0,0,1,1).data[3],height:r.height,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+ });
+ assert.ok(info.h>info.w&&info.alpha===0&&info.height>=200);
+ assert.ok(info.scrollWidth<=info.viewport+1,"criação sem rolagem horizontal");
+}
+async function checkCircularRadar(page){
+ assert.equal(await page.locator("#floor").count(),0,"sem viagem direta de piso");
+ assert.ok(await page.locator("#floor-label").isVisible());
+ assert.ok(await page.locator("#minimap-canvas").isVisible());
+ const result=await page.evaluate(()=>{
+  const c=document.getElementById("minimap-canvas"),g=c.getContext("2d"),r=c.getBoundingClientRect();
+  return {w:r.width,h:r.height,alpha:g.getImageData(0,0,1,1).data[3],
+   center:Array.from(g.getImageData(c.width>>1,c.height>>1,1,1).data),radius:getComputedStyle(c).borderRadius};
+ });
+ assert.equal(result.alpha,0,"fora do círculo transparente");
+ assert.ok(Math.abs(result.w-result.h)<1&&result.radius==="50%");
+ assert.deepEqual(result.center,[255,255,255,255],"jogador no centro");
+}
 async function checkPassage(page, edge) {
  await page.waitForFunction(f=>NarutibiaApp.state.g.world.floorId===f,edge.floor);
- assert.equal(await page.locator("#floor").inputValue(),edge.floor);
+ assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),edge.floor);
  assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),{x:edge.x,y:edge.y});
+}
+// From the creation spawn, use only user controls to climb and descend
+// the actual stairs visible in the depot, not a floor selector or staged position.
+async function depotStairs(page,touch=false){
+ const step=async (key,id,expected)=>{
+  await page.waitForFunction(()=>NarutibiaApp.state.g.now>=NarutibiaApp.state.g.nextMoveAt);
+  if(touch)await page.locator("#"+id).tap();else await page.keyboard.press(key);
+  await checkPassage(page,expected);
+ };
+ await checkPassage(page,{floor:"z7",x:2051,y:2038});
+ await step("ArrowUp","move-up",{floor:"z7",x:2051,y:2037});
+ await step("ArrowUp","move-up",{floor:"z6",x:2051,y:2035});
+ await step("ArrowDown","move-down",{floor:"z7",x:2051,y:2037});
+ await step("ArrowDown","move-down",{floor:"z7",x:2051,y:2038});
+ console.log("Escada do depot: subida e descida sem teleporte de interface OK");
 }
 // Position a test ninja beside an actual portal; the step and rendering are real.
 async function testPortal(page,touch){
@@ -174,8 +212,8 @@ async function challenge(page,touch=false){
  await act(choices.nth(0));
  await page.waitForFunction(()=>BossCore.active(NarutibiaApp.state.g)?.id==="boss:granito");
  assert.equal(await page.locator("#destination").isDisabled(),true);
- assert.equal(await page.locator("#floor").inputValue(),"z8");
- assert.equal(await page.locator("#floor").isDisabled(),true);
+ assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),"z8");
+ assert.equal(await page.locator("#destination").isDisabled(),true);
  // Ative por teclado ou toque; a IA precisa andar, lutar e esquivar.
  if(touch)await act(page.locator("#btn-hunt"));else await page.keyboard.press("h");
  await page.waitForFunction(()=>NarutibiaApp.state.view.arenaStats()?.tiles.length>0,null,{timeout:10000});
@@ -199,7 +237,7 @@ async function challenge(page,touch=false){
    assert.equal(await page.locator("#boss-list button").first().isDisabled(),true);
    await act(page.locator("#boss-close"));
  }
- assert.equal(await page.locator("#floor").inputValue(),returnTo.floor);
+ assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),returnTo.floor);
  assert.equal(await page.locator("#destination").isDisabled(),false);
  assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),returnTo.player);
  console.log("Prova "+(touch?"toque e desistência":"teclado, marcador, recarga do save, vitória e selo")+": OK");
@@ -301,7 +339,7 @@ async function checkRecovery(page){
  // Prepara HP crítico na caça de verdade. Não chama recuperação pelo teste.
  await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.hp=Math.floor(g.hpMax*.18);g.nextRegenAt=g.now+1000;});
  await page.waitForFunction(()=>GameCore.recovering(NarutibiaApp.state.g),null,{timeout:3000});
- assert.equal(await page.locator("#floor").inputValue(),"z7");
+ assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),"z7");
  assert.ok((await page.locator("#hunt-state").textContent()).includes("Recuperação"));
  const state=await page.evaluate(()=>{const g=NarutibiaApp.state.g;return {kills:g.kills,resource:g.resource,gold:g.inv.gold};});
  await page.screenshot({path:"recovery-desktop.png"});
@@ -366,19 +404,29 @@ async function captureActors(page){
   await page.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
   await page.locator("#confirm-create").waitFor();
   await page.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
+  await checkCreationScene(page);
   await page.locator("[name=name]").fill("Teste Ninja");
   await page.locator("#affinity-grid button").filter({hasText:"Fogo"}).click();
   assert.equal(await page.locator("#affinity-count").textContent(),"1 / 2","primeiro clique após preencher nome");
   await page.locator("#affinity-grid button").filter({hasText:"Terra"}).click();
   assert.equal(await page.locator("#affinity-count").textContent(),"2 / 2");
   assert.deepEqual(await page.evaluate(()=>CreateUI.affinities()),["terra","raio"]);
+  const originalPreview=await page.locator("#create-preview").evaluate(c=>c.toDataURL());
   await page.locator('#cards-hair [data-value="longo"]').click();
   await page.locator('#sw-hair [data-value="3"]').click();
+  assert.notEqual(await page.locator("#create-preview").evaluate(c=>c.toDataURL()),originalPreview);
+  await page.locator('[data-tab="olhos"]').click();
+  const hairPreview=await page.locator("#create-preview").evaluate(c=>c.toDataURL());
+  await page.locator('#cards-eyes [data-value="afiado"]').click();
+  await page.locator('#sw-eyes [data-value="2"]').click();
+  assert.notEqual(await page.locator("#create-preview").evaluate(c=>c.toDataURL()),hairPreview);
   await page.screenshot({path:"creation.png",fullPage:true});
   await page.locator("#confirm-create").click();
   await page.locator("#screen-map").waitFor({state:"visible"});
   assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.character.tree.elements),["terra","raio"]);
   await checkDepotArt(page);
+  await checkCircularRadar(page);
+  await depotStairs(page);
   await checkElementBar(page,["terra","raio"]);
   await captureEffects(page);
   assert.equal(await page.evaluate(()=>NarutibiaApp.state.character.hairStyle),"longo");
@@ -401,7 +449,7 @@ async function captureActors(page){
   const killsBeforeHunt=await page.evaluate(()=>NarutibiaApp.state.g.kills);
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
-  assert.equal(await page.locator("#floor").inputValue(),"z8");
+  assert.equal(await page.locator("#floor-label").getAttribute("data-floor"),"z8");
   // A viagem real coloca o ninja ao lado do spawn; não alteramos o dano/alvos.
   await page.waitForFunction(()=>GameCore.elementalTargets(NarutibiaApp.state.g).length>0,{},{timeout:5000});
   await page.keyboard.press("b");
@@ -435,6 +483,7 @@ async function captureActors(page){
   phone.on("request",checkRequest);
   await phone.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
   await phone.waitForFunction(()=>!document.querySelector("#confirm-create").disabled);
+  await checkCreationScene(phone);
   await phone.locator("[name=name]").fill("Ninja Mobile");
   await phone.locator("#affinity-grid button").filter({hasText:"Fogo"}).tap();
   assert.equal(await phone.locator("#affinity-count").textContent(),"1 / 2");
@@ -445,6 +494,8 @@ async function captureActors(page){
   await phone.locator("#screen-map").waitFor({state:"visible"});
   assert.equal(await phone.locator("#hud-inv").isVisible(),false,"mochila fechada por padrão");
   await checkDepotArt(phone,false);
+  await checkCircularRadar(phone);
+  await depotStairs(phone,true);
   await checkElementBar(phone,["agua","raio"]);
   // Prepara vida perdida na área segura; a cura e o cooldown são executados pelo toque.
   await phone.evaluate(()=>{const g=NarutibiaApp.state.g;g.hp=g.hpMax-50;g.nextRegenAt=g.now+30000;});

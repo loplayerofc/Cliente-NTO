@@ -32,8 +32,9 @@ function sleep(ms) {
 
   // Canvas sem renderização real.
   const ctxStub = new Proxy({}, {
-    get: (t, k) => (k in t ? t[k] : (k === "measureText" ? () => ({ width: 10 }) : () => {}))
+    get: (t, k) => (k in t ? t[k] : (k === "measureText" ? () => ({ width: 10 }) : k==="createLinearGradient"||k==="createRadialGradient" ? ()=>({addColorStop(){}}) : () => {}))
   });
+  w.Path2D = class {};
   w.HTMLCanvasElement.prototype.getContext = function () { return ctxStub; };
 
   // fetch local: lê os arquivos de web/idle (inclusive binários, como z7.bin).
@@ -81,11 +82,8 @@ function sleep(ms) {
   check(!$("screen-map").classList.contains("hidden"), "mapa não abriu após criar");
   check(app.state.character.townId === 1, "a partida começa em Konoha");
   check(!!app.state.g, "partida não foi criada ao entrar em Konoha");
-  for (const id of ["z4", "z5", "z6", "z8", "z7"]) {
-    $("floor").value = id;
-    $("floor").dispatchEvent(new w.Event("change"));
-    check(app.state.g.world.floorId === id, "falha ao viajar para " + id);
-  }
+  check(!$("floor"),"seletor de piso não deveria existir");
+  check($("floor-label").dataset.floor===app.state.g.world.floorId,"indicador de piso incorreto");
 
   // Caça automática por 150 s de jogo (tempo simulado; tick a cada 200 ms).
   click($("btn-hunt"));

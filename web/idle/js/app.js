@@ -346,16 +346,16 @@
     window.Wonsr.attach(g,app.spawns);
     return g;
   }
+  function syncFloor(id) {
+    var label=$("floor-label"),z=Number(id.slice(1));
+    label.dataset.floor=id;
+    label.textContent=z===7?"Superfície":z>7?"Subsolo "+(z-7):"Andar "+(7-z);
+  }
   function activateGame(g){
     app.g=g;app.character=g.character;app.inv=g.inv;app.selected=-1;
     $("create-resume").classList.add("hidden");
     buildDestinations(g.wonsr);
-    $("floor").options.length=0;
-    var normalWorld=g.adventureWorld||g.world;
-    WORLD_FLOORS.forEach(function(id){
-      if(normalWorld.floors[id])$("floor").add(new Option("Z"+id.slice(1),id));
-    });
-    $("floor").value=g.world.floorId;
+    syncFloor(g.world.floorId);
   }
   function resumeGame(){
     app.last=Date.now();playing=true;
@@ -377,8 +377,8 @@
       var events = GC.tick(app.g, dt);
       treeChanged=events.some(function(e){return e.type==="etapa"||e.type==="saga"||e.type==="rank";});
       events.forEach(handleEvent);
-      if ($("floor").value !== app.g.world.floorId) {
-        $("floor").value = app.g.world.floorId;
+      if ($("floor-label").dataset.floor !== app.g.world.floorId) {
+        syncFloor(app.g.world.floorId);
         log("Viagem automática • " + app.g.world.floorId.toUpperCase());
       }
     }
@@ -394,7 +394,7 @@
     }
     switch (ev.type) {
       case "boss_start":
-        $("floor").value=app.g.world.floorId;
+        syncFloor(app.g.world.floorId);
         log("Prova iniciada: "+ev.name+". Desvie das marcas!");
         autosave();break;
       case "boss_warning":
@@ -402,11 +402,11 @@
       case "boss_strike":
         log(ev.hit?ev.name+" atingiu você.":"Esquivou de "+ev.name+".");break;
       case "boss_end":
-        $("floor").value=app.g.world.floorId;
+        syncFloor(app.g.world.floorId);
         log(ev.outcome==="win"?ev.name+" derrotado! +"+ev.gold+" ouro, +"+ev.xp+" XP"+(ev.first?" • "+ev.trophy:"")+".":ev.outcome==="defeat"?"Você caiu na prova.":"Você deixou a prova.");
         renderInventory();autosave();break;
       case "recovery_start":
-        $("floor").value=app.g.world.floorId;
+        syncFloor(app.g.world.floorId);
         log("Retirada ao depot: recuperando HP. A caça volta automaticamente.");autosave();break;
       case "recovery_end":
         log("Recuperação concluída. Retomando caça.");autosave();break;
@@ -427,7 +427,7 @@
         log(ev.text + ".");
         break;
       case "andar":
-        $("floor").value = app.g.world.floorId;
+        syncFloor(app.g.world.floorId);
         log(ev.kind==="portal" ? "Portal: "+ev.to.toUpperCase()+" ("+ev.x+", "+ev.y+")." : "Passagem: "+ev.from.toUpperCase()+" → "+ev.to.toUpperCase()+".");
         renderGame();
         autosave();
@@ -554,8 +554,8 @@
     $("btn-shop").disabled=!window.Gear.atDepot(app.g);
     if($("shop-dialog").open)updateShop();
     var challenge=app.g&&BC.active(app.g);
+    if(app.g)syncFloor(app.g.world.floorId);
     $("destination").disabled=!!challenge;
-    $("floor").disabled=!!challenge;
     if(challenge){
       var m=BC.boss(app.g);
       $("hunt-state").textContent=BC.defs[challenge.id].name+" • "+m.hp+"/"+m.hpMax;
@@ -987,7 +987,7 @@
   function buildDestinations(route) {
     var menu = $("destination");
     menu.innerHTML = "";
-    menu.add(new Option("Viajar • Caçadas e NPCs", ""));
+    menu.add(new Option("Viagem rápida • Caçadas e NPCs", ""));
     function group(title) {
       var el = document.createElement("optgroup");
       el.label = title;
@@ -1034,15 +1034,6 @@
     });
   }
 
-  function travel(id) {
-    var w = app.g.world;
-    if (WC.changeFloor(w, id)) {
-      log("Konoha • " + id.toUpperCase());
-      autosave();
-    }
-    $("floor").value = w.floorId;
-  }
-
   function initNav() {
     $("elemental-auto").addEventListener("click",function(){
       if(!app.g)return;
@@ -1057,19 +1048,13 @@
         if (option.visit()) {
           GC.setHunt(app.g, false);
           app.g.resource=option.resource || null;
-          $("floor").value = app.g.world.floorId;
+          syncFloor(app.g.world.floorId);
           log("Viagem: " + option.text + ". Caça automática pausada.");
           renderGame();
           autosave();
         } else log("Destino indisponível. Aguarde o renascimento ou escolha outra área.");
       }
       this.selectedIndex = 0;
-      this.blur();
-    });
-    $("floor").addEventListener("change", function () {
-      if(BC.active(app.g)){this.value=app.g.world.floorId;return;}
-      GC.setHunt(app.g, false);
-      travel(this.value);
       this.blur();
     });
     function downloadSave(raw,name){
@@ -1304,7 +1289,7 @@
         app.selected = -1;
         enterKonoha();
         progress.restore(app.g, saved, MC, WC);
-        $("floor").value = app.g.world.floorId;
+        syncFloor(app.g.world.floorId);
         var duration = window.OfflineIdle.duration(saved.time,Date.now(),app.g.hunt);
         if(duration){
           var dialog=$("offline-dialog");
@@ -1316,7 +1301,7 @@
           });
           $("offline-text").textContent=Math.floor(summary.elapsed/60000)+" min • "+summary.kills+" abates • "+summary.etapas+" etapas • "+summary.gold+" ouro • "+summary.items+" itens • "+summary.levels+" níveis";
           $("offline-close").disabled=false;
-          $("floor").value=app.g.world.floorId;
+          syncFloor(app.g.world.floorId);
         }
         app.last = Date.now();
         renderMain();
