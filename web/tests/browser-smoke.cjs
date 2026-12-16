@@ -43,6 +43,16 @@ async function checkCircularRadar(page){
   return {w:r.width,h:r.height,alpha:g.getImageData(0,0,1,1).data[3],
    center:Array.from(g.getImageData(c.width>>1,c.height>>1,1,1).data),radius:getComputedStyle(c).borderRadius};
  });
+ // Verify the main canvas pixels independently: the circle must never mask
+ // the world, including corners on widescreen and portrait mobile.
+ const playfield=await page.evaluate(()=>{
+  const c=document.getElementById("map-canvas"),g=c.getContext("2d"),w=c.width,h=c.height;
+  return {w,h,clientW:c.clientWidth,clientH:c.clientHeight,
+   alpha:[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(([x,y])=>g.getImageData(x,y,1,1).data[3])};
+ });
+ assert.equal(playfield.w,playfield.clientW);
+ assert.equal(playfield.h,playfield.clientH);
+ assert.deepEqual(playfield.alpha,[255,255,255,255],"mundo completamente retangular");
  assert.equal(result.alpha,0,"fora do círculo transparente");
  assert.ok(Math.abs(result.w-result.h)<1&&result.radius==="50%");
  assert.deepEqual(result.center,[255,255,255,255],"jogador no centro");

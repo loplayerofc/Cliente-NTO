@@ -89,3 +89,41 @@ test("nomes adjacentes priorizam inimigo e respeitam atores, HP, bordas e outros
   }
   assert.deepEqual(MapView.placeLabels(requests,reserved,200,140),labels);
 });
+
+test("somente o minimapa usa recorte circular; mundo retangular e pilha de contexto estáveis",()=>{
+  const MC=require("../idle/js/map-core"),EL=require("../idle/js/elemental");
+  function context(){
+    const calls={clips:0,saves:0,restores:0,rects:[]},noop=()=>{};
+    const ctx=new Proxy({
+      clip(){calls.clips++},save(){calls.saves++},restore(){calls.restores++},
+      fillRect(...v){calls.rects.push(v)},measureText:()=>({width:24}),
+      createRadialGradient:()=>({addColorStop:noop})
+    },{get(o,k){return k in o?o[k]:noop;},set(o,k,v){o[k]=v;return true;}});
+    return {ctx,calls};
+  }
+  function canvas(w,h,ctx){return {width:w,height:h,clientWidth:w,clientHeight:h,getContext:()=>ctx};}
+  const main=context(), mini=context(), previous=global.document;
+  global.document={createElement:()=>canvas(32,32,context().ctx)};
+  try {
+    const b=new Uint8Array(16+32*32*3),v=new DataView(b.buffer);
+    v.setUint32(8,32,true);v.setUint32(12,32,true);
+    for(let i=0;i<1024;i++)b[16+i*3]=1;
+    const world={floorId:"z7",region:MC.parseRegion(b),player:{x:16,y:16},npcs:[],monsters:[]};
+    const game={world,character:{name:"Teste",rank:"aluno"},elemental:EL.create(),now:0};
+    const wide=canvas(480,270,main.ctx),radar=canvas(183,183,mini.ctx);
+    const view=MapView.create(wide,radar);
+    for(let i=0;i<3;i++){view.draw(game);view.zoom(1);}
+    assert.equal(main.calls.clips,0,"mapa principal jamais pode receber clip circular");
+    assert.equal(mini.calls.clips,3,"um clip por frame somente no minimapa");
+    assert.equal(main.calls.saves,main.calls.restores,"sem vazamento de estado no mundo");
+    assert.equal(mini.calls.saves,mini.calls.restores,"restaurar clip do radar a cada frame");
+    assert.ok(main.calls.rects.some(r=>r[0]===0&&r[1]===0&&r[2]===480&&r[3]===270));
+    wide.clientWidth=270;wide.clientHeight=480;
+    view.draw(game);
+    assert.equal(main.calls.clips,0);
+    assert.equal(mini.calls.clips,4);
+    assert.ok(main.calls.rects.some(r=>r[0]===0&&r[1]===0&&r[2]===270&&r[3]===480));
+    assert.equal(main.calls.saves,main.calls.restores);
+    assert.equal(mini.calls.saves,mini.calls.restores);
+  } finally {if(previous===undefined)delete global.document;else global.document=previous;}
+});

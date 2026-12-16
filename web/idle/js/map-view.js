@@ -388,9 +388,7 @@
       var left = p.x - Math.floor(cols / 2);
       var top = p.y - Math.floor(rows / 2);
 
-      ctx.clearRect(0,0,c.width,c.height);
-      ctx.save();
-      ctx.beginPath();ctx.arc(c.width/2,c.height/2,Math.min(c.width,c.height)/2,0,Math.PI*2);ctx.clip();
+      // The playfield always paints the complete rectangular viewport.
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, c.width, c.height);
       var objectCommands = drawTiles(game, T, cols, rows, left, top);
