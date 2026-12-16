@@ -53,6 +53,7 @@
       atk: 0,
       hunt: false,
       resource: null,
+      recoveryUntil:0,
       nextAttackAt: 0,
       nextMoveAt: 0,
       nextSpawnAt: 0,
@@ -103,6 +104,7 @@
 
   function setHunt(g, on) {
     g.hunt = !!on;
+    if(!g.hunt)g.recoveryUntil=0;
     return [{ type: "caca", on: g.hunt }];
   }
 
@@ -146,7 +148,7 @@
   }
 
   // Recompensa de cada etapa concluída (guia de saque §1 e §6): ouro da etapa
-  // e 35% de chance de item. Ouro e saque não vêm do abate, só da etapa.
+  // e 35% de chance de item. Em modo missão, o pagamento é por etapa.
   function rewardEtapa(g, etapa) {
     var events = [];
     var rank = rankIdx(g);
@@ -198,15 +200,21 @@
     if (g.wonsr && m.origin !== undefined) g.wonsr.cooldown[m.origin] = g.now + m.respawnMs;
     WC.removeMonster(g.world, m);
     g.kills += 1;
-    events=events.concat(addXp(g,Math.max(4,Math.round(CC.monsterDef(m.id).hp/3))));
-    if (g.resource && g.hunt) {
-      var coins = Math.max(1, Math.floor(CC.monsterDef(m.id).hp / 20));
-      IC.addGold(g.inv, coins);
-      events.push({type:"ouro", amount:coins});
-      if (g.rng() < .12) {
+    var reward=CC.rewards(m.id,g.character.level);
+    events=events.concat(addXp(g,reward.xp));
+    if (g.resource) {
+      // O modo de recurso não avança missões, mesmo com o auto desligado.
+      // Inimigos incidentais dão XP, mas não o pagamento do alvo escolhido.
+      if(g.resource.id!==m.id||g.resource.floor!==g.world.floorId)return events;
+      var coins=Math.floor(reward.gold);
+      if(reward.gold>coins&&g.rng()<reward.gold-coins)coins++;
+      if(coins){IC.addGold(g.inv,coins);events.push({type:"ouro",amount:coins});}
+      if (g.rng() < reward.dropChance) {
         var loot = DC.sortearSaque(g.table, etapaAtual(g), rankIdx(g), g.rng);
-        if (loot && IC.addItem(g.inv,loot.itemId,1,loot.rarity).added)
-          events.push({type:"drop",itemId:loot.itemId,name:loot.name,rarity:loot.rarity});
+        if(loot){
+          if(IC.addItem(g.inv,loot.itemId,1,loot.rarity).added)events.push({type:"drop",itemId:loot.itemId,name:loot.name,rarity:loot.rarity});
+          else events.push({type:"aviso",text:"Mochila cheia: "+loot.name+" perdido"});
+        }
       }
       return events;
     }
@@ -277,12 +285,8 @@
 
   function playerAttacks(g) {
     var events = [];
-    var p = g.world.player;
     if (g.now < g.nextAttackAt) return events;
-    var target = null;
-    for (var i = 0; i < g.world.monsters.length; i++) {
-      if (CC.dist(p, g.world.monsters[i]) <= 1) { target = g.world.monsters[i]; break; }
-    }
+    var target = elementalTargets(g)[0];
     if (!target) return events;
 
     g.nextAttackAt = g.now + CC.PLAYER.attackMs / g.attackSpeed;
@@ -304,7 +308,7 @@
     g.world.monsters.slice().forEach(function (m) {
       var def = CC.monsterDef(m.id);
       var d = CC.dist(m, p);
-      if (d <= 1) {
+      if (d <= 1 && MC.canStep(g.world.region,m.x,m.y,p.x,p.y)) {
         if (g.now >= m.nextAttackAt) {
           m.nextAttackAt = g.now + def.cooldownMs;
           var damage = Math.max(1, Math.round(def.atk * (1 - Math.min(75,g.defense)/100)));
@@ -327,9 +331,11 @@
 
   function huntMove(g) {
     var p = g.world.player;
-    var adjacent = g.world.monsters.some(function (m) { return CC.dist(p, m) <= 1; });
+    var adjacent = elementalTargets(g).length>0;
     if (adjacent || g.now < g.nextMoveAt) return [];
-    var target = WC.nearestReachable(g.world, p, TUNE.HUNT_RANGE);
+    var preferred=g.resource?[g.resource.id]:IE.missionAt(g.run).monsters||[];
+    var target=WC.nearestReachable(g.world,p,TUNE.HUNT_RANGE,function(m){return preferred.includes(m.id);})||
+      WC.nearestReachable(g.world,p,TUNE.HUNT_RANGE);
     if (!target) return [];
     g.nextMoveAt = g.now + TUNE.HUNT_STEP_MS / g.moveSpeed;
     WC.pursue(g.world, p, target.x, target.y);
@@ -366,7 +372,7 @@
   function regen(g) {
     var p = g.world.player;
     var near = g.world.monsters.some(function (m) { return CC.dist(p, m) <= TUNE.REGEN_SIGHT; });
-    if (near || g.hp >= g.hpMax || g.now < g.nextRegenAt) return;
+    if ((near&&!WC.isSafeZone(g.world,p.x,p.y)) || g.hp >= g.hpMax || g.now < g.nextRegenAt) return;
     g.nextRegenAt = g.now + TUNE.REGEN_MS;
     g.hp = Math.min(g.hpMax, g.hp + Math.max(1, Math.round(g.hpMax * TUNE.REGEN_PCT * g.regen)));
   }
@@ -380,6 +386,32 @@
     g.world.comp = MC.componentAt(g.world.region, sp.x, sp.y);
     g.world.player = MC.findWalkableNear(g.world.region, sp.x, sp.y, 20, g.world.comp) || { x: sp.x, y: sp.y };
     return [{ type: "morte_jogador" }];
+  }
+
+  // Retirada automática específica do mundo WONSR: dá custo de tempo ao risco,
+  // não remove bens. O depot é a zona segura real no piso Z7.
+  var RECOVERY_MS=12000;
+  function recoverAtDepot(g){
+    if(!g.wonsr||!g.hunt)return false;
+    var w=g.world,f=w.floorId==="z7"?w:w.floors.z7;
+    if(!f||!f.safeZone)return false;
+    var p=null;
+    for(var r=0;r<=8&&!p;r++)for(var y=-r;y<=r&&!p;y++)for(var x=-r;x<=r&&!p;x++){
+      if(Math.max(Math.abs(x),Math.abs(y))!==r)continue;
+      var tx=f.spawn.x+x,ty=f.spawn.y+y;
+      if(MC.isWalkable(f.region,tx,ty)&&WC.isSafeZone(f,tx,ty)&&
+        (!WC.occupied(f,tx,ty)||(f.player.x===tx&&f.player.y===ty&&
+          !f.monsters.concat(f.npcs).some(function(m){return m.x===tx&&m.y===ty;}))))p={x:tx,y:ty};
+    }
+    if(!p||(w.floorId!=="z7"&&!WC.changeFloor(w,"z7")))return false;
+    w.player=p;w.comp=MC.componentAt(w.region,p.x,p.y);
+    g.recoveryUntil=g.now+RECOVERY_MS;
+    g.elemental.shield=0;g.elemental.shieldUntil=0;
+    return true;
+  }
+  function recovering(g){
+    return !!(g.recoveryUntil&&g.hunt&&g.world.floorId==="z7"&&
+      WC.isSafeZone(g.world,g.world.player.x,g.world.player.y));
   }
 
   // Avança a partida em dtMs e devolve os eventos.
@@ -400,6 +432,11 @@
       }
       return events;
     }
+    if(recovering(g)){
+      regen(g);
+      if(g.now<g.recoveryUntil||g.hp<g.hpMax*.85)return events;
+      g.recoveryUntil=0;events.push({type:"recovery_end"});
+    }else g.recoveryUntil=0;
     if (g.wonsr) g.wonsr.tick(); else trySpawn(g);
     if (g.hunt && (!g.wonsr || g.resource || IE.missionAt(g.run).type !== "talk")) huntMove(g);
     events = events.concat(autoTalk(g));
@@ -407,13 +444,17 @@
     events = events.concat(playerAttacks(g));
     events = events.concat(monstersAct(g));
     regen(g);
-    events = events.concat(respawnIfDead(g));
+    var died=g.hp<=0;
+    if((died||g.hp<=g.hpMax*.25)&&recoverAtDepot(g)){
+      if(died){g.deaths++;g.hp=g.hpMax;events.push({type:"morte_jogador"});}
+      events.push({type:"recovery_start",died:died});
+    }else events=events.concat(respawnIfDead(g));
     return events;
   }
 
   return {
     startBoss:BC.start, exitBoss:function(g){return BC.finish(g,"exit");},
-    TUNE: TUNE,
+    TUNE: TUNE, RECOVERY_MS:RECOVERY_MS,recovering:recovering,
     PLAYER_STEP_MS: TUNE.PLAYER_STEP_MS,
     HUNT_RANGE: TUNE.HUNT_RANGE,
     TALK_RANGE: TUNE.TALK_RANGE,

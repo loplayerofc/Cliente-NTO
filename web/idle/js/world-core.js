@@ -296,9 +296,9 @@ if (!isGoal && !canEnter(world, nx, ny, ent)) continue;
   }
 
   // Monstro mais próximo (até maxDist) que tem caminho até `from`. Null se nenhum.
-  function nearestReachable(world, from, maxDist) {
+  function nearestReachable(world, from, maxDist, predicate) {
     var list = world.monsters
-      .filter(function (m) { return CC.dist(from, m) <= maxDist; })
+      .filter(function (m) { return CC.dist(from, m) <= maxDist && (!predicate || predicate(m)); })
       .sort(function (a, b) { return CC.dist(from, a) - CC.dist(from, b); });
     for (var i = 0; i < list.length; i++) {
       if (nextStep(world, from, list[i].x, list[i].y)) return list[i];

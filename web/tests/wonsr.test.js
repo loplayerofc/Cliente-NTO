@@ -72,7 +72,7 @@ test("caça automática visita os cinco NPCs e progride pelas sagas", () => {
   const g = game();
   g.hunt = true;
   const visits = new Set();
-  for (let i=0; i<6000 && visits.size<5; i++) {
+  for (let i=0; i<12000 && visits.size<5; i++) {
     for (const e of GC.tick(g,200)) if (e.type === "conversa") visits.add(e.npc);
     assert.ok(g.world.monsters.length <= WC.TUNE.MAX_MONSTERS);
   }

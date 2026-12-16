@@ -18,6 +18,7 @@
     });
     fields.forEach(function (key) { data.game[key] = g[key]; });
     data.game.elemental = g.elemental;
+    if(g.recoveryUntil)data.game.recoveryUntil=g.recoveryUntil;
     if(BC&&g.boss)data.game.boss=BC.snapshot(g);
     if (g.wonsr) {
       data.cooldown = {};
@@ -71,6 +72,10 @@
     });
     if (Object.prototype.hasOwnProperty.call(w.floors, s.floor)) WC.changeFloor(w, s.floor);
     if(BC)BC.restore(g,s.game.boss);
+    var rest=s.game.recoveryUntil;
+    if(g.hunt&&w.floorId==="z7"&&WC.isSafeZone(w,w.player.x,w.player.y)&&
+       Number.isFinite(rest)&&rest>0)g.recoveryUntil=Math.min(rest,g.now+12000);
+    else g.recoveryUntil=0;
   }
 
   var db;

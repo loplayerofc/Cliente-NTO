@@ -136,5 +136,5 @@ test("quantidade de caça cresce com a saga, até o teto", () => {
   const run = E.createRun();
   const need = (s) => { run.sagaIndex = s; run.missionIndex = 0; return E.missionAt(run).need; };
   assert.ok(need(1) > need(0));
-  assert.equal(need(100), 15);
+  assert.equal(need(100), 24);
 });

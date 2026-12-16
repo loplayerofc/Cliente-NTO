@@ -2,9 +2,8 @@
  *  Narutibia Idle — combate (lógica pura, sem DOM)
  *
  *  Monstros, atributos do jogador por rank e regra de dano.
- *  Os valores são PLACEHOLDER: a ordem de dificuldade segue o
- *  projeto (Mouse < Wolf < Boxer < Bandit Sword < Ice Wolf < Samurai),
- *  mas os números não são os do servidor.
+ *  Os valores são ajustes do jogo web, não números do servidor WONSR.
+ *  V9 diferencia as espécies por perfis de dificuldade próprios.
  * ============================================================ */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -17,12 +16,12 @@
 
   // PLACEHOLDER: monstros de Konoha. Nomes e alcance de visão.
   var MONSTERS = {
-    mouse:   { name: "Mouse",        hp: 20, atk: 1, cooldownMs: 1800, sight: 5, color: "#9c8f7a" },
-    wolf:    { name: "Wolf",         hp: 30, atk: 2, cooldownMs: 1600, sight: 6, color: "#7d8795" },
-    boxer:   { name: "Boxer",        hp: 45, atk: 3, cooldownMs: 1500, sight: 6, color: "#b5651d" },
-    bandit:  { name: "Bandit Sword", hp: 55, atk: 4, cooldownMs: 1500, sight: 7, color: "#6b4f3a" },
-    icewolf: { name: "Ice Wolf",     hp: 40, atk: 3, cooldownMs: 1500, sight: 6, color: "#8fc1e3" },
-    samurai: { name: "Samurai",      hp: 80, atk: 5, cooldownMs: 1400, sight: 7, color: "#a33b3b" }
+    mouse:   { name: "Mouse", level: 8,        hp: 20, atk: 1, cooldownMs: 1800, sight: 5, color: "#9c8f7a" },
+    wolf:    { name: "Wolf", level: 10,         hp: 30, atk: 2, cooldownMs: 1600, sight: 6, color: "#7d8795" },
+    boxer:   { name: "Boxer", level: 13,        hp: 45, atk: 3, cooldownMs: 1500, sight: 6, color: "#b5651d" },
+    bandit:  { name: "Bandit Sword", level: 16, hp: 55, atk: 4, cooldownMs: 1500, sight: 7, color: "#6b4f3a" },
+    icewolf: { name: "Ice Wolf", level: 15,     hp: 40, atk: 3, cooldownMs: 1500, sight: 6, color: "#8fc1e3" },
+    samurai: { name: "Samurai", level: 20,      hp: 80, atk: 5, cooldownMs: 1400, sight: 7, color: "#a33b3b" }
   };
 
   // Provas originais, isoladas em recortes 7×7 andáveis da WONSR.
@@ -53,11 +52,26 @@
     layoutBonus: 0.02       // cada nó do layout desbloqueado: +2% de ataque
   };
 
-  // As espécies sem ficha de combate própria usam os atributos idle do Boxer.
+  // Perfis web próprios para os nomes presentes nos spawns WONSR.
+  // O XML de spawns não contém fichas de combate; não atribuir estes atributos ao servidor.
+  var TIERS = [
+    {level:10,hp:30,atk:2,cooldownMs:1800,sight:5,color:"#9c8f7a",names:["Farmer","Fish","Snake","Insect","Human","Trainer","Sword Farmer","Unknow","Karasu"]},
+    {level:14,hp:55,atk:3,cooldownMs:1600,sight:6,color:"#8a9c72",names:["Bear","Black Wolf","Hebi","Water Snake","Kabutomushi","Beezer","Wamu","Zombie Cidada","Black Spider","Kuroari","Huntsman","Sound Shinobi","Demi","Yoth","Rukongai"]},
+    {level:20,hp:90,atk:5,cooldownMs:1500,sight:6,color:"#937b60",names:["Tiger","Kyodaijya","Ningen Hebi","Nukenin","Renegade","Black Shinobi","Fire Shinobi","Shinobi Skys","Kamon","Human Mutated","Human Icy","Dark Snake","Sanshuuo","Ice Worm","Ice Renegade","Spy Akatsuki","Yoth Furie","Kaishan","Anbu","Dosu"]},
+    {level:28,hp:138,atk:8,cooldownMs:1400,sight:7,color:"#ac7559",names:["Assassin Fuuton","Senjuu Kyodaijya","Master Shinobi","Giant Fear","Dashou Kaishan","Anbu Trainer","Tutor Anbu","Capitao Anbu","Vampire Mutated","Sai","Zetsu Negro","Haku","Kankuro","Temari","Riki","Raiden","Kiba Boss"]},
+    {level:36,hp:205,atk:11,cooldownMs:1300,sight:7,color:"#9576a4",names:["Frost Dragon","Demon Dragon Lord","Choumei","Gaara","Zabuza Momochi","Uchiha Sasuke","Kabuto","Orochimaru","Kakashi","Indra","Madara"]}
+  ];
+  var WONS_R = Object.create(null);
+  TIERS.forEach(function(t,index){
+    t.names.forEach(function(name){
+      WONS_R[name]={name:name,level:t.level,hp:t.hp,atk:t.atk,cooldownMs:t.cooldownMs,sight:t.sight,color:t.color,tier:index+1};
+    });
+  });
   function monsterDef(id) {
     if(Object.prototype.hasOwnProperty.call(BOSSES,id))return BOSSES[id];
     if (typeof id === "string" && id.indexOf("wonsr:") === 0) {
-      return Object.assign({}, MONSTERS.boxer, { name: id.slice(6) });
+      var name=id.slice(6);
+      return WONS_R[name] || Object.assign({}, MONSTERS.boxer, { name: name });
     }
     if (!Object.prototype.hasOwnProperty.call(MONSTERS, id)) {
       throw new Error("monstro desconhecido: " + id);
@@ -65,6 +79,16 @@
     return MONSTERS[id];
   }
 
+  // Alvos antigos continuam jogáveis; acima de +5 níveis, ganho gradualmente
+  // reduzido até 15% (+25), sem retirar níveis, itens, ouro ou XP já salvos.
+  function rewardScale(def,level){
+    return Math.max(.15,1-Math.max(0,(level||8)-(def.level||8)-5)*.85/20);
+  }
+  function rewards(id,level){
+    var d=monsterDef(id),f=rewardScale(d,level);
+    return {xp:Math.max(1,Math.round(Math.max(4,Math.round(d.hp/3))*f)),
+      gold:Math.max(1,Math.floor(d.hp/15))*f,dropChance:.12*f,scale:f};
+  }
   function rankIndex(character) {
     var i = S.RANKS.indexOf(character.rank);
     return i < 0 ? 0 : i;
@@ -123,6 +147,7 @@
 
   return {
     MONSTERS: MONSTERS,
+    WONS_R:WONS_R,TIERS:TIERS,rewards:rewards,rewardScale:rewardScale,
     BOSSES:BOSSES,
     PLAYER: PLAYER,
     monsterDef: monsterDef,

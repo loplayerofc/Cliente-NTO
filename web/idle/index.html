@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main><dialog id="boss-dialog"><h2>Provas ninja</h2><p>Entre em uma arena no mapa WONSR, evite as marcas de ataque e conquiste selos únicos. H ativa combate e esquiva automáticos.</p><div id="boss-list"></div><button id="boss-close">Fechar</button></dialog><dialog id="offline-dialog"><h2>Enquanto você esteve fora</h2><p id="offline-text"></p><button id="offline-close">Continuar</button></dialog>
+  <main><dialog id="shop-dialog"><h2>Suprimentos do depot</h2><p>Compre equipamento com ouro e equipe pela mochila.</p><div id="shop-list"></div><button id="shop-close">Fechar</button></dialog><dialog id="boss-dialog"><h2>Provas ninja</h2><p>Entre em uma arena no mapa WONSR, evite as marcas de ataque e conquiste selos únicos. H ativa combate e esquiva automáticos.</p><div id="boss-list"></div><button id="boss-close">Fechar</button></dialog><dialog id="offline-dialog"><h2>Enquanto você esteve fora</h2><p id="offline-text"></p><button id="offline-close">Continuar</button></dialog>
     <p id="save-warning" role="alert" hidden></p>
     <p class="banner">Versão teste (alpha) • salvamento local automático • dados e visuais são provisórios</p>
 
@@ -215,6 +215,7 @@
         <div id="inv-detail" class="note">Selecione um item.</div>
         <div class="inventory-actions"><button id="btn-equip" disabled>Equipar</button><button id="btn-use" disabled>Usar</button><button id="btn-sell" disabled>Vender</button><button id="btn-drop" disabled>Descartar</button></div>
         <button id="btn-potion">Comprar poção • 20 ouro</button>
+        <button id="btn-shop" title="Equipamentos vendidos no depot Z7">Loja de equipamento</button>
       </div>
 
       <section class="elemental-hud" aria-label="Jutsus elementais">

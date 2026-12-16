@@ -103,6 +103,48 @@ async function challenge(page,touch=false){
  assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.world.player),returnTo.player);
  console.log("Prova "+(touch?"toque e desistência":"teclado, marcador, recarga do save, vitória e selo")+": OK");
 }
+async function buySupply(page,touch=false){
+ const act=async locator=>touch?locator.tap():locator.click();
+ // Desktop usa os 75 ouros da vitória real; no celular uma fixture prepara
+ // apenas o saldo para validar o mesmo fluxo com toque.
+ if(touch)await page.evaluate(()=>{NarutibiaApp.state.g.inv.gold=75;});
+ const before=await page.evaluate(()=>({gold:NarutibiaApp.state.g.inv.gold,hp:NarutibiaApp.state.g.hpMax}));
+ assert.ok(before.gold>=45);
+ if(!await page.locator("#hud-inv").isVisible())await act(page.locator("#btn-inv-toggle"));
+ await act(page.locator("#btn-shop"));
+ await page.locator("#shop-dialog").waitFor({state:"visible"});
+ const buy=page.locator('#shop-list button[data-sid="2485"]');
+ assert.equal(await buy.isEnabled(),true);
+ assert.equal(await page.locator('#shop-list button[data-sid="7900"]').isDisabled(),true);
+ await page.screenshot({path:touch?"shop-mobile.png":"shop-desktop.png"});
+ await act(buy);assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gold),before.gold-45);
+ await act(page.locator("#shop-close"));
+ const index=await page.evaluate(()=>NarutibiaApp.state.g.inv.slots.findIndex(s=>s?.sid===2485));
+ assert.ok(index>=0);await act(page.locator("#inv-grid .slot").nth(index));
+ await act(page.locator("#btn-equip"));
+ assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gear.armadura.sid),2485);
+ assert.ok(await page.evaluate(()=>NarutibiaApp.state.g.hpMax)>before.hp);
+ if(touch)await act(page.locator("#btn-inv-close"));
+ console.log("Compra e equipamento "+(touch?"toque":"desktop")+": OK");
+}
+async function checkRecovery(page){
+ // Prepara HP crítico na caça de verdade. Não chama recuperação pelo teste.
+ await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.hp=Math.floor(g.hpMax*.18);g.nextRegenAt=g.now+1000;});
+ await page.waitForFunction(()=>GameCore.recovering(NarutibiaApp.state.g),null,{timeout:3000});
+ assert.equal(await page.locator("#floor").inputValue(),"z7");
+ assert.ok((await page.locator("#hunt-state").textContent()).includes("Recuperação"));
+ const state=await page.evaluate(()=>{const g=NarutibiaApp.state.g;return {kills:g.kills,resource:g.resource,gold:g.inv.gold};});
+ await page.screenshot({path:"recovery-desktop.png"});
+ await page.evaluate(()=>window.dispatchEvent(new Event("pagehide")));
+ await page.reload();await page.locator("#screen-map").waitFor({state:"visible"});
+ assert.equal(await page.evaluate(()=>GameCore.recovering(NarutibiaApp.state.g)),true);
+ assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.kills),state.kills);
+ assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gold),state.gold);
+ assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.g.resource),state.resource);
+ await page.waitForFunction(()=>{const g=NarutibiaApp.state.g;return !GameCore.recovering(g)&&g.world.floorId==="z8";},null,{timeout:30000});
+ assert.equal(await page.locator("#btn-shop").isDisabled(),true);
+ console.log("Retirada, save/reload e retomada de caça: OK");
+}
 async function checkElementBar(page,unlocked){
  const bar=page.locator("#elemental-bar");
  await bar.locator("button").first().waitFor();
@@ -175,6 +217,7 @@ async function captureActors(page){
   await checkWalk(page);
   await page.screenshot({path:"depot-desktop.png"});
   await challenge(page);
+  await buySupply(page);
   const edge=await stagePassage(page);
   await page.keyboard.press(edge.key);
   await checkPassage(page,edge);
@@ -182,6 +225,7 @@ async function captureActors(page){
   await page.reload();
   await page.locator("#screen-map").waitFor({state:"visible"});
   await checkPassage(page,edge);
+  assert.equal(await page.evaluate(()=>NarutibiaApp.state.g.inv.gear.armadura.sid),2485);
   const killsBeforeHunt=await page.evaluate(()=>NarutibiaApp.state.g.kills);
   const mouse=await page.locator("#destination option").filter({hasText:"Mouse • Z8"}).getAttribute("value");
   await page.locator("#destination").selectOption(mouse);
@@ -208,6 +252,7 @@ async function captureActors(page){
   assert.ok(await page.evaluate(()=>NarutibiaApp.state.g.kills)>=before.kills);
   assert.ok((await page.locator("#hunt-mode").textContent()).includes("recursos"));
   assert.equal(await page.locator("#elemental-auto").getAttribute("aria-pressed"),"true","auto elemental persistido");
+  await checkRecovery(page);
   await page.locator("#btn-hunt").click();
   await page.screenshot({path:"gameplay.png"});
   const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
@@ -252,6 +297,7 @@ async function captureActors(page){
   await phone.locator("#btn-inv-close").tap();
   assert.equal(await phone.locator("#hud-inv").isVisible(),false);
   await challenge(phone,true);
+  await buySupply(phone,true);
   const touchEdge=await stagePassage(phone);
   await phone.locator("#"+touchEdge.id).tap();
   await checkPassage(phone,touchEdge);

@@ -21,6 +21,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --test web/tests/*.test.js
+      - name: Simular sessões e economia WONSR
+        run: node web/tools/sim-balance.js --json > balance-report.json
       - name: Reproduzir passagens da WONSR
         run: |
           python3 web/tools/build_transitions.py
@@ -40,6 +42,10 @@ jobs:
         with:
           name: browser-screenshots
           path: |
+            balance-report.json
+            shop-desktop.png
+            shop-mobile.png
+            recovery-desktop.png
             boss-list-desktop.png
             boss-list-mobile.png
             boss-desktop.png

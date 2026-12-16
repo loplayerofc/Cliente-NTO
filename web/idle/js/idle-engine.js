@@ -23,8 +23,8 @@
     MISSIONS_PER_SAGA: 5,
     SAGAS_PER_RANK: 3,
     KILL_BASE: 4,
-    KILL_STEP: 1,
-    KILL_MAX: 15
+    KILL_STEP: 2,
+    KILL_MAX: 24
   };
 
   // PLACEHOLDER: nomes de sagas.

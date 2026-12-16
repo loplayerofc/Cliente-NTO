@@ -5,7 +5,7 @@
  *    - faixa pela etapa; raridade por peso da faixa + bônus de rank;
  *    - grupo e item entre os candidatos daquela raridade;
  *    - nunca cai item de grupo excluído, nem item com etapaMin > etapa;
- *    - ouro = arredondar((4 + 2 × etapa) × (1 + 0,10 × rank)).
+ *    - ouro = arredondar((4 + 2 × min(etapa,50)) × (1 + 0,10 × rank)).
  *  Itens sem itemId não entram no sorteio.
  * ============================================================ */
 (function (root, factory) {
@@ -17,11 +17,12 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  // Ouro da etapa = (base + por_etapa × etapa) × (1 + por_rank × rank). Ajustável (ver tuning-params.js).
+  // Ouro da etapa = (base + por_etapa × min(etapa,teto)) × (1 + por_rank × rank). Ajustável (ver tuning-params.js).
   var TUNE = {
     GOLD_BASE: 4,
     GOLD_PER_ETAPA: 2,
-    GOLD_PER_RANK: 0.10
+    GOLD_PER_RANK: 0.10,
+    GOLD_ETAPA_CAP: 50
   };
 
   var RARITIES = ["comum", "incomum", "raro", "epico", "lendario"];
@@ -116,7 +117,8 @@
       raridade = fb.rarity;
       candidatos = table.pool.filter(function (i) {
         return i.itemId !== null && i.itemId !== undefined &&
-          i.group === fb.group && i.rarity === fb.rarity;
+          i.group === fb.group && i.rarity === fb.rarity && i.etapaMin<=etapa &&
+          (table.rules.excludeGroups||[]).indexOf(i.group)===-1;
       });
     }
     if (candidatos.length === 0) return null;
@@ -132,9 +134,9 @@
     };
   }
 
-  // Ouro da etapa (fórmula sugerida na seção 6 da tabela).
+  // Ouro da etapa (fórmula da seção 6, teto de crescimento V9).
   function ouroDaEtapa(etapa, rank) {
-    return Math.round((TUNE.GOLD_BASE + TUNE.GOLD_PER_ETAPA * etapa) * (1 + TUNE.GOLD_PER_RANK * Math.max(0, rank)));
+    return Math.round((TUNE.GOLD_BASE + TUNE.GOLD_PER_ETAPA * Math.min(etapa,TUNE.GOLD_ETAPA_CAP)) * (1 + TUNE.GOLD_PER_RANK * Math.max(0, rank)));
   }
 
   return {

@@ -25,10 +25,13 @@ Acesse **◆ Provas de chefes** no HUD para desafiar três adversários próprio
 
 Para gerar uma cópia portátil local: `python3 web/tools/build_portable.py Narutibia-Idle.html`.
 
+No depot Z7, a mochila oferece a **Loja de equipamento** (três suprimentos iniciais e três da etapa 6). A caça automática retorna ao depot para recuperar HP crítico e depois retoma o alvo escolhido. O menu de destinos exibe o nível recomendado e o HUD informa a eficiência dos ganhos da caça de recursos.
+
 ## Testes
 
 ```bash
 node --test web/tests/*.test.js
+node web/tools/sim-balance.js --json  # 44 sessões de 30/120 min, chefes e equivalência offline
 ```
 
 ## Publicar

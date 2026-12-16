@@ -104,7 +104,8 @@ Os únicos casos em que a raridade sai temporariamente sem candidato são **etap
 Hoje o ouro já cresce com o rank. Caso queira referência:
 
 ```
-ouro = arredondar( (4 + 2 × etapa) × (1 + 0,10 × rank) )
+ouro = arredondar( (4 + 2 × min(etapa, 50)) × (1 + 0,10 × rank) )
+# V9: teto de crescimento na etapa 50, sem alterar ouro já acumulado.
 ```
 
 - Etapa 1, rank 0 → 6 de ouro · Etapa 10, rank 5 → 70 · Etapa 25, rank 10 → 285.

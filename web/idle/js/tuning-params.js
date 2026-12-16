@@ -98,6 +98,7 @@
     num("saque.GOLD_BASE", S, "Ouro da etapa: base", D, "GOLD_BASE", 0, 50, 1);
     num("saque.GOLD_PER_ETAPA", S, "Ouro da etapa: por etapa", D, "GOLD_PER_ETAPA", 0, 20, 0.5);
     num("saque.GOLD_PER_RANK", S, "Ouro da etapa: bônus por rank", D, "GOLD_PER_RANK", 0, 1, 0.01);
+    num("saque.GOLD_ETAPA_CAP", S, "Ouro da etapa: teto de etapa", D, "GOLD_ETAPA_CAP", 1, 200, 1);
     if (ctx.table && ctx.table.rules) {
       num("saque.itemChancePerEtapa", S, "Chance de item por etapa", ctx.table.rules, "itemChancePerEtapa", 0, 1, 0.01);
     }

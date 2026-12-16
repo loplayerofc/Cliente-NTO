@@ -1087,3 +1087,17 @@ body:has(#screen-create:not(.hidden)) .banner {display:none}
 .boss-card button,#boss-close {width:100%;margin-top:8px;padding:9px;background:#c6a56a;color:#152723;border:1px solid #ddb67e;border-radius:5px;font-weight:bold}
 .boss-card button:disabled {background:#293b38;color:#a6b4ae;border-color:#465b55}
 #btn-bosses {color:#f3c781;font-size:20px}
+
+#btn-shop {width:100%;margin-top:6px;padding:6px;font-size:11px;background:#3e3826;color:#e8c486;border:1px solid #ab8c56}
+#btn-shop:disabled {opacity:.55}
+#shop-dialog {width:min(520px,92vw);max-height:88dvh;overflow:auto;border:1px solid #627d78;border-radius:12px;background:#172626;color:#fae8c2;padding:18px;box-shadow:0 18px 70px #000a}
+#shop-dialog::backdrop {background:#071011d9}
+#shop-dialog h2 {margin:0 0 8px}
+#shop-dialog > p {font-size:13px;color:#bccbc7;margin:0 0 12px}
+#shop-list {display:grid;gap:7px}
+.shop-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#203330;border:1px solid #3e5654;border-radius:6px;padding:9px}
+.shop-row strong {font-size:14px;color:#e8c486}
+.shop-row small {display:block;font-size:12px;color:#d7e1d3}
+.shop-row button,#shop-close {background:#c6a56a;color:#152723;border:1px solid #ddb67e;border-radius:5px;padding:9px;font-weight:bold}
+.shop-row button:disabled {background:#293b38;color:#a6b4ae;border-color:#465b55}
+#shop-close {width:100%;margin-top:12px}

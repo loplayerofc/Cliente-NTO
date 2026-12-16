@@ -57,5 +57,36 @@
     if(IC.addItem(g.inv,10541,1,"comum").added!==1)return false;
     g.inv.gold-=20;return true;
   }
-  return {slots:slots,init:init,describe:describe,equip:equip,unequip:unequip,bonuses:bonuses,sell:sell,use:use,buyPotion:buyPotion};
+  // Loja de suprimentos: catálogo restrito a itens válidos do loot existente.
+  var stock=[
+    {sid:12295,rarity:"comum",price:30,etapa:1},
+    {sid:2485,rarity:"comum",price:45,etapa:1},
+    {sid:2480,rarity:"comum",price:35,etapa:1},
+    {sid:7900,rarity:"incomum",price:110,etapa:6},
+    {sid:2486,rarity:"incomum",price:140,etapa:6},
+    {sid:11198,rarity:"incomum",price:120,etapa:6}
+  ];
+  function atDepot(g){
+    var w=g&&g.world,z=w&&w.safeZone,p=w&&w.player;
+    return !!(w&&w.floorId==="z7"&&z&&p&&!w.bounds&&Math.max(Math.abs(p.x-z.x),Math.abs(p.y-z.y))<=z.radius);
+  }
+  function shopOffers(g){
+    if(!g)return [];
+    var etapa=Math.max(1,g.character.tree.counters.etapas),safe=atDepot(g);
+    return stock.map(function(s){
+      var d=describe(g.table,s);if(!d||!d.slot)return null;
+      var locked=etapa<Math.max(s.etapa,d.min),affordable=g.inv.gold>=s.price;
+      var room=g.inv.slots.some(function(slot){
+        return !slot||(slot.sid===s.sid&&slot.rarity===s.rarity&&slot.count<IC.TUNE.MAX_STACK);
+      });
+      return Object.assign({},s,d,{price:s.price,sell:d.price,locked:locked,room:room,ok:safe&&!locked&&affordable&&room});
+    }).filter(Boolean);
+  }
+  function buyGear(g,sid){
+    var offer=shopOffers(g).find(function(d){return d.sid===sid;});
+    if(!offer||!offer.ok)return false;
+    if(IC.addItem(g.inv,offer.sid,1,offer.rarity).added!==1)return false;
+    g.inv.gold-=offer.price;return true;
+  }
+  return {slots:slots,init:init,describe:describe,equip:equip,unequip:unequip,bonuses:bonuses,sell:sell,use:use,buyPotion:buyPotion,shopOffers:shopOffers,buyGear:buyGear,atDepot:atDepot};
 });

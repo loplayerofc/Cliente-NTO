@@ -389,6 +389,11 @@
         $("floor").value=app.g.world.floorId;
         log(ev.outcome==="win"?ev.name+" derrotado! +"+ev.gold+" ouro, +"+ev.xp+" XP"+(ev.first?" • "+ev.trophy:"")+".":ev.outcome==="defeat"?"Você caiu na prova.":"Você deixou a prova.");
         renderInventory();autosave();break;
+      case "recovery_start":
+        $("floor").value=app.g.world.floorId;
+        log("Retirada ao depot: recuperando HP. A caça volta automaticamente.");autosave();break;
+      case "recovery_end":
+        log("Recuperação concluída. Retomando caça.");autosave();break;
       case "level": log("Nível " + ev.level + " alcançado!"); break;
       case "morte_monstro":
         log(ev.name + " derrotado.");
@@ -523,6 +528,15 @@
       : missionDescription(run);
     $("hunt-mode").textContent = app.g && app.g.resource ? "Modo: recursos • voltar à missão" : "Modo: missões";
     $("hunt-mode").disabled = !app.g || !app.g.resource;
+    if(app.g&&GC.recovering(app.g)){
+      $("hunt-state").textContent="✚ Recuperação no depot";
+      $("hunt-objective").textContent=Math.ceil(app.g.hp/app.g.hpMax*100)+"% HP • mínimo "+Math.ceil(Math.max(0,app.g.recoveryUntil-app.g.now)/1000)+"s • volta automática";
+    } else if(app.g&&app.g.resource){
+      var d=CC.monsterDef(app.g.resource.id), gain=CC.rewards(app.g.resource.id,c.level);
+      $("hunt-objective").textContent+=" • Nv "+d.level+" • ganhos "+Math.round(gain.scale*100)+"%";
+    }
+    $("btn-shop").disabled=!window.Gear.atDepot(app.g);
+    if($("shop-dialog").open)updateShop();
     var challenge=app.g&&BC.active(app.g);
     $("destination").disabled=!!challenge;
     $("floor").disabled=!!challenge;
@@ -737,6 +751,35 @@
     }
   }
 
+  function updateShop(){
+    var offers=window.Gear.shopOffers(app.g);
+    $("shop-list").querySelectorAll("button[data-sid]").forEach(function(b){
+      var d=offers.find(function(o){return o.sid===Number(b.dataset.sid);});
+      if(!d)return;
+      b.disabled=!d.ok;
+      b.textContent=d.locked?"Etapa "+d.etapa:!d.room?"Mochila cheia":d.price+" ouro";
+    });
+  }
+  function openShop(){
+    if(!window.Gear.atDepot(app.g))return;
+    if(app.g.hunt){GC.setHunt(app.g,false).forEach(handleEvent);autosave();}
+    var list=$("shop-list");list.replaceChildren();
+    window.Gear.shopOffers(app.g).forEach(function(d){
+      var row=document.createElement("div");row.className="shop-row";
+      var info=document.createElement("div"),name=document.createElement("strong"),stats=document.createElement("small");
+      name.textContent=d.name;
+      stats.textContent=[d.atk?"+"+d.atk+" ATQ":"",d.hp?"+"+d.hp+" HP":"",d.defense?"+"+d.defense+"% defesa":""].filter(Boolean).join(" • ");
+      info.append(name,stats);
+      var b=document.createElement("button");b.dataset.sid=d.sid;
+      b.addEventListener("click",function(){
+        if(window.Gear.buyGear(app.g,d.sid))afterGear("Comprou "+d.name+".");
+        else log("Compra indisponível. Confira ouro, espaço e etapa.");
+        updateShop();
+      });
+      row.append(info,b);list.appendChild(row);
+    });
+    updateShop();$("shop-dialog").showModal();
+  }
   function renderGear() {
     var wrap = $("gear-slots");wrap.innerHTML="";
     var gear=window.Gear.init(app.inv), names={arma:"Arma",armadura:"Armadura",acessorio:"Acessório"};
@@ -752,6 +795,7 @@
       wrap.appendChild(b);
     });
     $("btn-potion").disabled=app.inv.gold<20;
+    $("btn-shop").disabled=!window.Gear.atDepot(app.g);
   }
   function afterGear(message) {
     GC.refreshStats(app.g);renderInventory();renderGame();autosave();log(message);
@@ -946,7 +990,7 @@
         var key = p.name + " • " + p.floor.toUpperCase();
         if (seen.has(key)) return;
         seen.add(key);
-        add(areas, key, function () { return route.hunt(p.id, p.floor); }, {id:p.id,floor:p.floor});
+        add(areas, key+" • Nv "+CC.monsterDef(p.id).level, function () { return route.hunt(p.id, p.floor); }, {id:p.id,floor:p.floor});
       });
     var story = group("NPCs de missão"), other = group("Outros NPCs");
     route.npcs.slice().sort(function (a,b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
@@ -1063,6 +1107,8 @@
     $("btn-equip").addEventListener("click",function(){if(window.Gear.equip(app.g,app.selected)) afterGear("Equipado.");else log("Não foi possível equipar.");});
     $("btn-use").addEventListener("click",function(){if(window.Gear.use(app.g,app.selected)) afterGear("Item usado.");else log("Vida cheia ou item indisponível.");});
     $("btn-sell").addEventListener("click",function(){var n=window.Gear.sell(app.g,app.selected);if(n)afterGear("Venda: +"+n+" ouro.");});
+    $("btn-shop").addEventListener("click",openShop);
+    $("shop-close").addEventListener("click",function(){$("shop-dialog").close();});
     $("btn-potion").addEventListener("click",function(){if(window.Gear.buyPotion(app.g))afterGear("Poção comprada.");else log("Ouro insuficiente ou mochila cheia.");});
     $("hunt-mode").addEventListener("click",function(){if(BC.active(app.g)){GC.exitBoss(app.g).forEach(handleEvent);}else app.g.resource=null;renderGame();autosave();});
     $("btn-bosses").addEventListener("click",openBossList);
@@ -1104,7 +1150,7 @@
   };
 
   function onKey(e) {
-    if (!isVisible("screen-map")||$("boss-dialog").open) return;
+    if (!isVisible("screen-map")||$("boss-dialog").open||$("shop-dialog").open) return;
     if (e.target && /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
 
     if (MOVES[e.key]) {

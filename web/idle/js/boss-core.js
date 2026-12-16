@@ -22,6 +22,7 @@
    var d=def(id);if(!d)return {ok:false,text:"Prova desconhecida"};
    if(active(g))return {ok:false,text:"Já está em uma prova"};
    if(g.character.level<d.level)return {ok:false,text:"Nível "+d.level+" necessário"};
+   if(g.recoveryUntil&&g.hunt)return {ok:false,text:"Recuperando no depot"};
    if(g.hp<=0)return {ok:false,text:"Ninja incapacitado"};
    var remaining=Math.max(0,record(g,id).readyAt-g.now);
    if(remaining)return {ok:false,text:"Aguarde "+Math.ceil(remaining/1000)+"s",remaining:remaining};
@@ -36,7 +37,7 @@
    g.world={floorId:d.floor,region:region,comp:MC.componentAt(region,d.x,d.y),spawn:{x:p.x,y:p.y},
      safeZone:null,player:p,monsters:[m],npcs:[],bounds:{x:d.x,y:d.y},floors:{},transitions:{}};
    g.boss.active={id:id,startAt:g.now,nextSpecialAt:g.now+2200,warning:null};
-   g.hunt=false;
+   g.hunt=false;g.recoveryUntil=0;
  }
  function start(g,id){
    var a=availability(g,id);

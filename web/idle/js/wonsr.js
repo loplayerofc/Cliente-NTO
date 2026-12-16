@@ -85,8 +85,11 @@
         return;
       }
       if (w.monsters.some(function (m) {
-        return (!g.resource || w.floorId===g.resource.floor) && mission.monsters.includes(m.id) && CC.dist(w.player,m) <= 5 && WC.nextStep(w,w.player,m.x,m.y);
+        return (!g.resource || w.floorId===g.resource.floor) && mission.monsters.includes(m.id) && CC.dist(w.player,m) <= 10 && WC.nextStep(w,w.player,m.x,m.y);
       })) return;
+      if((!g.resource||g.resource.floor===w.floorId)&&w.monsters.some(function(m){
+        return CC.dist(w.player,m)<=1&&MC.canStep(w.region,w.player.x,w.player.y,m.x,m.y);
+      }))return;
       var candidates = points.filter(function (p) { return mission.monsters.includes(p.id) && available(p) && (!g.resource || p.floor===g.resource.floor); });
       candidates.sort(function (a,b) { return distance(a) - distance(b); });
       candidates.some(visit);
@@ -100,7 +103,7 @@
         return points.filter(function (p) { return p.id === id && p.floor === floor && available(p); }).some(visit);
       },
       tick: function () {
-        if (g.now < g.nextSpawnAt) return;
+        if (g.recoveryUntil || g.now < g.nextSpawnAt) return;
         g.nextSpawnAt = g.now + 1000;
         if (g.hunt) route();
         populate();
