@@ -240,7 +240,7 @@
           m.nextAttackAt = g.now + def.cooldownMs;
           var damage = Math.max(1, Math.round(def.atk * (1 - Math.min(75,g.defense)/100)));
           g.hp = Math.max(0, g.hp - damage);
-          events.push({ type: "dano", monster: def.name, dmg: damage, x: p.x, y: p.y, floor: g.world.floorId });
+          events.push({ type: "dano", monster: def.name, dmg: damage, x: p.x, y: p.y, attackerX:m.x, attackerY:m.y, floor: g.world.floorId });
         }
       } else if (d <= def.sight) {
         if (g.now >= m.nextMoveAt) {

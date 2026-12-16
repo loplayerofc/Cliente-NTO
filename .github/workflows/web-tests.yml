@@ -40,6 +40,8 @@ jobs:
         with:
           name: browser-screenshots
           path: |
+            entity-sprites.png
+            attack-desktop.png
             creation.png
             gameplay.png
             depot-desktop.png

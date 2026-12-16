@@ -1,16 +1,16 @@
 /* Narutibia Idle — desenho do mundo em canvas (só renderização).
  * Lê o estado da partida (GameCore) e o mapa de Konoha (MapCore).
  * Mundo em tiles de 32 px. Zoom só em múltiplos de 32 (32, 64, 96), para a arte
- * ficar com pixels inteiros (sem serrilhado). O personagem (arte 64 px) ocupa 2×2 tiles,
+ * ficar com pixels inteiros (sem serrilhado). O quadro do personagem ocupa 1,5×1,5 tiles,
  * com os pés no fim do tile.
- * Entidades provisórias usam ordenação de profundidade até receberem sprites próprios. */
+ * Entidades originais usam a mesma ordenação de profundidade dos objetos. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
-    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"));
+    module.exports = factory(require("./map-core.js"), require("./combat-core.js"), require("./world-art.js"), require("./entity-art.js"));
   } else {
-    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt);
+    root.MapView = factory(root.MapCore, root.CombatCore, root.WorldArt, root.EntityArt);
   }
-})(typeof self !== "undefined" ? self : this, function (MC, CC, WA) {
+})(typeof self !== "undefined" ? self : this, function (MC, CC, WA, EA) {
   "use strict";
 
   var TILE_DEFAULT = 32;   // 1 tile = 32 px (escala 1:1 da arte de tile)
@@ -171,67 +171,11 @@
       ctx.fillText(text, x, y - 2);
     }
 
-    // ---------- Personagem em camadas (catálogo em data/personagem) ----------
-    var pers = null;          // catálogo validado
-    var persImgs = {};        // arquivo -> HTMLImageElement
-
-    // Camadas do personagem na ordem de desenho; vazio se o catálogo não estiver pronto.
-    function camadasDo(ch) {
-      var PC = window.PersonagemCore;
-      if (!pers || !PC || !ch) return [];
-      try {
-        return PC.montarCamadas(pers, {
-          cabelo: ch.hairStyle,
-          corCabelo: ch.hairColor,
-          addons: ch.addons || [],
-          rank: ch.rank,
-          olhos: ch.eyeStyle,
-          corOlhos: ch.eyeColor
-        });
-      } catch (e) {
-        return []; // escolha antiga ou inválida: sem camadas
-      }
-    }
-
-    // true se o corpo do rank já carregou (aí o círculo provisório não é desenhado).
-    function temCorpo(ch) {
-      return camadasDo(ch).some(function (c) {
-        return c.camada === "corpo" && persImgs[c.arquivo] && persImgs[c.arquivo].naturalWidth;
-      });
-    }
-
-    // Desenha o personagem com canto superior esquerdo (x0, y0) e lado `size` (64 px × escala).
-    function drawLayers(ctx, ch, x0, y0, size) {
-      var PR = window.PersonagemRender;
-      if (!PR) return;
-      PR.desenhar(ctx, camadasDo(ch), persImgs, x0, y0, size);
-    }
-
-    // Silhuetas originais em pixel art para as entidades sem sprites finais.
-    function drawCreature(ctx,e,npc,color,x,y,T,now) {
-      var scale=Math.max(1,Math.round(T/20)), originX=Math.round(x-8*scale), originY=Math.round(y-15*scale);
-      var step=Math.floor(now/360)%2, animal=!npc&&/mouse|wolf|bear|snake|tiger|spider|fish|insect/i.test(e.id);
-      ctx.save();
-      ctx.fillStyle="#0a141877";ctx.fillRect(originX+2*scale,originY+17*scale,13*scale,3*scale);
-      function r(a,b,w,h,c){ctx.fillStyle=c;ctx.fillRect(originX+a*scale,originY+b*scale,w*scale,h*scale);}
-      if(animal){
-        var mouse=e.id==="mouse", fur=color;
-        r(2,7,12,8,"#14191c");r(3,8,10,6,fur);
-        r(10,5,6,7,"#14191c");r(11,6,4,5,fur);
-        r(11,4,2,3,fur);r(14,4,2,3,fur);r(14,8,1,1,"#fff0af");
-        r(3,13,3,4+step,"#252927");r(10,13,3,5-step,"#252927");
-        r(0,10,4,2,mouse?"#c99b8a":fur);
-        r(3,8,6,1,"#d5cdac55");
-      }else{
-        // Ninja, lutador ou aldeão estilizado; tons diferentes por espécie.
-        r(5,1,7,7,"#182022");r(6,2,5,5,"#dbb88d");r(5,1,7,3,npc?"#42413b":"#293237");
-        r(6,5,1,1,"#212526");r(9,5,1,1,"#212526");
-        r(4,8,9,7,"#171e21");r(5,8,7,6,color);r(3,8,2,5,color);r(12,8,2,5,color);
-        r(5,12,7,2,"#2d3336");r(5,14,3,4+step,"#313a3b");r(9,14,3,5-step,"#313a3b");
-        r(4,18+step,4,1,"#121b1d");r(9,19-step,4,1,"#121b1d");
-        if(!npc){r(13,5,1,9,"#9ca9aa");r(12,12,3,1,"#c7a66a");}
-      }
-      ctx.restore();
+    var pers = null, motion = EA.createMotion();
+    var lastEntities = {player:null, monsters:[], npcs:[]}, portraitCache = null;
+    function drawActor(ctx, appearance, pose, cx, cy, T) {
+      var size=T*1.5;
+      EA.draw(ctx,appearance,pose,Math.round(cx-size/2),Math.round(cy+T/2-size*44/48),size);
     }
 
     function drawEntities(game, T, left, top, objects) {
@@ -240,6 +184,8 @@
       var py = function (y) { return (y - top) * T + T / 2; };
       var commands = (objects || []).slice();
       var sequence = commands.length;
+      var now=performance.now();motion.reset(game.world.floorId);
+      lastEntities={player:null,monsters:[],npcs:[]};
 
       game.world.npcs.forEach(function (n) {
         commands.push({ kind: "npc", entity: n, depth: n.y, x: n.x,
@@ -266,32 +212,21 @@
         if (cx < -T*2 || cy < -T*2 || cx > st.canvas.width+T*2 || cy > st.canvas.height+T*2) return;
         if (entry.kind === "npc" || entry.kind === "monster") {
           var npc=entry.kind==="npc", def=npc?{name:entity.name,color:"#c0a477"}:CC.monsterDef(entity.id);
-          drawCreature(ctx,entity,npc,def.color,cx,cy,T,game.now);
-          label(ctx,def.name,cx,cy-T*.78,npc?"#f6d55c":"#ffd4bb");
+          var pose=motion.pose(entity,now), appearance=EA.creatureAppearance(npc?entity.name:entity.id,npc);
+          drawActor(ctx,appearance,pose,cx,cy,T);
+          lastEntities[npc?"npcs":"monsters"].push({id:entity.id,kind:appearance.kind,pose:pose});
+          label(ctx,def.name,cx,cy-T*1.05,npc?"#f6d55c":"#ffd4bb");
           if(!npc){
             var bw=T*.72;
-            ctx.fillStyle="#321e20";ctx.fillRect(cx-bw/2,cy-T*.55,bw,4);
-            ctx.fillStyle="#80d9a2";ctx.fillRect(cx-bw/2,cy-T*.55,bw*entity.hp/entity.hpMax,4);
+            ctx.fillStyle="#321e20";ctx.fillRect(cx-bw/2,cy-T*.99,bw,3);
+            ctx.fillStyle="#80d9a2";ctx.fillRect(cx-bw/2,cy-T*.99,bw*Math.max(0,Math.min(1,entity.hp/entity.hpMax)),3);
           }
           return;
         }
-
-        if (!temCorpo(game.character)) {
-          // Fallback temporário enquanto o sprite do rank não carregou.
-          ctx.beginPath();
-          ctx.arc(cx, cy, T * 0.38, 0, Math.PI * 2);
-          ctx.fillStyle = RANK_COLOR[game.character.rank] || "#ffffff";
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = "#ffffff";
-          ctx.stroke();
-        }
-        // Personagem: 2×2 tiles, com os pés no tile lógico.
-        var size = T * 2;
-        var x0 = Math.round(cx - size / 2);
-        var y0 = Math.round(cy + T / 2 - size);
-        drawLayers(ctx, game.character, x0, y0, size);
-        label(ctx, game.character.name, cx, y0 - 4, "#f6d55c");
+        var playerPose=motion.pose(entity,now);
+        drawActor(ctx,EA.playerAppearance(game.character,pers),playerPose,cx,cy,T);
+        lastEntities.player=playerPose;
+        label(ctx,game.character.name,cx,cy-T*1.05,"#f6d55c");
       });
     }
 
@@ -399,25 +334,28 @@
     }
 
     return {
-      // Retrato do personagem (dataURL) com as camadas atuais, ou null se não estiver pronto.
+      // O retrato usa exatamente a mesma arte e paleta que o mapa.
       retrato: function (ch, tamanho) {
-        if (!pers || !ch || typeof document === "undefined") return null;
-        var s = tamanho || 128;
-        var c = document.createElement("canvas");
-        c.width = c.height = s;
-        var g = c.getContext("2d");
-        g.imageSmoothingEnabled = false;
-        var camadas = camadasDo(ch);
-        if (!camadas.some(function (k) { return k.camada === "corpo" && persImgs[k.arquivo]; })) return null;
-        drawLayers(g, ch, 0, 0, s);
-        return c.toDataURL("image/png");
+        if (!ch || typeof document === "undefined") return null;
+        var s=tamanho||128, appearance=EA.playerAppearance(ch,pers);
+        var key=JSON.stringify([appearance,s]);
+        if(portraitCache&&portraitCache.key===key)return portraitCache.url;
+        var c=document.createElement("canvas");c.width=c.height=s;
+        EA.draw(c.getContext("2d"),appearance,{direction:"south",action:"idle",frame:0},0,0,s);
+        portraitCache={key:key,url:c.toDataURL("image/png")};return portraitCache.url;
       },
-      setPersonagem: function (catalog, images) {
-        pers = catalog;
-        persImgs = images || {};
-        if (window.PersonagemRender) window.PersonagemRender.limparCache();
+      setPersonagem: function (catalog) {
+        pers=catalog;portraitCache=null;
       },
-      hit: function (ev, floor) {
+      hit: function (ev, floor, world) {
+        if(world&&(!ev.floor||ev.floor===world.floorId)){
+          motion.reset(world.floorId);
+          if(ev.type==="golpe")motion.attack(world.player,ev.x,ev.y,performance.now());
+          else if(ev.type==="dano"){
+            var attacker=world.monsters.find(function(m){return m.x===ev.attackerX&&m.y===ev.attackerY;});
+            if(attacker)motion.attack(attacker,world.player.x,world.player.y,performance.now());
+          }
+        }
         if (!Number.isFinite(ev.x) || !Number.isFinite(ev.y)) return;
         hits.push({ x:ev.x, y:ev.y, dmg:ev.dmg, floor:ev.floor || floor, time:performance.now(),
           color:ev.type === "dano" ? "#ff7b7b" : ev.strong ? "#f9d47c" : "#f2eee2" });
@@ -433,7 +371,8 @@
         return st.tile;
       },
       tile: function () { return st.tile; },
-      artStats: function () { return JSON.parse(JSON.stringify(lastArt)); }
+      artStats: function () { return JSON.parse(JSON.stringify(lastArt)); },
+      entityStats: function () { return JSON.parse(JSON.stringify(lastEntities)); }
     };
   }
 

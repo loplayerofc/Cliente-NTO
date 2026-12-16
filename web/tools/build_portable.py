@@ -30,7 +30,10 @@ html = asset.sub(embed, html)
 data = {}
 for name in ["items-catalog", "drop-table", "palette", "personagem/catalogo", "world/spawns", "world/transitions", "world/art-catalog"]:
     path = "data/" + name + ".json"
-    raw = asset.sub(embed, (root / path).read_text(encoding="utf8"))
+    raw = (root / path).read_text(encoding="utf8")
+    # Os arquivos antigos do catálogo de personagem ficam como metadados, sem embutir PNGs.
+    if name != "personagem/catalogo":
+        raw = asset.sub(embed, raw)
     data[path] = encode(gzip.compress(raw.encode(), mtime=0))
 for z in range(4, 9):
     for suffix in [".bin", ".objects.bin"]:
@@ -40,21 +43,18 @@ for z in range(4, 9):
 # O pacote portátil inclui o catálogo e a arte procedural original, sem atlas externo.
 loader = """<script>
 const packedFiles = %s;
-const portraits = %s;
 async function localData(path) {
   if (!packedFiles[path]) return new Response(null, {status:404});
   const bytes = Uint8Array.from(atob(packedFiles[path]), c => c.charCodeAt(0));
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")));
 }
-</script>""" % (json.dumps(data), json.dumps({
-    r: asset.sub(embed, "assets/rank-" + r + ".png") for r in ["aluno", "genin", "chunin", "jounin"]
-}))
+</script>""" % json.dumps(data)
 
 
 def inline(match):
     js = (root / match[1]).read_text(encoding="utf8")
     if match[1] in ["js/app.js", "js/map-view.js"]:
-        js = js.replace("fetch(", "localData(").replace('("assets/rank-" + c.rank + ".png")', 'portraits[c.rank]')
+        js = js.replace("fetch(", "localData(")
     if match[1] == "js/create-ui.js":
         js = asset.sub(embed, js)
     return "<script>\n" + js.replace("</script>", "<\\/script>") + "\n</script>"

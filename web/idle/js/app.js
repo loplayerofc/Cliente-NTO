@@ -173,25 +173,6 @@
     catalog.addons.forEach(function (a) { CFG.addonCosts[a.slot] = a.custo; });
   }
 
-  // Pré-carrega as imagens do personagem. Falha de uma imagem não derruba o jogo.
-  function loadPersonagemImages(catalog) {
-    var files = PC.arquivos(catalog);
-    return Promise.all(files.map(function (f) {
-      return new Promise(function (resolve) {
-        var img = new Image();
-        var feito = false;
-        function fim(par) { if (!feito) { feito = true; resolve(par); } }
-        img.onload = function () { fim([f, img]); };
-        img.onerror = function () { fim([f, null]); };
-        setTimeout(function () { fim([f, null]); }, 3000); // sem travar se o navegador não disparar onload
-        img.src = f;
-      });
-    })).then(function (pares) {
-      var mapa = {};
-      pares.forEach(function (par) { if (par[1]) mapa[par[0]] = par[1]; });
-      return mapa;
-    });
-  }
 
   function loadData() {
     return Promise.all([
@@ -275,12 +256,7 @@
       app.dataOk = true;
       initView();
       startSession();
-      // As imagens do personagem entram quando carregarem; o jogo não espera por elas.
-      loadPersonagemImages(personagem).then(function (imgs) {
-        app.personagemImgs = imgs;
-        app.view.setPersonagem(personagem, imgs);
-        if (window.CreateUI) window.CreateUI.setImagens(imgs);
-      });
+
     }).catch(function (err) {
       $("create-error").textContent = "Erro ao carregar o jogo: " + err.message;
       log("Dados indisponíveis: " + err.message);
@@ -396,7 +372,7 @@
 
   function handleEvent(ev) {
     if (app.view && app.g && isVisible("screen-map") && (ev.type === "golpe" || ev.type === "dano")) {
-      app.view.hit(ev, app.g.world.floorId);
+      app.view.hit(ev, app.g.world.floorId, app.g.world);
     }
     switch (ev.type) {
       case "level": log("Nível " + ev.level + " alcançado!"); break;
@@ -1169,16 +1145,17 @@
     DevPanel.init({ state: app, saveSnapshot: saveSnapshot });
   }
 
-  // Retrato: o personagem criado (camadas); se ainda não carregou, a imagem do rank.
+  // Retrato: a mesma aparência original do mapa.
   function setPortrait(id, c) {
     var url = app.view && app.view.retrato ? app.view.retrato(c, 128) : null;
-    $(id).src = url || ("assets/rank-" + c.rank + ".png");
+    if (url) { if ($(id).src !== url) $(id).src = url; }
   }
 
   function initView() {
     var canvas = $("map-canvas");
     var mini = $("minimap-canvas");
     app.view = MV.create(canvas, mini, app.palette, app.artCatalog);
+    app.view.setPersonagem(app.personagemCatalog);
   }
 
   document.addEventListener("DOMContentLoaded", function () {

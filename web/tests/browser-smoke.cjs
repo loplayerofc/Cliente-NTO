@@ -42,12 +42,49 @@ async function checkDepotArt(page, requireFurniture=true) {
  if(requireFurniture)assert.ok(stats.ground.earth>0&&stats.ground.grass>0&&stats.ground.wood>0);
  console.log("Arte do depot:",JSON.stringify(stats));
 }
+// Test actual successful keyboard/touch movement and the real animation state.
+async function checkWalk(page,touch=false){
+ const step=await page.evaluate(()=>{
+   const g=NarutibiaApp.state.g,w=g.world,p=w.player;
+   for(const [dx,dy,key,id,dir] of [[1,0,"ArrowRight","move-right","east"],[-1,0,"ArrowLeft","move-left","west"],[0,1,"ArrowDown","move-down","south"],[0,-1,"ArrowUp","move-up","north"]]){
+     const x=p.x+dx,y=p.y+dy;
+     if(MapCore.canStep(w.region,p.x,p.y,x,y)&&!WorldCore.occupied(w,x,y)&&!w.transitions[w.floorId]?.has(x+","+y))
+       return {x,y,key,id,dir};
+   }
+   throw Error("Nenhum passo livre");
+ });
+ if(touch)await page.locator("#"+step.id).tap();else await page.keyboard.press(step.key);
+ await page.waitForFunction(s=>{
+   const a=NarutibiaApp.state,w=a.g.world,p=a.view.entityStats().player;
+   return w.player.x===s.x&&w.player.y===s.y&&p?.direction===s.dir&&p.action==="walk";
+ },step,{timeout:2000});
+}
+async function captureActors(page){
+ const png=await page.evaluate(()=>{
+   const c=document.createElement("canvas");c.width=768;c.height=768;
+   const g=c.getContext("2d");g.fillStyle="#263238";g.fillRect(0,0,c.width,c.height);
+   const A=EntityArt,cat=NarutibiaApp.state.personagemCatalog;
+   const ch=NarutibiaApp.state.character;
+   const pose=(d,a="idle",f=0)=>({direction:d,action:a,frame:f});
+   const actors=[A.playerAppearance(ch,cat),A.playerAppearance({...ch,rank:"jounin",hairStyle:"longo",hairColor:3,addons:[1,2]},cat),
+     ...["mouse","wolf","icewolf","wonsr:Bear","wonsr:Tiger","wonsr:Snake","wonsr:Insect","wonsr:Fish","wonsr:Frost Dragon","wonsr:Zombie Cidada","boxer","samurai"].map(i=>A.creatureAppearance(i,false)),
+     A.creatureAppearance("[Konoha]Cadastro",true),A.creatureAppearance("Cidada Maila",true)];
+   actors.forEach((a,i)=>{const x=(i%4)*192,y=Math.floor(i/4)*192;
+     A.directions.forEach((d,j)=>A.draw(g,a,pose(d),x+j*48,y,48));
+     A.draw(g,a,pose("east","walk",0),x,y+48,96);
+     A.draw(g,a,pose("east","attack",1),x+96,y+48,96);
+     g.fillStyle="#d9e1dd";g.font="12px monospace";g.fillText(i===0?"Ninja atual":i===1?"Jounin":a.kind+" "+a.role,x+5,y+168);
+   });
+   return c.toDataURL("image/png").split(",")[1];
+ });
+ require("node:fs").writeFileSync("entity-sprites.png",Buffer.from(png,"base64"));
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
   const context=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await context.newPage(), errors=[], atlasRequests=[];
-  const checkRequest=r=>{if(/\/data\/sprite-manifest\.json|\/assets\/tiles-860\//.test(r.url()))atlasRequests.push(r.url());};
+  const checkRequest=r=>{if(/\/data\/sprite-manifest\.json|\/assets\/tiles-860\/|\/assets\/personagem\/(corpo-|cabelo-|addon-)/.test(r.url()))atlasRequests.push(r.url());};
   page.on("request",checkRequest);
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto(process.env.GAME_URL||"http://127.0.0.1:8090");
@@ -59,11 +96,17 @@ async function checkDepotArt(page, requireFurniture=true) {
   await page.locator("#affinity-grid button").filter({hasText:"Terra"}).click();
   assert.equal(await page.locator("#affinity-count").textContent(),"2 / 2");
   assert.deepEqual(await page.evaluate(()=>CreateUI.affinities()),["terra","raio"]);
+  await page.locator('#cards-hair [data-value="longo"]').click();
+  await page.locator('#sw-hair [data-value="3"]').click();
   await page.screenshot({path:"creation.png",fullPage:true});
   await page.locator("#confirm-create").click();
   await page.locator("#screen-map").waitFor({state:"visible"});
   assert.deepEqual(await page.evaluate(()=>NarutibiaApp.state.character.tree.elements),["terra","raio"]);
   await checkDepotArt(page);
+  assert.equal(await page.evaluate(()=>NarutibiaApp.state.character.hairStyle),"longo");
+  assert.equal(await page.evaluate(()=>NarutibiaApp.state.character.hairColor),3);
+  await captureActors(page);
+  await checkWalk(page);
   await page.screenshot({path:"depot-desktop.png"});
   const edge=await stagePassage(page);
   await page.keyboard.press(edge.key);
@@ -76,6 +119,8 @@ async function checkDepotArt(page, requireFurniture=true) {
   await page.locator("#destination").selectOption(mouse);
   assert.equal(await page.locator("#floor").inputValue(),"z8");
   await page.locator("#btn-hunt").click();
+  await page.waitForFunction(()=>NarutibiaApp.state.view.entityStats().player?.action==="attack",{},{timeout:30000});
+  await page.screenshot({path:"attack-desktop.png"});
   await page.waitForFunction(()=>NarutibiaApp.state.g.kills>0,{},{timeout:30000});
   const before=await page.evaluate(()=>{const g=NarutibiaApp.state.g;g.inv.gold=200;
     return {name:g.character.name,kills:g.kills}});
@@ -103,6 +148,7 @@ async function checkDepotArt(page, requireFurniture=true) {
   await phone.locator("#screen-map").waitFor({state:"visible"});
   assert.equal(await phone.locator("#hud-inv").isVisible(),false,"mochila fechada por padrão");
   await checkDepotArt(phone,false);
+  await checkWalk(phone,true);
   await phone.screenshot({path:"depot-mobile.png"});
   const charBox=await phone.locator(".hud-char").boundingBox(),topBox=await phone.locator(".hud-top").boundingBox();
   assert.ok(charBox.y+charBox.height<=topBox.y, "perfil não pode sobrepor navegação: "+JSON.stringify({charBox,topBox}));
@@ -136,6 +182,7 @@ async function checkDepotArt(page, requireFurniture=true) {
    await local.locator("#confirm-create").click();
    await local.locator("#screen-map").waitFor({state:"visible"});
    await checkDepotArt(local);
+   await checkWalk(local);
    await local.screenshot({path:"portable-depot.png"});
    await local.reload();
    await local.locator("#screen-map").waitFor({state:"visible"});

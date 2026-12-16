@@ -23,7 +23,6 @@
     catalog: null,
     form: null,
     canvas: null,
-    imgs: {},
     tab: "cabelo",
     affinities: ["fogo", "raio"],
     background: null,
@@ -31,8 +30,6 @@
   };
 
   function $(id) { return document.getElementById(id); }
-  function PC() { return root.PersonagemCore; }
-  function PR() { return root.PersonagemRender; }
 
   function ctrl(name) { return st.form.elements.namedItem(name); }
 
@@ -58,22 +55,15 @@
     };
   }
 
-  function camadas(extra) {
-    var e = escolha();
-    if (extra) Object.keys(extra).forEach(function (k) { e[k] = extra[k]; });
-    try {
-      return PC().montarCamadas(st.catalog, e);
-    } catch (err) {
-      return [];
-    }
+  function appearance(extra) {
+    var e=escolha();
+    if(extra)Object.keys(extra).forEach(function(k){e[k]=extra[k];});
+    return root.EntityArt.playerAppearance({rank:e.rank,hairStyle:e.cabelo,hairColor:e.corCabelo,
+      eyeStyle:e.olhos,eyeColor:e.corOlhos,addons:e.addons},st.catalog);
   }
-
-  function miniatura(size, lista) {
-    var c = document.createElement("canvas");
-    c.width = c.height = size;
-    c.className = "thumb-img";
-    var g = c.getContext("2d");
-    if (lista.length && PR()) PR().desenhar(g, lista, st.imgs, 0, 0, size);
+  function miniatura(size, look) {
+    var c=document.createElement("canvas");c.width=c.height=size;c.className="thumb-img";
+    root.EntityArt.draw(c.getContext("2d"),look,{direction:"south",action:"idle",frame:0},0,0,size);
     return c;
   }
 
@@ -100,20 +90,20 @@
 
     st.catalog.cabelos.forEach(function (h) {
       hair.appendChild(cartao(h.nome, h.id, atual.cabelo === h.id,
-        camadas({ cabelo: h.id, olhos: undefined }).filter(function (c) { return c.camada !== "olhos"; }),
+        appearance({ cabelo: h.id }),
         function () { setValue("hairStyle", h.id); changed(); }));
     });
 
     st.catalog.olhos.forEach(function (o) {
       eyes.appendChild(cartao(o.nome, o.id, atual.olhos === o.id,
-        camadas({ olhos: o.id }).filter(function (c) { return c.camada !== "cabelo" && c.camada.indexOf("addon") !== 0; }),
+        appearance({ olhos: o.id, addons: [] }),
         function () { setValue("eyeStyle", o.id); changed(); }));
     });
 
     st.catalog.addons.forEach(function (a) {
       var on = atual.addons.indexOf(a.slot) >= 0;
       acc.appendChild(cartao(a.nome, a.slot, on,
-        camadas({ addons: [a.slot] }),
+        appearance({ addons: [a.slot] }),
         function () {
           var cb = ctrl("addon" + a.slot);
           if (cb) cb.checked = !cb.checked;
@@ -305,20 +295,10 @@
       g.ellipse(W / 2, H * 0.93, W * 0.30, H * 0.045, 0, 0, Math.PI * 2);
       g.fill();
     }
-    var lista = camadas();
-    var pronto = lista.some(function (k) { return k.camada === "corpo" && k.arquivo && st.imgs[k.arquivo]; });
-    if (pronto && PR()) {
-      var bob = Math.round(Math.sin(t / 600) * 2);
-      g.save();
-      g.translate(0, bob);
-      PR().desenhar(g, lista, st.imgs, W*.13, H*.04, W*.74);
-      g.restore();
-    } else {
-      g.fillStyle = "#9aa0a6";
-      g.font = "14px Verdana, sans-serif";
-      g.textAlign = "center";
-      g.fillText("carregando...", W / 2, H / 2);
-    }
+    var size=Math.floor(Math.min(W,H)*.91/48)*48;
+    root.EntityArt.draw(g,appearance(),{direction:"south",action:"idle",frame:Math.floor(t/700)%2},
+      Math.round((W-size)/2),Math.round(H*.93-size*44/48),size);
+
   }
 
   function loop(t) {
@@ -438,12 +418,5 @@
     changed();
   }
 
-  // Imagens prontas: redesenha miniaturas e prévia.
-  function setImagens(imgs) {
-    st.imgs = imgs || {};
-    renderFileiras();
-    quadro(performance.now());
-  }
-
-  root.CreateUI = { build: build, setImagens: setImagens, escolha: escolha, affinities: function () { return st.affinities.slice(); }, SAVE_KEY: SAVE_KEY };
+  root.CreateUI = { build: build, escolha: escolha, affinities: function () { return st.affinities.slice(); }, SAVE_KEY: SAVE_KEY };
 })(typeof self !== "undefined" ? self : this);
