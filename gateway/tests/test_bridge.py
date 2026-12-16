@@ -1,6 +1,8 @@
 import asyncio
 import socket
 import unittest
+from urllib.request import urlopen
+from urllib.error import HTTPError
 import sys
 from pathlib import Path
 
@@ -50,6 +52,24 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
         await self.login.wait_closed(); await self.game.wait_closed()
         for c in self.connections:
             c.close(); await c.wait_closed()
+    async def test_diagnostic_query_parameters(self):
+        http = self.base.replace("ws://", "http://", 1)
+        def fetch(path):
+            with urlopen(http + path, timeout=2) as response:
+                return response.status, response.read(), response.headers.get_all("Content-Type")
+        for path, mime in [("/", "text/html"), ("/probe.js", "text/javascript")]:
+            original = await asyncio.to_thread(fetch, path)
+            tracked = await asyncio.to_thread(fetch, path + "?utm_source=chatgpt.com")
+            self.assertEqual(original, tracked)
+            self.assertEqual(tracked[0], 200)
+            self.assertEqual(len(tracked[2]), 1)
+            self.assertTrue(tracked[2][0].startswith(mime))
+        for path in ["/unknown?utm_source=chatgpt.com", "/game?host=example.invalid",
+                     "/login?host=example.invalid"]:
+            with self.assertRaises(HTTPError) as cm:
+                await asyncio.to_thread(fetch, path)
+            self.assertEqual(cm.exception.code, 404)
+        self.assertEqual(self.events, [])
     async def test_login_binary_roundtrip(self):
         async with connect(self.base+"/login", origin=ORIGIN) as ws:
             # Multiple WS messages and a payload bigger than the TCP read buffer.
@@ -73,7 +93,7 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(out,b"hello")
             self.assertEqual(self.events,["game"])
     async def test_rejects_origin_and_arbitrary_route(self):
-        for path,origin,code in [("/login","https://not-local.invalid",403),("/login",None,403),("/anything?host=example.invalid",ORIGIN,404)]:
+        for path,origin,code in [("/login","https://not-local.invalid",403),("/login",None,403),("/anything?host=example.invalid",ORIGIN,404),("/game?host=example.invalid",ORIGIN,404),("/login?host=example.invalid",ORIGIN,404)]:
             with self.assertRaises(InvalidStatus) as cm:
                 async with connect(self.base+path,origin=origin): pass
             self.assertEqual(cm.exception.response.status_code,code)

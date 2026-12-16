@@ -47,11 +47,16 @@ class Gateway:
             if request.headers.get("Upgrade", "").lower() != "websocket":
                 return connection.respond(HTTPStatus.UPGRADE_REQUIRED, "Use binary WebSocket\n")
             return None
+        # Ignore query parameters only for the two static diagnostic resources.
+        # Relay routes remain literal and cannot receive a destination parameter.
+        path = path.partition("?")[0] if path.partition("?")[0] in ("/", "/probe.js") else path
         if path == "/":
             response = connection.respond(HTTPStatus.OK, (ROOT / "probe.html").read_text(encoding="utf-8"))
+            del response.headers["Content-Type"]
             response.headers["Content-Type"] = "text/html; charset=utf-8"
         elif path == "/probe.js":
             response = connection.respond(HTTPStatus.OK, (ROOT / "probe.js").read_text(encoding="utf-8"))
+            del response.headers["Content-Type"]
             response.headers["Content-Type"] = "text/javascript; charset=utf-8"
         else:
             return connection.respond(HTTPStatus.NOT_FOUND, "Unknown route\n")

@@ -341,3 +341,5 @@ login ainda não foram confirmados.
 - **Próxima pendência:** abrir a sonda com OTX local real; obter upstream do
   Redemption com TLS válido, compilar WASM e adaptar o perfil. Build WASM e
   login real ainda não verificados. Interface, bot e publicação não iniciados.
+
+- Correção a partir do teste local do usuário: gateway respondeu `Unknown route` ao endereço com `?utm_source=chatgpt.com`. Parâmetros agora são ignorados somente para os dois recursos estáticos da sonda; rotas WS permanecem estritas. Teste HTTP local reproduz a URL e confirma conteúdo idêntico, rotas desconhecidas e parâmetros de destino rejeitados. CI Chromium usa a URL com query. O OTX real ainda precisa responder ao challenge.

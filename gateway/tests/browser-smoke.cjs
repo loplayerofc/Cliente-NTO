@@ -18,7 +18,7 @@ const assert = require("node:assert/strict");
       });
       try {
         for (const [port, expected] of [[8765,"valid"], [8766,"unavailable"]]) {
-          await page.goto("http://localhost:"+port+"/");
+          await page.goto("http://localhost:"+port+"/?utm_source=chatgpt.com");
           assert.equal(await page.locator("input").count(),0);
           await page.locator("#connect").click();
           await page.locator("#status[data-result="+expected+"]").waitFor({timeout:10000});
