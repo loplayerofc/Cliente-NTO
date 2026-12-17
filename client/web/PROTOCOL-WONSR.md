@@ -133,3 +133,21 @@ O host do cliente ficará em `http://localhost:8767/`, a sonda permanece em
 Sem abrir portas no firewall ou publicar. O comando ainda não pode ser
 completado nesta revisão: falta um runtime real. Login com conta descartável
 e protocolo estendido continuam pendentes.
+
+### Diagnóstico do segundo build (16/12)
+
+[CI 49847664874](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49847664874)
+instalou as dependências do Ubuntu e Emscripten e iniciou CMake/vcpkg. A falha
+primária foi a ausência de `/workspace/overlay-ports`, declarada no
+`vcpkg-configuration.json` upstream. O checkout reduzido agora inclui tanto
+esse diretório de código quanto `browser/overlay-ports`. O preparador verifica
+ambos, o baseline fixado e os arquivos de build antes de iniciar Docker, e
+imprime o log vcpkg se a configuração falhar sem mascarar o código de saída.
+O preflight e os patches passaram no checkout esparso real da revisão pinada.
+O build necessita de nova execução; não há binário cliente aprovado.
+
+[CI 49847664829](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49847664829)
+confirmou em Chromium desktop/celular emulado o host local cross-origin
+isolado, WASM mínimo, Worker/Atomics, memória compartilhada e gateway binário
+com fixture, não com login real. O jogo idle anterior passou
+[CI 49847664867](https://github.com/loplayerofc/Cliente-NTO/actions/runs/49847664867).

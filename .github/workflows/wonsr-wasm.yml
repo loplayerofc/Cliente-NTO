@@ -30,6 +30,7 @@ jobs:
             src
             cmake
             browser
+            overlay-ports
             modules/game_features
       - name: Prepare local-only WONSR profile
         run: python client/web/prepare_redemption.py upstream

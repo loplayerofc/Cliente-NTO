@@ -14,7 +14,7 @@ class ProfileTests(unittest.TestCase):
         return {
             p.FEATURES: "before\n" + p.OLD_FEATURES + "\nafter",
             p.WEB_CONNECTION: "before\n" + p.OLD_URL + "\nafter",
-            p.DOCKERFILE: "FROM ubuntu:24.04\n" + p.DOCKER_UPDATE + "\nRUN apt-get -y full-upgrade",
+            p.DOCKERFILE: "FROM ubuntu:24.04\n" + p.DOCKER_UPDATE + "\nRUN apt-get -y full-upgrade\n" + p.DOCKER_CONFIGURE_END,
             p.INIT: '-- updater\nServices = {clientAssets = {enabled=true}}\nServers_init = {}\ng_app.setName("OTClient - Redemption");\n',
         }
 
@@ -37,6 +37,8 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("done; exit 1", patched)
         self.assertNotIn("AllowInsecure", patched)
         self.assertNotIn("allow-unauthenticated", patched)
+        self.assertIn("vcpkg-manifest-install.log", patched)
+        self.assertIn('exit "$status"', patched)
 
     def test_refuses_changed_or_duplicate_anchor(self):
         for path in (p.WEB_CONNECTION, p.FEATURES, p.INIT, p.DOCKERFILE):
@@ -48,6 +50,29 @@ class ProfileTests(unittest.TestCase):
         sources[p.FEATURES] += p.OLD_FEATURES
         with self.assertRaises(ValueError):
             p.transform(sources)
+
+    def test_reject_missing_overlay_preflight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "vcpkg-configuration.json").write_text('{"overlay-ports":["overlay-ports"]}')
+            (root / "vcpkg.json").write_text('{"builtin-baseline":"9eec002df1cd109f8f104cd966a763daf9751489"}')
+            with self.assertRaisesRegex(ValueError, "Missing or empty vcpkg overlay: overlay-ports"):
+                p.check_build_inputs(root)
+            for name in ("overlay-ports", "browser/overlay-ports"):
+                port = root / name / "test-port"
+                port.mkdir(parents=True)
+                if name == "browser/overlay-ports":
+                    with self.assertRaisesRegex(ValueError, "Missing or empty vcpkg overlay: browser/overlay-ports"):
+                        p.check_build_inputs(root)
+                (port / "portfile.cmake").write_text("# synthetic port")
+            with self.assertRaisesRegex(ValueError, "Missing build input"):
+                p.check_build_inputs(root)
+            for name in ("CMakeLists.txt", "src/CMakeLists.txt", "browser/shell.html",
+                         "browser/triplets/wasm32-emscripten-pthread.cmake"):
+                f = root / name
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text("fixture")
+            p.check_build_inputs(root)
 
     def test_assets_exact_and_read_only(self):
         data = b"fake data for test only"
