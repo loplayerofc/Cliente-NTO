@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WONSR · Teste de login</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#131c1e;color:#ece5d6;font:15px system-ui,sans-serif;display:grid;place-items:center;padding:20px}main{max-width:540px;width:100%;padding:24px;background:#1d292c;border:1px solid #49605b;border-radius:14px}h1{color:#ecd0a4;font-size:24px;margin:0 0 10px}p{line-height:1.5;color:#bfcac4}label{display:block;margin:14px 0 5px}input,button{width:100%;padding:10px;border:1px solid #52645d;border-radius:7px;background:#142023;color:#f5efdf;font:inherit}button{margin-top:20px;background:#dfc38b;color:#192323;font-weight:700;cursor:pointer}button:disabled{opacity:.55}output{display:block;margin-top:16px;background:#101b1f;padding:12px;border-radius:7px;overflow-wrap:anywhere}li{padding:6px}a{color:#d6c091}small{display:block;margin-top:12px;color:#c6d0c9}</style></head>
+<body><main><h1>Autenticação WONSR</h1><p>Teste local do protocolo 8.60. Use somente uma conta descartável do banco de teste. Não entra no mapa.</p>
+<form id="login-form" autocomplete="off">
+<label for="files">Pasta do OTClient original</label><input id="files" type="file" webkitdirectory required>
+<small>Selecione a pasta OtClient 1.7 descompactada. Apenas três arquivos são lidos localmente; nada é enviado como upload.</small>
+<label for="account">Conta de teste</label><input id="account" type="text" required maxlength="32" autocomplete="off">
+<label for="password">Senha de teste</label><input id="password" type="password" required maxlength="64" autocomplete="new-password">
+<button id="submit" type="submit">Testar login no OTX</button></form>
+<output id="status" aria-live="polite">Aguardando teste.</output><ul id="characters"></ul>
+<small>Não reutilize uma senha real. O protocolo legado não é seguro para exposição pública.</small>
+<p><a href="/">Voltar à sonda de conexão</a></p></main><script src="/login-probe.js" defer></script></body></html>

@@ -57,7 +57,7 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
         def fetch(path):
             with urlopen(http + path, timeout=2) as response:
                 return response.status, response.read(), response.headers.get_all("Content-Type")
-        for path, mime in [("/", "text/html"), ("/probe.js", "text/javascript")]:
+        for path, mime in [("/", "text/html"), ("/probe.js", "text/javascript"), ("/login-probe", "text/html"), ("/login-probe.js", "text/javascript")]:
             original = await asyncio.to_thread(fetch, path)
             tracked = await asyncio.to_thread(fetch, path + "?utm_source=chatgpt.com")
             self.assertEqual(original, tracked)

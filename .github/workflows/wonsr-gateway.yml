@@ -21,12 +21,14 @@ jobs:
           node-version: '22'
       - run: pip install -r gateway/requirements.txt
       - run: python -m unittest discover -s gateway/tests -v
-      - run: node --test gateway/tests/probe.test.cjs
+      - run: node --test gateway/tests/probe.test.cjs gateway/tests/login-probe.test.cjs
       - run: python -m unittest discover -s client/web/tests -v
       - run: npm install --no-save --prefix gateway playwright@1.58.2
       - run: gateway/node_modules/.bin/playwright install --with-deps chromium
       - name: Chromium desktop and mobile emulation (synthetic OTX)
         run: |
+          node gateway/tests/fake_login.cjs "$RUNNER_TEMP/wonsr-login-fixture" &
+          loginfixture=$!
           python gateway/tests/fake_otx.py &
           fixture=$!
           python gateway/bridge.py --game-port 17172 --login-port 17171 --origin http://localhost:8765 --origin http://localhost:8767 &
@@ -35,8 +37,9 @@ jobs:
           negative=$!
           python client/web/tests/browser_fixture.py &
           runtime=$!
-          trap 'kill "$fixture" "$bridge" "$negative" "$runtime" 2>/dev/null || true' EXIT
+          trap 'kill "$fixture" "$bridge" "$negative" "$runtime" "$loginfixture" 2>/dev/null || true' EXIT
           curl --fail --retry 10 --retry-connrefused http://localhost:8765/
           curl --fail --retry 10 --retry-connrefused http://localhost:8766/
           curl --fail --retry 10 --retry-connrefused http://localhost:8767/
-          node gateway/tests/browser-smoke.cjs
+          for attempt in {1..20}; do test -s "$RUNNER_TEMP/wonsr-login-fixture/fixture-meta.json" && break; sleep 1; done
+          WONSR_LOGIN_FIXTURE="$RUNNER_TEMP/wonsr-login-fixture/fixture-meta.json" node gateway/tests/browser-smoke.cjs
